@@ -1,0 +1,177 @@
+---
+import GridRules from './GridRules.astro';
+
+/** Variant A: three photo cards (Figma Desktop - 13 "Categories Container"). Each card is a local toggle. */
+interface Props {
+  categories: { id: string; title: string; tags: string[]; image: { src: string; alt: string } }[];
+  selectLabel: string;
+}
+
+const { categories, selectLabel } = Astro.props;
+const retina = (src: string) => src.replace(/\.jpg$/, '@2x.jpg');
+---
+
+<section class="band cards" aria-label="Application, industry and mode of transportation">
+  <div class="frame cards__frame">
+    <GridRules tone="light" hlines={[560]} />
+    <ul class="cards__list" data-category-group>
+      {categories.map((category) => (
+        <li class="cards__item">
+          <button
+            class="card"
+            type="button"
+            aria-pressed="false"
+            data-category={category.id}
+            data-category-title={category.title}
+          >
+            <span class="card__media">
+              <img
+                src={category.image.src}
+                srcset={`${category.image.src} 400w, ${retina(category.image.src)} 800w`}
+                sizes="(min-width: 1024px) 400px, 100vw"
+                width="400"
+                height="440"
+                alt={category.image.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span class="card__body">
+              <span class="visually-hidden">{selectLabel}: </span>
+              <span class="card__title">{category.title}</span>
+              <span class="card__tags">{category.tags.join(' · ')}</span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cards {
+    background: var(--color-bg);
+  }
+  .cards__list {
+    display: flex;
+    justify-content: space-between;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    text-align: left;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    transition: box-shadow 0.15s ease;
+  }
+  .card:hover {
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+  .card[aria-pressed="true"] {
+    box-shadow: 0 0 0 3px var(--color-violet);
+  }
+  .card:focus-visible {
+    box-shadow: var(--focus-ring);
+  }
+  .card__media {
+    display: block;
+    overflow: hidden;
+  }
+  .card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .card__body {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-ink);
+  }
+  .card__title {
+    font-weight: var(--weight-medium);
+    color: var(--color-paper);
+  }
+  .card__tags {
+    font-weight: var(--weight-light);
+    color: var(--color-paper-85);
+  }
+
+  /* Desktop: cards row 1264 wide at (88,118.5); card 400 = 440 image + 120 footer. */
+  @media (min-width: 1024px) {
+    /* Top part of the 1080px Figma "categories + contact" blobs; ContactBlock continues the same image. */
+    .cards {
+      background: url("/images/homepage/glow-contact.webp") center top / calc(2560 * var(--u)) auto no-repeat, var(--color-bg);
+    }
+    .cards__frame {
+      padding: calc(118.5 * var(--u)) calc(88 * var(--u)) calc(42 * var(--u));
+    }
+    .cards__item {
+      width: calc(400 * var(--u));
+    }
+    .card__media {
+      height: calc(440 * var(--u));
+    }
+    .card__body {
+      height: calc(120 * var(--u));
+      padding: calc(20 * var(--u));
+      gap: calc(8 * var(--u));
+    }
+    .card__title {
+      font-size: calc(26 * var(--u));
+      line-height: 1.2;
+    }
+    .card__tags {
+      width: calc(300 * var(--u));
+      font-size: calc(14 * var(--u));
+      line-height: 1.2;
+    }
+  }
+
+  /* Mobile: stacked cards, 302px image + dark footer with 20px padding. */
+  @media (max-width: 1023px) {
+    .cards__frame {
+      width: 100%;
+      padding: 24px 24px 32px;
+    }
+    .cards__list {
+      flex-direction: column;
+      gap: 24px;
+      max-width: 720px;
+      margin-inline: auto;
+    }
+    .card__media {
+      height: 302px;
+    }
+    .card__body {
+      padding: 20px;
+      gap: 8px;
+    }
+    .card__title {
+      font-size: 26px;
+    }
+    .card__tags {
+      font-size: 15px;
+      line-height: 1.3;
+      font-weight: var(--weight-regular);
+    }
+  }
+  @media (min-width: 720px) and (max-width: 1023px) {
+    .cards__list {
+      flex-direction: row;
+      gap: 20px;
+      max-width: none;
+    }
+    .cards__item {
+      flex: 1;
+    }
+    .card__media {
+      height: 240px;
+    }
+    .card__title {
+      font-size: 22px;
+    }
+  }
+</style>

@@ -1,0 +1,542 @@
+---
+import GridRules from './GridRules.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  items: { id: string; title: string; description?: string }[];
+  image: { src: string; alt: string };
+  model: { label: string; loading: string; hintPointer: string; hintTouch: string; reset: string; zoomIn: string; zoomOut: string };
+  link: { id: string; label: string };
+  placeholder: string;
+}
+
+const { items, image, model, link, placeholder } = Astro.props;
+const posterJpg = image.src.replace(/\.webp$/, '.jpg');
+---
+
+<section class="band products" aria-label="Products">
+  <div class="frame products__frame">
+    <GridRules tone="light" hlines={[93, 696]} />
+    <div class="products__card" data-accordion="exclusive">
+      {items.map((item, index) => (
+        <>
+          {index > 0 && <hr class="products__divider" />}
+          <div class="products__item" data-accordion-item>
+            <h3 class="products__title">
+              <button
+                class="products__toggle"
+                type="button"
+                aria-expanded={index === 0 ? 'true' : 'false'}
+                aria-controls={`product-${item.id}`}
+                data-accordion-toggle
+              >
+                <span>{item.title}</span>
+                <span class="products__icon" aria-hidden="true">
+                  <Icon name="minus" class="products__minus" />
+                  <Icon name="plus" class="products__plus" />
+                </span>
+              </button>
+            </h3>
+            <div
+              class="products__panel"
+              id={`product-${item.id}`}
+              data-accordion-panel
+              data-open={index === 0 ? 'true' : 'false'}
+              hidden={index !== 0}
+            >
+              <div class="products__panel-inner">
+                <p class:list={['products__text', { 'products__text--placeholder': !item.description }]}>
+                  {item.description ?? placeholder}
+                </p>
+              </div>
+            </div>
+          </div>
+          {index === 0 && (
+            <>
+              {/* Interactive 3D scene (Gardian Tech Hub, option IBC); scripts/homepage/products-3d.ts mounts it when the
+                  card nears the viewport. The poster is a render of the same start view and stays as the no-WebGL fallback. */}
+              <figure class="products__figure" data-ty-gard-3d data-state="idle">
+                <picture class="products__poster">
+                  <source srcset={image.src} type="image/webp" />
+                  <img src={posterJpg} alt={image.alt} width="1247" height="1074" loading="lazy" decoding="async" />
+                </picture>
+                <div class="products__stage" role="img" aria-label={model.label} data-ty-gard-stage></div>
+                {/* Tech Hub viewer extras: home button (back to the start view) and the rotate hint. */}
+                <div class="products__controls" data-ty-gard-controls>
+                  <button class="products__control" type="button" aria-label={model.reset} title={model.reset} data-ty-gard-reset>
+                    <Icon name="home" class="products__control-icon" />
+                  </button>
+                  <button class="products__control" type="button" aria-label={model.zoomIn} title={model.zoomIn} data-ty-gard-zoom="in">
+                    <Icon name="zoom-in" class="products__control-icon" />
+                  </button>
+                  <button class="products__control" type="button" aria-label={model.zoomOut} title={model.zoomOut} data-ty-gard-zoom="out">
+                    <Icon name="zoom-out" class="products__control-icon" />
+                  </button>
+                </div>
+                <div class="products__hint" aria-hidden="true" data-ty-gard-hint>
+                  <div class="products__hint-card">
+                    <div class="products__hint-gesture">
+                      <Icon name="gesture-left" class="products__hint-arrow" />
+                      <Icon name="gesture-hand" class="products__hint-hand" />
+                      <Icon name="gesture-right" class="products__hint-arrow" />
+                    </div>
+                    <span class="products__hint-label" data-hint-pointer={model.hintPointer} data-hint-touch={model.hintTouch}>
+                      {model.hintPointer}
+                    </span>
+                  </div>
+                </div>
+                <p class="products__loading" role="status" data-ty-gard-status>
+                  <span class="visually-hidden">{model.loading}</span>
+                  <span class="products__loading-bar" aria-hidden="true"></span>
+                </p>
+              </figure>
+              <a class="products__link" href={`#${link.id}`} data-preview-link>
+                <span class="hover-weight" data-text={link.label}>{link.label}</span>
+                <Icon name="arrow" class="products__arrow" />
+              </a>
+            </>
+          )}
+        </>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .products {
+    background: var(--color-bg);
+  }
+  .products__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .products__title {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  .products__toggle {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    color: var(--color-ink);
+  }
+  .products__toggle[aria-expanded="true"] {
+    font-weight: var(--weight-bold);
+  }
+  .products__toggle[aria-expanded="false"] {
+    font-weight: var(--weight-light);
+  }
+  .products__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .products__toggle[aria-expanded="true"] :global(.products__plus),
+  .products__toggle[aria-expanded="false"] :global(.products__minus) {
+    display: none;
+  }
+  /* Expand/collapse animates grid-template-rows (0fr → 1fr); hidden is applied after the collapse ends. */
+  .products__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+  }
+  .products__panel[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+  .products__panel[hidden] {
+    display: none;
+  }
+  .products__panel-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .products__text {
+    font-weight: var(--weight-light);
+    color: var(--color-ink);
+  }
+  .products__text--placeholder {
+    color: var(--color-ink-soft);
+  }
+  .products__divider {
+    border: 0;
+    height: 1px;
+    margin: 0;
+    background: var(--color-ink);
+  }
+  /* 3D viewer: white stage, poster underneath until the first frame, thin progress line while loading. */
+  .products__figure {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-white);
+  }
+  .products__poster,
+  .products__poster img,
+  .products__stage {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .products__poster img {
+    object-fit: cover;
+  }
+  .products__stage :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .products__figure[data-state="ready"] .products__poster {
+    visibility: hidden;
+  }
+  .products__figure[data-state="fallback"] .products__stage {
+    display: none;
+  }
+  .products__loading {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    margin: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .products__figure[data-state="loading"] .products__loading {
+    opacity: 1;
+  }
+  .products__loading-bar {
+    display: block;
+    height: 100%;
+    width: calc(var(--progress, 0) * 100%);
+    background: var(--color-ink);
+    transition: width 0.2s ease;
+  }
+  .products__link {
+    z-index: 2;
+  }
+  /* Home button: site style (white, 1px ink rule, 8px radius); shown once the scene is ready. */
+  /* Viewer buttons in the top-right corner: Home, then Zoom in / Zoom out under it (Tech Hub order). */
+  .products__controls {
+    position: absolute;
+    z-index: 2;
+    display: none;
+    flex-direction: column;
+  }
+  .products__figure[data-state="ready"] .products__controls {
+    display: flex;
+  }
+  .products__control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-ink);
+    background: var(--color-white);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius);
+    transition: background-color 0.15s ease;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .products__control:hover {
+    background: var(--color-bg);
+  }
+  .products__control:active {
+    background: var(--color-lilac-pale);
+  }
+  :global(.products__control-icon) {
+    display: block;
+    pointer-events: none;
+  }
+  /* "Click & hold to rotate" hint — Tech Hub layout and 3.2s sweep; ink instead of white on the white stage. */
+  .products__hint {
+    position: absolute;
+    left: 50%;
+    top: 75%;
+    z-index: 2;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 220ms ease, visibility 220ms ease;
+  }
+  .products__hint[data-visible="true"] {
+    opacity: 1;
+    visibility: visible;
+  }
+  .products__hint-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-ink);
+    text-align: center;
+    animation: products-hint-sweep 3.2s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .products__hint-gesture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 8px;
+  }
+  :global(.products__hint-arrow) {
+    width: 34px;
+    height: 34px;
+    opacity: 0.85;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+  }
+  :global(.products__hint-hand) {
+    width: 46px;
+    height: 46px;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+  }
+  .products__hint-label {
+    font-size: 14px;
+    font-weight: var(--weight-regular);
+    white-space: nowrap;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 0 0 12px rgba(255, 255, 255, 0.8);
+  }
+  @keyframes products-hint-sweep {
+    0% {
+      transform: translateX(-70px);
+    }
+    100% {
+      transform: translateX(70px);
+    }
+  }
+  @media (max-width: 640px) {
+    .products__hint-gesture {
+      gap: 14px;
+    }
+    :global(.products__hint-arrow) {
+      width: 28px;
+      height: 28px;
+    }
+    :global(.products__hint-hand) {
+      width: 38px;
+      height: 38px;
+    }
+    .products__hint-label {
+      font-size: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .products__hint {
+      display: none;
+    }
+  }
+  .products__link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    font-weight: var(--weight-light);
+    color: var(--color-ink);
+  }
+  .products__link {
+    --hover-weight: var(--weight-medium);
+  }
+  :global(.products__arrow) {
+    flex: none;
+  }
+
+  /* Desktop (Figma): section 960 high; card 1264x716 at (88,122) with a 432px left panel. */
+  @media (min-width: 1024px) {
+    /* Pre-rendered Figma blobs (grey #C0C0C0 + orange #FF4423, blur 101), 2560px canvas with the 1440px frame centred */
+    .products {
+      background: url("/images/homepage/glow-products.webp") center top / calc(2560 * var(--u)) auto no-repeat, var(--color-bg);
+    }
+    .products__frame {
+      height: calc(960 * var(--u));
+    }
+    .products__card {
+      position: absolute;
+      left: calc(88 * var(--u));
+      top: calc(122 * var(--u));
+      width: calc(1264 * var(--u));
+      height: calc(716 * var(--u));
+      /* Client request (2026-10-27): the whole Ty-Gard card is white; the outline stays on top of the 3D stage. */
+      background: var(--color-white);
+      box-shadow: inset 0 0 0 1px var(--color-ink);
+    }
+    .products__card::before {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      bottom: 0;
+      left: calc(432 * var(--u));
+      width: 1px;
+      background: var(--color-ink);
+    }
+    .products__card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px var(--color-ink);
+      pointer-events: none;
+    }
+    .products__item,
+    .products__divider {
+      width: calc(392 * var(--u));
+      margin-left: calc(20 * var(--u));
+    }
+    .products__item:first-of-type {
+      margin-top: calc(20 * var(--u));
+    }
+    .products__divider {
+      margin-top: calc(20 * var(--u));
+      margin-bottom: calc(20 * var(--u));
+    }
+    .products__toggle {
+      min-height: calc(47 * var(--u));
+      font-size: calc(36 * var(--u));
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+    .products__icon {
+      width: calc(24 * var(--u));
+      height: calc(52 * var(--u));
+    }
+    :global(.products__minus) {
+      width: calc(14.92 * var(--u));
+      height: calc(2.48 * var(--u));
+    }
+    :global(.products__plus) {
+      width: calc(14.92 * var(--u));
+      height: calc(15.08 * var(--u));
+    }
+    .products__text {
+      padding-top: calc(15 * var(--u));
+      width: calc(337 * var(--u));
+      font-size: calc(20 * var(--u));
+      line-height: 1.3;
+    }
+    .products__controls {
+      top: calc(20 * var(--u));
+      right: calc(20 * var(--u));
+      gap: 8px;
+    }
+    .products__control {
+      width: 44px;
+      height: 44px;
+    }
+    :global(.products__control-icon) {
+      width: 24px;
+      height: 24px;
+    }
+    /* The 3D stage fills the right part of the card (right of the 432px panel and its rule). */
+    .products__figure {
+      position: absolute;
+      z-index: 1;
+      left: calc(433 * var(--u));
+      top: 0;
+      right: 0;
+      bottom: 0;
+    }
+    .products__link {
+      position: absolute;
+      left: calc(690 * var(--u));
+      top: calc(667.5 * var(--u));
+      width: calc(544 * var(--u));
+      justify-content: flex-end;
+      font-size: calc(24 * var(--u));
+      line-height: calc(28.8 * var(--u));
+      text-align: right;
+    }
+    :global(.products__arrow) {
+      width: calc(23 * var(--u));
+      height: calc(20 * var(--u));
+    }
+  }
+
+  /* Mobile (Figma Gardian — Mobile): stacked card over an orange-to-paper gradient. */
+  @media (max-width: 1023px) {
+    .products {
+      background: linear-gradient(180deg, var(--color-orange) 0%, #e3d6d1 22%, var(--color-bg) 55%, var(--color-bg) 100%);
+    }
+    .products__frame {
+      width: 100%;
+      padding: 48px 16px 32px;
+    }
+    .products__card {
+      max-width: 720px;
+      margin-inline: auto;
+      background: var(--color-white);
+      box-shadow: inset 0 0 0 1px rgba(32, 32, 32, 0.6);
+    }
+    .products__item {
+      padding: 8px 20px 12px;
+    }
+    .products__toggle {
+      min-height: 56px;
+      font-size: 26px;
+    }
+    .products__icon {
+      width: 24px;
+      height: 24px;
+    }
+    :global(.products__minus) {
+      width: 15px;
+      height: 3px;
+    }
+    :global(.products__plus) {
+      width: 15px;
+      height: 16px;
+    }
+    .products__text {
+      font-size: 17px;
+      line-height: 1.3;
+    }
+    .products__figure {
+      height: min(72vw, 460px);
+      margin-inline: 1px;
+    }
+    .products__controls {
+      top: 10px;
+      right: 10px;
+      gap: 6px;
+    }
+    .products__control {
+      width: 40px;
+      height: 40px;
+    }
+    :global(.products__control-icon) {
+      width: 22px;
+      height: 22px;
+    }
+    .products__link {
+      min-height: 48px;
+      padding: 0 20px 8px;
+      font-size: 17px;
+      line-height: 1.25;
+    }
+    .products__link span {
+      flex: 1;
+    }
+    :global(.products__arrow) {
+      width: 20px;
+      height: 18px;
+    }
+    .products__divider {
+      background: rgba(32, 32, 32, 0.5);
+    }
+    .products__item:last-of-type {
+      padding: 4px 20px;
+    }
+  }
+</style>

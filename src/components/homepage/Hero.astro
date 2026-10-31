@@ -1,0 +1,140 @@
+---
+import GridRules from './GridRules.astro';
+import SiteHeader from './SiteHeader.astro';
+
+interface Props {
+  heading: string;
+  image: { src: string; alt: string };
+  nav: { id: string; label: string }[];
+  labels: { homeLink: string; menuOpen: string; menuClose: string; mainNavigation: string };
+}
+
+const { heading, image, nav, labels } = Astro.props;
+const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
+---
+
+<section class="band hero" id="top">
+  <div class="frame hero__frame">
+    <GridRules tone="light" hlines={[96, 696]} />
+    <div class="hero__card">
+      <img
+        class="hero__image"
+        src={image.src}
+        srcset={`${image1264} 1264w, ${image.src} 1920w`}
+        sizes="(min-width: 1024px) 1264px, 100vw"
+        width="1920"
+        height="1080"
+        alt={image.alt}
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="hero__shade" aria-hidden="true"></div>
+      <GridRules tone="dark" offset={88} hlines={[34, 634]} class="hero__rules" />
+      <SiteHeader nav={nav} labels={labels} />
+      <h1 class="hero__heading">{heading}</h1>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--color-bg);
+  }
+  .hero__card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--color-indigo);
+  }
+  .hero__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 50%;
+  }
+  .hero__image {
+    z-index: -3;
+  }
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    /* Figma gradient handles cover only the left ~30 % of the card (measured against the frame export). */
+    background: linear-gradient(90deg, rgba(57, 35, 100, 0.41) 0%, rgba(57, 35, 100, 0) 30%);
+  }
+  .hero__heading {
+    position: absolute;
+    z-index: 2;
+    color: var(--color-bg);
+    font-weight: var(--weight-bold);
+    /* Figtree runs ~3 % wider than Adelle Sans Bold; tighten to the measured Figma line width. */
+    letter-spacing: -0.03em;
+  }
+
+  /* Desktop frame: section 840 high, card 1264x716 at (88,62), heading at (32,551) 40/46px.
+     Figma keeps the logo clear of the card's rules: the first vertical starts at card y 61 and the
+     upper horizontal at card x 62, both continuing the frame's purple rules (x 120, y 96). */
+  @media (min-width: 1024px) {
+    :global(.hero__rules .rules__v:first-child) {
+      top: calc(61 * var(--u));
+    }
+    :global(.hero__rules .rules__h:nth-last-child(2)) {
+      left: calc(62 * var(--u));
+    }
+    .hero__frame {
+      height: calc(840 * var(--u));
+    }
+    .hero__card {
+      position: absolute;
+      left: calc(88 * var(--u));
+      top: calc(62 * var(--u));
+      width: calc(1264 * var(--u));
+      height: calc(716 * var(--u));
+    }
+    .hero__heading {
+      left: calc(32 * var(--u));
+      top: calc(551 * var(--u));
+      width: calc(600 * var(--u));
+      font-size: calc(40 * var(--u));
+      line-height: calc(46 * var(--u));
+    }
+  }
+
+  /* Mobile frame: 16px gutters, card 374x562, heading 22/24.64 bold over a bottom shade. */
+  @media (max-width: 1023px) {
+    .hero__frame {
+      width: 100%;
+      padding: 16px 8px 32px;
+    }
+    .hero__image {
+      object-position: 42% 50%;
+    }
+    .hero__card {
+      height: min(562px, 144vw);
+      max-width: 720px;
+      margin-inline: auto;
+    }
+    .hero__shade {
+      background: linear-gradient(180deg, rgba(57, 35, 100, 0.33) 0%, rgba(57, 35, 100, 0) 45%, rgba(23, 19, 29, 0.79) 100%);
+    }
+    :global(.hero__rules) {
+      --rule-m: rgba(250, 250, 250, 0.35);
+    }
+    .hero__heading {
+      left: 16px;
+      right: 16px;
+      bottom: 20px;
+      font-size: 22px;
+      line-height: 1.12;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 1023px) {
+    .hero__heading {
+      font-size: 28px;
+      max-width: 560px;
+    }
+  }
+</style>

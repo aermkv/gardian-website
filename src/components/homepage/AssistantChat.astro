@@ -1,0 +1,695 @@
+---
+import Icon from './Icon.astro';
+
+/**
+ * "Gardian Assistant" chat window — Figma component "Gardian Assistant / Chat" (node 1088:1062):
+ * State=Open (1088:1063, 380x640), State=Minimized (1088:1118) and State=Minimized new reply (1088:1130).
+ * Interface prototype only: messages are shown locally and answered with an honest notice from
+ * messages.json — no request, no storage, no generated answer (scripts/homepage/chat.ts builds the
+ * messages from the templates below). The first message of a conversation gets the scripted Figma
+ * answer with the resource cards; ?chat=sample shows the whole Figma conversation.
+ * Rendered outside the page container: `.page` uses container queries (layout containment), which
+ * would otherwise make it the containing block of this fixed-position window.
+ */
+interface Props {
+  content: {
+    title: string;
+    badge: string;
+    status: string;
+    savedStatus: string;
+    newReplyLabel: string;
+    greeting: string;
+    placeholder: string;
+    submitLabel: string;
+    minimizeLabel: string;
+    expandLabel: string;
+    menuLabel: string;
+    newConversation: string;
+    handoff: string;
+    disclaimer: string;
+    typingLabel: string;
+    suggestions: string[];
+    sample: {
+      user: string;
+      answer: string;
+      resources: { id: string; title: string; meta: string; image?: { src: string; alt: string }; tile?: string }[];
+    };
+  };
+  messages: { demoNotice: string; selectedLabel: string; previewNotice: string };
+}
+
+const { content, messages } = Astro.props;
+const { sample } = content;
+---
+
+<section
+  class="chat"
+  id="assistant-chat"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="assistant-chat-title"
+  data-chat
+  data-state="closed"
+  data-unread="false"
+  data-notice={messages.demoNotice}
+  data-selected-label={messages.selectedLabel}
+  data-preview-notice={messages.previewNotice}
+  data-status={content.status}
+  data-saved-status={content.savedStatus}
+  data-new-reply-label={content.newReplyLabel}
+  data-greeting={content.greeting}
+  data-suggestions={JSON.stringify(content.suggestions)}
+  data-sample-user={sample.user}
+  hidden
+>
+  <img class="chat__glow" src="/images/homepage/chat-glow.svg" alt="" aria-hidden="true" decoding="async" />
+  <div class="chat__header" data-chat-header>
+    <span class="chat__avatar" aria-hidden="true"><Icon name="chat-mark" class="chat__avatar-mark" /></span>
+    <div class="chat__heading">
+      <div class="chat__title-row">
+        <h2 class="chat__title" id="assistant-chat-title">{content.title}</h2>
+        <span class="chat__badge">{content.badge}</span>
+      </div>
+      <p class="chat__status" data-chat-status>{content.status}</p>
+    </div>
+    <div class="chat__actions">
+      <button
+        class="chat__icon-button"
+        type="button"
+        aria-label={content.menuLabel}
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="assistant-chat-menu"
+        data-chat-menu-toggle
+      >
+        <span class="chat__glyph chat__glyph--dots" aria-hidden="true">···</span>
+      </button>
+      <button class="chat__icon-button" type="button" aria-label={content.minimizeLabel} data-chat-minimize>
+        <span class="chat__glyph" aria-hidden="true">–</span>
+      </button>
+      <button class="chat__icon-button" type="button" aria-label={content.expandLabel} data-chat-expand>
+        <span class="chat__glyph" aria-hidden="true">+</span>
+      </button>
+    </div>
+    <div class="chat__menu" id="assistant-chat-menu" role="menu" aria-label={content.menuLabel} data-chat-menu hidden>
+      <button class="chat__menu-item" type="button" role="menuitem" data-chat-new>{content.newConversation}</button>
+      <button class="chat__menu-item" type="button" role="menuitem" data-chat-handoff>{content.handoff}</button>
+    </div>
+  </div>
+  <button class="chat__new-reply" type="button" data-chat-new-reply hidden>
+    <span class="chat__dot" aria-hidden="true"></span>
+    <span class="chat__new-reply-text" data-chat-new-reply-text></span>
+  </button>
+  <div class="chat__body" data-chat-body>
+    <div class="chat__log" role="log" aria-live="polite" aria-relevant="additions" data-chat-log></div>
+    <div class="chat__footer">
+      <button class="chat__handoff" type="button" data-chat-handoff>
+        <span class="hover-weight" data-text={content.handoff}>{content.handoff}</span>
+        <Icon name="arrow-small" class="chat__handoff-arrow" />
+      </button>
+      <form class="chat__form" action="#" method="get" novalidate data-chat-form>
+        <label class="visually-hidden" for="assistant-chat-input">{content.placeholder}</label>
+        <input
+          class="chat__input"
+          id="assistant-chat-input"
+          name="message"
+          type="text"
+          autocomplete="off"
+          enterkeyhint="send"
+          placeholder={content.placeholder}
+          data-chat-input
+        />
+        <button class="chat__send" type="submit" aria-label={content.submitLabel}>
+          <Icon name="arrow" class="chat__send-arrow" />
+        </button>
+      </form>
+      <p class="chat__disclaimer">{content.disclaimer}</p>
+    </div>
+  </div>
+
+  <!-- Message templates, cloned by chat.ts. -->
+  <template data-chat-template="assistant">
+    <div class="chat__group chat__group--assistant">
+      <p class="chat__author">
+        <span class="chat__avatar chat__avatar--small" aria-hidden="true"><Icon name="chat-mark" class="chat__avatar-mark" /></span>
+        <span>{content.title}</span>
+      </p>
+    </div>
+  </template>
+  <template data-chat-template="typing">
+    <div class="chat__group chat__group--assistant chat__group--typing" aria-hidden="true">
+      <p class="chat__author">
+        <span class="chat__avatar chat__avatar--small"><Icon name="chat-mark" class="chat__avatar-mark" /></span>
+        <span>{content.title}</span>
+      </p>
+      <p class="chat__bubble chat__bubble--assistant chat__typing" title={content.typingLabel}>
+        <span></span><span></span><span></span>
+      </p>
+    </div>
+  </template>
+  <template data-chat-template="sample-resources">
+    <ul class="chat__resources">
+      {sample.resources.map((resource) => (
+        <li>
+          <a class="chat__resource" href={`#chat-${resource.id}`} data-chat-preview>
+            {resource.image ? (
+              <img
+                class="chat__thumb"
+                src={resource.image.src}
+                srcset={`${resource.image.src} 1x, ${resource.image.src.replace(/\.jpg$/, '@2x.jpg')} 2x`}
+                alt={resource.image.alt}
+                width="44"
+                height="44"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <span class="chat__thumb chat__thumb--tile" aria-hidden="true">{resource.tile}</span>
+            )}
+            <span class="chat__resource-text">
+              <span class="chat__resource-title hover-weight" data-text={resource.title}>{resource.title}</span>
+              <span class="chat__resource-meta">{resource.meta}</span>
+            </span>
+            <Icon name="arrow-card" class="chat__resource-arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </template>
+  <template data-chat-template="sample-answer">{sample.answer}</template>
+</section>
+
+<style>
+  /* ---------- Window ---------- */
+  .chat {
+    position: fixed;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border-radius: var(--radius);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
+    font-family: var(--font-sans);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    /* Figma: 380 wide, 640 tall when open; 20px from the right edge of the 1440 frame and from the bottom. */
+    right: 8px;
+    bottom: 8px;
+    width: min(380px, calc(100vw - 16px));
+  }
+  .chat[hidden] {
+    display: none;
+  }
+  /* Figma: 1px #202020 inner outline, drawn above the glow and the content. */
+  .chat::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border: 1px solid var(--color-ink);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .chat[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+  .chat[data-state="open"] {
+    height: min(640px, calc(100vh - 16px));
+    height: min(640px, calc(100dvh - 16px));
+  }
+  @media (min-width: 1024px) {
+    .chat {
+      right: calc((100% - var(--frame)) / 2 + 20 * var(--u));
+      bottom: 20px;
+    }
+    .chat[data-state="open"] {
+      height: min(640px, calc(100vh - 40px));
+      height: min(640px, calc(100dvh - 40px));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chat {
+      transition: none;
+      transform: none;
+    }
+  }
+  /* Figma ellipse 446x150 at (-33,560), rgba(135,71,255,0.6), blur 62 — the SVG export adds 124px of
+     filter margin on each side, so it is placed 124px further out and anchored to the bottom edge. */
+  .chat__glow {
+    position: absolute;
+    left: -157px;
+    bottom: -194px;
+    width: 694px;
+    height: 398px;
+    max-width: none;
+    pointer-events: none;
+  }
+  .chat:not([data-state="open"]) .chat__glow {
+    display: none;
+  }
+
+  /* ---------- Header ---------- */
+  .chat__header {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 8px 12px 14px;
+  }
+  .chat[data-state="open"] .chat__header {
+    border-bottom: 1px solid rgba(32, 32, 32, 0.15);
+  }
+  .chat:not([data-state="open"]) .chat__header {
+    cursor: pointer;
+  }
+  .chat__avatar {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: var(--color-assistant);
+    color: var(--color-lilac);
+  }
+  :global(.chat__avatar-mark) {
+    width: 9.33px;
+    height: 16px;
+  }
+  .chat__avatar--small {
+    width: 18px;
+    height: 18px;
+  }
+  .chat__avatar--small :global(.chat__avatar-mark) {
+    width: 5.25px;
+    height: 9px;
+  }
+  .chat__heading {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .chat__title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chat__title {
+    font-size: 16px;
+    line-height: 20.8px;
+    font-weight: var(--weight-bold);
+  }
+  .chat__badge {
+    padding: 1px 6px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgba(64, 47, 117, 0.5);
+    color: var(--color-assistant);
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: var(--weight-medium);
+  }
+  .chat__status {
+    color: var(--color-ink-muted);
+    font-size: 12px;
+    line-height: 15.6px;
+    font-weight: var(--weight-light);
+  }
+  /* Minimized with a new reply: the status line gives way to the reply preview row (Figma 1088:1130). */
+  .chat[data-unread="true"]:not([data-state="open"]) .chat__status {
+    display: none;
+  }
+  .chat__actions {
+    flex: none;
+    display: flex;
+  }
+  .chat__icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    color: var(--color-ink);
+    transition: background-color 0.15s ease;
+  }
+  .chat__icon-button:hover {
+    background: rgba(32, 32, 32, 0.06);
+  }
+  .chat__icon-button[aria-expanded="true"] {
+    background: rgba(32, 32, 32, 0.08);
+  }
+  .chat__glyph {
+    font-size: 20px;
+    line-height: 20px;
+    font-weight: var(--weight-medium);
+  }
+  .chat__glyph--dots {
+    letter-spacing: -0.04em;
+  }
+  .chat[data-state="open"] [data-chat-expand],
+  .chat:not([data-state="open"]) [data-chat-minimize],
+  .chat:not([data-state="open"]) [data-chat-menu-toggle] {
+    display: none;
+  }
+
+  /* "···" menu — not drawn in Figma: a small popover in the window's own style. */
+  .chat__menu {
+    position: absolute;
+    top: calc(100% - 6px);
+    right: 8px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    min-width: 236px;
+    padding: 6px;
+    background: var(--color-white);
+    border-radius: var(--radius);
+    box-shadow:
+      inset 0 0 0 1px rgba(32, 32, 32, 0.14),
+      0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+  .chat__menu[hidden] {
+    display: none;
+  }
+  .chat__menu-item {
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    text-align: left;
+    color: var(--color-ink);
+    font-size: 14px;
+    line-height: 18.2px;
+    font-weight: var(--weight-light);
+  }
+  .chat__menu-item:is(:hover, :focus-visible) {
+    background: rgba(210, 195, 228, 0.35);
+  }
+
+  /* ---------- New reply row (minimized) ---------- */
+  .chat__new-reply {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px 12px 56px;
+    text-align: left;
+    font-size: 13px;
+    line-height: 16.9px;
+    font-weight: var(--weight-light);
+  }
+  .chat__new-reply[hidden] {
+    display: none;
+  }
+  .chat__dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--color-violet);
+  }
+  .chat__new-reply-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  /* ---------- Body: log + footer ---------- */
+  .chat__body {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .chat__body[hidden] {
+    display: none;
+  }
+  .chat__log {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 16px 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .chat__log :global(.chat__bubble) {
+    flex: none;
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    line-height: 21px;
+    font-weight: var(--weight-light);
+    overflow-wrap: anywhere;
+  }
+  /* Visitor: right-aligned lilac bubble, 236px text column in Figma. */
+  .chat__log :global(.chat__bubble--user) {
+    align-self: flex-end;
+    max-width: 260px;
+    background: rgba(210, 195, 228, 0.45);
+  }
+  /* Assistant: author line (18px avatar + name), grey bubble with a 280px text column, cards, chips. */
+  .chat__log :global(.chat__group) {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .chat__log :global(.chat__author) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-ink-muted);
+    font-size: 12px;
+    line-height: 15.6px;
+    font-weight: var(--weight-medium);
+  }
+  .chat__log :global(.chat__bubble--assistant) {
+    max-width: 304px;
+    background: var(--color-bubble);
+  }
+  .chat__log :global(.chat__typing) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 41px;
+  }
+  .chat__log :global(.chat__typing span) {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-ink-muted);
+    animation: chat-typing 1s ease-in-out infinite;
+  }
+  .chat__log :global(.chat__typing span:nth-child(2)) {
+    animation-delay: 0.15s;
+  }
+  .chat__log :global(.chat__typing span:nth-child(3)) {
+    animation-delay: 0.3s;
+  }
+  @keyframes chat-typing {
+    0%,
+    60%,
+    100% {
+      opacity: 0.35;
+      transform: none;
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+  }
+  .chat__log :global(.chat__resources) {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .chat__log :global(.chat__resource) {
+    --hover-weight: var(--weight-bold);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px 8px 8px;
+    border-radius: var(--radius);
+    background: var(--color-white);
+    box-shadow: inset 0 0 0 1px rgba(32, 32, 32, 0.14);
+    color: var(--color-assistant);
+    text-decoration: none;
+    transition: box-shadow 0.15s ease;
+  }
+  .chat__log :global(.chat__resource:hover) {
+    box-shadow: inset 0 0 0 1px rgba(64, 47, 117, 0.45);
+  }
+  .chat__log :global(.chat__resource:focus-visible) {
+    box-shadow: var(--focus-ring);
+    border-radius: var(--radius);
+  }
+  .chat__log :global(.chat__resource:is(:hover, :focus-visible) .chat__resource-title) {
+    font-weight: var(--weight-bold);
+  }
+  .chat__log :global(.chat__thumb) {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+  }
+  .chat__log :global(.chat__thumb--tile) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-assistant);
+    color: var(--color-lilac);
+    font-size: 14px;
+    font-weight: var(--weight-medium);
+  }
+  .chat__log :global(.chat__resource-text) {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .chat__log :global(.chat__resource-title) {
+    font-size: 14px;
+    line-height: 18.2px;
+    font-weight: var(--weight-medium);
+  }
+  .chat__log :global(.chat__resource-meta) {
+    color: var(--color-ink-muted);
+    font-size: 12px;
+    line-height: 15.6px;
+    font-weight: var(--weight-light);
+  }
+  .chat__log :global(.chat__resource-arrow) {
+    flex: none;
+    width: 16px;
+    height: 14px;
+    margin: 2px 1px;
+  }
+  /* Suggestion chips: send their text as the visitor's message. */
+  .chat__log :global(.chat__chips) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chat__log :global(.chat__chip) {
+    --hover-weight: 600;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 0 0 1px rgba(64, 47, 117, 0.35);
+    color: var(--color-assistant);
+    font-size: 13px;
+    line-height: 16.9px;
+    font-weight: var(--weight-regular);
+    transition: box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+  .chat__log :global(.chat__chip:hover) {
+    background: var(--color-white);
+    box-shadow: inset 0 0 0 1px rgba(64, 47, 117, 0.6);
+  }
+  .chat__log :global(.chat__chip:focus-visible) {
+    box-shadow: var(--focus-ring);
+    border-radius: 999px;
+  }
+
+  .chat__footer {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 16px 12px;
+  }
+  .chat__handoff {
+    --hover-weight: var(--weight-bold);
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-assistant);
+    font-size: 13px;
+    line-height: 16.9px;
+    font-weight: var(--weight-medium);
+  }
+  :global(.chat__handoff-arrow) {
+    width: 10px;
+    height: 9px;
+    margin: 4.5px 4px;
+  }
+  .chat__form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 6px 6px 14px;
+    border-radius: var(--radius);
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+    background: rgba(250, 250, 250, 0.35);
+    -webkit-backdrop-filter: blur(25px);
+    backdrop-filter: blur(25px);
+  }
+  .chat__form:focus-within {
+    box-shadow: inset 0 0 0 1px var(--color-ink), var(--focus-ring);
+  }
+  .chat__input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 16px;
+    line-height: 19.5px;
+    font-weight: var(--weight-light);
+    text-overflow: ellipsis;
+  }
+  @media (min-width: 1024px) {
+    /* Figma 15/19.5; phones keep 16px so iOS does not zoom into the field. */
+    .chat__input {
+      font-size: 15px;
+    }
+  }
+  .chat__input::placeholder {
+    color: #6e6e6e;
+    opacity: 1;
+  }
+  .chat__input:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .chat__send {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    color: var(--color-ink);
+  }
+  :global(.chat__send-arrow) {
+    width: 23px;
+    height: 20px;
+  }
+  .chat__disclaimer {
+    text-align: center;
+    color: var(--color-ink-muted);
+    font-size: 11px;
+    line-height: 14.3px;
+    font-weight: var(--weight-light);
+  }
+</style>

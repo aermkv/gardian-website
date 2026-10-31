@@ -1,0 +1,209 @@
+[
+  {
+    "id": "en-homepage",
+    "stableId": "homepage",
+    "locale": "en",
+    "title": "Gardian — Cargo protected by technology",
+    "description": "Gardian cargo securement systems: Ty-Gard and Shock-Gard.",
+    "nav": [
+      { "id": "gardian-products", "label": "Gardian Products", "opensMenu": true },
+      { "id": "securement-solutions", "label": "Securement Solutions", "opensMenu": true },
+      { "id": "resources", "label": "Resources", "opensMenu": true },
+      { "id": "about", "label": "About", "opensMenu": true },
+      { "id": "contact", "label": "Contact" }
+    ],
+    "hero": {
+      "heading": "Since 1961, Gardian’s results in cargo securement are unmatched",
+      "image": {
+        "src": "/images/homepage/hero-truck.jpg",
+        "alt": "A Gardian-branded truck carrying secured cargo on a desert highway"
+      }
+    },
+    "intro": {
+      "heading": "cargo protected by technology",
+      "text": "Gardian’s technologies bring new and innovative solutions to old-world transportation and logistics problems.",
+      "link": { "id": "explore-products", "label": "explore products →" }
+    },
+    "products": {
+      "items": [
+        { "id": "ty-gard", "title": "Ty-Gard", "description": "Gardian’s flagship cargo securement system, since 1961." },
+        { "id": "shock-gard", "title": "Shock-Gard" }
+      ],
+      "image": {
+        "src": "/images/homepage/ty-gard-ibc-poster.webp",
+        "alt": "Container truck with the side wall cut away, showing IBC totes secured by Ty-Gard and Ty-Patch"
+      },
+      "model": {
+        "label": "Interactive 3D model: container truck with IBC totes secured by Ty-Gard and Ty-Patch. Drag to rotate, right-drag to move, Ctrl + scroll or pinch to zoom.",
+        "loading": "Loading 3D model…",
+        "hintPointer": "Click & hold to rotate",
+        "hintTouch": "Swipe to rotate",
+        "reset": "Return the model to its starting position",
+        "zoomIn": "Zoom in",
+        "zoomOut": "Zoom out"
+      },
+      "link": { "id": "tech-hub", "label": "Explore in the Gardian Tech Hub" }
+    },
+    "assistant": {
+      "title": "Tell us what you ship",
+      "text": "One phrase — cargo, container size, industry or problem — and we point you to the right system.",
+      "placeholder": "Describe your cargo, industry, or container...",
+      "submitLabel": "Send your description"
+    },
+    "chat": {
+      "title": "Gardian Assistant",
+      "badge": "AI",
+      "status": "Answers instantly · can make mistakes",
+      "savedStatus": "Conversation saved",
+      "newReplyLabel": "New reply:",
+      "greeting": "One phrase — cargo, container size, industry or problem — and we point you to the right system.",
+      "placeholder": "Type your response here…",
+      "submitLabel": "Send your message",
+      "minimizeLabel": "Minimize the assistant",
+      "expandLabel": "Open the assistant",
+      "menuLabel": "More options",
+      "newConversation": "New conversation",
+      "handoff": "Send this conversation to a specialist",
+      "disclaimer": "AI can make mistakes — a specialist can confirm.",
+      "typingLabel": "Gardian Assistant is typing…",
+      "suggestions": ["Which Shock-Gard panel?", "Request a sample", "Talk to a specialist"],
+      "sample": {
+        "user": "I ship automotive parts by rail and have experienced damage to my loads.",
+        "answer": "Our Shock-Gard panels have been used successfully in that exact scenario. The case study below shows how.",
+        "resources": [
+          {
+            "id": "shock-gard-case-study",
+            "title": "Shock-Gard Case Study",
+            "meta": "Case study · Rail",
+            "image": { "src": "/images/homepage/chat-case-study.jpg", "alt": "" }
+          },
+          { "id": "shock-gard-tech-hub", "title": "Shock-Gard in the Tech Hub", "meta": "Interactive 3D configurator", "tile": "3D" }
+        ]
+      }
+    },
+    "categories": [
+      {
+        "id": "application",
+        "title": "Application",
+        "tags": ["Drums", "IBC totes", "FIBC bags", "Pulp & paper", "Palletized"],
+        "items": ["Drums", "IBC totes", "FIBC bags", "Pulp & paper", "Palletized"],
+        "image": { "src": "/images/homepage/category-application.jpg", "alt": "Rows of palletised munitions staged in a warehouse" }
+      },
+      {
+        "id": "industry",
+        "title": "Industry",
+        "tags": ["Food & beverage", "Chemicals", "Automotive", "Defense", "+5"],
+        "items": [
+          "Food & Beverage",
+          "Chemicals",
+          "Automotive",
+          "Defense",
+          "Pharmaceuticals",
+          "Consumer Goods",
+          "Construction Materials",
+          "Agriculture",
+          "Pulp & Paper"
+        ],
+        "image": { "src": "/images/homepage/category-industry.jpg", "alt": "Stacked panels on a factory floor behind yellow safety fencing" }
+      },
+      {
+        "id": "mode-of-transportation",
+        "title": "Mode of Transportation",
+        "tags": ["Over the road", "Ocean", "Rail", "Road & ocean", "Intermodal"],
+        "items": ["Over the road", "Ocean", "Rail", "Road & Ocean", "Intermodal"],
+        "image": { "src": "/images/homepage/category-mode-of-transportation.jpg", "alt": "A Gardian truck with secured cargo driving on a highway" }
+      }
+    ],
+    "contact": {
+      "heading": "Get in touch with us",
+      "links": [
+        { "id": "load-planner", "label": "Submit an inquiry through our load planner" },
+        { "id": "contact-information", "label": "General contact information" }
+      ]
+    },
+    "caseStudy": {
+      "label": "Case study — General Dynamics",
+      "quoteMain": "Shock-Gard completed its rail trials with perfect results.",
+      "quoteAccent": "General Dynamics has called the project a win-win.",
+      "links": [
+        { "id": "read-case-study", "label": "Read the case study" },
+        { "id": "all-case-studies", "label": "All case studies" }
+      ]
+    },
+    "info": {
+      "items": [
+        {
+          "id": "sustainability",
+          "title": "Sustainability",
+          "text": "U.S. freight railroads, on average, move one ton of freight more than 480 miles per gallon of fuel."
+        },
+        { "id": "compliance", "title": "Compliance" },
+        { "id": "gardian-tech-hub", "title": "Gardian Tech Hub" }
+      ],
+      "image": {
+        "src": "/images/homepage/sustainability-truck.jpg",
+        "alt": "A Gardian truck carrying secured cargo along a highway"
+      },
+      "link": { "id": "learn-more", "label": "Learn more" }
+    },
+    "footer": {
+      "tagline": "Cargo protected by technology",
+      "columns": [
+        {
+          "id": "products",
+          "title": "Products",
+          "links": [
+            { "id": "ty-gard", "label": "Ty-Gard" },
+            { "id": "shock-gard", "label": "Shock-Gard" },
+            { "id": "ty-gard-tools", "label": "Ty-Gard Tools & Accessories" },
+            { "id": "custom-manufacturing", "label": "Custom Manufacturing" }
+          ]
+        },
+        {
+          "id": "securement",
+          "title": "Securement",
+          "links": [
+            { "id": "applications", "label": "Applications" },
+            { "id": "industries", "label": "Industries" },
+            { "id": "modes-of-transportation", "label": "Modes of Transportation" },
+            { "id": "gardian-assistant", "label": "Gardian Assistant" }
+          ]
+        },
+        {
+          "id": "resources",
+          "title": "Resources",
+          "links": [
+            { "id": "tech-hub", "label": "Tech Hub" },
+            { "id": "load-planner", "label": "Load Planner" },
+            { "id": "compliance", "label": "Compliance" },
+            { "id": "case-studies", "label": "Case Studies" },
+            { "id": "downloads", "label": "Downloads" }
+          ]
+        },
+        {
+          "id": "about",
+          "title": "About",
+          "links": [
+            { "id": "our-story", "label": "Our Story" },
+            { "id": "news", "label": "News" },
+            { "id": "team", "label": "Team" },
+            { "id": "careers", "label": "Careers" },
+            { "id": "sustainability", "label": "Sustainability" }
+          ]
+        }
+      ],
+      "contact": {
+        "title": "Contact",
+        "links": [
+          { "id": "contact-us", "label": "Contact Us" },
+          { "id": "submit-inquiry", "label": "Submit an Inquiry" }
+        ]
+      },
+      "copyright": "© 2026 Gardian",
+      "legal": [
+        { "id": "privacy-policy", "label": "Privacy policy" },
+        { "id": "terms-of-use", "label": "Terms of use" }
+      ]
+    }
+  }
+]

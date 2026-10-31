@@ -1,0 +1,321 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  footer: {
+    tagline: string;
+    columns: { id: string; title: string; links: { id: string; label: string }[] }[];
+    contact: { title: string; links: { id: string; label: string }[] };
+    copyright: string;
+    legal: { id: string; label: string }[];
+  };
+  labels: { homeLink: string; footerNavigation: string; legalNavigation: string };
+}
+
+const { footer, labels } = Astro.props;
+---
+
+<footer class="footer">
+  <div class="frame footer__frame">
+    <div class="footer__rules" aria-hidden="true">
+      {[2, 3, 4, 5].map((k) => <span class="footer__v" style={`--k:${k}`} />)}
+      <span class="footer__h" style="--top:0"></span>
+      <span class="footer__h" style="--top:440"></span>
+      <span class="footer__h" style="--top:520"></span>
+    </div>
+    <div class="footer__brand">
+      <a class="footer__logo" href="#top" aria-label={labels.homeLink}>
+        <Icon name="logo-wordmark" class="footer__wordmark" />
+      </a>
+      <p class="footer__tagline">{footer.tagline}</p>
+    </div>
+    <nav class="footer__nav" aria-label={labels.footerNavigation}>
+      {footer.columns.map((column) => (
+        <div class="footer__column">
+          <h2 class="footer__heading">{column.title}</h2>
+          <ul class="footer__list">
+            {column.links.map((link) => (
+              <li>
+                <a class="footer__link hover-weight" href={`#${column.id}-${link.id}`} data-preview-link data-text={link.label}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+    <div class="footer__contact">
+      <h2 class="footer__heading">{footer.contact.title}</h2>
+      <ul class="footer__contact-list">
+        {footer.contact.links.map((link, index) => (
+          <li>
+            {index > 0 && <span class="footer__dot" aria-hidden="true">·</span>}
+            <a class="footer__link hover-weight" href={`#contact-${link.id}`} data-preview-link data-text={link.label}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="footer__legal">
+      <p class="footer__copyright">{footer.copyright}</p>
+      <ul class="footer__legal-list" aria-label={labels.legalNavigation}>
+        {footer.legal.map((link) => (
+          <li>
+            <a class="footer__link footer__link--legal hover-weight" href={`#legal-${link.id}`} data-preview-link data-text={link.label}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    overflow: hidden;
+    color: var(--color-white);
+    background: var(--color-plum);
+  }
+  .footer__rules {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .footer__v,
+  .footer__h {
+    position: absolute;
+    background: var(--rule-footer);
+  }
+  .footer__logo {
+    display: block;
+    width: max-content;
+    line-height: 0;
+    color: var(--color-lilac);
+  }
+  :global(.footer__wordmark) {
+    display: block;
+  }
+  .footer__tagline {
+    font-weight: var(--weight-medium);
+  }
+  .footer__heading {
+    font-weight: var(--weight-medium);
+    color: var(--color-white);
+  }
+  .footer__link {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: var(--weight-light);
+  }
+  .footer__link {
+    --hover-weight: var(--weight-medium);
+  }
+  .footer__contact-list {
+    display: flex;
+    align-items: center;
+  }
+  .footer__dot {
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .footer__copyright,
+  .footer__link--legal {
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: var(--weight-regular);
+  }
+  .footer__legal-list {
+    display: flex;
+  }
+
+  /* Desktop: 600 high; wordmark (120,72); tagline (120,148) 32/35.84; columns at 544/744/944/1144, 170 wide. */
+  @media (min-width: 1024px) {
+    /* Pre-rendered Figma blobs #8C3DED (−5°) and #8747FF (1°), blur 110/107 */
+    .footer {
+      background: url("/images/homepage/glow-footer.webp") center top / calc(2560 * var(--u)) auto no-repeat, var(--color-plum);
+    }
+    .footer__frame {
+      height: calc(600 * var(--u));
+    }
+    .footer__v {
+      top: 0;
+      width: 1px;
+      height: calc(440 * var(--u));
+      left: calc((120 + 200 * var(--k)) * var(--u));
+    }
+    .footer__h {
+      left: -50vw;
+      right: -50vw;
+      height: 1px;
+      top: calc(var(--top) * var(--u));
+    }
+    .footer__brand {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(72 * var(--u));
+      width: calc(380 * var(--u));
+    }
+    :global(.footer__wordmark) {
+      width: calc(152 * var(--u));
+      height: calc(36 * var(--u));
+    }
+    .footer__tagline {
+      margin-top: calc(40 * var(--u));
+      font-size: calc(32 * var(--u));
+      line-height: calc(35.84 * var(--u));
+      max-width: calc(260 * var(--u));
+    }
+    .footer__nav {
+      position: absolute;
+      left: calc(544 * var(--u));
+      top: calc(72 * var(--u));
+      display: flex;
+      gap: calc(30 * var(--u));
+    }
+    .footer__column {
+      width: calc(170 * var(--u));
+    }
+    .footer__heading {
+      font-size: calc(16 * var(--u));
+      line-height: 1.2;
+    }
+    .footer__list {
+      margin-top: calc(28 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(14 * var(--u));
+    }
+    .footer__link {
+      display: inline-block;
+      font-size: calc(15 * var(--u));
+      line-height: 1.2;
+    }
+    .footer__contact {
+      position: absolute;
+      left: calc(544 * var(--u));
+      top: calc(470 * var(--u));
+      display: flex;
+      gap: 0;
+    }
+    .footer__contact .footer__heading {
+      width: calc(200 * var(--u));
+    }
+    .footer__contact-list {
+      gap: calc(12 * var(--u));
+    }
+    .footer__contact-list li {
+      display: flex;
+      gap: calc(12 * var(--u));
+    }
+    .footer__legal {
+      position: absolute;
+      left: calc(120 * var(--u));
+      right: calc(120 * var(--u));
+      top: calc(552 * var(--u));
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .footer__copyright,
+    .footer__link--legal {
+      font-size: calc(13 * var(--u));
+      line-height: 1.2;
+    }
+    .footer__legal-list {
+      gap: calc(14 * var(--u));
+    }
+  }
+
+  /* Mobile: 48/28 padding, two-column link rows separated by rules. */
+  @media (max-width: 1023px) {
+    .footer {
+      background: linear-gradient(135deg, var(--color-plum) 0%, #7025b1 100%);
+    }
+    .footer__rules {
+      display: none;
+    }
+    .footer__frame {
+      width: 100%;
+      padding: 48px 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .footer__brand,
+    .footer__nav,
+    .footer__contact,
+    .footer__legal {
+      padding-inline: 24px;
+    }
+    .footer__nav,
+    .footer__contact,
+    .footer__legal {
+      border-top: 1px solid var(--rule-footer);
+      padding-top: 32px;
+    }
+    :global(.footer__wordmark) {
+      width: 152px;
+      height: 36px;
+    }
+    .footer__tagline {
+      margin-top: 24px;
+      font-size: 30px;
+      line-height: 33px;
+      max-width: 260px;
+    }
+    .footer__nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .footer__heading {
+      font-size: 17px;
+      font-weight: var(--weight-bold);
+    }
+    .footer__list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer__list li {
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+    }
+    .footer__link {
+      font-size: 15px;
+      line-height: 1.25;
+      font-weight: var(--weight-regular);
+    }
+    .footer__contact {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .footer__contact-list {
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer__contact-list li {
+      display: flex;
+      gap: 12px;
+    }
+    .footer__contact .footer__link {
+      font-size: 16px;
+    }
+    .footer__legal {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .footer__copyright,
+    .footer__link--legal {
+      font-size: 13px;
+    }
+    .footer__legal-list {
+      gap: 14px;
+    }
+  }
+  @media (min-width: 720px) and (max-width: 1023px) {
+    .footer__nav {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

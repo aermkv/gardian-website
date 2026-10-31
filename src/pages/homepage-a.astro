@@ -1,0 +1,15 @@
+---
+import HomePage from '../components/homepage/HomePage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getHomepage, getTexts } from '../lib/content';
+import { homepageUiKeys } from '../lib/homepage-ui';
+
+// Variant A — Figma "Desktop - 13": separate assistant panel followed by three photo cards.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+---
+
+<BaseLayout title={content.title} description={content.description} locale={locale}>
+  <HomePage variant="a" content={content} ui={ui} />
+</BaseLayout>

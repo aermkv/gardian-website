@@ -1,0 +1,171 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getTexts } from '../lib/content';
+
+// Demo landing page: the Hosting site has no agreed homepage yet, so the root lists the two
+// prototype variants instead of returning a 404. Everything else lives in /homepage-a/ and /homepage-b/.
+const locale = 'en';
+const ui = await getTexts(locale, [
+  'index-title',
+  'index-heading',
+  'index-intro',
+  'compare-variant-a',
+  'compare-variant-b',
+  'index-variant-a-note',
+  'index-variant-b-note',
+  'index-chat-sample',
+  'index-chat-sample-note',
+  'index-chat-sample-a',
+  'index-chat-sample-b',
+] as const);
+
+const variants = [
+  { href: '/homepage-a/', label: ui['compare-variant-a'], note: ui['index-variant-a-note'] },
+  { href: '/homepage-b/', label: ui['compare-variant-b'], note: ui['index-variant-b-note'] },
+];
+
+// The assistant chat with the conversation drawn in Figma (component "Gardian Assistant / Chat"),
+// so the design can be reviewed without typing; ?chat=sample is read by scripts/homepage/chat.ts.
+const chatSamples = [
+  { href: '/homepage-a/?chat=sample', mark: 'A', label: ui['index-chat-sample-a'] },
+  { href: '/homepage-b/?chat=sample', mark: 'B', label: ui['index-chat-sample-b'] },
+];
+---
+
+<BaseLayout title={ui['index-title']} locale={locale} noindex bodyClass="index">
+  <main class="index__main" id="main">
+    <h1 class="index__heading">{ui['index-heading']}</h1>
+    <p class="index__intro">{ui['index-intro']}</p>
+    <ul class="index__list">
+      {variants.map((variant) => (
+        <li class="index__item">
+          <a class="index__link" href={variant.href}>
+            <span class="index__label hover-weight" data-text={variant.label}>{variant.label}</span>
+            <span class="index__note">{variant.note}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <section class="index__options" aria-labelledby="index-chat-sample">
+      <h2 class="index__subheading" id="index-chat-sample">{ui['index-chat-sample']}</h2>
+      <p class="index__options-note">{ui['index-chat-sample-note']}</p>
+      <ul class="index__option-list">
+        {chatSamples.map((option) => (
+          <li>
+            <a class="index__option" href={option.href}>
+              <span class="index__option-number" aria-hidden="true">{option.mark}</span>
+              <span class="hover-weight" data-text={option.label}>{option.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .index__options {
+    margin-top: 48px;
+  }
+  .index__subheading {
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: var(--weight-bold);
+  }
+  .index__options-note {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: var(--weight-light);
+    color: var(--color-ink-soft);
+  }
+  .index__option-list {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .index__option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    color: var(--color-ink);
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .index__option {
+    --hover-weight: 600;
+  }
+  .index__option:hover {
+    background: var(--color-lilac-pale);
+  }
+  .index__option-number {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background: var(--color-ink);
+    color: var(--color-white);
+    font-weight: var(--weight-bold);
+  }
+  .index__main {
+    min-height: 100vh;
+    padding: 64px 24px 80px;
+    max-width: 720px;
+    margin-inline: auto;
+    color: var(--color-ink);
+  }
+  .index__heading {
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.15;
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.02em;
+  }
+  .index__intro {
+    margin-top: 16px;
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: var(--weight-light);
+    color: var(--color-ink-soft);
+  }
+  .index__list {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .index__link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 24px;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--color-ink);
+    background: var(--color-white);
+  }
+  .index__label {
+    --hover-weight: var(--weight-bold);
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: var(--weight-medium);
+  }
+  .index__note {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: var(--weight-light);
+    color: var(--color-ink-soft);
+  }
+</style>

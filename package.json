@@ -1,0 +1,28 @@
+{
+  "name": "gardian-website",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0",
+    "npm": ">=9.6.5"
+  },
+  "packageManager": "npm@11.5.1",
+  "scripts": {
+    "dev": "GARDIAN_LOCAL_FIXTURE=1 astro dev --host 127.0.0.1",
+    "check": "astro check",
+    "build": "astro build",
+    "build:fixture": "GARDIAN_LOCAL_FIXTURE=1 astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "preview:fixture": "GARDIAN_LOCAL_FIXTURE=1 astro preview --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.11",
+    "@types/three": "0.160.0",
+    "astro": "7.4.1",
+    "typescript": "6.0.3"
+  },
+  "dependencies": {
+    "three": "0.160.0"
+  }
+}

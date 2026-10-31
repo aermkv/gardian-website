@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPage, getText } from '../lib/content';
+
+export function getStaticPaths() {
+  return import.meta.env.GARDIAN_LOCAL_FIXTURE === '1'
+    ? [{ params: { fixture: 'technical-check' } }]
+    : [];
+}
+
+const locale = 'en';
+const page = await getPage(locale, 'foundation');
+const status = await getText(locale, 'verification-status');
+---
+
+<BaseLayout title={page.title} locale={locale} noindex>
+  <main>
+    <h1>{page.heading}</h1>
+    <p>{page.body}</p>
+    <p>{status}</p>
+  </main>
+</BaseLayout>

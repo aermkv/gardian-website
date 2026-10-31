@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTexts } from '../../lib/content';
+
+// Local review tool: side-by-side preview of /homepage-a/ and /homepage-b/.
+// Generated only with GARDIAN_LOCAL_FIXTURE=1 (npm run dev / build:fixture), never in the Hosting build.
+export function getStaticPaths() {
+  return import.meta.env.GARDIAN_LOCAL_FIXTURE === '1' ? [{ params: { tool: 'homepage-compare' } }] : [];
+}
+
+const locale = 'en';
+const ui = await getTexts(locale, [
+  'compare-title',
+  'compare-intro',
+  'compare-variant-a',
+  'compare-variant-b',
+  'compare-open',
+  'compare-width',
+] as const);
+const widths = [390, 768, 1024, 1440];
+const variants = [
+  { id: 'a', href: '/homepage-a/', label: ui['compare-variant-a'] },
+  { id: 'b', href: '/homepage-b/', label: ui['compare-variant-b'] },
+];
+---
+
+<BaseLayout title={ui['compare-title']} locale={locale} noindex bodyClass="compare">
+  <main class="compare__main">
+    <header class="compare__header">
+      <h1>{ui['compare-title']}</h1>
+      <p>{ui['compare-intro']}</p>
+      <fieldset class="compare__widths">
+        <legend>{ui['compare-width']}</legend>
+        {widths.map((width, index) => (
+          <label>
+            <input type="radio" name="width" value={width} checked={index === widths.length - 1} />
+            {width}px
+          </label>
+        ))}
+      </fieldset>
+    </header>
+    <div class="compare__grid" data-compare>
+      {variants.map((variant) => (
+        <section class="compare__pane" aria-label={variant.label}>
+          <h2>
+            {variant.label}
+            <a href={variant.href} target="_blank" rel="noopener">{ui['compare-open']}</a>
+          </h2>
+          <div class="compare__viewport">
+            <iframe src={variant.href} title={variant.label} width="1440" height="900" loading="lazy"></iframe>
+          </div>
+        </section>
+      ))}
+    </div>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  body.compare {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #ececec;
+    color: #202020;
+  }
+</style>
+<style>
+  .compare__main {
+    padding: 16px 20px 32px;
+  }
+  .compare__header h1 {
+    font-size: 20px;
+    margin: 0 0 6px;
+  }
+  .compare__header p {
+    margin: 0 0 12px;
+    max-width: 80ch;
+    font-size: 14px;
+  }
+  .compare__widths {
+    display: inline-flex;
+    gap: 14px;
+    padding: 6px 12px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  .compare__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 16px;
+  }
+  .compare__pane {
+    min-width: 0;
+  }
+  .compare__pane h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 15px;
+    margin: 0 0 8px;
+  }
+  .compare__pane h2 a {
+    font-weight: normal;
+    font-size: 13px;
+  }
+  .compare__viewport {
+    position: relative;
+    width: 100%;
+    height: 78vh;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+  }
+  .compare__viewport iframe {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    border: 0;
+    transform-origin: top left;
+  }
+</style>
+
+<script>
+  // Each pane shows its page at the chosen viewport width, scaled down to fit the pane.
+  const viewports = Array.from(document.querySelectorAll<HTMLElement>('.compare__viewport'));
+  const inputs = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="width"]'));
+
+  function layout() {
+    const width = Number(inputs.find((input) => input.checked)?.value ?? 1440);
+    viewports.forEach((viewport) => {
+      const frame = viewport.querySelector<HTMLIFrameElement>('iframe');
+      if (!frame) return;
+      const scale = Math.min(1, viewport.clientWidth / width);
+      frame.style.width = `${width}px`;
+      frame.style.height = `${viewport.clientHeight / scale}px`;
+      frame.style.transform = `scale(${scale})`;
+    });
+  }
+
+  inputs.forEach((input) => input.addEventListener('change', layout));
+  window.addEventListener('resize', layout);
+  layout();
+</script>

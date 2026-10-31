@@ -1,0 +1,66 @@
+/*
+ * Design tokens for the Gardian homepage prototypes.
+ * Values come from the Figma file "Untitled" (page Build, frames Desktop - 13 / Desktop - 14 / Gardian — Mobile),
+ * read through Dev Mode inspect.
+ */
+
+:root {
+  /* Brand palette (exact Figma values) */
+  --color-bg: #fafafa;
+  --color-ink: #202020;
+  --color-ink-soft: #737373;
+  --color-paper: #f3f1ed;
+  --color-paper-85: rgba(243, 241, 237, 0.85);
+  --color-orange: #ff4423;
+  --color-plum: #442054;
+  --color-plum-deep: #2d083c;
+  --color-indigo: #392564;
+  --color-indigo-overlay: rgba(57, 35, 100, 0.41);
+  --color-lilac: #d2c3e4;
+  --color-lilac-light: #ded5ea;
+  --color-lilac-pale: #eee8f4;
+  --color-sky: rgba(57, 156, 215, 0.87);
+  --color-sky-solid: #399cd7;
+  --color-violet: #8747ff;
+  --color-violet-2: #8c3ded;
+  --color-blue-steel: #347eb1;
+  --color-silver: #c0c0c0;
+  --color-stone: #9a958c;
+  --color-white: #ffffff;
+  /* Gardian Assistant chat (Figma component 1088:1062) */
+  --color-assistant: #402f75;
+  --color-ink-muted: #6b6b6b;
+  --color-bubble: #ececec;
+
+  /* Grid rule lines (the thin construction lines visible in every Figma section) */
+  --rule-light: rgba(161, 134, 194, 0.35);
+  --rule-light-mobile: rgba(161, 134, 194, 0.17);
+  --rule-on-dark: rgba(255, 255, 255, 0.3);
+  --rule-on-dark-mobile: rgba(255, 255, 255, 0.2);
+  --rule-footer: rgba(210, 195, 228, 0.45);
+
+  /* Typography. Adelle Sans is the designed typeface (commercial, not licensed for this prototype);
+     Figtree (OFL) is the self-hosted fallback with the closest measured metrics. */
+  --font-sans: "Adelle Sans", "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --weight-light: 350;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  --radius: 8px;
+  --radius-sm: 6px;
+
+  /* Desktop scale unit: 1px at a 1440px viewport, shrinking proportionally below it.
+     Every desktop measurement from the 1440px frames is multiplied by this unit. */
+  --u: min(1px, calc(100vw / 1440));
+  --frame: calc(1440 * var(--u));
+  --desktop-min: 1024px;
+
+  --focus-ring: 0 0 0 3px rgba(135, 71, 255, 0.85);
+}
+
+@supports (width: 1cqw) {
+  .site {
+    --u: min(1px, calc(100cqw / 1440));
+  }
+}

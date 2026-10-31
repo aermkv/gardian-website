@@ -1,0 +1,165 @@
+---
+import GridRules from './GridRules.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  quoteMain: string;
+  quoteAccent: string;
+  links: { id: string; label: string }[];
+}
+
+const { label, quoteMain, quoteAccent, links } = Astro.props;
+---
+
+<section class="band case" aria-labelledby="case-label">
+  <div class="case__tint" aria-hidden="true"></div>
+  <div class="frame case__frame">
+    <GridRules tone="light" hlines={[420]} />
+    <p class="case__label" id="case-label">{label}</p>
+    <p class="case__quote">
+      <span class="case__main">{quoteMain}</span>
+      {' '}
+      <span class="case__accent">{quoteAccent}</span>
+    </p>
+    <ul class="case__links">
+      {links.map((link) => (
+        <li>
+          <a class="case__link" href={`#${link.id}`} data-preview-link>
+            <span class="hover-weight" data-text={link.label}>{link.label}</span>
+            <Icon name="arrow" class="case__arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .case {
+    position: relative;
+    isolation: isolate;
+    color: var(--color-paper);
+    background: var(--color-ink);
+  }
+  .case__tint {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(270deg, rgba(45, 8, 60, 0.2) 0%, rgba(32, 32, 32, 0.2) 100%);
+    pointer-events: none;
+  }
+  .case__label {
+    font-weight: var(--weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-lilac);
+  }
+  .case__quote {
+    font-weight: var(--weight-light);
+  }
+  .case__main {
+    color: var(--color-paper);
+  }
+  .case__accent {
+    color: var(--color-lilac);
+  }
+  .case__links {
+    display: flex;
+  }
+  .case__link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--color-paper);
+  }
+  .case__link {
+    --hover-weight: 600;
+  }
+
+  /* Desktop: 560 high; label (120,120) 12px; quote (120,164) 1000 wide 44/53.68; links at y 404. */
+  @media (min-width: 1024px) {
+    /* Pre-rendered Figma blob #2D083C (1733px, blur 389) */
+    .case {
+      background: url("/images/homepage/glow-case.webp") center top / calc(2560 * var(--u)) auto no-repeat, var(--color-ink);
+    }
+    .case__frame {
+      height: calc(560 * var(--u));
+    }
+    .case__label {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(120 * var(--u));
+      font-size: calc(12 * var(--u));
+      line-height: 1.2;
+    }
+    .case__quote {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(164 * var(--u));
+      width: calc(1000 * var(--u));
+      font-size: calc(44 * var(--u));
+      line-height: calc(53.68 * var(--u));
+    }
+    .case__links {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(404 * var(--u));
+      gap: 0;
+    }
+    .case__links li:first-child {
+      width: calc(399 * var(--u));
+    }
+    .case__link {
+      gap: calc(8 * var(--u));
+      font-size: calc(16 * var(--u));
+      line-height: 1.2;
+    }
+    :global(.case__arrow) {
+      width: calc(14 * var(--u));
+      height: calc(12 * var(--u));
+    }
+  }
+
+  /* Mobile: 56px padding, diagonal ink-to-plum gradient, 30/36 quote, 48px tall link rows. */
+  @media (max-width: 1023px) {
+    .case {
+      background: linear-gradient(135deg, var(--color-ink) 0%, var(--color-plum-deep) 100%);
+    }
+    .case__frame {
+      width: 100%;
+      padding: 56px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      max-width: 768px;
+      margin-inline: auto;
+    }
+    .case__label {
+      font-size: 11px;
+    }
+    .case__quote {
+      font-size: 30px;
+      line-height: 36px;
+      font-weight: var(--weight-regular);
+    }
+    .case__links {
+      flex-direction: column;
+      gap: 4px;
+    }
+    .case__link {
+      display: flex;
+      min-height: 48px;
+      gap: 16px;
+      font-size: 17px;
+      line-height: 1.25;
+    }
+    .case__link span {
+      flex: 1;
+    }
+    :global(.case__arrow) {
+      width: 20px;
+      height: 18px;
+    }
+  }
+</style>

@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+._*
+
+# Local environment files
+.env
+.env.*
+
+# Editors
+/.idea/
+/.vscode/
+*.swp
+*~
+
+# Logs
+*.log
+
+# Dependencies and build output
+/node_modules/
+/dist/
+/.astro/
+/.local-preview/

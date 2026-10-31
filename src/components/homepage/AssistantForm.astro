@@ -1,0 +1,292 @@
+---
+import Icon from './Icon.astro';
+import InputGlow from './InputGlow.astro';
+
+/**
+ * "Tell us what you ship" interface prototype. Nothing is sent anywhere: the submit handler
+ * (scripts/homepage/assistant.ts) only shows a local status message. Used by both variants with
+ * different layouts: "standalone" (variant A gradient panel) and "combined" (variant B panel row).
+ */
+interface Props {
+  variant: 'standalone' | 'combined';
+  content: { title: string; text: string; placeholder: string; submitLabel: string };
+  messages: { demoNotice: string; emptyNotice: string; selectedLabel: string; noneSelected: string };
+  headingId: string;
+}
+
+const { variant, content, messages, headingId } = Astro.props;
+---
+
+<form
+  class="assistant"
+  data-variant={variant}
+  data-assistant
+  data-demo-notice={messages.demoNotice}
+  data-empty-notice={messages.emptyNotice}
+  data-selected-label={messages.selectedLabel}
+  data-none-selected={messages.noneSelected}
+  action="#"
+  method="get"
+  novalidate
+>
+  <div class="assistant__copy">
+    <h3 class="assistant__title" id={headingId}>{content.title}</h3>
+    <p class="assistant__text">{content.text}</p>
+  </div>
+  <div class="assistant__field">
+    <label class="visually-hidden" for={`${headingId}-input`}>{content.title}</label>
+    <div class="assistant__input-wrap ig-host">
+      {/* Field states from the Figma components (InputGlow.astro): the B row is the "input main"
+          component; the dark A panel takes the menu (dark) colours, without a glow at rest. */}
+      {variant === 'combined' ? <InputGlow tone="light" /> : <InputGlow tone="dark" rest={false} />}
+      <input
+        class="assistant__input"
+        id={`${headingId}-input`}
+        name="shipment"
+        type="text"
+        autocomplete="off"
+        placeholder={content.placeholder}
+        data-assistant-input
+      />
+      <button class="assistant__submit" type="submit" aria-label={content.submitLabel}>
+        <Icon name="arrow" class="assistant__arrow" />
+      </button>
+    </div>
+    <p class="assistant__status" role="status" aria-live="polite" data-assistant-status></p>
+  </div>
+</form>
+
+<style>
+  .assistant {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .assistant__copy {
+    display: flex;
+    flex-direction: column;
+  }
+  .assistant__title {
+    font-weight: var(--weight-bold);
+  }
+  .assistant__text {
+    font-weight: var(--weight-light);
+  }
+  .assistant__input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .assistant__input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    position: relative;
+    z-index: 1;
+  }
+  .assistant__input {
+    text-overflow: ellipsis;
+  }
+  .assistant__input::placeholder {
+    text-overflow: ellipsis;
+  }
+  .assistant__input:focus-visible {
+    box-shadow: none;
+    outline: none;
+  }
+  .assistant__input-wrap:focus-within {
+    box-shadow: var(--focus-ring);
+  }
+  .assistant__submit {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    color: inherit;
+  }
+  .assistant__status {
+    font-weight: var(--weight-light);
+  }
+  .assistant__status:empty {
+    display: none;
+  }
+
+  /* ---------- Variant A: standalone gradient panel ---------- */
+  .assistant[data-variant="standalone"] {
+    color: var(--color-bg);
+  }
+  .assistant[data-variant="standalone"] .assistant__input::placeholder {
+    color: var(--color-silver);
+    opacity: 1;
+  }
+
+  /* ---------- Variant B: row inside the combined panel ---------- */
+  .assistant[data-variant="combined"] {
+    color: var(--color-ink);
+  }
+  .assistant[data-variant="combined"] .assistant__input-wrap {
+    border-radius: var(--radius);
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+    background: var(--color-bg);
+  }
+  .assistant[data-variant="combined"] .assistant__input::placeholder {
+    color: var(--color-ink-soft);
+    opacity: 1;
+  }
+  /* Figma "input main": the arrow is 50% ink until there is text; typed text is #FAFAFA. */
+  .assistant[data-variant="combined"] .assistant__submit {
+    color: rgba(32, 32, 32, 0.5);
+    transition: color 0.35s ease;
+  }
+  .assistant__input {
+    transition: color 0.35s ease;
+  }
+  .assistant[data-variant="combined"] .ig-host[data-filled="true"] .assistant__submit {
+    color: var(--color-ink);
+  }
+  .assistant[data-variant="combined"] .ig-host[data-filled="true"] .assistant__input {
+    color: var(--color-bg);
+    caret-color: var(--color-bg);
+  }
+
+  @media (min-width: 1024px) {
+    .assistant[data-variant="standalone"] {
+      min-height: calc(160 * var(--u));
+      padding: calc(16 * var(--u)) calc(36 * var(--u));
+      gap: calc(24 * var(--u));
+    }
+    .assistant[data-variant="standalone"] .assistant__copy {
+      width: calc(437 * var(--u));
+      gap: calc(14 * var(--u));
+    }
+    .assistant[data-variant="standalone"] .assistant__title {
+      font-size: calc(24 * var(--u));
+      line-height: calc(28.8 * var(--u));
+    }
+    .assistant[data-variant="standalone"] .assistant__text {
+      font-size: calc(20 * var(--u));
+      line-height: calc(24 * var(--u));
+    }
+    .assistant[data-variant="standalone"] .assistant__field {
+      width: calc(576 * var(--u));
+    }
+    .assistant[data-variant="standalone"] .assistant__input-wrap {
+      gap: calc(14 * var(--u));
+      padding: calc(16 * var(--u));
+      border-radius: var(--radius);
+      box-shadow: inset 0 0 0 1px var(--color-bg);
+    }
+    .assistant[data-variant="standalone"] .assistant__input {
+      font-size: calc(20 * var(--u));
+      line-height: calc(24 * var(--u));
+      font-weight: var(--weight-light);
+    }
+    .assistant[data-variant="standalone"] :global(.assistant__arrow) {
+      width: calc(23 * var(--u));
+      height: calc(20 * var(--u));
+    }
+    .assistant[data-variant="standalone"] .assistant__status {
+      margin-top: calc(10 * var(--u));
+      font-size: calc(15 * var(--u));
+      line-height: 1.3;
+    }
+
+    .assistant[data-variant="combined"] {
+      align-items: stretch;
+      flex: 1;
+    }
+    .assistant[data-variant="combined"] .assistant__copy {
+      width: calc(800 * var(--u));
+      padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(12 * var(--u));
+      gap: calc(8.2 * var(--u));
+      border-right: 1px solid var(--color-ink);
+    }
+    .assistant[data-variant="combined"] .assistant__title {
+      font-size: calc(24 * var(--u));
+      line-height: calc(28.8 * var(--u));
+    }
+    .assistant[data-variant="combined"] .assistant__text {
+      width: calc(535 * var(--u));
+      font-size: calc(20 * var(--u));
+      line-height: calc(24 * var(--u));
+    }
+    .assistant[data-variant="combined"] .assistant__field {
+      width: calc(400 * var(--u));
+      padding: calc(20.5 * var(--u)) calc(20 * var(--u));
+    }
+    .assistant[data-variant="combined"] .assistant__input-wrap {
+      height: calc(76 * var(--u));
+      padding: calc(10 * var(--u));
+      gap: calc(10 * var(--u));
+    }
+    .assistant[data-variant="combined"] .assistant__input {
+      font-size: calc(16 * var(--u));
+      line-height: calc(19.2 * var(--u));
+      font-weight: var(--weight-light);
+    }
+    .assistant[data-variant="combined"] :global(.assistant__arrow) {
+      width: calc(23 * var(--u));
+      height: calc(20 * var(--u));
+    }
+    .assistant[data-variant="combined"] .assistant__status {
+      margin-top: calc(8 * var(--u));
+      font-size: calc(14 * var(--u));
+      line-height: 1.3;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .assistant {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 24px;
+    }
+    .assistant__copy {
+      gap: 10px;
+    }
+    .assistant__title {
+      font-size: 24px;
+      line-height: 1.2;
+    }
+    .assistant__text {
+      font-size: 17px;
+      line-height: 1.3;
+      font-weight: var(--weight-regular);
+    }
+    .assistant__input-wrap {
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+    }
+    .assistant__input {
+      font-size: 15px;
+      line-height: 1.3;
+    }
+    :global(.assistant__arrow) {
+      width: 20px;
+      height: 18px;
+    }
+    .assistant__status {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+    .assistant[data-variant="standalone"] .assistant__input-wrap {
+      box-shadow: inset 0 0 0 1px rgba(250, 250, 250, 0.67);
+    }
+    .assistant[data-variant="standalone"] .assistant__input::placeholder {
+      color: var(--color-lilac-pale);
+    }
+    .assistant[data-variant="combined"] {
+      padding: 16px 20px 20px;
+    }
+  }
+</style>

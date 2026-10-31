@@ -1,0 +1,168 @@
+---
+import GridRules from './GridRules.astro';
+import Icon from './Icon.astro';
+
+/** "Get in touch with us" — two CTA halves. Variant A draws a 2px border, variant B a 1px border (as in Figma). */
+interface Props {
+  heading: string;
+  links: { id: string; label: string }[];
+  border: 1 | 2;
+  /** Desktop bottom padding in frame px: 118.5 after the photo cards (A), 159.5 after the combined panel (B). */
+  bottom: number;
+}
+
+const { heading, links, border, bottom } = Astro.props;
+// The Figma blobs belong to the 1080px "categories + contact" container; this block starts at
+// 1080 - (42 + 199 + bottom) inside it, so the blob offsets are shifted by that amount.
+const sectionStart = 1080 - (42 + 199 + bottom);
+---
+
+<section class="band contact" aria-labelledby="contact-heading" style={`--contact-border:${border}px;--contact-bottom:${bottom};--contact-start:${sectionStart}`}>
+  <div class="frame contact__frame">
+    <GridRules tone="light" />
+    <div class="contact__inner">
+      <h2 class="contact__heading" id="contact-heading">{heading}</h2>
+      <ul class="contact__links">
+        {links.map((link) => (
+          <li class="contact__item">
+            <a class="contact__link" href={`#${link.id}`} data-preview-link>
+              <span class="hover-weight" data-text={link.label}>{link.label}</span>
+              <Icon name="arrow" class="contact__arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--color-bg);
+  }
+  .contact__heading {
+    font-weight: var(--weight-medium);
+    color: var(--color-ink);
+  }
+  .contact__links {
+    display: flex;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .contact__link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--color-ink);
+    font-weight: var(--weight-light);
+    background: rgba(255, 255, 255, 0.65);
+  }
+  .contact__link span {
+    flex: 1;
+  }
+  /* Hover (Figma component "Contact Bar", node 1088:1457): the hovered half goes 350 → 500 and its
+     arrow gets a 1px outline in the same colour, which reads as a bolder arrow. */
+  .contact__link {
+    --hover-weight: var(--weight-medium);
+  }
+  .contact__link :global(.contact__arrow path) {
+    stroke: currentColor;
+    stroke-width: 0;
+    transition: stroke-width 0.15s ease;
+  }
+  .contact__link:is(:hover, :focus-visible) :global(.contact__arrow path) {
+    stroke-width: 1px;
+  }
+  .contact__link:focus-visible {
+    border-radius: 0;
+    box-shadow: inset 0 0 0 3px rgba(135, 71, 255, 0.85);
+  }
+  :global(.contact__arrow) {
+    flex: none;
+  }
+
+  /* Desktop: heading 56/500, 36 gap, 1200x96 box split in two bordered halves; orange glow below. */
+  @media (min-width: 1024px) {
+    /* Pre-rendered blobs of the 1080px Figma "categories + contact" container, shifted up by this block's start */
+    .contact {
+      background: url("/images/homepage/glow-contact.webp") center calc(var(--contact-start) * var(--u) * -1) / calc(2560 * var(--u)) auto no-repeat, var(--color-bg);
+    }
+    .contact__frame {
+      padding: calc(42 * var(--u)) calc(120 * var(--u)) calc(var(--contact-bottom) * var(--u));
+    }
+    .contact__inner {
+      position: relative;
+      z-index: 1;
+    }
+    .contact__heading {
+      font-size: calc(56 * var(--u));
+      line-height: 1.2;
+      margin-bottom: calc(36 * var(--u));
+    }
+    .contact__links {
+      width: calc(1200 * var(--u));
+      height: calc(96 * var(--u));
+    }
+    .contact__item {
+      flex: 1;
+    }
+    .contact__link {
+      height: 100%;
+      padding: 0 calc(29 * var(--u));
+      font-size: calc(24 * var(--u));
+      line-height: calc(28.8 * var(--u));
+      border: var(--contact-border) solid var(--color-ink);
+    }
+    .contact__item:first-child .contact__link {
+      border-radius: var(--radius) 0 0 var(--radius);
+    }
+    .contact__item:last-child .contact__link {
+      border-left-width: 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    :global(.contact__arrow) {
+      width: calc(23 * var(--u));
+      height: calc(20 * var(--u));
+    }
+  }
+
+  /* Mobile: paper-to-orange diagonal gradient, 34px heading, stacked rows in one bordered box. */
+  @media (max-width: 1023px) {
+    .contact {
+      background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-orange) 100%);
+    }
+    .contact__frame {
+      width: 100%;
+      padding: 28px 24px 56px;
+    }
+    .contact__inner {
+      max-width: 720px;
+      margin-inline: auto;
+    }
+    .contact__heading {
+      font-size: 34px;
+      line-height: 1.1;
+      margin-bottom: 28px;
+    }
+    .contact__links {
+      flex-direction: column;
+      border: 1px solid var(--color-ink);
+    }
+    .contact__link {
+      min-height: 72px;
+      padding: 12px 16px;
+      font-size: 17px;
+      line-height: 1.25;
+      gap: 16px;
+      border-bottom: 1px solid var(--color-ink);
+    }
+    .contact__item:last-child .contact__link {
+      border-bottom: 0;
+    }
+    :global(.contact__arrow) {
+      width: 20px;
+      height: 18px;
+    }
+  }
+</style>

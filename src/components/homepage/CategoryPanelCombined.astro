@@ -1,0 +1,253 @@
+---
+import AssistantForm from './AssistantForm.astro';
+import Glow from './Glow.astro';
+import GridRules from './GridRules.astro';
+
+/**
+ * Variant B: one bordered panel with the three category cells on top and the assistant row
+ * inside the same frame (Figma Desktop - 14 "Gardian Assistant" + "Categories Container").
+ * Desktop hover / keyboard focus shows the dark card variant with the full list (Figma components
+ * "Applications" / "Industry" / "Mode of Transportation", nodes 1088:1382, 1088:1393, 1088:1407).
+ */
+interface Props {
+  categories: { id: string; title: string; tags: string[]; items: string[] }[];
+  selectLabel: string;
+  assistant: { title: string; text: string; placeholder: string; submitLabel: string };
+  messages: { demoNotice: string; emptyNotice: string; selectedLabel: string; noneSelected: string };
+}
+
+const { categories, selectLabel, assistant, messages } = Astro.props;
+---
+
+<section class="band combined" aria-labelledby="assistant-heading">
+  <div class="frame combined__frame">
+    <GridRules tone="light" hlines={[516.5]} />
+    <div class="combined__panel">
+      <ul class="combined__cells" data-category-group>
+        {categories.map((category) => (
+          <li class="combined__cell">
+            <button
+              class="cell"
+              type="button"
+              aria-pressed="false"
+              data-category={category.id}
+              data-category-title={category.title}
+            >
+              <span class="visually-hidden">{selectLabel}: </span>
+              <span class="cell__title">{category.title}</span>
+              <span class="cell__tags" aria-hidden="true">{category.tags.join(' · ')}</span>
+              <span class="visually-hidden">— {category.items.join(', ')}</span>
+              <span class="cell__hover" aria-hidden="true">
+                <Glow x={-21} y={257} w={681} h={205} blur={125} color="#392564" />
+                <Glow x={138} y={306} w={363} h={109} blur={125} color="rgba(135, 71, 255, 0.6)" />
+                <Glow x={-21} y={-103} w={681} h={205} blur={125} color="#392564" />
+                <Glow x={138} y={-55} w={363} h={109} blur={125} color="rgba(135, 71, 255, 0.6)" />
+                <span class="cell__hover-title">{category.title}</span>
+                <span class="cell__list">
+                  {category.items.map((item) => <span class="cell__item">{item}</span>)}
+                </span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div class="combined__assistant">
+        <AssistantForm variant="combined" content={assistant} messages={messages} headingId="assistant-heading" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .combined {
+    background: var(--color-bg);
+  }
+  .combined__panel {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--color-bg);
+    border: 1px solid var(--color-ink);
+  }
+  .combined__cells {
+    display: flex;
+  }
+  .combined__cell {
+    position: relative;
+  }
+  .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    transition: background-color 0.15s ease;
+  }
+  .cell:hover {
+    background: rgba(161, 134, 194, 0.12);
+  }
+  .cell[aria-pressed="true"] {
+    background: rgba(135, 71, 255, 0.12);
+    box-shadow: inset 0 0 0 3px var(--color-violet);
+  }
+  .cell:focus-visible {
+    box-shadow: inset 0 0 0 3px rgba(135, 71, 255, 0.85);
+    border-radius: 0;
+  }
+  .cell__title {
+    font-weight: var(--weight-bold);
+  }
+  .cell__tags {
+    font-weight: var(--weight-light);
+  }
+  .cell__hover {
+    display: none;
+  }
+
+  /* Desktop: panel 1200 wide at (120,159.5); cells 400x360 with 1px dividers; assistant row 118 high. */
+  @media (min-width: 1024px) {
+    /* Top part of the 1080px Figma "categories + contact" blobs; ContactBlock continues the same image. */
+    .combined {
+      background: url("/images/homepage/glow-contact.webp") center top / calc(2560 * var(--u)) auto no-repeat, var(--color-bg);
+    }
+    .combined__frame {
+      padding: calc(159.5 * var(--u)) calc(120 * var(--u)) calc(42 * var(--u));
+    }
+    .combined__panel {
+      display: flex;
+      flex-direction: column;
+      height: calc(478 * var(--u));
+    }
+    .combined__assistant {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .combined__cell {
+      width: calc(400 * var(--u));
+      height: calc(360 * var(--u));
+      border-right: 1px solid var(--color-ink);
+      border-bottom: 1px solid var(--color-ink);
+    }
+    .combined__cell:last-child {
+      border-right: 0;
+    }
+    .cell {
+      padding: calc(20 * var(--u));
+      gap: calc(8 * var(--u));
+    }
+    .cell__title {
+      font-size: calc(26 * var(--u));
+      line-height: 1.2;
+    }
+    .cell__tags {
+      width: calc(300 * var(--u));
+      font-size: calc(14 * var(--u));
+      line-height: 1.2;
+    }
+    .cell {
+      position: relative;
+      overflow: hidden;
+    }
+    /* Dark variant (Figma Variant2): #202020 card, four indigo / violet blobs (blur 125) at the top and
+       bottom, title 26 bold #FAFAFA at (20,20), list 16/40 regular from y 80 — two columns (166 + 174,
+       gap 26) when there are more than five items, as in the Industry card. */
+    .cell__hover {
+      position: absolute;
+      inset: 0;
+      display: block;
+      overflow: hidden;
+      background: var(--color-ink);
+      color: var(--color-bg);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .cell__hover-title {
+      position: absolute;
+      left: calc(20 * var(--u));
+      top: calc(20 * var(--u));
+      font-size: calc(26 * var(--u));
+      line-height: 1.2;
+      font-weight: var(--weight-bold);
+    }
+    .cell__list {
+      position: absolute;
+      left: calc(20 * var(--u));
+      top: calc(80 * var(--u));
+      display: grid;
+      grid-template-rows: repeat(5, calc(40 * var(--u)));
+      grid-auto-flow: column;
+      grid-auto-columns: calc(170 * var(--u));
+      column-gap: calc(26 * var(--u));
+      font-size: calc(16 * var(--u));
+      line-height: calc(40 * var(--u));
+      font-weight: var(--weight-regular);
+      white-space: nowrap;
+    }
+    .cell__item {
+      position: relative;
+    }
+    @media (hover: hover) {
+      .cell:hover {
+        background: var(--color-bg);
+      }
+      .cell:hover .cell__hover {
+        opacity: 1;
+      }
+    }
+    .cell:focus-visible .cell__hover {
+      opacity: 1;
+      box-shadow: inset 0 0 0 3px rgba(135, 71, 255, 0.85);
+    }
+    .cell[aria-pressed="true"] .cell__hover {
+      box-shadow: inset 0 0 0 3px var(--color-violet);
+    }
+  }
+
+  /* Mobile (adaptation — the Figma mobile frame only shows variant A): cells stack, assistant row last. */
+  @media (max-width: 1023px) {
+    .combined__frame {
+      width: 100%;
+      padding: 24px 24px 32px;
+    }
+    .combined__panel {
+      max-width: 720px;
+      margin-inline: auto;
+    }
+    .combined__cells {
+      flex-direction: column;
+    }
+    .combined__cell {
+      border-bottom: 1px solid var(--color-ink);
+    }
+    .cell {
+      padding: 20px;
+      gap: 8px;
+      min-height: 112px;
+    }
+    .cell__title {
+      font-size: 26px;
+    }
+    .cell__tags {
+      font-size: 15px;
+      line-height: 1.3;
+    }
+  }
+  @media (min-width: 720px) and (max-width: 1023px) {
+    .combined__cells {
+      flex-direction: row;
+    }
+    .combined__cell {
+      flex: 1;
+      border-right: 1px solid var(--color-ink);
+      min-height: 220px;
+    }
+    .combined__cell:last-child {
+      border-right: 0;
+    }
+  }
+</style>

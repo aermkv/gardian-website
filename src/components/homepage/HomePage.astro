@@ -1,0 +1,117 @@
+---
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import AssistantChat from './AssistantChat.astro';
+import AssistantPanel from './AssistantPanel.astro';
+import CaseStudy from './CaseStudy.astro';
+import CategoryCards from './CategoryCards.astro';
+import CategoryPanelCombined from './CategoryPanelCombined.astro';
+import ContactBlock from './ContactBlock.astro';
+import Hero from './Hero.astro';
+import InfoAccordion from './InfoAccordion.astro';
+import IntroBand from './IntroBand.astro';
+import MegaMenu from './MegaMenu.astro';
+import ProductsPanel from './ProductsPanel.astro';
+import SiteFooter from './SiteFooter.astro';
+import type { HomepageContent } from '../../lib/content';
+import type { HomepageUiKey } from '../../lib/homepage-ui';
+
+/**
+ * Homepage composition. Variant A (Figma Desktop - 13): separate assistant panel + three photo cards.
+ * Variant B (Figma Desktop - 14): one combined categories/assistant panel. Everything else is shared,
+ * except the sustainability field colours, which differ between the two frames. Both variants share the
+ * header mega menu (Figma Desktop - 15) and the "Gardian Assistant" chat window (Figma component
+ * "Gardian Assistant / Chat", node 1088:1062).
+ */
+interface Props {
+  variant: 'a' | 'b';
+  content: HomepageContent;
+  ui: Record<HomepageUiKey, string>;
+}
+
+const { variant, content, ui } = Astro.props;
+
+const headerLabels = {
+  homeLink: ui['home-link'],
+  menuOpen: ui['menu-open'],
+  menuClose: ui['menu-close'],
+  mainNavigation: ui['main-navigation'],
+};
+const assistantMessages = {
+  demoNotice: ui['assistant-demo-notice'],
+  emptyNotice: ui['assistant-empty-notice'],
+  selectedLabel: ui['assistant-selected-label'],
+  noneSelected: ui['assistant-none-selected'],
+};
+---
+
+<div class="page">
+  <div class="site" data-homepage data-variant={variant} data-preview-notice={ui['preview-link-notice']}>
+    <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
+    <MegaMenu
+      tagline={content.footer.tagline}
+      columns={content.footer.columns}
+      assistant={content.assistant}
+      labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
+    />
+    <Hero heading={content.hero.heading} image={content.hero.image} nav={content.nav} labels={headerLabels} />
+    <main id="main">
+      <IntroBand heading={content.intro.heading} text={content.intro.text} link={content.intro.link} />
+      <ProductsPanel
+        items={content.products.items}
+        image={content.products.image}
+        model={content.products.model}
+        link={content.products.link}
+        placeholder={ui['accordion-placeholder']}
+      />
+      {variant === 'a' ? (
+        <>
+          <AssistantPanel content={content.assistant} messages={assistantMessages} />
+          <CategoryCards categories={content.categories} selectLabel={ui['category-select']} />
+          <ContactBlock heading={content.contact.heading} links={content.contact.links} border={2} bottom={118.5} />
+        </>
+      ) : (
+        <>
+          <CategoryPanelCombined
+            categories={content.categories}
+            selectLabel={ui['category-select']}
+            assistant={content.assistant}
+            messages={assistantMessages}
+          />
+          <ContactBlock heading={content.contact.heading} links={content.contact.links} border={1} bottom={159.5} />
+        </>
+      )}
+      <CaseStudy
+        label={content.caseStudy.label}
+        quoteMain={content.caseStudy.quoteMain}
+        quoteAccent={content.caseStudy.quoteAccent}
+        links={content.caseStudy.links}
+      />
+      <InfoAccordion
+        items={content.info.items}
+        image={content.info.image}
+        link={content.info.link}
+        placeholder={ui['accordion-placeholder']}
+        theme={variant === 'a' ? 'light' : 'dark'}
+      />
+    </main>
+    <SiteFooter
+      footer={content.footer}
+      labels={{
+        homeLink: ui['home-link'],
+        footerNavigation: ui['footer-navigation'],
+        legalNavigation: ui['legal-navigation'],
+      }}
+    />
+  </div>
+</div>
+<AssistantChat
+  content={content.chat}
+  messages={{
+    demoNotice: ui['assistant-demo-notice'],
+    selectedLabel: ui['assistant-selected-label'],
+    previewNotice: ui['preview-link-notice'],
+  }}
+/>
+
+<script src="../../scripts/homepage/index.ts"></script>

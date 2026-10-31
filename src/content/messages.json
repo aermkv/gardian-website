@@ -1,0 +1,98 @@
+[
+  {
+    "id": "en-verification-status",
+    "stableId": "verification-status",
+    "locale": "en",
+    "text": "Content and interface text loaded successfully."
+  },
+  { "id": "en-skip-to-content", "stableId": "skip-to-content", "locale": "en", "text": "Skip to content" },
+  { "id": "en-home-link", "stableId": "home-link", "locale": "en", "text": "Gardian — home" },
+  { "id": "en-menu-open", "stableId": "menu-open", "locale": "en", "text": "Open menu" },
+  { "id": "en-menu-close", "stableId": "menu-close", "locale": "en", "text": "Close menu" },
+  { "id": "en-main-navigation", "stableId": "main-navigation", "locale": "en", "text": "Main navigation" },
+  {
+    "id": "en-preview-link-notice",
+    "stableId": "preview-link-notice",
+    "locale": "en",
+    "text": "Preview only — this link is not connected to a page yet."
+  },
+  {
+    "id": "en-assistant-demo-notice",
+    "stableId": "assistant-demo-notice",
+    "locale": "en",
+    "text": "Interface preview: nothing was sent. The assistant is not connected in this prototype, so there is no answer — your message stays on this page only."
+  },
+  {
+    "id": "en-assistant-empty-notice",
+    "stableId": "assistant-empty-notice",
+    "locale": "en",
+    "text": "Type a short description first."
+  },
+  {
+    "id": "en-assistant-selected-label",
+    "stableId": "assistant-selected-label",
+    "locale": "en",
+    "text": "Selected categories:"
+  },
+  {
+    "id": "en-assistant-none-selected",
+    "stableId": "assistant-none-selected",
+    "locale": "en",
+    "text": "none"
+  },
+  {
+    "id": "en-accordion-placeholder",
+    "stableId": "accordion-placeholder",
+    "locale": "en",
+    "text": "Content for this item is not part of the prototype yet."
+  },
+  { "id": "en-category-select", "stableId": "category-select", "locale": "en", "text": "Select category" },
+  { "id": "en-footer-navigation", "stableId": "footer-navigation", "locale": "en", "text": "Footer navigation" },
+  { "id": "en-legal-navigation", "stableId": "legal-navigation", "locale": "en", "text": "Legal" },
+  {
+    "id": "en-compare-title",
+    "stableId": "compare-title",
+    "locale": "en",
+    "text": "Homepage variants — local comparison"
+  },
+  {
+    "id": "en-compare-intro",
+    "stableId": "compare-intro",
+    "locale": "en",
+    "text": "Local review page (not part of the site). Variant A keeps the assistant panel separate from the three photo cards; variant B merges the categories and the assistant into one bordered panel."
+  },
+  { "id": "en-compare-variant-a", "stableId": "compare-variant-a", "locale": "en", "text": "Variant A — separate assistant (Desktop - 13)" },
+  { "id": "en-compare-variant-b", "stableId": "compare-variant-b", "locale": "en", "text": "Variant B — combined panel (Desktop - 14)" },
+  { "id": "en-compare-open", "stableId": "compare-open", "locale": "en", "text": "Open full page" },
+  { "id": "en-compare-width", "stableId": "compare-width", "locale": "en", "text": "Preview width" },
+  { "id": "en-index-title", "stableId": "index-title", "locale": "en", "text": "Gardian — homepage prototypes" },
+  { "id": "en-index-heading", "stableId": "index-heading", "locale": "en", "text": "Gardian homepage prototypes" },
+  {
+    "id": "en-index-intro",
+    "stableId": "index-intro",
+    "locale": "en",
+    "text": "Two interface prototypes of the Gardian homepage built from the Figma layouts. Links and the assistant field are previews only: nothing is sent and no page beyond the homepage exists yet."
+  },
+  {
+    "id": "en-index-variant-a-note",
+    "stableId": "index-variant-a-note",
+    "locale": "en",
+    "text": "“Tell us what you ship” as a separate panel, followed by three photo cards."
+  },
+  {
+    "id": "en-index-variant-b-note",
+    "stableId": "index-variant-b-note",
+    "locale": "en",
+    "text": "Categories and the assistant combined in one bordered panel."
+  },
+  { "id": "en-site-menu", "stableId": "site-menu", "locale": "en", "text": "Site menu" },
+  { "id": "en-index-chat-sample", "stableId": "index-chat-sample", "locale": "en", "text": "Gardian Assistant — sample conversation" },
+  {
+    "id": "en-index-chat-sample-note",
+    "stableId": "index-chat-sample-note",
+    "locale": "en",
+    "text": "Opens the page with the assistant chat showing the conversation drawn in Figma. On the page itself the assistant opens from the “Tell us what you ship” fields; it is an interface preview and sends nothing."
+  },
+  { "id": "en-index-chat-sample-a", "stableId": "index-chat-sample-a", "locale": "en", "text": "Variant A with the sample conversation" },
+  { "id": "en-index-chat-sample-b", "stableId": "index-chat-sample-b", "locale": "en", "text": "Variant B with the sample conversation" }
+]

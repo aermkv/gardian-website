@@ -1,0 +1,20 @@
+# Ty-Gard / IBC 3D scene (copied from Gardian Tech Hub)
+
+Source: project `interactive_website_2.0` (live at https://www.gardiantechhub.com/?p=applications&option_id=ibc),
+copied **unchanged** on 2026-10-27. The folder structure mirrors `models/MODELS` of that project, so the
+`../MAPS/…` texture paths inside the glTF files resolve without edits. Nothing in the source project was modified.
+
+| Part | File |
+|---|---|
+| Truck | `MODELS/0001/truck.gltf` + `.bin` |
+| Trailer for container | `MODELS/0021/trailer_for_container.gltf` + `.bin` |
+| Container bottom | `MODELS/0022/container_bottom.gltf` + `.bin` |
+| Cargo (IBC) | `MODELS/0061/cargo_ibc.gltf` + `.bin` |
+| Ty-Gard | `MODELS/0062/ty_gard_ibc.gltf` + `.bin` |
+| Ty-Patch | `MODELS/0063/ty_patch_ibc.gltf` + `.bin` |
+| Container walls | `MODELS/0023/container_top.gltf` + `.bin` |
+| Textures | `MODELS/MAPS/*.jpg` (only the 12 maps these models reference) |
+| Lighting | `hdr/rostock_laage_airport_4k_2.hdr` (from `static/hdr/`) |
+
+Viewer settings: `src/scripts/homepage/ty-gard-3d.config.ts`. To refresh the scene, copy the same files again
+from the Tech Hub project; do not edit them here.

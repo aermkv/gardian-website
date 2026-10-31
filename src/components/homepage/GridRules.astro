@@ -1,0 +1,80 @@
+---
+/**
+ * Decorative construction lines present in every section of the Figma frames
+ * (layers "Grid rules", "rule over hero", ...). Desktop: 7 vertical rules on the 200px column grid
+ * starting at x = 120 inside the 1440 frame, plus optional horizontal rules at given frame offsets.
+ * Mobile frame: 4 vertical rules inside the 24px gutters. Purely visual, hidden from assistive tech.
+ */
+interface Props {
+  tone?: 'light' | 'dark' | 'footer';
+  hlines?: number[];
+  /** Frame x-offset of the element the rules are drawn in (e.g. 88 for the 1264px hero card). */
+  offset?: number;
+  class?: string;
+}
+
+const { tone = 'light', hlines = [], offset = 0, class: className } = Astro.props;
+const columns = [0, 1, 2, 3, 4, 5, 6];
+const mobile = [0, 1, 2, 3];
+---
+
+<div class:list={['rules', `rules--${tone}`, className]} style={`--offset:${offset}`} aria-hidden="true">
+  {columns.map((k) => <span class="rules__v" style={`--k:${k}`} />)}
+  {mobile.map((k) => <span class="rules__m" style={`--k:${k}`} />)}
+  {hlines.map((top) => <span class="rules__h" style={`--top:${top}`} />)}
+</div>
+
+<style>
+  .rules {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    --rule: var(--rule-light);
+    --rule-m: var(--rule-light-mobile);
+  }
+  .rules--dark {
+    --rule: var(--rule-on-dark);
+    --rule-m: var(--rule-on-dark-mobile);
+  }
+  .rules--footer {
+    --rule: var(--rule-footer);
+    --rule-m: var(--rule-footer);
+  }
+  .rules__v,
+  .rules__h,
+  .rules__m {
+    position: absolute;
+    background: var(--rule);
+  }
+  .rules__v {
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    left: calc((120 - var(--offset) + 200 * var(--k)) * var(--u));
+  }
+  /* Horizontal rules run past the 1440 frame on wider screens; the section (.band) clips them. */
+  .rules__h {
+    left: -50vw;
+    right: -50vw;
+    height: 1px;
+    top: calc(var(--top) * var(--u));
+  }
+  .rules__m {
+    display: none;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--rule-m);
+    left: calc(24px + (100% - 48px - 1px) / 3 * var(--k));
+  }
+  @media (max-width: 1023px) {
+    .rules__v,
+    .rules__h {
+      display: none;
+    }
+    .rules__m {
+      display: block;
+    }
+  }
+</style>

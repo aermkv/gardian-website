@@ -1,0 +1,136 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  nav: { id: string; label: string; opensMenu?: boolean }[];
+  labels: { homeLink: string; menuOpen: string; menuClose: string; mainNavigation: string };
+}
+
+const { nav, labels } = Astro.props;
+---
+
+<header class="header" data-site-header>
+  <a class="header__logo preview-link" href="#top" aria-label={labels.homeLink}>
+    <Icon name="logo-mark" class="header__mark" />
+  </a>
+  <button
+    class="header__menu"
+    type="button"
+    aria-expanded="false"
+    aria-controls="site-menu"
+    aria-label={labels.menuOpen}
+    data-menu-trigger
+    data-menu-toggle
+    data-label-open={labels.menuOpen}
+    data-label-close={labels.menuClose}
+  >
+    <Icon name="menu" class="header__menu-icon" />
+  </button>
+  <nav class="header__nav" id="site-nav" aria-label={labels.mainNavigation} data-site-nav>
+    <ul class="header__list">
+      {nav.map((item) => (
+        <li>
+          {item.opensMenu ? (
+            <button class="header__link hover-weight" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-trigger data-text={item.label}>
+              {item.label}
+            </button>
+          ) : (
+            <a class="header__link hover-weight preview-link" href={`#${item.id}`} data-preview-link data-text={item.label}>
+              {item.label}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .header {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 3;
+    color: var(--color-bg);
+  }
+  .header__logo {
+    position: absolute;
+    display: block;
+    color: var(--color-lilac-light);
+  }
+  :global(.header__mark) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .header__menu {
+    display: none;
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-bg);
+  }
+  .header__list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  /* Hover / open menu: 700 → 800 (Figma component "Gardian Products", node 1068:400). */
+  .header__link {
+    --hover-weight: 800;
+    text-decoration: none;
+    font-weight: var(--weight-bold);
+    color: var(--color-bg);
+  }
+  .header__link[aria-expanded="true"] {
+    font-weight: 800;
+  }
+
+  /* Desktop (Figma Desktop - 13 / 14): mark at (22,16) 21x37, nav 711px wide at (520,18). */
+  @media (min-width: 1024px) {
+    .header__logo {
+      left: calc(22 * var(--u));
+      top: calc(16 * var(--u));
+      width: calc(21 * var(--u));
+      height: calc(37 * var(--u));
+    }
+    .header__nav {
+      position: absolute;
+      left: calc(520 * var(--u));
+      top: calc(18 * var(--u));
+      width: calc(711 * var(--u));
+    }
+    .header__link {
+      font-size: calc(16 * var(--u));
+      line-height: 1.2;
+    }
+  }
+
+  /* Mobile (Figma Gardian — Mobile): 44px bar with 9px side padding, mark 14x24, hamburger 20x14.
+     The hamburger opens the same site mega menu as the desktop nav (MegaMenu.astro). */
+  @media (max-width: 1023px) {
+    .header {
+      height: 44px;
+      padding-inline: 9px;
+    }
+    .header__logo {
+      left: 9px;
+      top: 10px;
+      width: 14px;
+      height: 24px;
+    }
+    .header__menu {
+      display: flex;
+      right: 9px;
+      top: 0;
+      width: 44px;
+      height: 44px;
+    }
+    :global(.header__menu-icon) {
+      width: 20px;
+      height: 14px;
+    }
+    .header__nav {
+      display: none;
+    }
+  }
+</style>

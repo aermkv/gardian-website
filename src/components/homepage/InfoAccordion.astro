@@ -1,0 +1,329 @@
+---
+import GridRules from './GridRules.astro';
+import Icon from './Icon.astro';
+
+/**
+ * Sustainability / Compliance / Gardian Tech Hub accordion with the truck photo.
+ * theme "light": variant A (sky-blue field, ink text); theme "dark": variant B (indigo field, paper text).
+ */
+interface Props {
+  items: { id: string; title: string; text?: string }[];
+  image: { src: string; alt: string };
+  link: { id: string; label: string };
+  placeholder: string;
+  theme: 'light' | 'dark';
+}
+
+const { items, image, link, placeholder, theme } = Astro.props;
+const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
+---
+
+<section class="band info" data-theme={theme} aria-label="Sustainability, compliance and the Gardian Tech Hub">
+  <div class="frame info__frame">
+    <GridRules tone="light" hlines={[814]} />
+    <div class="info__content">
+      <div class="info__list" data-accordion="exclusive">
+        {items.map((item, index) => (
+          <div class="info__item" data-accordion-item>
+            <h3 class="info__title">
+              <button
+                class="info__toggle"
+                type="button"
+                aria-expanded={index === 0 ? 'true' : 'false'}
+                aria-controls={`info-${item.id}`}
+                data-accordion-toggle
+              >
+                <span>{item.title}</span>
+                <span class="info__icon" aria-hidden="true">
+                  <Icon name="minus" class="info__minus" />
+                  <Icon name="plus" class="info__plus" />
+                </span>
+              </button>
+            </h3>
+            <div
+              class="info__panel"
+              id={`info-${item.id}`}
+              data-accordion-panel
+              data-open={index === 0 ? 'true' : 'false'}
+              hidden={index !== 0}
+            >
+              <div class="info__panel-inner">
+                <p class:list={['info__text', { 'info__text--placeholder': !item.text }]}>{item.text ?? placeholder}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <figure class="info__figure">
+        <img
+          src={image.src}
+          srcset={`${image.src} 544w, ${retina} 808w`}
+          sizes="(min-width: 1024px) 544px, 100vw"
+          width="544"
+          height="713"
+          alt={image.alt}
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="info__shade" aria-hidden="true"></span>
+        <span class="info__photo-rules" aria-hidden="true">
+          <span class="info__photo-v" style="--x:112"></span>
+          <span class="info__photo-v" style="--x:312"></span>
+          <span class="info__photo-v" style="--x:512"></span>
+          <span class="info__photo-h"></span>
+        </span>
+        <a class="info__link hover-weight" href={`#${link.id}`} data-preview-link data-text={link.label}>{link.label}</a>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .info[data-theme="light"] {
+    --info-ink: var(--color-ink);
+    --info-rule: var(--color-ink);
+    background: var(--color-sky);
+  }
+  .info[data-theme="dark"] {
+    --info-ink: var(--color-bg);
+    --info-rule: var(--color-bg);
+    background: var(--color-indigo);
+  }
+  .info {
+    color: var(--info-ink);
+  }
+  .info__content {
+    position: relative;
+  }
+  .info__list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--info-rule);
+  }
+  .info__item {
+    border-bottom: 1px solid var(--info-rule);
+  }
+  .info__title {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  .info__toggle {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    color: var(--info-ink);
+    letter-spacing: 0.02em;
+  }
+  .info__toggle[aria-expanded="true"] {
+    font-weight: var(--weight-bold);
+  }
+  .info__toggle[aria-expanded="false"] {
+    font-weight: var(--weight-light);
+  }
+  .info__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .info__toggle[aria-expanded="true"] :global(.info__plus),
+  .info__toggle[aria-expanded="false"] :global(.info__minus) {
+    display: none;
+  }
+  .info__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+  }
+  .info__panel[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+  .info__panel[hidden] {
+    display: none;
+  }
+  .info__panel-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .info__text {
+    font-weight: var(--weight-light);
+  }
+  /* The frame's construction lines continue over the photo in Figma: frame x 920/1120/1320 and y 814,
+     i.e. 112/312/512 and 630.5 inside the 544px photo at (808,183.5); drawn here so they sit above the image. */
+  .info__photo-rules {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .info__photo-v,
+  .info__photo-h {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.3);
+  }
+  .info__photo-v {
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    left: calc(var(--x) * var(--u));
+  }
+  .info__photo-h {
+    left: 0;
+    right: 0;
+    height: 1px;
+    top: calc(630.5 * var(--u));
+  }
+  .info__text--placeholder {
+    opacity: 0.75;
+  }
+  .info__figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  .info__figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .info__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(270deg, rgba(57, 35, 100, 0.41) 0%, rgba(57, 35, 100, 0) 100%);
+  }
+  .info__link {
+    position: absolute;
+    text-decoration: none;
+    color: var(--info-ink);
+    font-weight: var(--weight-regular);
+  }
+  .info__link {
+    --hover-weight: 600;
+  }
+
+  /* Desktop: 1080 high; content 1264x713 at (88,183.5); list 600 wide at x 31; photo 544x713 at x 720. */
+  @media (min-width: 1024px) {
+    .info__frame {
+      height: calc(1080 * var(--u));
+    }
+    /* Pre-rendered Figma blobs: A — #442054 top/bottom on the sky field; B — sky blobs on indigo */
+    .info[data-theme="light"] {
+      background: url("/images/homepage/glow-info-a.webp") center top / calc(2560 * var(--u)) auto no-repeat, var(--color-sky);
+    }
+    .info[data-theme="dark"] {
+      background: url("/images/homepage/glow-info-b.webp") center top / calc(2560 * var(--u)) auto no-repeat, var(--color-indigo);
+    }
+    .info__content {
+      position: absolute;
+      left: calc(88 * var(--u));
+      top: calc(183.5 * var(--u));
+      width: calc(1264 * var(--u));
+      height: calc(713 * var(--u));
+    }
+    .info__list {
+      position: absolute;
+      left: calc(31 * var(--u));
+      top: 0;
+      width: calc(600 * var(--u));
+    }
+    .info__item {
+      padding: calc(14 * var(--u)) 0;
+    }
+    .info__toggle {
+      min-height: calc(52 * var(--u));
+      font-size: calc(40 * var(--u));
+      line-height: 1.2;
+    }
+    .info__icon {
+      width: calc(24 * var(--u));
+      height: calc(52 * var(--u));
+    }
+    :global(.info__minus) {
+      width: calc(14.92 * var(--u));
+      height: calc(2.48 * var(--u));
+    }
+    :global(.info__plus) {
+      width: calc(14.92 * var(--u));
+      height: calc(15.08 * var(--u));
+    }
+    .info__text {
+      padding-top: calc(14 * var(--u));
+      min-height: calc(62 * var(--u));
+      font-size: calc(24 * var(--u));
+      line-height: 1.3;
+    }
+    .info__figure {
+      position: absolute;
+      left: calc(720 * var(--u));
+      top: 0;
+      width: calc(544 * var(--u));
+      height: calc(713 * var(--u));
+    }
+    .info__link {
+      right: calc(33 * var(--u));
+      top: calc(608 * var(--u));
+      font-size: calc(24 * var(--u));
+      line-height: calc(27.6 * var(--u));
+    }
+  }
+
+  /* Mobile: 56/24 padding; list then 400px-tall photo with "Learn more" bottom-right. */
+  @media (max-width: 1023px) {
+    .info[data-theme="light"],
+    .info[data-theme="dark"] {
+      background: linear-gradient(59deg, var(--color-indigo) 0%, var(--color-blue-steel) 100%);
+      --info-ink: var(--color-bg);
+      --info-rule: rgba(250, 250, 250, 0.6);
+    }
+    .info__frame {
+      width: 100%;
+      padding: 56px 24px;
+    }
+    .info__content {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      max-width: 720px;
+      margin-inline: auto;
+    }
+    .info__toggle {
+      min-height: 56px;
+      font-size: 26px;
+    }
+    .info__icon {
+      width: 24px;
+      height: 24px;
+    }
+    :global(.info__minus) {
+      width: 15px;
+      height: 3px;
+    }
+    :global(.info__plus) {
+      width: 15px;
+      height: 16px;
+    }
+    .info__text {
+      padding-bottom: 20px;
+      font-size: 20px;
+      line-height: 26px;
+      font-weight: var(--weight-regular);
+    }
+    .info__figure {
+      height: 400px;
+    }
+    .info__shade {
+      background: linear-gradient(135deg, rgba(57, 35, 100, 0) 0%, rgba(57, 35, 100, 0.41) 100%);
+    }
+    .info__photo-rules {
+      display: none; /* the mobile frame draws no lines over the photo */
+    }
+    .info__link {
+      right: 20px;
+      bottom: 20px;
+      font-size: 20px;
+      color: var(--color-bg);
+    }
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+import GridRules from './GridRules.astro';
+
+interface Props {
+  heading: string;
+  text: string;
+  link: { id: string; label: string };
+}
+
+const { heading, text, link } = Astro.props;
+---
+
+<section class="band intro" aria-labelledby="intro-heading">
+  <div class="frame intro__frame">
+    <GridRules tone="dark" hlines={[68, 401, 479]} />
+    <div class="intro__aside">
+      <p class="intro__text">{text}</p>
+      <a class="intro__link hover-weight" href={`#${link.id}`} data-preview-link data-text={link.label}>{link.label}</a>
+    </div>
+    <h2 class="intro__heading" id="intro-heading">{heading}</h2>
+  </div>
+</section>
+
+<style>
+  .intro {
+    background: var(--color-orange);
+    color: var(--color-ink);
+  }
+  .intro__text,
+  .intro__link {
+    font-weight: var(--weight-medium);
+  }
+  /* Hover: 500 → 800 (Figma component "explore products →", node 1068:410). */
+  .intro__link {
+    --hover-weight: 800;
+    text-decoration: none;
+  }
+  .intro__heading {
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.03em;
+  }
+
+  /* Desktop: 480 high; copy block at (808,45) 513 wide 24/28.8; heading at (120,342) 891 wide 64/73.6. */
+  @media (min-width: 1024px) {
+    .intro__frame {
+      height: calc(480 * var(--u));
+    }
+    .intro__aside {
+      position: absolute;
+      left: calc(808 * var(--u));
+      top: calc(45 * var(--u));
+      width: calc(513 * var(--u));
+    }
+    .intro__text,
+    .intro__link {
+      font-size: calc(24 * var(--u));
+      line-height: calc(28.8 * var(--u));
+    }
+    .intro__link {
+      margin-top: calc(20.6 * var(--u));
+    }
+    .intro__heading {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(342 * var(--u));
+      width: calc(891 * var(--u));
+      font-size: calc(64 * var(--u));
+      line-height: calc(73.6 * var(--u));
+    }
+  }
+
+  /* Mobile: 24px gutters, 40px vertical padding, copy then heading 40/42 bold, gap 56. */
+  @media (max-width: 1023px) {
+    .intro__frame {
+      width: 100%;
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+    .intro__text {
+      font-size: 22px;
+      line-height: 1.25;
+    }
+    .intro__link {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    .intro__heading {
+      font-size: 40px;
+      line-height: 42px;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 1023px) {
+    .intro__frame {
+      padding: 56px 48px;
+    }
+    .intro__aside {
+      max-width: 520px;
+      margin-left: auto;
+    }
+    .intro__heading {
+      font-size: 52px;
+      line-height: 1.1;
+      max-width: 720px;
+    }
+  }
+</style>

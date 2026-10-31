@@ -1,0 +1,111 @@
+---
+/**
+ * Glow layers of the "Tell us what you ship" field — Figma components "AI Assitant input main"
+ * (node 1088:1155, light surface) and "AI Assitant input menu" (node 1088:1328, dark menu):
+ *   Default  — one violet ellipse in the middle (rgba(135,71,255,.6));
+ *   Variant2 — hover / focus on the empty field: the ellipses move to both sides (violet), with a
+ *              darker middle (main: rgba(0,0,0,.35); menu: #392564);
+ *   Variant3 — the visitor is typing (field has text): blue sides (rgba(57,156,215,.87)), #392564
+ *              middle; the text turns #FAFAFA and the arrow becomes solid (set by the host field).
+ * Geometry is the Figma one for a 358x76 field (ellipses 285x86 at x 36 / -142 / 215, y -5, blur 61.9),
+ * expressed in % so the same layers fit the wider and the mobile fields. Layers cross-fade (0.35 s).
+ * The host needs class "ig-host" (+ overflow hidden); scripts/homepage/input-glow.ts sets data-filled.
+ * `rest={false}`: no glow in the Default state (variant A panel, which has none in Desktop - 13).
+ */
+interface Props {
+  tone: 'light' | 'dark';
+  rest?: boolean;
+}
+
+const { tone, rest = true } = Astro.props;
+---
+
+<span class="ig" data-tone={tone} aria-hidden="true">
+  <span class="ig__blob ig__blob--center ig__rest" data-on={String(rest)}></span>
+  <span class="ig__blob ig__blob--left ig__hover-side"></span>
+  <span class="ig__blob ig__blob--right ig__hover-side"></span>
+  <span class="ig__blob ig__blob--center ig__hover-center"></span>
+  <span class="ig__blob ig__blob--left ig__typing-side"></span>
+  <span class="ig__blob ig__blob--right ig__typing-side"></span>
+  <span class="ig__blob ig__blob--center ig__typing-center"></span>
+</span>
+
+<style>
+  .ig {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .ig__blob {
+    position: absolute;
+    top: -6.58%;
+    width: 79.61%;
+    height: 113.16%;
+    border-radius: 9999px;
+    opacity: 0;
+    filter: blur(61.9px);
+    transition: opacity 0.35s ease;
+    will-change: opacity;
+  }
+  @media (min-width: 1024px) {
+    .ig__blob {
+      filter: blur(calc(61.9 * var(--u)));
+    }
+  }
+  .ig__blob--center {
+    left: 10.06%;
+  }
+  .ig__blob--left {
+    left: -39.66%;
+  }
+  .ig__blob--right {
+    left: 60.06%;
+  }
+
+  .ig__rest {
+    background: rgba(135, 71, 255, 0.6);
+  }
+  .ig__typing-side {
+    background: rgba(57, 156, 215, 0.87);
+  }
+  .ig__typing-center {
+    background: #392564;
+  }
+  .ig[data-tone="light"] .ig__hover-side {
+    background: #8747ff;
+  }
+  .ig[data-tone="light"] .ig__hover-center {
+    background: rgba(0, 0, 0, 0.35);
+  }
+  /* Menu variant: the dark middle sits under the violet sides. */
+  .ig[data-tone="dark"] .ig__hover-side,
+  .ig[data-tone="dark"] .ig__typing-side {
+    z-index: 1;
+  }
+  .ig[data-tone="dark"] .ig__hover-side {
+    background: rgba(135, 71, 255, 0.6);
+  }
+  .ig[data-tone="dark"] .ig__hover-center {
+    background: #392564;
+  }
+
+  /* Default */
+  .ig__rest[data-on="true"] {
+    opacity: 1;
+  }
+  /* Variant2: hover or focus while empty */
+  :global(.ig-host:is(:hover, :focus-within):not([data-filled="true"])) .ig__rest {
+    opacity: 0;
+  }
+  :global(.ig-host:is(:hover, :focus-within):not([data-filled="true"])) :is(.ig__hover-side, .ig__hover-center) {
+    opacity: 1;
+  }
+  /* Variant3: typing */
+  :global(.ig-host[data-filled="true"]) .ig__rest {
+    opacity: 0;
+  }
+  :global(.ig-host[data-filled="true"]) :is(.ig__typing-side, .ig__typing-center) {
+    opacity: 1;
+  }
+</style>

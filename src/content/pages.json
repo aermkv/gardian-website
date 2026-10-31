@@ -1,0 +1,10 @@
+[
+  {
+    "id": "en-foundation",
+    "stableId": "foundation",
+    "locale": "en",
+    "title": "Local technical check",
+    "heading": "Static foundation check",
+    "body": "Synthetic content for local verification only."
+  }
+]
