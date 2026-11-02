@@ -38,15 +38,17 @@
             },
             "label": "Interactive 3D model: container truck with IBC totes secured by Ty-Gard and Ty-Patch. Drag to rotate, right-drag to move, Ctrl + scroll or pinch to zoom.",
             "layers": [
-              { "id": "container", "label": "Container" },
+              { "id": "container", "label": "Container walls" },
               { "id": "ty-patch", "label": "Ty-Patch" },
-              { "id": "ty-gard", "label": "Ty-Gard" }
+              { "id": "ty-gard", "label": "Ty-Gard" },
+              { "id": "cargo", "label": "Cargo" }
             ]
           }
         },
         {
           "id": "shock-gard",
           "title": "Shock-Gard",
+          "description": "A safe, re-usable shock absorbent damage prevention system.",
           "scene": {
             "image": {
               "src": "/images/homepage/shock-gard-auto-parts-poster.webp",
@@ -54,9 +56,9 @@
             },
             "label": "Interactive 3D model: railcar with transmissions secured by Shock-Gard. Drag to rotate, right-drag to move, Ctrl + scroll or pinch to zoom.",
             "layers": [
-              { "id": "railcar", "label": "Railcar" },
-              { "id": "cargo", "label": "Cargo" },
-              { "id": "shock-gard", "label": "Shock-Gard" }
+              { "id": "railcar", "label": "Railcar walls" },
+              { "id": "shock-gard", "label": "Shock-Gard panel" },
+              { "id": "cargo", "label": "Cargo" }
             ]
           }
         }

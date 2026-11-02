@@ -531,7 +531,8 @@ const firstScene = items.find((item) => item.scene)?.id;
       line-height: 1.3;
     }
     /* Figma: buttons 48×48 at x 1192 of the 1264 card (24 from the right edge), every 56; viewer controls from
-       y 24, layer toggles from y 278. Scaled with --u, but never below 40px. */
+       y 24, layer toggles centred on the card height (y 358: Ty-Gard's four from y 250, Shock-Gard's three from
+       y 278). Scaled with --u, but never below 40px. */
     .products__controls,
     .products__layers {
       right: calc(24 * var(--u));
@@ -541,7 +542,8 @@ const firstScene = items.find((item) => item.scene)?.id;
       top: calc(24 * var(--u));
     }
     .products__layers {
-      top: calc(278 * var(--u));
+      top: calc(358 * var(--u));
+      transform: translateY(-50%);
     }
     .products__control {
       width: max(40px, calc(48 * var(--u)));

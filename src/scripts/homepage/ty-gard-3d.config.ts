@@ -3,8 +3,8 @@
  * (https://www.gardiantechhub.com/?p=applications&option_id=ibc — response of /config?option_id=ibc
  * and ModelViewerConfig of the interactive_website_2.0 project, read 2026-10-27). Values are kept
  * verbatim; the only intended difference is the white background. Instead of the Tech Hub layer panel the
- * homepage has three toggle buttons from Anton's Figma (Interactive Area, components 1141:229): Container,
- * Ty-Patch and Ty-Gard — the checkbox layers of the IBC option (2026-11-01).
+ * homepage has four toggle buttons from Anton's Figma (Interactive Area 1138:1514, components 1141:229): Container,
+ * Ty-Patch, Ty-Gard and Cargo (2026-11-02).
  */
 export const TY_GARD_SCENE = {
   /** Root of the copied files in /public (folder structure mirrors models/MODELS of the Tech Hub). */
@@ -12,13 +12,13 @@ export const TY_GARD_SCENE = {
   dracoDecoderPath: '/vendor/draco/',
 
   // Option "IBC": models in their layer order. Models with a `layer` can be hidden with the layer buttons.
-  // Container = truck, trailer, container floor and walls (Tech Hub layers 1 and 6), so only the
-  // cargo with Ty-Gard / Ty-Patch remains; Ty-Gard and Ty-Patch are Tech Hub layers 4 and 5.
+  // Anton 02.11: Container = the container walls and roof only (Tech Hub layer 6); truck, trailer and the container
+  // floor always stay. Ty-Gard and Ty-Patch are Tech Hub layers 4 and 5; the Cargo toggle is a homepage addition.
   models: [
-    { name: 'Truck', file: 'MODELS/0001/truck.gltf', layer: 'container' },
-    { name: 'Trailer', file: 'MODELS/0021/trailer_for_container.gltf', layer: 'container' },
-    { name: 'Container bottom', file: 'MODELS/0022/container_bottom.gltf', layer: 'container' },
-    { name: 'Cargo', file: 'MODELS/0061/cargo_ibc.gltf' },
+    { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+    { name: 'Trailer', file: 'MODELS/0021/trailer_for_container.gltf' },
+    { name: 'Container bottom', file: 'MODELS/0022/container_bottom.gltf' },
+    { name: 'Cargo', file: 'MODELS/0061/cargo_ibc.gltf', layer: 'cargo' },
     { name: 'Ty-Gard', file: 'MODELS/0062/ty_gard_ibc.gltf', layer: 'ty-gard' },
     { name: 'Ty-Patch', file: 'MODELS/0063/ty_patch_ibc.gltf', layer: 'ty-patch' },
     // "mipmaps": 9729 (LINEAR, no mipmaps) for the container walls, as in the Tech Hub config.
@@ -108,13 +108,14 @@ export interface ProductScene {
  * Shock-Gard scene (Anton 30.10: "add the Shock-Gard preview (let's use the train car carrying transmissions)"):
  * Tech Hub option "Auto Parts" (https://www.gardiantechhub.com/?p=applications&option_id=auto_parts, response of
  * /config?option_id=auto_parts read 2026-11-01). Lights, tone mapping and shadows of that option are the same as
- * IBC; it differs in its models, the 0.7 model scale and the start camera. Three layer toggles: Railcar = floor and
- * walls of the wagon (Tech Hub layers 1 and 4, as Container hides the whole truck), Cargo (layer 2), Shock-Gard (3).
+ * IBC; it differs in its models, the 0.7 model scale and the start camera. Three layer toggles as in the Figma frame
+ * 1177:1848: Railcar = the wagon walls only (Tech Hub layer 4, Anton 02.11; the floor and bogies stay), Shock-Gard
+ * panel (layer 3) and Cargo (layer 2).
  */
 export const SHOCK_GARD_SCENE: ProductScene = {
   base: '/models/shock-gard-auto-parts/',
   models: [
-    { name: 'TTX Railcar', file: 'MODELS/0048/railcar_ttx_bottom.gltf', layer: 'railcar' },
+    { name: 'TTX Railcar', file: 'MODELS/0048/railcar_ttx_bottom.gltf' },
     { name: 'Cargo', file: 'MODELS/0055/cargo_auto_parts.gltf', layer: 'cargo' },
     { name: 'Shock-Gard', file: 'MODELS/0056/shock_auto_parts.gltf', layer: 'shock-gard' },
     { name: 'TTX Railcar Walls', file: 'MODELS/0049/railcar_ttx_top.gltf', layer: 'railcar' },

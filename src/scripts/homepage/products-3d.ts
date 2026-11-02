@@ -8,7 +8,7 @@
  * appears 0.5 s after the scene is ready and disappears for good at the first rotation, pan or zoom.
  * Zoom buttons: a click is one smooth 0.35 step (eased in and out by the viewer); holding the button
  * for more than 250 ms keeps zooming with a speed that ramps up, and releasing it glides to a stop.
- * Layer toggles (Container, Ty-Patch, Ty-Gard; Railcar, Cargo, Shock-Gard): a click flips aria-pressed and fades the
+ * Layer toggles (Container, Ty-Patch, Ty-Gard, Cargo; Railcar, Shock-Gard, Cargo): a click flips aria-pressed and fades the
  * layer out or in.
  */
 import type { TyGardLayer } from './ty-gard-3d';
@@ -64,10 +64,11 @@ function setupLayerButtons(
   onUse: () => void,
 ): void {
   figure.querySelectorAll<HTMLButtonElement>('[data-ty-gard-layer]').forEach((button) => {
-    button.addEventListener('click', () => {
+    button.addEventListener('click', (event) => {
       const visible = button.getAttribute('aria-pressed') !== 'true';
       button.setAttribute('aria-pressed', String(visible));
-      button.dataset.hoverHold = '';
+      // Only a pointer click leaves the cursor on the button; keyboard clicks (detail 0) need no hover hold.
+      if (event.detail !== 0) button.dataset.hoverHold = '';
       onUse();
       viewer.setLayerVisible(button.dataset.tyGardLayer as TyGardLayer, visible);
     });
