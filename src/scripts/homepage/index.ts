@@ -6,6 +6,7 @@ import { initInputGlow } from './input-glow';
 import { initMenu } from './menu';
 import { initPreviewLinks } from './preview-links';
 import { initProducts3d } from './products-3d';
+import { initScrollFx } from './scroll-fx';
 
 export function initHomepage(): void {
   const root = document.querySelector<HTMLElement>('[data-homepage]');
@@ -18,6 +19,7 @@ export function initHomepage(): void {
   initInputGlow(root);
   initChat();
   initPreviewLinks(root, root.dataset.previewNotice ?? '');
+  initScrollFx(root);
 }
 
 initHomepage();

@@ -199,6 +199,8 @@ const { heading, categories, selectLabel, assistant, messages } = Astro.props;
     }
     .cell__item {
       position: relative;
+      width: max-content;
+      transition: color 0.15s ease, transform 0.15s ease;
     }
     @media (hover: hover) {
       .cell:hover {
@@ -206,6 +208,16 @@ const { heading, categories, selectLabel, assistant, messages } = Astro.props;
       }
       .cell:hover .cell__hover {
         opacity: 1;
+      }
+      /* While the overlay is open, each option is individually hoverable (the overlay itself stays
+         pointer-events: none so clicks still reach the cell button). The pointed-at option lifts to
+         lilac and nudges right — the site's lilac accent, kept subtle and reflow-free. */
+      .cell:hover .cell__item {
+        pointer-events: auto;
+      }
+      .cell__item:hover {
+        color: var(--color-lilac);
+        transform: translateX(calc(4 * var(--u)));
       }
     }
     .cell:focus-visible .cell__hover {

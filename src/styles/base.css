@@ -146,6 +146,34 @@ a {
   }
 }
 
+/*
+ * Scroll reveal (Anton, 2026-11-02): any element with [data-reveal] starts hidden and fades + rises in
+ * when it first scrolls into view (scroll-fx.ts adds .is-revealed). Independent per element, so stacked
+ * blocks appear in reading order as you scroll over them. The hidden state is gated on html.js (set by
+ * the inline head script) so the copy renders in place without JS and for crawlers; prefers-reduced-motion
+ * (above) collapses the animation to an instant, and scroll-fx reveals everything immediately in that case.
+ * --reveal-order adds an optional stagger when several items reveal together (e.g. the case-study lines).
+ * An animation (not a transition) is used so elements that also carry .hover-weight keep their own hover.
+ */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.js [data-reveal].is-revealed {
+  animation: reveal-rise 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(var(--reveal-order, 0) * 90ms);
+}
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px;

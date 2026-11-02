@@ -56,6 +56,7 @@ const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
       </div>
       <figure class="info__figure">
         <img
+          data-parallax
           src={image.src}
           srcset={`${image.src} 544w, ${retina} 808w`}
           sizes="(min-width: 1024px) 544px, 100vw"
@@ -187,6 +188,10 @@ const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
     width: 100%;
     height: 100%;
     object-fit: cover;
+    /* Scale-on-scroll parallax (scroll-fx.ts sets --parallax-scale 1.02 → 1.06). */
+    transform: scale(var(--parallax-scale, 1.02));
+    transform-origin: center;
+    will-change: transform;
   }
   .info__shade {
     position: absolute;

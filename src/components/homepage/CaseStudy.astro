@@ -16,13 +16,13 @@ const { label, quoteMain, quoteAccent, links } = Astro.props;
   <div class="case__tint" aria-hidden="true"></div>
   <div class="frame case__frame">
     <GridRules tone="light" hlines={[420]} />
-    <p class="case__label" id="case-label">{label}</p>
-    <p class="case__quote">
+    <p class="case__label" id="case-label" data-reveal>{label}</p>
+    <p class="case__quote" data-reveal style="--reveal-order: 1">
       <span class="case__main">{quoteMain}</span>
       {' '}
       <span class="case__accent">{quoteAccent}</span>
     </p>
-    <ul class="case__links">
+    <ul class="case__links" data-reveal style="--reveal-order: 2">
       {links.map((link) => (
         <li>
           <a class="case__link" href={`#${link.id}`} data-preview-link>

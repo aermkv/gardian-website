@@ -28,6 +28,7 @@ const retina = (src: string) => src.replace(/\.jpg$/, '@2x.jpg');
           >
             <span class="card__media">
               <img
+                data-parallax
                 src={category.image.src}
                 srcset={`${category.image.src} 400w, ${retina(category.image.src)} 800w`}
                 sizes="(min-width: 1024px) 400px, 100vw"
@@ -86,6 +87,10 @@ const retina = (src: string) => src.replace(/\.jpg$/, '@2x.jpg');
     width: 100%;
     height: 100%;
     object-fit: cover;
+    /* Scale-on-scroll parallax (scroll-fx.ts sets --parallax-scale 1.02 → 1.06). */
+    transform: scale(var(--parallax-scale, 1.02));
+    transform-origin: center;
+    will-change: transform;
   }
   .card__body {
     display: flex;

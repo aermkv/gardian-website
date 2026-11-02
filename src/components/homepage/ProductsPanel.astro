@@ -31,7 +31,7 @@ const { heading, items, model, link, placeholder } = Astro.props;
 const firstScene = items.find((item) => item.scene)?.id;
 ---
 
-<section class="band products" aria-labelledby="products-heading">
+<section class="band products" aria-labelledby="products-heading" data-glow-grow>
   <div class="frame products__frame">
     <GridRules tone="light" hlines={[93, 696]} />
     <h2 class="section-heading products__heading" id="products-heading">{heading}</h2>
@@ -452,9 +452,10 @@ const firstScene = items.find((item) => item.scene)?.id;
   /* Desktop (Figma): section 960 high; heading at (120,80), card 1264x716 at (88,164) with a 432px left panel —
      heading 48 + gap 36 + card 716, centred in the section. */
   @media (min-width: 1024px) {
-    /* Pre-rendered Figma blobs (grey #C0C0C0 + orange #FF4423, blur 101), 2560px canvas with the 1440px frame centred */
+    /* Pre-rendered Figma blobs (grey #C0C0C0 + orange #FF4423, blur 101), 2560px canvas with the 1440px frame centred.
+       --glow-grow (1 → 1.08, driven by scroll-fx.ts) slowly enlarges the orange glow as the section scrolls past. */
     .products {
-      background: url("/images/homepage/glow-products.webp") center top / calc(2560 * var(--u)) auto no-repeat, var(--color-bg);
+      background: url("/images/homepage/glow-products.webp") center top / calc(2560 * var(--u) * var(--glow-grow, 1)) auto no-repeat, var(--color-bg);
     }
     .products__frame {
       height: calc(960 * var(--u));

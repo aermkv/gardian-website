@@ -19,6 +19,7 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
     <div class="hero__card">
       <img
         class="hero__image"
+        data-parallax
         src={image.src}
         srcset={`${image1264} 1264w, ${image.src} 1920w`}
         sizes="(min-width: 1024px) 1264px, 100vw"
@@ -31,7 +32,7 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
       <div class="hero__shade" aria-hidden="true"></div>
       <GridRules tone="dark" offset={88} hlines={[34, 634]} class="hero__rules" />
       <SiteHeader nav={nav} labels={labels} />
-      <h1 class="hero__heading">{heading}</h1>
+      <h1 class="hero__heading" data-reveal>{heading}</h1>
     </div>
   </div>
 </section>
@@ -57,6 +58,11 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
   }
   .hero__image {
     z-index: -3;
+    /* Scale-on-scroll parallax (scroll-fx.ts sets --parallax-scale 1.02 → 1.06). Scaling up from the
+       centre keeps the photo covering the card with no edge gap; reduced motion holds it at rest. */
+    transform: scale(var(--parallax-scale, 1.02));
+    transform-origin: center;
+    will-change: transform;
   }
   .hero__shade {
     position: absolute;
