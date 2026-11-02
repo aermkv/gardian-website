@@ -10,18 +10,20 @@ import GridRules from './GridRules.astro';
  * "Applications" / "Industry" / "Mode of Transportation", nodes 1088:1382, 1088:1393, 1088:1407).
  */
 interface Props {
+  heading: string;
   categories: { id: string; title: string; tags: string[]; items: string[] }[];
   selectLabel: string;
   assistant: { title: string; text: string; placeholder: string; submitLabel: string };
   messages: { demoNotice: string; emptyNotice: string; selectedLabel: string; noneSelected: string };
 }
 
-const { categories, selectLabel, assistant, messages } = Astro.props;
+const { heading, categories, selectLabel, assistant, messages } = Astro.props;
 ---
 
-<section class="band combined" aria-labelledby="assistant-heading">
+<section class="band combined" aria-labelledby="categories-heading">
   <div class="frame combined__frame">
-    <GridRules tone="light" hlines={[516.5]} />
+    <GridRules tone="light" hlines={[571]} />
+    <h2 class="section-heading" id="categories-heading">{heading}</h2>
     <div class="combined__panel">
       <ul class="combined__cells" data-category-group>
         {categories.map((category) => (
@@ -107,19 +109,24 @@ const { categories, selectLabel, assistant, messages } = Astro.props;
     display: none;
   }
 
-  /* Desktop: panel 1200 wide at (120,159.5); cells 400x360 with 1px dividers; assistant row 118 high. */
+  /* Desktop: heading at (120,127), panel 1200 wide at (120,211); cells 400x360 with 1px dividers; assistant row
+     118 high. The heading + panel and the contact block below are centred together in the 1080px Figma container. */
   @media (min-width: 1024px) {
     /* Top part of the 1080px Figma "categories + contact" blobs; ContactBlock continues the same image. */
     .combined {
       background: url("/images/homepage/glow-contact.webp") center top / calc(2560 * var(--u)) auto no-repeat, var(--color-bg);
     }
     .combined__frame {
-      padding: calc(159.5 * var(--u)) calc(120 * var(--u)) calc(42 * var(--u));
+      padding: calc(127 * var(--u)) calc(120 * var(--u)) calc(42 * var(--u));
     }
+    /* Grid alignment: the 1px rules sit at x = 120 + 200k and the panel's left border already covers
+       the 120 rule. One extra pixel puts the right border on the 1320 rule, and the cells keep their exact 400 width
+       (instead of flex-shrinking to 399.33) so both dividers land on the 520 and 920 rules. */
     .combined__panel {
       display: flex;
       flex-direction: column;
       height: calc(478 * var(--u));
+      margin-right: -1px;
     }
     .combined__assistant {
       flex: 1;
@@ -127,12 +134,14 @@ const { categories, selectLabel, assistant, messages } = Astro.props;
       flex-direction: column;
     }
     .combined__cell {
+      flex: none;
       width: calc(400 * var(--u));
       height: calc(360 * var(--u));
       border-right: 1px solid var(--color-ink);
       border-bottom: 1px solid var(--color-ink);
     }
     .combined__cell:last-child {
+      flex: 1;
       border-right: 0;
     }
     .cell {

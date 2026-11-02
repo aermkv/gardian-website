@@ -124,6 +124,28 @@ a {
   border-radius: 4px;
 }
 
+/*
+ * Section heading above a block (Anton, 2026-10-30: "40pt headers above blocks", latest Figma screen):
+ * 40/500 ink with a 36px gap to the block on desktop. Mobile has no frame; it keeps the 34px / 28px gap
+ * scale the contact heading already used, aligned with the 720px mobile column.
+ */
+.section-heading {
+  max-width: 720px;
+  margin: 0 auto 28px;
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: var(--weight-medium);
+  color: var(--color-ink);
+}
+@media (min-width: 1024px) {
+  .section-heading {
+    max-width: none;
+    margin: 0 0 calc(36 * var(--u));
+    font-size: calc(40 * var(--u));
+    line-height: 1.2;
+  }
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px;

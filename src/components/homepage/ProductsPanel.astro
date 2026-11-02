@@ -1,22 +1,40 @@
 ---
 import GridRules from './GridRules.astro';
 import Icon from './Icon.astro';
+import ViewerGlyph from './ViewerGlyph.astro';
+
+type LayerId = 'container' | 'ty-patch' | 'ty-gard' | 'railcar' | 'cargo' | 'shock-gard';
 
 interface Props {
-  items: { id: string; title: string; description?: string }[];
-  image: { src: string; alt: string };
-  model: { label: string; loading: string; hintPointer: string; hintTouch: string; reset: string; zoomIn: string; zoomOut: string };
+  heading: string;
+  items: {
+    id: string;
+    title: string;
+    description?: string;
+    scene?: { image: { src: string; alt: string }; label: string; layers: { id: LayerId; label: string }[] };
+  }[];
+  model: {
+    loading: string;
+    hintPointer: string;
+    hintTouch: string;
+    reset: string;
+    zoomIn: string;
+    zoomOut: string;
+    layersLabel: string;
+  };
   link: { id: string; label: string };
   placeholder: string;
 }
 
-const { items, image, model, link, placeholder } = Astro.props;
-const posterJpg = image.src.replace(/\.webp$/, '.jpg');
+const { heading, items, model, link, placeholder } = Astro.props;
+// The scene of the first product is shown first; opening another product with a scene swaps it (products-3d.ts).
+const firstScene = items.find((item) => item.scene)?.id;
 ---
 
-<section class="band products" aria-label="Products">
+<section class="band products" aria-labelledby="products-heading">
   <div class="frame products__frame">
     <GridRules tone="light" hlines={[93, 696]} />
+    <h2 class="section-heading products__heading" id="products-heading">{heading}</h2>
     <div class="products__card" data-accordion="exclusive">
       {items.map((item, index) => (
         <>
@@ -51,27 +69,49 @@ const posterJpg = image.src.replace(/\.webp$/, '.jpg');
               </div>
             </div>
           </div>
-          {index === 0 && (
+          {item.scene && (
             <>
-              {/* Interactive 3D scene (Gardian Tech Hub, option IBC); scripts/homepage/products-3d.ts mounts it when the
-                  card nears the viewport. The poster is a render of the same start view and stays as the no-WebGL fallback. */}
-              <figure class="products__figure" data-ty-gard-3d data-state="idle">
+              {/* Interactive 3D scene of this product (Gardian Tech Hub: option IBC for Ty-Gard, Auto Parts for Shock-Gard);
+                  scripts/homepage/products-3d.ts mounts it when it is shown and nears the viewport. The poster is a render
+                  of the same start view and stays as the no-WebGL fallback. */}
+              <figure
+                class="products__figure"
+                data-ty-gard-3d
+                data-product-scene={item.id}
+                data-active={String(item.id === firstScene)}
+                data-state="idle"
+              >
                 <picture class="products__poster">
-                  <source srcset={image.src} type="image/webp" />
-                  <img src={posterJpg} alt={image.alt} width="1247" height="1074" loading="lazy" decoding="async" />
+                  <source srcset={item.scene.image.src} type="image/webp" />
+                  <img src={item.scene.image.src.replace(/\.webp$/, '.jpg')} alt={item.scene.image.alt} width="1247" height="1074" loading="lazy" decoding="async" />
                 </picture>
-                <div class="products__stage" role="img" aria-label={model.label} data-ty-gard-stage></div>
-                {/* Tech Hub viewer extras: home button (back to the start view) and the rotate hint. */}
+                <div class="products__stage" role="img" aria-label={item.scene.label} data-ty-gard-stage></div>
+                {/* Viewer controls and layer toggles from Anton's Figma (Interactive Area 1138:1514): Re-center,
+                    Zoom in, Zoom out, then the scene's layers, e.g. Container / Ty-Patch / Ty-Gard (aria-pressed = layer shown). */}
                 <div class="products__controls" data-ty-gard-controls>
                   <button class="products__control" type="button" aria-label={model.reset} title={model.reset} data-ty-gard-reset>
-                    <Icon name="home" class="products__control-icon" />
+                    <ViewerGlyph name="recenter" class="products__control-icon" />
                   </button>
                   <button class="products__control" type="button" aria-label={model.zoomIn} title={model.zoomIn} data-ty-gard-zoom="in">
-                    <Icon name="zoom-in" class="products__control-icon" />
+                    <ViewerGlyph name="zoom-in" class="products__control-icon" />
                   </button>
                   <button class="products__control" type="button" aria-label={model.zoomOut} title={model.zoomOut} data-ty-gard-zoom="out">
-                    <Icon name="zoom-out" class="products__control-icon" />
+                    <ViewerGlyph name="zoom-out" class="products__control-icon" />
                   </button>
+                </div>
+                <div class="products__layers" role="group" aria-label={model.layersLabel} data-ty-gard-layers>
+                  {item.scene.layers.map((layer) => (
+                    <button
+                      class="products__control products__layer"
+                      type="button"
+                      aria-pressed="true"
+                      aria-label={layer.label}
+                      title={layer.label}
+                      data-ty-gard-layer={layer.id}
+                    >
+                      <ViewerGlyph name={layer.id} class="products__control-icon" />
+                    </button>
+                  ))}
                 </div>
                 <div class="products__hint" aria-hidden="true" data-ty-gard-hint>
                   <div class="products__hint-card">
@@ -90,7 +130,13 @@ const posterJpg = image.src.replace(/\.webp$/, '.jpg');
                   <span class="products__loading-bar" aria-hidden="true"></span>
                 </p>
               </figure>
-              <a class="products__link" href={`#${link.id}`} data-preview-link>
+              <a
+                class="products__link"
+                href={`#${link.id}`}
+                data-preview-link
+                data-product-scene={item.id}
+                data-active={String(item.id === firstScene)}
+              >
                 <span class="hover-weight" data-text={link.label}>{link.label}</span>
                 <Icon name="arrow" class="products__arrow" />
               </a>
@@ -171,6 +217,23 @@ const posterJpg = image.src.replace(/\.webp$/, '.jpg');
     margin: 0;
     background: var(--color-ink);
   }
+  /* One scene per product (figure + Tech Hub link): only the scene of the open product is shown; a swap fades it in. */
+  [data-product-scene][data-active="false"] {
+    display: none;
+  }
+  .products__figure[data-active="true"] {
+    animation: products-scene-in 0.35s ease;
+  }
+  @keyframes products-scene-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .products__figure[data-active="true"] {
+      animation: none;
+    }
+  }
   /* 3D viewer: white stage, poster underneath until the first frame, thin progress line while loading. */
   .products__figure {
     position: relative;
@@ -224,39 +287,73 @@ const posterJpg = image.src.replace(/\.webp$/, '.jpg');
   .products__link {
     z-index: 2;
   }
-  /* Home button: site style (white, 1px ink rule, 8px radius); shown once the scene is ready. */
-  /* Viewer buttons in the top-right corner: Home, then Zoom in / Zoom out under it (Tech Hub order). */
-  .products__controls {
+  /* Viewer buttons (Figma components 1141:228 / 1141:229): #FAFAFA, 1px ink outline, 6px radius, the glyph fills
+     the button. Hover (and press) turns the button ink with a light glyph. Layer toggles: Active = layer shown,
+     Inactive = layer hidden (outline and glyph at 35%). Both groups appear once the scene is ready. */
+  .products__controls,
+  .products__layers {
     position: absolute;
     z-index: 2;
     display: none;
     flex-direction: column;
   }
-  .products__figure[data-state="ready"] .products__controls {
+  .products__figure[data-state="ready"] .products__controls,
+  .products__figure[data-state="ready"] .products__layers {
     display: flex;
   }
   .products__control {
+    --glyph-ink: var(--color-ink);
+    --glyph-surface: var(--color-bg);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-ink);
-    background: var(--color-white);
+    padding: 0;
+    overflow: hidden;
+    background: var(--color-bg);
     border: 1px solid var(--color-ink);
-    border-radius: var(--radius);
-    transition: background-color 0.15s ease;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
     touch-action: manipulation;
     user-select: none;
     -webkit-user-select: none;
   }
-  .products__control:hover {
-    background: var(--color-bg);
+  .products__layer[aria-pressed="false"] {
+    border-color: rgba(32, 32, 32, 0.35);
   }
-  .products__control:active {
-    background: var(--color-lilac-pale);
-  }
+  /* Figma: the 48×48 glyph frame covers the whole button including its 1px border (offset −1/−1). */
   :global(.products__control-icon) {
     display: block;
+    flex: none;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    margin: -1px;
     pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+  .products__layer[aria-pressed="false"] :global(.products__control-icon) {
+    opacity: 0.35;
+  }
+  .products__control:active {
+    --glyph-ink: var(--color-bg);
+    --glyph-surface: var(--color-ink);
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+  .products__control:active :global(.products__control-icon) {
+    opacity: 1;
+  }
+  /* After a layer click the hover is held back until the pointer leaves (data-hover-hold, products-3d.ts),
+     so the new Active / Inactive state is visible at once instead of the dark hover. */
+  @media (hover: hover) {
+    .products__control:not([data-hover-hold]):hover {
+      --glyph-ink: var(--color-bg);
+      --glyph-surface: var(--color-ink);
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+    }
+    .products__control:not([data-hover-hold]):hover :global(.products__control-icon) {
+      opacity: 1;
+    }
   }
   /* "Click & hold to rotate" hint — Tech Hub layout and 3.2s sweep; ink instead of white on the white stage. */
   .products__hint {
@@ -352,7 +449,8 @@ const posterJpg = image.src.replace(/\.webp$/, '.jpg');
     flex: none;
   }
 
-  /* Desktop (Figma): section 960 high; card 1264x716 at (88,122) with a 432px left panel. */
+  /* Desktop (Figma): section 960 high; heading at (120,80), card 1264x716 at (88,164) with a 432px left panel —
+     heading 48 + gap 36 + card 716, centred in the section. */
   @media (min-width: 1024px) {
     /* Pre-rendered Figma blobs (grey #C0C0C0 + orange #FF4423, blur 101), 2560px canvas with the 1440px frame centred */
     .products {
@@ -361,10 +459,16 @@ const posterJpg = image.src.replace(/\.webp$/, '.jpg');
     .products__frame {
       height: calc(960 * var(--u));
     }
+    .products__heading {
+      position: absolute;
+      z-index: 1;
+      left: calc(120 * var(--u));
+      top: calc(80 * var(--u));
+    }
     .products__card {
       position: absolute;
       left: calc(88 * var(--u));
-      top: calc(122 * var(--u));
+      top: calc(164 * var(--u));
       width: calc(1264 * var(--u));
       height: calc(716 * var(--u));
       /* Client request (2026-10-27): the whole Ty-Gard card is white; the outline stays on top of the 3D stage. */
@@ -426,18 +530,22 @@ const posterJpg = image.src.replace(/\.webp$/, '.jpg');
       font-size: calc(20 * var(--u));
       line-height: 1.3;
     }
+    /* Figma: buttons 48×48 at x 1192 of the 1264 card (24 from the right edge), every 56; viewer controls from
+       y 24, layer toggles from y 278. Scaled with --u, but never below 40px. */
+    .products__controls,
+    .products__layers {
+      right: calc(24 * var(--u));
+      gap: calc(8 * var(--u));
+    }
     .products__controls {
-      top: calc(20 * var(--u));
-      right: calc(20 * var(--u));
-      gap: 8px;
+      top: calc(24 * var(--u));
+    }
+    .products__layers {
+      top: calc(278 * var(--u));
     }
     .products__control {
-      width: 44px;
-      height: 44px;
-    }
-    :global(.products__control-icon) {
-      width: 24px;
-      height: 24px;
+      width: max(40px, calc(48 * var(--u)));
+      height: max(40px, calc(48 * var(--u)));
     }
     /* The 3D stage fills the right part of the card (right of the 432px panel and its rule). */
     .products__figure {
@@ -473,6 +581,10 @@ const posterJpg = image.src.replace(/\.webp$/, '.jpg');
       width: 100%;
       padding: 48px 16px 32px;
     }
+    /* The card runs to 16px gutters; the heading sits on the 24px mobile grid rule like the other headings. */
+    .products__heading {
+      padding-inline: 8px;
+    }
     .products__card {
       max-width: 720px;
       margin-inline: auto;
@@ -506,18 +618,22 @@ const posterJpg = image.src.replace(/\.webp$/, '.jpg');
       height: min(72vw, 460px);
       margin-inline: 1px;
     }
+    /* No mobile frame in Figma: viewer controls stay in the top-right column; the layer toggles go in a row in the
+       top-left corner, because six buttons in one column do not fit the stage height. */
     .products__controls {
       top: 10px;
       right: 10px;
       gap: 6px;
     }
+    .products__layers {
+      top: 10px;
+      left: 10px;
+      flex-direction: row;
+      gap: 6px;
+    }
     .products__control {
       width: 40px;
       height: 40px;
-    }
-    :global(.products__control-icon) {
-      width: 22px;
-      height: 22px;
     }
     .products__link {
       min-height: 48px;

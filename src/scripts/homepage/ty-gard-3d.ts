@@ -3,16 +3,69 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
-import { TY_GARD_SCENE as C } from './ty-gard-3d.config';
+import { TY_GARD_SCENE as C, type ProductScene } from './ty-gard-3d.config';
 
 /**
  * Interactive Ty-Gard / IBC scene for the products card. A port of the Gardian Tech Hub viewer
  * (interactive_website_2.0: scene.js, lighting.js, modelLoader.js) reduced to what one fixed scene
  * needs: same renderer, tone mapping, HDRI + sun lighting, fading shadow floor, material handling,
  * OrbitControls settings and uniform zoom step. Differences for the homepage: white background,
- * no layer panel, no keyboard flight (it would capture page keys), and the mouse wheel zooms only
- * with Ctrl/⌘ or a trackpad pinch, so scrolling the page over the card keeps working.
+ * layer toggle buttons instead of the layer panel (layers fade instead of switching at once), no keyboard
+ * flight (it would capture page keys), and the mouse wheel zooms only with Ctrl/⌘ or a trackpad pinch,
+ * so scrolling the page over the card keeps working.
  */
+
+/** Layer ids of the product scenes (`layer` in ty-gard-3d.config.ts, ids of the layer buttons). */
+export type TyGardLayer = 'container' | 'ty-patch' | 'ty-gard' | 'railcar' | 'cargo' | 'shock-gard';
+
+/** A material of a layer with the values it had after loading, restored once the layer is fully shown again. */
+interface FadeMaterial {
+  material: THREE.Material;
+  opacity: number;
+  transparent: boolean;
+}
+
+/** Fade state of one layer: alpha runs from `from` to `target` over `duration` ms starting at `start`. */
+interface LayerFade {
+  roots: THREE.Object3D[];
+  materials: FadeMaterial[];
+  alpha: number;
+  from: number;
+  target: number;
+  start: number;
+  duration: number;
+}
+
+function collectMaterials(roots: THREE.Object3D[]): FadeMaterial[] {
+  const seen = new Set<THREE.Material>();
+  roots.forEach((root) =>
+    root.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach((material) => {
+        if (material) seen.add(material);
+      });
+    }),
+  );
+  return [...seen].map((material) => ({ material, opacity: material.opacity, transparent: material.transparent }));
+}
+
+/**
+ * Applies a layer's alpha: 1 restores the loaded materials (opaque again, no sorting cost), 0 hides the models
+ * (so they stop casting shadows), anything between draws them transparent at alpha × their own opacity.
+ */
+function applyLayerAlpha(layer: LayerFade): void {
+  const alpha = layer.alpha;
+  layer.roots.forEach((root) => (root.visible = alpha > 0));
+  layer.materials.forEach((entry) => {
+    const transparent = alpha < 1 ? true : entry.transparent;
+    if (entry.material.transparent !== transparent) {
+      entry.material.transparent = transparent;
+      entry.material.needsUpdate = true;
+    }
+    entry.material.opacity = entry.opacity * alpha;
+  });
+}
 
 
 function toVector3(value: readonly number[]): THREE.Vector3 {
@@ -182,12 +235,19 @@ export interface TyGardViewer {
   zoom(direction: 1 | -1): void;
   /** Continuous zoom while a button is held (1 = in, -1 = out, 0 = released): speed ramps up, then glides to a stop. */
   setZoomHold(direction: 1 | -1 | 0): void;
+  /** Fades a layer in or out (layerFadeMs, ease-in-out); a toggle during a fade reverses it from where it is. */
+  setLayerVisible(layer: TyGardLayer, visible: boolean): void;
   dispose(): void;
 }
 
+/**
+ * Mounts a product scene (Ty-Gard / IBC by default, Shock-Gard / Auto Parts from PRODUCT_SCENES): models, scale and
+ * start camera come from `product`, everything else from the shared settings.
+ */
 export async function mountTyGardViewer(
   container: HTMLElement,
   onProgress: (fraction: number) => void = () => {},
+  product: ProductScene = C,
 ): Promise<TyGardViewer> {
   const width = Math.max(container.clientWidth, 1);
   const height = Math.max(container.clientHeight, 1);
@@ -196,8 +256,8 @@ export async function mountTyGardViewer(
   scene.background = new THREE.Color(C.backgroundColor);
   const camera = new THREE.PerspectiveCamera(C.fov, width / height, C.near, C.far);
 
-  const startPosition = toVector3(C.startCameraPosition);
-  const startTarget = toVector3(C.startCameraTarget);
+  const startPosition = toVector3(product.startCameraPosition);
+  const startTarget = toVector3(product.startCameraTarget);
   const zoomOut = Math.min(C.mobileCameraZoomOut, Math.max(1, C.referenceAspect / (width / height)));
   if (zoomOut > 1) {
     startPosition.sub(startTarget).multiplyScalar(zoomOut).add(startTarget);
@@ -327,6 +387,23 @@ export async function mountTyGardViewer(
     return true;
   };
 
+  // ---- Layer fades (filled once the models are loaded).
+  const layers = new Map<TyGardLayer, LayerFade>();
+  const stepLayers = () => {
+    let fading = false;
+    const now = performance.now();
+    layers.forEach((layer) => {
+      if (layer.alpha === layer.target) return;
+      const progress = layer.duration > 0 ? Math.min((now - layer.start) / layer.duration, 1) : 1;
+      // Ease-in-out cubic: the layer starts and ends its fade gently.
+      const eased = progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+      layer.alpha = progress >= 1 ? layer.target : layer.from + (layer.target - layer.from) * eased;
+      applyLayerAlpha(layer);
+      fading = true;
+    });
+    return fading;
+  };
+
   const tick = () => {
     frameId = 0;
     const now = performance.now();
@@ -334,9 +411,10 @@ export async function mountTyGardViewer(
     lastTick = now;
     const flying = stepFlight();
     const zooming = stepZoom(dt);
+    const fading = stepLayers();
     const changed = controls.update();
     render();
-    if (flying || zooming || changed || interacting) {
+    if (flying || zooming || fading || changed || interacting) {
       stillFrames = 0;
       requestRender();
     } else if (renderer.getPixelRatio() !== basePixelRatio && ++stillFrames >= 5) {
@@ -529,7 +607,7 @@ export async function mountTyGardViewer(
   const gltfLoader = new GLTFLoader();
   gltfLoader.setDRACOLoader(draco);
 
-  const total = C.models.length + 1;
+  const total = product.models.length + 1;
   let done = 0;
   const step = () => onProgress(++done / total);
 
@@ -547,9 +625,10 @@ export async function mountTyGardViewer(
       step();
     });
 
-  const models = C.models.map((entry) =>
-    gltfLoader.loadAsync(`${C.base}${entry.file}`).then((gltf) => {
-      processModel(gltf.scene, 'mipmaps' in entry ? entry.mipmaps : undefined);
+  const models = product.models.map((entry) =>
+    gltfLoader.loadAsync(`${product.base}${entry.file}`).then((gltf) => {
+      processModel(gltf.scene, entry.mipmaps);
+      if (product.scale !== 1) gltf.scene.scale.setScalar(product.scale);
       step();
       return gltf.scene;
     }),
@@ -558,6 +637,14 @@ export async function mountTyGardViewer(
   const loaded = await Promise.all(models);
   await environment;
   loaded.forEach((model) => scene.add(model));
+  product.models.forEach((entry, index) => {
+    if (!entry.layer) return;
+    const name = entry.layer as TyGardLayer;
+    const layer = layers.get(name);
+    if (layer) layer.roots.push(loaded[index]!);
+    else layers.set(name, { roots: [loaded[index]!], materials: [], alpha: 1, from: 1, target: 1, start: 0, duration: 0 });
+  });
+  layers.forEach((layer) => (layer.materials = collectMaterials(layer.roots)));
   scene.add(sun);
   render();
   draco.dispose();
@@ -588,6 +675,18 @@ export async function mountTyGardViewer(
         // Lower resolution while the camera keeps moving (Tech Hub does the same during repeats).
         renderer.setPixelRatio(Math.min(C.lowQualityPixelRatio, basePixelRatio));
       }
+      requestRender();
+    },
+    setLayerVisible(name, visible) {
+      const layer = layers.get(name);
+      if (!layer) return;
+      const target = visible ? 1 : 0;
+      if (layer.target === target) return;
+      layer.from = layer.alpha;
+      layer.target = target;
+      layer.start = performance.now();
+      // A reversed fade only covers the distance left, at the same speed.
+      layer.duration = reducedMotion.matches ? 0 : C.layerFadeMs * Math.abs(target - layer.alpha);
       requestRender();
     },
     dispose() {

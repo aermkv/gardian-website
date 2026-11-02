@@ -204,6 +204,7 @@ const { variant, content, messages, headingId } = Astro.props;
       flex: 1;
     }
     .assistant[data-variant="combined"] .assistant__copy {
+      flex: none; /* keep the divider on the 920 rule */
       width: calc(800 * var(--u));
       padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(12 * var(--u));
       gap: calc(8.2 * var(--u));

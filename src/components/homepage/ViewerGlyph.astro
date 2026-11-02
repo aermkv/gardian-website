@@ -1,0 +1,94 @@
+---
+/**
+ * Glyphs of the 3D viewer buttons, verbatim from Anton's Figma (Components → Viewer controls 1141:228 and
+ * Layer toggles 1141:229, SVG export 2026-11-01). The glyph fills the whole 48×48 button. Colours come from
+ * two custom properties so the hover state can swap them as in Figma: --glyph-ink (strokes and solid parts)
+ * and --glyph-surface (faces of the container and the band).
+ * Railcar, Cargo and Shock-Gard (Shock-Gard scene, 2026-11-01) are not in Figma: drawn here in the same isometric
+ * style as Container (2:1 axes, 1.5 strokes, surface faces) until Anton provides them.
+ */
+interface Props {
+  name: 'recenter' | 'zoom-in' | 'zoom-out' | 'container' | 'ty-patch' | 'ty-gard' | 'railcar' | 'cargo' | 'shock-gard';
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+
+type Part = { d?: string; circle?: [number, number, number]; fill: 'ink' | 'surface' | 'none'; cap?: boolean; width?: number };
+
+const band: Part[] = [
+  {
+    d: 'M18.4 15L13.12 17.64C12.48 17.96 12.16 18.28 12.16 18.6V24.2C12.16 23.88 12.48 23.56 13.12 23.24L18.4 20.6V15Z',
+    fill: 'surface',
+  },
+  {
+    d: 'M12.16 18.6C12.16 18.92 12.48 19.24 13.12 19.56L26.88 26.44C28.16 27.08 29.44 27.08 30.72 26.44L36 23.8V29.4L30.72 32.04C29.44 32.68 28.16 32.68 26.88 32.04L13.12 25.16C12.48 24.84 12.16 24.52 12.16 24.2V18.6Z',
+    fill: 'surface',
+  },
+];
+const lens: Part[] = [
+  { circle: [21.75, 21.75, 6], fill: 'none' },
+  { d: 'M26.625 26.625L33 33', fill: 'none', cap: true },
+];
+
+const glyphs: Record<Props['name'], Part[]> = {
+  recenter: [
+    { d: 'M24 12.75V19.5M26.625 16.875L24 19.5L21.375 16.875', fill: 'none', cap: true },
+    { d: 'M24 35.25V28.5M26.625 31.125L24 28.5L21.375 31.125', fill: 'none', cap: true },
+    { d: 'M12.75 24H19.5M16.875 26.625L19.5 24L16.875 21.375', fill: 'none', cap: true },
+    { d: 'M35.25 24H28.5M31.125 26.625L28.5 24L31.125 21.375', fill: 'none', cap: true },
+    { circle: [24, 24, 1.5], fill: 'ink', width: 0 },
+  ],
+  'zoom-in': [...lens, { d: 'M18.75 21.75H24.75M21.75 18.75V24.75', fill: 'none', cap: true }],
+  'zoom-out': [...lens, { d: 'M18.75 21.75H24.75', fill: 'none', cap: true }],
+  container: [
+    { d: 'M12.8 16.8L28.8 24.8L35.2 21.6L19.2 13.6L12.8 16.8Z', fill: 'surface' },
+    { d: 'M12.8 16.8V26.4L28.8 34.4V24.8L12.8 16.8Z', fill: 'surface' },
+    { d: 'M28.8 24.8V34.4L35.2 31.2V21.6L28.8 24.8Z', fill: 'surface' },
+    { d: 'M32 24.4V31.6', fill: 'none', cap: true, width: 1 },
+  ],
+  'ty-patch': [...band, { d: 'M17.2 20.4L22.8 23.2V31.2L17.2 28.4V20.4Z', fill: 'ink' }],
+  'ty-gard': band,
+  // Long low wagon box on two wheels.
+  railcar: [
+    { d: 'M10 19L28 28L34 25L16 16L10 19Z', fill: 'surface' },
+    { d: 'M10 19V26L28 35V28L10 19Z', fill: 'surface' },
+    { d: 'M28 28V35L34 32V25L28 28Z', fill: 'surface' },
+    { circle: [14.5, 30.2, 1.9], fill: 'surface' },
+    { circle: [23.5, 34.7, 1.9], fill: 'surface' },
+  ],
+  // One cargo box.
+  cargo: [
+    { d: 'M16 20L24 24L32 20L24 16L16 20Z', fill: 'surface' },
+    { d: 'M16 20V29L24 33V24L16 20Z', fill: 'surface' },
+    { d: 'M24 24V33L32 29V20L24 24Z', fill: 'surface' },
+  ],
+  // Upright protective panel with its quilting lines.
+  'shock-gard': [
+    { d: 'M14 15L30 23L33 21.5L17 13.5L14 15Z', fill: 'surface' },
+    { d: 'M14 15V29L30 37V23L14 15Z', fill: 'surface' },
+    { d: 'M30 23V37L33 35.5V21.5L30 23Z', fill: 'surface' },
+    { d: 'M19.33 17.67V31.67M24.67 20.33V34.33', fill: 'none', width: 1 },
+  ],
+};
+
+const paint = (fill: Part['fill']) =>
+  fill === 'ink' ? 'var(--glyph-ink)' : fill === 'surface' ? 'var(--glyph-surface)' : 'none';
+---
+
+<svg class:list={['viewer-glyph', className]} viewBox="0 0 48 48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  {glyphs[name].map((part) => {
+    const attrs = {
+      fill: paint(part.fill),
+      stroke: part.width === 0 ? 'none' : 'var(--glyph-ink)',
+      'stroke-width': part.width ?? 1.5,
+      'stroke-linecap': part.cap ? ('round' as const) : undefined,
+      'stroke-linejoin': 'round' as const,
+    };
+    return part.circle ? (
+      <circle cx={part.circle[0]} cy={part.circle[1]} r={part.circle[2]} {...attrs} />
+    ) : (
+      <path d={part.d} {...attrs} />
+    );
+  })}
+</svg>

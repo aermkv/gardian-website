@@ -2,8 +2,11 @@
 import Icon from './Icon.astro';
 
 /**
- * "Gardian Assistant" chat window — Figma component "Gardian Assistant / Chat" (node 1088:1062):
- * State=Open (1088:1063, 380x640), State=Minimized (1088:1118) and State=Minimized new reply (1088:1130).
+ * "Gardian AI Assistant" chat window — Figma component "Gardian Assistant / Chat" (node 1088:1062,
+ * Anton 30.10): State=Open (1088:1063, 380x640); minimized it is a 225x42 bar (Minimized 1137:1496)
+ * that grows into the 380x62 header bar with "+" on hover / focus (State=Minimized-Hover 1088:1118);
+ * a reply that arrives while minimized tints it violet (1137:1506 / 1088:1130). The minimized bar is
+ * on the page from the start, docked bottom-right (see .chat for the wide-screen limit).
  * Interface prototype only: messages are shown locally and answered with an honest notice from
  * messages.json — no request, no storage, no generated answer (scripts/homepage/chat.ts builds the
  * messages from the templates below). The first message of a conversation gets the scripted Figma
@@ -14,9 +17,7 @@ import Icon from './Icon.astro';
 interface Props {
   content: {
     title: string;
-    badge: string;
     status: string;
-    savedStatus: string;
     newReplyLabel: string;
     greeting: string;
     placeholder: string;
@@ -26,7 +27,6 @@ interface Props {
     menuLabel: string;
     newConversation: string;
     handoff: string;
-    disclaimer: string;
     typingLabel: string;
     suggestions: string[];
     sample: {
@@ -49,28 +49,22 @@ const { sample } = content;
   aria-modal="false"
   aria-labelledby="assistant-chat-title"
   data-chat
-  data-state="closed"
+  data-state="minimized"
   data-unread="false"
   data-notice={messages.demoNotice}
   data-selected-label={messages.selectedLabel}
   data-preview-notice={messages.previewNotice}
-  data-status={content.status}
-  data-saved-status={content.savedStatus}
   data-new-reply-label={content.newReplyLabel}
   data-greeting={content.greeting}
   data-suggestions={JSON.stringify(content.suggestions)}
   data-sample-user={sample.user}
-  hidden
 >
   <img class="chat__glow" src="/images/homepage/chat-glow.svg" alt="" aria-hidden="true" decoding="async" />
   <div class="chat__header" data-chat-header>
     <span class="chat__avatar" aria-hidden="true"><Icon name="chat-mark" class="chat__avatar-mark" /></span>
     <div class="chat__heading">
-      <div class="chat__title-row">
-        <h2 class="chat__title" id="assistant-chat-title">{content.title}</h2>
-        <span class="chat__badge">{content.badge}</span>
-      </div>
-      <p class="chat__status" data-chat-status>{content.status}</p>
+      <h2 class="chat__title" id="assistant-chat-title">{content.title}</h2>
+      <p class="chat__status">{content.status}</p>
     </div>
     <div class="chat__actions">
       <button
@@ -87,7 +81,13 @@ const { sample } = content;
       <button class="chat__icon-button" type="button" aria-label={content.minimizeLabel} data-chat-minimize>
         <span class="chat__glyph" aria-hidden="true">–</span>
       </button>
-      <button class="chat__icon-button" type="button" aria-label={content.expandLabel} data-chat-expand>
+      <button
+        class="chat__icon-button"
+        type="button"
+        aria-label={content.expandLabel}
+        data-label={content.expandLabel}
+        data-chat-expand
+      >
         <span class="chat__glyph" aria-hidden="true">+</span>
       </button>
     </div>
@@ -96,11 +96,7 @@ const { sample } = content;
       <button class="chat__menu-item" type="button" role="menuitem" data-chat-handoff>{content.handoff}</button>
     </div>
   </div>
-  <button class="chat__new-reply" type="button" data-chat-new-reply hidden>
-    <span class="chat__dot" aria-hidden="true"></span>
-    <span class="chat__new-reply-text" data-chat-new-reply-text></span>
-  </button>
-  <div class="chat__body" data-chat-body>
+  <div class="chat__body" data-chat-body hidden>
     <div class="chat__log" role="log" aria-live="polite" aria-relevant="additions" data-chat-log></div>
     <div class="chat__footer">
       <button class="chat__handoff" type="button" data-chat-handoff>
@@ -123,7 +119,6 @@ const { sample } = content;
           <Icon name="arrow" class="chat__send-arrow" />
         </button>
       </form>
-      <p class="chat__disclaimer">{content.disclaimer}</p>
     </div>
   </div>
 
@@ -194,14 +189,20 @@ const { sample } = content;
     font-family: var(--font-sans);
     opacity: 0;
     transform: translateY(12px);
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    /* Figma: 380 wide, 640 tall when open; 20px from the right edge of the 1440 frame and from the bottom. */
-    right: 8px;
-    bottom: 8px;
-    width: min(380px, calc(100vw - 16px));
-  }
-  .chat[hidden] {
-    display: none;
+    /* Opening / minimizing animates the window between its sizes (smooth). */
+    --chat-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      width 0.3s var(--chat-ease),
+      height 0.3s var(--chat-ease);
+    /* Figma counts the 1px outline in the layout: the 60px header bar is a 62px window. */
+    padding: 1px;
+    /* Figma: 380 wide, 640 tall when open; docked bottom-right with a 24px inset (desktop). */
+    right: 16px;
+    bottom: 16px;
+    width: min(380px, calc(100vw - 32px));
+    height: 62px;
   }
   /* Figma: 1px #202020 inner outline, drawn above the glow and the content. */
   .chat::after {
@@ -218,21 +219,26 @@ const { sample } = content;
     transform: none;
   }
   .chat[data-state="open"] {
-    height: min(640px, calc(100vh - 16px));
-    height: min(640px, calc(100dvh - 16px));
+    height: min(640px, calc(100vh - 32px));
+    height: min(640px, calc(100dvh - 32px));
   }
+  /* Call with Anton 30.10: bottom-right corner of the screen, but on screens wider than the page (or a
+     zoomed-out page) it stays by the page instead of drifting into the empty side margins: its right
+     edge is at most --chat-limit / 2 from the centre — a little wider than the 1440 page frame. */
   @media (min-width: 1024px) {
     .chat {
-      right: calc((100% - var(--frame)) / 2 + 20 * var(--u));
-      bottom: 20px;
+      --chat-limit: 1600px;
+      right: max(24px, calc((100% - var(--chat-limit)) / 2 + 24px));
+      bottom: 24px;
     }
     .chat[data-state="open"] {
-      height: min(640px, calc(100vh - 40px));
-      height: min(640px, calc(100dvh - 40px));
+      height: min(640px, calc(100vh - 48px));
+      height: min(640px, calc(100dvh - 48px));
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .chat {
+    .chat,
+    .chat__avatar {
       transition: none;
       transform: none;
     }
@@ -268,6 +274,36 @@ const { sample } = content;
   .chat:not([data-state="open"]) .chat__header {
     cursor: pointer;
   }
+
+  /* Minimized at rest (Figma "Minimized" 1137:1496): 225x42, bare ink G mark + name, no button. The "+"
+     stays in the tab order, invisible; hovering or focusing it grows the bar back to 380x62. */
+  .chat[data-state="minimized"]:not(:hover, :has(:focus-visible)) {
+    width: min(225px, calc(100vw - 32px));
+    height: 42px;
+  }
+  .chat[data-state="minimized"]:not(:hover, :has(:focus-visible)) .chat__header {
+    height: 40px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .chat[data-state="minimized"]:not(:hover, :has(:focus-visible)) .chat__avatar {
+    width: 9.33px;
+    height: 16px;
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .chat[data-state="minimized"]:not(:hover, :has(:focus-visible)) .chat__actions {
+    position: absolute;
+    right: 8px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* New reply while minimized (1137:1506 / 1088:1130): violet 45 %. Figma lays the small bar's tint
+     straight over the page; here it sits on the window background in both bars, so it reads the same
+     lavender over the orange and photo sections. */
+  .chat[data-state="minimized"][data-unread="true"] .chat__header {
+    background: rgba(135, 71, 255, 0.45);
+  }
   .chat__avatar {
     flex: none;
     display: inline-flex;
@@ -278,6 +314,7 @@ const { sample } = content;
     border-radius: 999px;
     background: var(--color-assistant);
     color: var(--color-lilac);
+    transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   }
   :global(.chat__avatar-mark) {
     width: 9.33px;
@@ -298,24 +335,11 @@ const { sample } = content;
     flex-direction: column;
     gap: 2px;
   }
-  .chat__title-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
   .chat__title {
     font-size: 16px;
     line-height: 20.8px;
     font-weight: var(--weight-bold);
-  }
-  .chat__badge {
-    padding: 1px 6px;
-    border-radius: 999px;
-    box-shadow: inset 0 0 0 1px rgba(64, 47, 117, 0.5);
-    color: var(--color-assistant);
-    font-size: 10px;
-    line-height: 14px;
-    font-weight: var(--weight-medium);
+    white-space: nowrap;
   }
   .chat__status {
     color: var(--color-ink-muted);
@@ -323,8 +347,8 @@ const { sample } = content;
     line-height: 15.6px;
     font-weight: var(--weight-light);
   }
-  /* Minimized with a new reply: the status line gives way to the reply preview row (Figma 1088:1130). */
-  .chat[data-unread="true"]:not([data-state="open"]) .chat__status {
+  /* The minimized bars show the name only. */
+  .chat:not([data-state="open"]) .chat__status {
     display: none;
   }
   .chat__actions {
@@ -393,41 +417,15 @@ const { sample } = content;
     background: rgba(210, 195, 228, 0.35);
   }
 
-  /* ---------- New reply row (minimized) ---------- */
-  .chat__new-reply {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0 16px 12px 56px;
-    text-align: left;
-    font-size: 13px;
-    line-height: 16.9px;
-    font-weight: var(--weight-light);
-  }
-  .chat__new-reply[hidden] {
-    display: none;
-  }
-  .chat__dot {
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 9999px;
-    background: var(--color-violet);
-  }
-  .chat__new-reply-text {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
   /* ---------- Body: log + footer ---------- */
+  /* Fixed to the open width and pinned right, so the text does not re-wrap while the window grows. */
   .chat__body {
     position: relative;
     z-index: 1;
     flex: 1;
     min-height: 0;
+    align-self: flex-end;
+    width: calc(min(380px, 100vw - 32px) - 2px);
     display: flex;
     flex-direction: column;
   }
@@ -443,6 +441,10 @@ const { sample } = content;
     padding: 18px 16px 12px;
     overflow-y: auto;
     overscroll-behavior: contain;
+  }
+  /* Figma: the conversation sits at the bottom, above the composer (a short one leaves space on top). */
+  .chat__log > :global(:first-child) {
+    margin-top: auto;
   }
   .chat__log :global(.chat__bubble) {
     flex: none;
@@ -684,12 +686,5 @@ const { sample } = content;
   :global(.chat__send-arrow) {
     width: 23px;
     height: 20px;
-  }
-  .chat__disclaimer {
-    text-align: center;
-    color: var(--color-ink-muted);
-    font-size: 11px;
-    line-height: 14.3px;
-    font-weight: var(--weight-light);
   }
 </style>

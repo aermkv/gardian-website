@@ -58,8 +58,8 @@ const assistantMessages = {
     <main id="main">
       <IntroBand heading={content.intro.heading} text={content.intro.text} link={content.intro.link} />
       <ProductsPanel
+        heading={content.products.heading}
         items={content.products.items}
-        image={content.products.image}
         model={content.products.model}
         link={content.products.link}
         placeholder={ui['accordion-placeholder']}
@@ -67,18 +67,19 @@ const assistantMessages = {
       {variant === 'a' ? (
         <>
           <AssistantPanel content={content.assistant} messages={assistantMessages} />
-          <CategoryCards categories={content.categories} selectLabel={ui['category-select']} />
-          <ContactBlock heading={content.contact.heading} links={content.contact.links} border={2} bottom={118.5} />
+          <CategoryCards heading={content.categoriesHeading} categories={content.categories} selectLabel={ui['category-select']} />
+          <ContactBlock heading={content.contact.heading} links={content.contact.links} border={2} bottom={86} />
         </>
       ) : (
         <>
           <CategoryPanelCombined
+            heading={content.categoriesHeading}
             categories={content.categories}
             selectLabel={ui['category-select']}
             assistant={content.assistant}
             messages={assistantMessages}
           />
-          <ContactBlock heading={content.contact.heading} links={content.contact.links} border={1} bottom={159.5} />
+          <ContactBlock heading={content.contact.heading} links={content.contact.links} border={1} bottom={127} />
         </>
       )}
       <CaseStudy

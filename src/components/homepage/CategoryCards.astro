@@ -3,17 +3,19 @@ import GridRules from './GridRules.astro';
 
 /** Variant A: three photo cards (Figma Desktop - 13 "Categories Container"). Each card is a local toggle. */
 interface Props {
+  heading: string;
   categories: { id: string; title: string; tags: string[]; image: { src: string; alt: string } }[];
   selectLabel: string;
 }
 
-const { categories, selectLabel } = Astro.props;
+const { heading, categories, selectLabel } = Astro.props;
 const retina = (src: string) => src.replace(/\.jpg$/, '@2x.jpg');
 ---
 
-<section class="band cards" aria-label="Application, industry and mode of transportation">
+<section class="band cards" aria-labelledby="categories-heading">
   <div class="frame cards__frame">
-    <GridRules tone="light" hlines={[560]} />
+    <GridRules tone="light" hlines={[610]} />
+    <h2 class="section-heading cards__heading" id="categories-heading">{heading}</h2>
     <ul class="cards__list" data-category-group>
       {categories.map((category) => (
         <li class="cards__item">
@@ -99,14 +101,19 @@ const retina = (src: string) => src.replace(/\.jpg$/, '@2x.jpg');
     color: var(--color-paper-85);
   }
 
-  /* Desktop: cards row 1264 wide at (88,118.5); card 400 = 440 image + 120 footer. */
+  /* Desktop: heading at (120,86), cards row 1264 wide at (88,170); card 400 = 440 image + 120 footer.
+     Heading + cards and the contact block below are centred together in the 1080px container. */
   @media (min-width: 1024px) {
     /* Top part of the 1080px Figma "categories + contact" blobs; ContactBlock continues the same image. */
     .cards {
       background: url("/images/homepage/glow-contact.webp") center top / calc(2560 * var(--u)) auto no-repeat, var(--color-bg);
     }
     .cards__frame {
-      padding: calc(118.5 * var(--u)) calc(88 * var(--u)) calc(42 * var(--u));
+      padding: calc(86 * var(--u)) calc(88 * var(--u)) calc(42 * var(--u));
+    }
+    /* The cards start at x 88; the heading sits on the 120 grid rule like the other section headings. */
+    .cards__heading {
+      margin-left: calc(32 * var(--u));
     }
     .cards__item {
       width: calc(400 * var(--u));

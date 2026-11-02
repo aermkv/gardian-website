@@ -7,21 +7,21 @@ interface Props {
   heading: string;
   links: { id: string; label: string }[];
   border: 1 | 2;
-  /** Desktop bottom padding in frame px: 118.5 after the photo cards (A), 159.5 after the combined panel (B). */
+  /** Desktop bottom padding in frame px: 86 after the photo cards (A), 127 after the combined panel (B). */
   bottom: number;
 }
 
 const { heading, links, border, bottom } = Astro.props;
 // The Figma blobs belong to the 1080px "categories + contact" container; this block starts at
-// 1080 - (42 + 199 + bottom) inside it, so the blob offsets are shifted by that amount.
-const sectionStart = 1080 - (42 + 199 + bottom);
+// 1080 - (42 + 180 + bottom) inside it (heading 48 + gap 36 + links 96 = 180), so the blob offsets are shifted by that amount.
+const sectionStart = 1080 - (42 + 180 + bottom);
 ---
 
 <section class="band contact" aria-labelledby="contact-heading" style={`--contact-border:${border}px;--contact-bottom:${bottom};--contact-start:${sectionStart}`}>
   <div class="frame contact__frame">
     <GridRules tone="light" />
     <div class="contact__inner">
-      <h2 class="contact__heading" id="contact-heading">{heading}</h2>
+      <h2 class="section-heading" id="contact-heading">{heading}</h2>
       <ul class="contact__links">
         {links.map((link) => (
           <li class="contact__item">
@@ -39,10 +39,6 @@ const sectionStart = 1080 - (42 + 199 + bottom);
 <style>
   .contact {
     background: var(--color-bg);
-  }
-  .contact__heading {
-    font-weight: var(--weight-medium);
-    color: var(--color-ink);
   }
   .contact__links {
     display: flex;
@@ -82,7 +78,7 @@ const sectionStart = 1080 - (42 + 199 + bottom);
     flex: none;
   }
 
-  /* Desktop: heading 56/500, 36 gap, 1200x96 box split in two bordered halves; orange glow below. */
+  /* Desktop: heading 40/500 (shared .section-heading), 36 gap, 1200x96 box split in two bordered halves; orange glow below. */
   @media (min-width: 1024px) {
     /* Pre-rendered blobs of the 1080px Figma "categories + contact" container, shifted up by this block's start */
     .contact {
@@ -95,17 +91,18 @@ const sectionStart = 1080 - (42 + 199 + bottom);
       position: relative;
       z-index: 1;
     }
-    .contact__heading {
-      font-size: calc(56 * var(--u));
-      line-height: 1.2;
-      margin-bottom: calc(36 * var(--u));
-    }
+    /* Grid alignment: each border starts on its 1px rule (x = 120, 720, 1320), so the box is one border
+       wider than 1200 and the first half one border wider than 600. */
     .contact__links {
-      width: calc(1200 * var(--u));
+      width: calc(1200 * var(--u) + var(--contact-border));
       height: calc(96 * var(--u));
     }
     .contact__item {
       flex: 1;
+    }
+    .contact__item:first-child {
+      flex: none;
+      width: calc(600 * var(--u) + var(--contact-border));
     }
     .contact__link {
       height: 100%;
@@ -127,7 +124,7 @@ const sectionStart = 1080 - (42 + 199 + bottom);
     }
   }
 
-  /* Mobile: paper-to-orange diagonal gradient, 34px heading, stacked rows in one bordered box. */
+  /* Mobile: paper-to-orange diagonal gradient, 34px heading (.section-heading), stacked rows in one bordered box. */
   @media (max-width: 1023px) {
     .contact {
       background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-orange) 100%);
@@ -139,11 +136,6 @@ const sectionStart = 1080 - (42 + 199 + bottom);
     .contact__inner {
       max-width: 720px;
       margin-inline: auto;
-    }
-    .contact__heading {
-      font-size: 34px;
-      line-height: 1.1;
-      margin-bottom: 28px;
     }
     .contact__links {
       flex-direction: column;

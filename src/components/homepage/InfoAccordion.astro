@@ -222,11 +222,12 @@ const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
       width: calc(1264 * var(--u));
       height: calc(713 * var(--u));
     }
+    /* Grid alignment: the rules run from the 120 grid line to the 720 one, covering both 1px lines. */
     .info__list {
       position: absolute;
-      left: calc(31 * var(--u));
+      left: calc(32 * var(--u));
       top: 0;
-      width: calc(600 * var(--u));
+      width: calc(600 * var(--u) + 1px);
     }
     .info__item {
       padding: calc(14 * var(--u)) 0;

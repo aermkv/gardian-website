@@ -1,12 +1,19 @@
 /**
- * Lazy mount of the Ty-Gard 3D scene in the products card. three.js and the model files are only
+ * Lazy mount of the product 3D scenes in the products card (Ty-Gard: truck with IBC totes; Shock-Gard: railcar with
+ * transmissions). Only the scene of the open product is shown (data-active); a scene is mounted the first time it is
+ * shown near the viewport. three.js and the model files are only
  * fetched when the card comes near the viewport; without WebGL (or on a load error) the poster render
  * of the same view stays in place. Also drives the Tech Hub viewer extras: the home button (camera back
  * to the start view), the zoom in / out buttons under it and the "Click & hold to rotate" hint, which
  * appears 0.5 s after the scene is ready and disappears for good at the first rotation, pan or zoom.
  * Zoom buttons: a click is one smooth 0.35 step (eased in and out by the viewer); holding the button
  * for more than 250 ms keeps zooming with a speed that ramps up, and releasing it glides to a stop.
+ * Layer toggles (Container, Ty-Patch, Ty-Gard; Railcar, Cargo, Shock-Gard): a click flips aria-pressed and fades the
+ * layer out or in.
  */
+import type { TyGardLayer } from './ty-gard-3d';
+import { PRODUCT_SCENES } from './ty-gard-3d.config';
+
 const HINT_DELAY_MS = 500;
 const ZOOM_HOLD_DELAY_MS = 250;
 
@@ -49,6 +56,23 @@ function setupZoomButtons(figure: HTMLElement, viewer: ZoomViewer, onUse: () => 
     });
   });
   window.addEventListener('blur', stop);
+}
+
+function setupLayerButtons(
+  figure: HTMLElement,
+  viewer: { setLayerVisible(layer: TyGardLayer, visible: boolean): void },
+  onUse: () => void,
+): void {
+  figure.querySelectorAll<HTMLButtonElement>('[data-ty-gard-layer]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const visible = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(visible));
+      button.dataset.hoverHold = '';
+      onUse();
+      viewer.setLayerVisible(button.dataset.tyGardLayer as TyGardLayer, visible);
+    });
+    button.addEventListener('pointerleave', () => delete button.dataset.hoverHold);
+  });
 }
 
 function webglAvailable(): boolean {
@@ -96,10 +120,33 @@ function setupHint(figure: HTMLElement, stage: HTMLElement): () => void {
   return dismiss;
 }
 
+/**
+ * Shows the scene (figure + Tech Hub link, [data-product-scene]) of the product whose accordion item is open. When
+ * every item is closed, or the open product has no scene, the last scene stays.
+ */
+function setupSceneSwitch(root: ParentNode): void {
+  const scenes = Array.from(root.querySelectorAll<HTMLElement>('[data-product-scene]'));
+  const ids = new Set(scenes.map((scene) => scene.dataset.productScene));
+  root.querySelectorAll<HTMLButtonElement>('[data-accordion-toggle]').forEach((toggle) => {
+    const id = toggle.getAttribute('aria-controls')?.replace(/^product-/, '');
+    if (!id || !ids.has(id)) return;
+    // Runs after the accordion's own click handler (registered first), so aria-expanded is already updated.
+    toggle.addEventListener('click', () => {
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
+      scenes.forEach((scene) => (scene.dataset.active = String(scene.dataset.productScene === id)));
+    });
+  });
+}
+
 export function initProducts3d(root: ParentNode): void {
-  const figure = root.querySelector<HTMLElement>('[data-ty-gard-3d]');
-  const stage = figure?.querySelector<HTMLElement>('[data-ty-gard-stage]');
-  if (!figure || !stage) return;
+  setupSceneSwitch(root);
+  root.querySelectorAll<HTMLElement>('[data-ty-gard-3d]').forEach((figure) => initFigure(figure));
+}
+
+function initFigure(figure: HTMLElement): void {
+  const stage = figure.querySelector<HTMLElement>('[data-ty-gard-stage]');
+  const product = PRODUCT_SCENES[figure.dataset.productScene ?? 'ty-gard'];
+  if (!stage || !product) return;
   const resetButton = figure.querySelector<HTMLButtonElement>('[data-ty-gard-reset]');
 
   if (!webglAvailable()) {
@@ -111,9 +158,11 @@ export function initProducts3d(root: ParentNode): void {
     figure.dataset.state = 'loading';
     try {
       const { mountTyGardViewer } = await import('./ty-gard-3d');
-      const viewer = await mountTyGardViewer(stage, (fraction) => {
-        figure.style.setProperty('--progress', String(fraction));
-      });
+      const viewer = await mountTyGardViewer(
+        stage,
+        (fraction) => figure.style.setProperty('--progress', String(fraction)),
+        product,
+      );
       figure.dataset.state = 'ready';
       const dismissHint = setupHint(figure, stage);
       resetButton?.addEventListener('click', () => {
@@ -121,8 +170,9 @@ export function initProducts3d(root: ParentNode): void {
         viewer.reset();
       });
       setupZoomButtons(figure, viewer, dismissHint);
+      setupLayerButtons(figure, viewer, dismissHint);
     } catch (error) {
-      console.error('Ty-Gard 3D scene could not be loaded', error);
+      console.error(`${figure.dataset.productScene} 3D scene could not be loaded`, error);
       stage.replaceChildren();
       figure.dataset.state = 'fallback';
     }

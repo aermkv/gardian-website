@@ -25,22 +25,50 @@
       "link": { "id": "explore-products", "label": "explore products →" }
     },
     "products": {
+      "heading": "Our Products",
       "items": [
-        { "id": "ty-gard", "title": "Ty-Gard", "description": "Gardian’s flagship cargo securement system, since 1961." },
-        { "id": "shock-gard", "title": "Shock-Gard" }
+        {
+          "id": "ty-gard",
+          "title": "Ty-Gard",
+          "description": "Gardian’s flagship cargo securement system, since 1961.",
+          "scene": {
+            "image": {
+              "src": "/images/homepage/ty-gard-ibc-poster.webp",
+              "alt": "Container truck with the side wall cut away, showing IBC totes secured by Ty-Gard and Ty-Patch"
+            },
+            "label": "Interactive 3D model: container truck with IBC totes secured by Ty-Gard and Ty-Patch. Drag to rotate, right-drag to move, Ctrl + scroll or pinch to zoom.",
+            "layers": [
+              { "id": "container", "label": "Container" },
+              { "id": "ty-patch", "label": "Ty-Patch" },
+              { "id": "ty-gard", "label": "Ty-Gard" }
+            ]
+          }
+        },
+        {
+          "id": "shock-gard",
+          "title": "Shock-Gard",
+          "scene": {
+            "image": {
+              "src": "/images/homepage/shock-gard-auto-parts-poster.webp",
+              "alt": "Railcar with the side wall cut away, showing transmissions secured by Shock-Gard"
+            },
+            "label": "Interactive 3D model: railcar with transmissions secured by Shock-Gard. Drag to rotate, right-drag to move, Ctrl + scroll or pinch to zoom.",
+            "layers": [
+              { "id": "railcar", "label": "Railcar" },
+              { "id": "cargo", "label": "Cargo" },
+              { "id": "shock-gard", "label": "Shock-Gard" }
+            ]
+          }
+        }
       ],
-      "image": {
-        "src": "/images/homepage/ty-gard-ibc-poster.webp",
-        "alt": "Container truck with the side wall cut away, showing IBC totes secured by Ty-Gard and Ty-Patch"
-      },
       "model": {
-        "label": "Interactive 3D model: container truck with IBC totes secured by Ty-Gard and Ty-Patch. Drag to rotate, right-drag to move, Ctrl + scroll or pinch to zoom.",
         "loading": "Loading 3D model…",
         "hintPointer": "Click & hold to rotate",
         "hintTouch": "Swipe to rotate",
-        "reset": "Return the model to its starting position",
+        "reset": "Re-center",
         "zoomIn": "Zoom in",
-        "zoomOut": "Zoom out"
+        "zoomOut": "Zoom out",
+        "layersLabel": "Show or hide layers"
       },
       "link": { "id": "tech-hub", "label": "Explore in the Gardian Tech Hub" }
     },
@@ -51,11 +79,9 @@
       "submitLabel": "Send your description"
     },
     "chat": {
-      "title": "Gardian Assistant",
-      "badge": "AI",
+      "title": "Gardian AI Assistant",
       "status": "Answers instantly · can make mistakes",
-      "savedStatus": "Conversation saved",
-      "newReplyLabel": "New reply:",
+      "newReplyLabel": "new reply",
       "greeting": "One phrase — cargo, container size, industry or problem — and we point you to the right system.",
       "placeholder": "Type your response here…",
       "submitLabel": "Send your message",
@@ -64,8 +90,7 @@
       "menuLabel": "More options",
       "newConversation": "New conversation",
       "handoff": "Send this conversation to a specialist",
-      "disclaimer": "AI can make mistakes — a specialist can confirm.",
-      "typingLabel": "Gardian Assistant is typing…",
+      "typingLabel": "Gardian AI Assistant is typing…",
       "suggestions": ["Which Shock-Gard panel?", "Request a sample", "Talk to a specialist"],
       "sample": {
         "user": "I ship automotive parts by rail and have experienced damage to my loads.",
@@ -81,6 +106,7 @@
         ]
       }
     },
+    "categoriesHeading": "Cargo Protection by Category",
     "categories": [
       {
         "id": "application",

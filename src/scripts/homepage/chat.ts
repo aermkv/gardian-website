@@ -2,16 +2,17 @@ import { CATEGORY_EVENT, type CategorySelection } from './categories';
 import { showToast } from './toast';
 
 /**
- * Gardian Assistant chat window (interface prototype, AssistantChat.astro). Nothing leaves the page:
+ * Gardian AI Assistant chat window (interface prototype, AssistantChat.astro). Nothing leaves the page:
  * a message is shown as the visitor's bubble and, after a short "typing" pause, answered locally —
  * no request, no storage, no generated answer. Demo script (agreed with the project owner, 2026-10-28):
  * the first message of a conversation gets the scripted answer drawn in Figma (Shock-Gard text +
  * resource cards), without any "demo" mark (owner's decision); every later message gets the honest
  * "not connected" notice. "New conversation" starts the script again.
  *
- * States (Figma component "Gardian Assistant / Chat"): closed (not started yet, hidden) → open →
- * minimized ("Conversation saved"); a reply that arrives while minimized shows the "New reply" row.
- * Opened by any [data-chat-open] control or by the CHAT_OPEN_EVENT that the "Tell us what you ship"
+ * States (Figma component "Gardian Assistant / Chat", Anton 30.10): minimized (the bar docked
+ * bottom-right from page load; it grows on hover — CSS) ⇄ open; a reply that arrives while minimized
+ * tints the bar violet (data-unread). The bar's "+" / a click on it opens the window (greeting on an
+ * empty conversation); so does any [data-chat-open] control or by the CHAT_OPEN_EVENT that the "Tell us what you ship"
  * fields dispatch with the visitor's text. `?chat=sample` (linked from the demo page) opens it with the
  * conversation drawn in Figma (then the demo answer counts as already shown).
  */
@@ -26,11 +27,13 @@ export interface ChatOpenDetail {
   focus?: boolean;
 }
 
-type State = 'closed' | 'open' | 'minimized';
+type State = 'open' | 'minimized';
 
 /** Pause before the assistant's notice, so the reply can arrive while the window is minimized. */
 const REPLY_DELAY_MS = 900;
 const REPLY_DELAY_REDUCED_MS = 300;
+/** Minimize: the conversation stays visible while the window shrinks (CSS height transition 0.3s). */
+const COLLAPSE_MS = 300;
 const SAMPLE_PARAM = 'chat';
 const SAMPLE_VALUE = 'sample';
 
@@ -43,19 +46,16 @@ export function initChat(): void {
   const header = q<HTMLElement>('[data-chat-header]');
   const form = q<HTMLFormElement>('[data-chat-form]');
   const input = q<HTMLInputElement>('[data-chat-input]');
-  const status = q<HTMLElement>('[data-chat-status]');
   const minimizeButton = q<HTMLButtonElement>('[data-chat-minimize]');
   const expandButton = q<HTMLButtonElement>('[data-chat-expand]');
   const menuToggle = q<HTMLButtonElement>('[data-chat-menu-toggle]');
   const menu = q<HTMLElement>('[data-chat-menu]');
-  const newReply = q<HTMLButtonElement>('[data-chat-new-reply]');
-  const newReplyText = q<HTMLElement>('[data-chat-new-reply-text]');
   const template = (name: string) => q<HTMLTemplateElement>(`template[data-chat-template="${name}"]`);
   const assistantTemplate = template('assistant');
   const typingTemplate = template('typing');
   if (
-    !log || !body || !header || !form || !input || !status || !minimizeButton || !expandButton ||
-    !menuToggle || !menu || !newReply || !newReplyText || !assistantTemplate || !typingTemplate
+    !log || !body || !header || !form || !input || !minimizeButton || !expandButton || !menuToggle ||
+    !menu || !assistantTemplate || !typingTemplate
   ) {
     return;
   }
@@ -66,11 +66,12 @@ export function initChat(): void {
   const suggestions = JSON.parse(data.suggestions ?? '[]') as string[];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  let state: State = 'closed';
+  let state: State = 'minimized';
   let selected: string[] = [];
   let opener: HTMLElement | null = null;
   let pendingReply: number | undefined;
   let typingGroup: HTMLElement | null = null;
+  let collapseTimer: number | undefined;
   /** The scripted Figma answer has been shown in this conversation (first message only). */
   let demoShown = false;
 
@@ -142,19 +143,15 @@ export function initChat(): void {
     typingGroup?.remove();
     typingGroup = null;
     pendingReply = undefined;
-    let first: string;
     if (!demoShown) {
       demoShown = true;
-      first = sampleAnswer();
-      addAssistant([first], sampleResources());
+      addAssistant([sampleAnswer()], sampleResources());
     } else {
-      first = notice;
       const texts = [notice];
       if (selected.length > 0) texts.push(`${data.selectedLabel ?? ''} ${selected.join(' · ')}`);
       addAssistant(texts);
     }
     if (state === 'minimized') {
-      newReplyText.textContent = `${data.newReplyLabel ?? ''} ${first}`;
       chat.dataset.unread = 'true';
       syncState();
     }
@@ -191,28 +188,29 @@ export function initChat(): void {
   const syncState = (): void => {
     chat.dataset.state = state;
     const isOpen = state === 'open';
-    const unread = chat.dataset.unread === 'true';
-    body.hidden = !isOpen;
-    status.textContent = (isOpen ? data.status : data.savedStatus) ?? '';
-    newReply.hidden = isOpen || !unread;
+    const unread = !isOpen && chat.dataset.unread === 'true';
+    window.clearTimeout(collapseTimer);
+    if (isOpen) body.hidden = false;
+    else if (body.hidden === false) {
+      collapseTimer = window.setTimeout(() => {
+        body.hidden = true;
+      }, reducedMotion.matches ? 0 : COLLAPSE_MS);
+    }
+    // The violet tint is the only "new reply" cue in Figma; screen readers get it in the "+" label.
+    const label = expandButton.dataset.label ?? '';
+    expandButton.setAttribute('aria-label', unread ? `${label} (${data.newReplyLabel ?? ''})` : label);
     if (!isOpen) closeMenu();
-  };
-
-  const show = () => {
-    chat.hidden = false;
-    void chat.offsetHeight;
-    chat.dataset.visible = 'true';
   };
 
   const open = (detail: ChatOpenDetail = {}) => {
     if (state !== 'open') {
-      if (state === 'closed') {
-        opener = detail.opener ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-      }
+      opener = detail.opener ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+      // Opened from its own bar: Escape / "–" return focus to the "+" button.
+      if (opener && (opener === document.body || chat.contains(opener))) opener = null;
       state = 'open';
       chat.dataset.unread = 'false';
       syncState();
-      show();
+      scrollToEnd();
     }
     if (detail.sample && log.childElementCount === 0) showSample();
     if (detail.message) sendMessage(detail.message);
@@ -223,11 +221,7 @@ export function initChat(): void {
 
   const expand = () => {
     if (state !== 'minimized') return;
-    state = 'open';
-    chat.dataset.unread = 'false';
-    syncState();
-    scrollToEnd();
-    input.focus({ preventScroll: true });
+    open();
   };
 
   const minimize = () => {
@@ -246,21 +240,14 @@ export function initChat(): void {
     const trigger = target?.closest<HTMLElement>('[data-chat-open]');
     if (trigger) {
       event.preventDefault();
-      if (state === 'minimized') expand();
-      else open({ opener: trigger.closest('[data-mega-menu]') ? null : trigger });
+      open({ opener: trigger.closest('[data-mega-menu]') ? null : trigger });
       return;
     }
     if (!menu.hidden && !target?.closest('[data-chat-menu], [data-chat-menu-toggle]')) closeMenu();
   });
 
   document.addEventListener(CHAT_OPEN_EVENT, (event) => {
-    const detail = (event as CustomEvent<ChatOpenDetail>).detail ?? {};
-    if (state === 'minimized') {
-      expand();
-      if (detail.message) sendMessage(detail.message);
-      return;
-    }
-    open(detail);
+    open((event as CustomEvent<ChatOpenDetail>).detail ?? {});
   });
 
   form.addEventListener('submit', (event) => {
@@ -279,7 +266,6 @@ export function initChat(): void {
     event.stopPropagation();
     expand();
   });
-  newReply.addEventListener('click', expand);
   // The whole minimized bar expands on click (the "+" button is the keyboard control).
   header.addEventListener('click', (event) => {
     if (state === 'minimized' && !(event.target as Element).closest('button')) expand();
@@ -338,6 +324,9 @@ export function initChat(): void {
     selected = (event as CustomEvent<CategorySelection>).detail.titles;
   });
 
+  syncState();
+  void chat.offsetHeight;
+  chat.dataset.visible = 'true';
   if (new URLSearchParams(window.location.search).get(SAMPLE_PARAM) === SAMPLE_VALUE) {
     open({ sample: true, focus: false });
   }

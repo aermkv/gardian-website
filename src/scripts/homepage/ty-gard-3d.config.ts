@@ -2,25 +2,37 @@
  * Settings of the interactive IBC scene, copied from the Gardian Tech Hub viewer
  * (https://www.gardiantechhub.com/?p=applications&option_id=ibc — response of /config?option_id=ibc
  * and ModelViewerConfig of the interactive_website_2.0 project, read 2026-10-27). Values are kept
- * verbatim; the only intended differences are the white background and no layer panel (all layers
- * of the option are shown together), as requested for the homepage.
+ * verbatim; the only intended difference is the white background. Instead of the Tech Hub layer panel the
+ * homepage has three toggle buttons from Anton's Figma (Interactive Area, components 1141:229): Container,
+ * Ty-Patch and Ty-Gard — the checkbox layers of the IBC option (2026-11-01).
  */
 export const TY_GARD_SCENE = {
   /** Root of the copied files in /public (folder structure mirrors models/MODELS of the Tech Hub). */
   base: '/models/ty-gard-ibc/',
   dracoDecoderPath: '/vendor/draco/',
 
-  // Option "IBC": models in their layer order. All are visible at once (no layer UI on the homepage).
+  // Option "IBC": models in their layer order. Models with a `layer` can be hidden with the layer buttons.
+  // Container = truck, trailer, container floor and walls (Tech Hub layers 1 and 6), so only the
+  // cargo with Ty-Gard / Ty-Patch remains; Ty-Gard and Ty-Patch are Tech Hub layers 4 and 5.
   models: [
-    { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
-    { name: 'Trailer', file: 'MODELS/0021/trailer_for_container.gltf' },
-    { name: 'Container bottom', file: 'MODELS/0022/container_bottom.gltf' },
+    { name: 'Truck', file: 'MODELS/0001/truck.gltf', layer: 'container' },
+    { name: 'Trailer', file: 'MODELS/0021/trailer_for_container.gltf', layer: 'container' },
+    { name: 'Container bottom', file: 'MODELS/0022/container_bottom.gltf', layer: 'container' },
     { name: 'Cargo', file: 'MODELS/0061/cargo_ibc.gltf' },
-    { name: 'Ty-Gard', file: 'MODELS/0062/ty_gard_ibc.gltf' },
-    { name: 'Ty-Patch', file: 'MODELS/0063/ty_patch_ibc.gltf' },
+    { name: 'Ty-Gard', file: 'MODELS/0062/ty_gard_ibc.gltf', layer: 'ty-gard' },
+    { name: 'Ty-Patch', file: 'MODELS/0063/ty_patch_ibc.gltf', layer: 'ty-patch' },
     // "mipmaps": 9729 (LINEAR, no mipmaps) for the container walls, as in the Tech Hub config.
-    { name: 'Container walls', file: 'MODELS/0023/container_top.gltf', mipmaps: 9729 },
+    { name: 'Container walls', file: 'MODELS/0023/container_top.gltf', mipmaps: 9729, layer: 'container' },
   ],
+  /**
+   * Layer toggles (homepage addition, Anton 30.10: "layer functionality with gradual animation"): a layer fades
+   * out / in over layerFadeMs with an ease-in-out curve instead of disappearing at once. All layers start visible,
+   * as on the Figma screen.
+   */
+  layerFadeMs: 600,
+
+  /** Model scale of the option (Tech Hub `scale`; the IBC option has none). */
+  scale: 1,
 
   // Camera: the option's camera_position / camera_target are the start view.
   fov: 50,
@@ -82,3 +94,38 @@ export const TY_GARD_SCENE = {
   lowQualityPixelRatio: 0.9,
   powerPreference: 'low-power' as WebGLPowerPreference,
 } as const;
+
+/** What differs between the product scenes; lights, controls and quality settings are shared (TY_GARD_SCENE). */
+export interface ProductScene {
+  base: string;
+  models: readonly { name: string; file: string; layer?: string; mipmaps?: number }[];
+  scale: number;
+  startCameraPosition: readonly [number, number, number];
+  startCameraTarget: readonly [number, number, number];
+}
+
+/**
+ * Shock-Gard scene (Anton 30.10: "add the Shock-Gard preview (let's use the train car carrying transmissions)"):
+ * Tech Hub option "Auto Parts" (https://www.gardiantechhub.com/?p=applications&option_id=auto_parts, response of
+ * /config?option_id=auto_parts read 2026-11-01). Lights, tone mapping and shadows of that option are the same as
+ * IBC; it differs in its models, the 0.7 model scale and the start camera. Three layer toggles: Railcar = floor and
+ * walls of the wagon (Tech Hub layers 1 and 4, as Container hides the whole truck), Cargo (layer 2), Shock-Gard (3).
+ */
+export const SHOCK_GARD_SCENE: ProductScene = {
+  base: '/models/shock-gard-auto-parts/',
+  models: [
+    { name: 'TTX Railcar', file: 'MODELS/0048/railcar_ttx_bottom.gltf', layer: 'railcar' },
+    { name: 'Cargo', file: 'MODELS/0055/cargo_auto_parts.gltf', layer: 'cargo' },
+    { name: 'Shock-Gard', file: 'MODELS/0056/shock_auto_parts.gltf', layer: 'shock-gard' },
+    { name: 'TTX Railcar Walls', file: 'MODELS/0049/railcar_ttx_top.gltf', layer: 'railcar' },
+  ],
+  scale: 0.7,
+  startCameraPosition: [14.23, 7.22, 8.3],
+  startCameraTarget: [0.4, 1.4, 0.31],
+};
+
+/** Scene of each product id in homepage.json (products.items[].id). */
+export const PRODUCT_SCENES: Record<string, ProductScene> = {
+  'ty-gard': TY_GARD_SCENE,
+  'shock-gard': SHOCK_GARD_SCENE,
+};

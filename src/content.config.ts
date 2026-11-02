@@ -40,11 +40,36 @@ const homepage = defineCollection({
     hero: z.object({ heading: requiredText, image: image }),
     intro: z.object({ heading: requiredText, text: requiredText, link: link }),
     products: z.object({
-      items: z.array(z.object({ id: slug, title: requiredText, description: z.string().optional() })).min(1),
-      image: image,
-      // Interactive 3D scene that replaces the static image (image stays as poster / no-WebGL fallback).
+      // Section heading above the products card (Figma, 2026-10-30: 40px headers above blocks).
+      heading: requiredText,
+      // A product with a `scene` shows its interactive 3D scene while its accordion item is open (Ty-Gard — truck with
+      // IBC totes, Shock-Gard — railcar with transmissions). `image` is the poster / no-WebGL fallback of that scene;
+      // `layers` are its layer toggles, top to bottom (the id also names the button glyph).
+      items: z
+        .array(
+          z.object({
+            id: slug,
+            title: requiredText,
+            description: z.string().optional(),
+            scene: z
+              .object({
+                image: image,
+                label: requiredText,
+                layers: z
+                  .array(
+                    z.object({
+                      id: z.enum(['container', 'ty-patch', 'ty-gard', 'railcar', 'cargo', 'shock-gard']),
+                      label: requiredText,
+                    }),
+                  )
+                  .min(1),
+              })
+              .optional(),
+          }),
+        )
+        .min(1),
+      // Viewer texts shared by the product scenes.
       model: z.object({
-        label: requiredText,
         loading: requiredText,
         // Rotate hint (pointer / touch wording, as in the Tech Hub viewer) and the viewer button labels
         // (home, zoom in / out — the Tech Hub's "Zoom in" / "Zoom out" titles).
@@ -53,6 +78,8 @@ const homepage = defineCollection({
         reset: requiredText,
         zoomIn: requiredText,
         zoomOut: requiredText,
+        // Accessible name of the layer toggle group (buttons from Anton's Figma; button names come with each scene).
+        layersLabel: requiredText,
       }),
       link: link,
     }),
@@ -62,15 +89,13 @@ const homepage = defineCollection({
       placeholder: requiredText,
       submitLabel: requiredText,
     }),
-    // Floating "Gardian Assistant" chat (Figma component "Gardian Assistant / Chat", node 1088:1062,
-    // states Open / Minimized / Minimized new reply); interface only, no backend. `greeting` opens an
+    // Floating "Gardian AI Assistant" chat (Figma component "Gardian Assistant / Chat", node 1088:1062,
+    // states Open / Minimized / Minimized new reply, each with a hover bar); interface only, no backend. `greeting` opens an
     // empty conversation; `sample` is the conversation drawn in Figma: its answer and cards are the
     // scripted demo reply to the first message of a conversation, and ?chat=sample shows it whole.
     chat: z.object({
       title: requiredText,
-      badge: requiredText,
       status: requiredText,
-      savedStatus: requiredText,
       newReplyLabel: requiredText,
       greeting: requiredText,
       placeholder: requiredText,
@@ -80,7 +105,6 @@ const homepage = defineCollection({
       menuLabel: requiredText,
       newConversation: requiredText,
       handoff: requiredText,
-      disclaimer: requiredText,
       typingLabel: requiredText,
       suggestions: z.array(requiredText).min(1),
       sample: z.object({
@@ -100,6 +124,8 @@ const homepage = defineCollection({
           .min(1),
       }),
     }),
+    // Section heading above the categories block, shared by both variants.
+    categoriesHeading: requiredText,
     // tags: the one-line summary on the card; items: the full list shown on hover (Figma component
     // variants 1088:1382 / 1088:1393 / 1088:1407).
     categories: z
