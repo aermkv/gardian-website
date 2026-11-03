@@ -92,7 +92,9 @@ const chatLinkId = 'gardian-assistant';
 
 <style>
   .mega {
-    position: absolute;
+    /* Fixed (was absolute) so it overlays the viewport top whether opened from the static header at the
+       page top or from the pinned nav mid-page — at the top the two are visually identical. */
+    position: fixed;
     inset: 0 0 auto 0;
     z-index: 20;
     overflow: hidden;

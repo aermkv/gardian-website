@@ -15,7 +15,7 @@ interface Props {
 const { footer, labels } = Astro.props;
 ---
 
-<footer class="footer">
+<footer class="footer" data-nav-theme="dark">
   <div class="frame footer__frame">
     <div class="footer__rules" aria-hidden="true">
       {[2, 3, 4, 5].map((k) => <span class="footer__v" style={`--k:${k}`} />)}

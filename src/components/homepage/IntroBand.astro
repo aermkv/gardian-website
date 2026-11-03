@@ -15,7 +15,7 @@ const { heading, text, link } = Astro.props;
     <GridRules tone="dark" hlines={[68, 401, 479]} />
     <div class="intro__aside">
       <p class="intro__text" data-reveal>{text}</p>
-      <a class="intro__link hover-weight" href={`#${link.id}`} data-preview-link data-reveal style="--reveal-order: 1" data-text={link.label}>{link.label}</a>
+      <a class="intro__link hover-weight" href={`#${link.id}`} data-reveal style="--reveal-order: 1" data-text={link.label}>{link.label}</a>
     </div>
     <h2 class="intro__heading" id="intro-heading" data-reveal>{heading}</h2>
   </div>
@@ -92,6 +92,25 @@ const { heading, text, link } = Astro.props;
     .intro__heading {
       font-size: 40px;
       line-height: 42px;
+      position: relative;
+    }
+    /* The grid component hides horizontal rules on mobile; restore the orange band's two — one under the
+       heading and one at the section's bottom edge (the desktop frame draws them at hlines 401 / 479).
+       White @ 20% over the orange, matching the mobile vertical rules; .band's overflow clips the ends. */
+    .intro__heading::after {
+      content: "";
+      position: absolute;
+      left: -48px;
+      right: -48px;
+      /* On the FIRST line's baseline (descenders of g/p/y hang below it), so it stays right under
+         "cargo…" even when the heading wraps. 1lh is the line-box bottom; backing off ~0.22em lifts it
+         from the descenders to the baseline, and the em keeps it correct as the heading scales. */
+      top: calc(1lh - 0.22em);
+      height: 1px;
+      background: var(--rule-on-dark-mobile);
+    }
+    .intro {
+      box-shadow: inset 0 -1px 0 var(--rule-on-dark-mobile);
     }
   }
   @media (min-width: 600px) and (max-width: 1023px) {

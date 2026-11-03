@@ -112,15 +112,19 @@ const { nav, labels } = Astro.props;
       height: 44px;
       padding-inline: 9px;
     }
+    /* Centre the logo glyph on the leftmost grid vertical and the hamburger glyph on the rightmost one
+       (the hero card rules sit at viewport 24px and vw−25px). 100% is the header/card width, so
+       (100vw − 100%)/2 is the card's side gutter; subtracting it keeps both glyphs on the columns at any
+       width. On a phone this resolves to the previous 9px insets. */
     .header__logo {
-      left: 9px;
+      left: calc(17px - (100vw - 100%) / 2);
       top: 10px;
       width: 14px;
       height: 24px;
     }
     .header__menu {
       display: flex;
-      right: 9px;
+      right: calc(3px - (100vw - 100%) / 2);
       top: 0;
       width: 44px;
       height: 44px;

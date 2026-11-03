@@ -4,6 +4,7 @@ import { initCategories } from './categories';
 import { initChat } from './chat';
 import { initInputGlow } from './input-glow';
 import { initMenu } from './menu';
+import { initPinnedNav } from './pinned-nav';
 import { initPreviewLinks } from './preview-links';
 import { initProducts3d } from './products-3d';
 import { initScrollFx } from './scroll-fx';
@@ -20,6 +21,7 @@ export function initHomepage(): void {
   initChat();
   initPreviewLinks(root, root.dataset.previewNotice ?? '');
   initScrollFx(root);
+  initPinnedNav(root);
 }
 
 initHomepage();

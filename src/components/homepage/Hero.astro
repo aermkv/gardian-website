@@ -13,7 +13,7 @@ const { heading, image, nav, labels } = Astro.props;
 const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
 ---
 
-<section class="band hero" id="top">
+<section class="band hero" id="top" data-nav-theme="dark">
   <div class="frame hero__frame">
     <GridRules tone="light" hlines={[96, 696]} />
     <div class="hero__card">
@@ -128,6 +128,52 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
     }
     :global(.hero__rules) {
       --rule-m: rgba(250, 250, 250, 0.35);
+    }
+    /* The card's over-photo rules are positioned within the (inset) card, so by default they land a few
+       px off from the frame-level rules in the gutters and from the other sections. Re-base them onto the
+       page's column grid: 100% here is the card width and 100vw the frame width, so (100vw - 100%)/2 is
+       the card's side gutter — subtract it so the card-local positions fall on the global columns. The
+       frame-level rules (behind / around the card) stay as they are. */
+    :global(.hero__rules .rules__m) {
+      left: calc(24px + (100vw - 48px - 1px) / 3 * var(--k) - (100vw - 100%) / 2);
+    }
+    /* Clear the header: the edge verticals (k=0 under the logo, k=3 under the hamburger) start just below
+       the 44px header row — the "logo clear of the rules" treatment the desktop frame uses on its first
+       vertical. Of .hero__rules' children, 1–7 are the .rules__v, 8–11 the four .rules__m (k 0–3). */
+    :global(.hero__rules .rules__m:nth-child(8)),
+    :global(.hero__rules .rules__m:nth-child(11)) {
+      top: 52px;
+    }
+    /* Restore the hero's two horizontals on mobile (the grid component hides all horizontals there), as
+       BOTH sets so they read as continuous lines: the card's over-photo set (white) and the frame's
+       behind-the-image set (lavender, visible in the gutters). The card sits 16px below the frame top and
+       32px above its bottom, so matching card/frame offsets keep the two sets on exactly the same lines.
+       Upper line runs through the logo/hamburger centre (card y22 = frame y38), gapped to clear the logo
+       on the left and the hamburger on the right. Lower line sits just under the heading (card bottom14 =
+       frame bottom46); the heading is bottom-anchored, so this holds however many lines it wraps to. */
+    :global(.hero__rules .rules__h) {
+      display: block;
+    }
+    :global(.hero__rules .rules__h:nth-last-child(2)) {
+      top: 22px;
+      left: 34px;
+      right: 38px;
+    }
+    :global(.hero__rules .rules__h:last-child) {
+      top: auto;
+      /* On the last line's baseline (just under "…unmatched"), not below it — the heading box bottom is
+         20px up, +6px lifts the line onto the baseline. */
+      bottom: 26px;
+    }
+    :global(.hero__frame > .rules:not(.hero__rules) .rules__h) {
+      display: block;
+    }
+    :global(.hero__frame > .rules:not(.hero__rules) .rules__h:nth-last-child(2)) {
+      top: 38px;
+    }
+    :global(.hero__frame > .rules:not(.hero__rules) .rules__h:last-child) {
+      top: auto;
+      bottom: 58px;
     }
     .hero__heading {
       left: 16px;

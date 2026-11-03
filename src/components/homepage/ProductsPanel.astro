@@ -31,11 +31,11 @@ const { heading, items, model, link, placeholder } = Astro.props;
 const firstScene = items.find((item) => item.scene)?.id;
 ---
 
-<section class="band products" aria-labelledby="products-heading" data-glow-grow>
+<section class="band products" id="explore-products" aria-labelledby="products-heading" data-glow-grow>
   <div class="frame products__frame">
     <GridRules tone="light" hlines={[93, 696]} />
-    <h2 class="section-heading products__heading" id="products-heading">{heading}</h2>
-    <div class="products__card" data-accordion="exclusive">
+    <h2 class="section-heading products__heading" id="products-heading" data-reveal>{heading}</h2>
+    <div class="products__card" data-accordion="exclusive" data-reveal style="--reveal-order: 1">
       {items.map((item, index) => (
         <>
           {index > 0 && <hr class="products__divider" />}
@@ -151,6 +151,14 @@ const firstScene = items.find((item) => item.scene)?.id;
 <style>
   .products {
     background: var(--color-bg);
+    /* Anchor target for the orange section's "explore products →" link: offset the scroll so the
+       section clears the pinned nav (44px mobile / ~64px desktop) rather than tucking under it. */
+    scroll-margin-top: 56px;
+  }
+  @media (min-width: 1024px) {
+    .products {
+      scroll-margin-top: calc(80 * var(--u));
+    }
   }
   .products__card {
     position: relative;

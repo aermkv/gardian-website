@@ -18,7 +18,7 @@ const { items, image, link, placeholder, theme } = Astro.props;
 const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
 ---
 
-<section class="band info" data-theme={theme} aria-label="Sustainability, compliance and the Gardian Tech Hub">
+<section class="band info" data-theme={theme} data-nav-theme={theme === 'dark' ? 'dark' : undefined} aria-label="Sustainability, compliance and the Gardian Tech Hub">
   <div class="frame info__frame">
     <GridRules tone="light" hlines={[814]} />
     <div class="info__content">
@@ -282,6 +282,9 @@ const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
       background: linear-gradient(59deg, var(--color-indigo) 0%, var(--color-blue-steel) 100%);
       --info-ink: var(--color-bg);
       --info-rule: rgba(250, 250, 250, 0.6);
+      /* Single grid horizontal closing the section above the footer (the grid component hides
+         horizontals on mobile). White @ 20% over the dark field, like the other mobile horizontals. */
+      box-shadow: inset 0 -1px 0 var(--rule-on-dark-mobile);
     }
     .info__frame {
       width: 100%;
