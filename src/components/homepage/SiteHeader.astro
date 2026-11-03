@@ -96,7 +96,9 @@ const { nav, labels } = Astro.props;
     .header__nav {
       position: absolute;
       left: calc(520 * var(--u));
-      top: calc(18 * var(--u));
+      /* Nudged down from 18 so the nav text's baseline lands on the hero's upper horizontal rule
+         (card y34) rather than the rule crossing the letters. */
+      top: calc(20 * var(--u));
       width: calc(711 * var(--u));
     }
     .header__link {
