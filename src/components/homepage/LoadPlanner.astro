@@ -1,0 +1,245 @@
+---
+/**
+ * Gardian Load Planner (Figma "Frame 67", node 1253:4397). A progressive, conditional question card:
+ * Package Type is asked first; answering it reveals the next applicable question, and so on. Which
+ * follow-up questions apply (and in what order) depends on the package type — that conditional map lives
+ * in scripts/homepage/load-planner.ts (FLOW), ready for the real logic. The Submit button is disabled
+ * (greyed) until every question in the current flow is answered, and inverts on hover. All state changes
+ * transition over ~300ms.
+ *
+ * All questions render into the HTML (so the form is present without JS); the script then hides the
+ * follow-ups and reveals them one at a time. The selected option in each row is shown extra-bold.
+ */
+interface Question {
+  id: string;
+  label: string;
+  options: string[];
+}
+
+interface Props {
+  title?: string;
+  intro?: string;
+  questions?: Question[];
+  submitLabel?: string;
+}
+
+const defaultQuestions: Question[] = [
+  { id: 'package-type', label: 'Package Type', options: ['Drums', 'Boxes', 'Paper Rolls', 'Totes', 'IBC', 'FIBC (Supersacks)', 'Pails', 'Kegs'] },
+  { id: 'palletization', label: 'Palletization', options: ['Palletized', 'Non-Palletized'] },
+  { id: 'substrate', label: 'Substrate', options: ['Fiber', 'Steel', 'Plastic'] },
+  { id: 'closure-type', label: 'Closure Type', options: ['Open Head', 'Tight Head'] },
+];
+
+const {
+  title = 'Gardian Load Planner',
+  intro = "Let us know what you’re shipping and we’ll help configure your securement. Begin by selecting your package type below:",
+  questions = defaultQuestions,
+  submitLabel = 'Submit →',
+} = Astro.props;
+---
+
+<div class="lp" data-load-planner>
+  <h2 class="lp__title">{title}</h2>
+  <p class="lp__intro">{intro}</p>
+  <div class="lp__questions">
+    {questions.map((q, index) => (
+      <div class="lp__question" data-question={q.id} hidden={index !== 0}>
+        <span class="lp__label" id={`lp-${q.id}`}>{q.label}</span>
+        <div class="lp__options" role="group" aria-labelledby={`lp-${q.id}`}>
+          {q.options.map((option) => (
+            <button class="lp__option" type="button" aria-pressed="false" data-value={option} data-text={option}>
+              {option}
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="lp__submit-row">
+    <button class="lp__submit" type="submit" data-lp-submit disabled>{submitLabel}</button>
+  </div>
+</div>
+
+<style>
+  .lp {
+    display: flex;
+    flex-direction: column;
+    background: #e8e8e8;
+    color: var(--color-ink);
+    border-radius: var(--radius);
+  }
+  .lp__title {
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+  }
+  .lp__intro {
+    font-weight: var(--weight-regular);
+    line-height: 1.2;
+  }
+  .lp__questions {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* A question row: label + its options. Hidden follow-ups are display:none; revealing adds a 300ms
+     fade + rise (the --enter state is applied for one frame before the transition back to resting). */
+  .lp__question {
+    display: flex;
+    align-items: flex-start;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .lp__question[hidden] {
+    display: none;
+  }
+  .lp__question--enter {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .lp__label {
+    font-weight: 600;
+    line-height: 1.2;
+    flex: none;
+    white-space: nowrap;
+  }
+  .lp__options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* An option reads regular, bumps to medium on hover, and goes extra-bold when selected. The invisible
+     ::after copy is laid out at the extra-bold weight so the row never reflows as the weight changes
+     (font-weight animates because the self-hosted font is a variable font). */
+  .lp__option {
+    display: inline-grid;
+    line-height: 1.2;
+    font-weight: var(--weight-regular);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: font-weight 0.3s ease;
+  }
+  .lp__option::after {
+    content: attr(data-text);
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 800;
+  }
+  .lp__option:hover:not([aria-pressed='true']),
+  .lp__option:focus-visible:not([aria-pressed='true']) {
+    font-weight: var(--weight-medium);
+  }
+  .lp__option[aria-pressed='true'] {
+    font-weight: 800;
+  }
+
+  .lp__submit-row {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .lp__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-ink);
+    background: transparent;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+  /* Greyed-out disabled state until the flow is complete. */
+  .lp__submit:disabled {
+    color: #a6a6a6;
+    border-color: #c4c4c4;
+    cursor: not-allowed;
+  }
+  /* Hover / focus (enabled): invert to a solid dark pill. */
+  .lp__submit:not(:disabled):hover,
+  .lp__submit:not(:disabled):focus-visible {
+    background: var(--color-ink);
+    color: #e8e8e8;
+  }
+
+  /* Desktop (Figma Frame 67 at 1200px): 36/29 padding, title 36, intro 32, rows 24 with a 149 label and
+     64 gap to the options (36 gap between options), submit 32. */
+  @media (min-width: 1024px) {
+    .lp {
+      gap: calc(48 * var(--u));
+      padding: calc(36 * var(--u)) calc(29 * var(--u));
+    }
+    .lp__title {
+      font-size: calc(36 * var(--u));
+    }
+    .lp__intro {
+      font-size: calc(32 * var(--u));
+    }
+    .lp__questions {
+      gap: calc(30 * var(--u));
+    }
+    .lp__question {
+      gap: calc(64 * var(--u));
+    }
+    .lp__label {
+      /* Wide enough for the longest label ("Palletization") so none wrap; options still align. */
+      width: calc(188 * var(--u));
+      font-size: calc(24 * var(--u));
+    }
+    .lp__options {
+      /* Tight row-gap (<the 30u between questions) so a wrapped option line groups with its own row
+         rather than drifting toward the next question; 36u column-gap as in the design. */
+      gap: calc(14 * var(--u)) calc(36 * var(--u));
+      font-size: calc(24 * var(--u));
+    }
+    .lp__submit {
+      min-width: calc(210 * var(--u));
+      padding: calc(8 * var(--u)) calc(24 * var(--u));
+      font-size: calc(32 * var(--u));
+    }
+  }
+
+  /* Mobile: smaller type, label stacked above its options. */
+  @media (max-width: 1023px) {
+    .lp {
+      gap: 32px;
+      padding: 24px 20px;
+    }
+    .lp__title {
+      font-size: 26px;
+    }
+    .lp__intro {
+      font-size: 18px;
+    }
+    .lp__questions {
+      gap: 24px;
+    }
+    .lp__question {
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lp__label {
+      font-size: 18px;
+    }
+    .lp__options {
+      gap: 16px 20px;
+      font-size: 18px;
+    }
+    .lp__submit-row {
+      justify-content: stretch;
+    }
+    .lp__submit {
+      flex: 1;
+      padding: 12px 20px;
+      font-size: 20px;
+    }
+  }
+</style>
+
+<script>
+  import { initLoadPlanner } from '../../scripts/homepage/load-planner';
+  initLoadPlanner();
+</script>

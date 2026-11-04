@@ -2,17 +2,21 @@
 import GridRules from './GridRules.astro';
 
 interface Props {
+  variant?: 'a' | 'b' | 'c';
   heading: string;
   text: string;
   link: { id: string; label: string };
 }
 
-const { heading, text, link } = Astro.props;
+const { variant = 'b', heading, text, link } = Astro.props;
+const isC = variant === 'c';
+// Variant C (Desktop - 20) is a short indigo band; its two horizontals sit at 68 / 252 (vs 68/401/479).
+const introHlines = isC ? [68, 252] : [68, 401, 479];
 ---
 
-<section class="band intro" aria-labelledby="intro-heading">
+<section class:list={['band', 'intro', { 'intro--c': isC }]} data-nav-theme={isC ? 'dark' : undefined} aria-labelledby="intro-heading">
   <div class="frame intro__frame">
-    <GridRules tone="dark" hlines={[68, 401, 479]} />
+    <GridRules tone="dark" hlines={introHlines} />
     <div class="intro__aside">
       <p class="intro__text" data-reveal>{text}</p>
       <a class="intro__link hover-weight" href={`#${link.id}`} data-reveal style="--reveal-order: 1" data-text={link.label}>{link.label}</a>
@@ -125,6 +129,48 @@ const { heading, text, link } = Astro.props;
       font-size: 52px;
       line-height: 1.1;
       max-width: 720px;
+    }
+  }
+
+  /* ---- Variant C (Figma Desktop - 20): a short indigo band replacing the tall orange one — light-blue
+     type (#88d3ff) and sky-blue grid rules, heading dropped to 52px, section 320 high. ---- */
+  .intro--c {
+    background: var(--color-indigo);
+    color: #88d3ff;
+  }
+  .intro--c :global(.rules) {
+    --rule: rgba(57, 156, 215, 0.3);
+    --rule-m: rgba(57, 156, 215, 0.2);
+  }
+  @media (min-width: 1024px) {
+    .intro--c .intro__frame {
+      height: calc(320 * var(--u));
+    }
+    .intro--c .intro__aside {
+      /* Drop the copy so its first-line baseline lands on the y68 rule (the Figtree fallback sits high,
+         so this needs more than the design's y45). */
+      top: calc(49 * var(--u));
+    }
+    .intro--c .intro__text,
+    .intro--c .intro__link {
+      font-size: calc(22 * var(--u));
+      line-height: calc(26.4 * var(--u));
+    }
+    .intro--c .intro__link {
+      margin-top: calc(16 * var(--u));
+    }
+    .intro--c .intro__heading {
+      top: calc(204 * var(--u));
+      font-size: calc(52 * var(--u));
+      line-height: calc(59.8 * var(--u));
+    }
+  }
+  @media (max-width: 1023px) {
+    .intro--c .intro__heading::after {
+      background: rgba(57, 156, 215, 0.3);
+    }
+    .intro--c {
+      box-shadow: inset 0 -1px 0 rgba(57, 156, 215, 0.3);
     }
   }
 </style>

@@ -53,6 +53,11 @@ const mobile = [0, 1, 2, 3];
     width: 1px;
     left: calc((120 - var(--offset) + 200 * var(--k)) * var(--u));
   }
+  /* The five inner verticals read fainter than the two outer (leftmost/rightmost) ones — the seven
+     .rules__v are the first seven children, so this targets k=1..5. */
+  .rules__v:not(:first-child):not(:nth-child(7)) {
+    opacity: 0.35;
+  }
   /* Horizontal rules run past the 1440 frame on wider screens; the section (.band) clips them. */
   .rules__h {
     left: -50vw;

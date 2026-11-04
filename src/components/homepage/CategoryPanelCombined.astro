@@ -116,6 +116,11 @@ const { heading, categories, selectLabel, assistant, messages } = Astro.props;
     .combined {
       background: url("/images/homepage/glow-contact.webp") center top / calc(2560 * var(--u)) auto no-repeat, var(--color-bg);
     }
+    /* Variant C (Desktop - 20): no glow in the middle of the band — the light-blue washes live at the
+       band's top (Products) and bottom (Contact). */
+    :global([data-variant="c"]) .combined {
+      background: var(--color-bg);
+    }
     .combined__frame {
       padding: calc(127 * var(--u)) calc(120 * var(--u)) calc(42 * var(--u));
     }

@@ -1,0 +1,17 @@
+---
+import HomePage from '../components/homepage/HomePage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getHomepage, getTexts } from '../lib/content';
+import { homepageUiKeys } from '../lib/homepage-ui';
+
+// Variant C — Figma "Desktop - 20": the intro band becomes a short indigo section (purple, not orange)
+// with light-blue type, the "Our Products" rule drops to the heading baseline, and the downstream glows
+// shift from warm to cool. Composition is otherwise the same as variant B (combined categories panel).
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+---
+
+<BaseLayout title={content.title} description={content.description} locale={locale}>
+  <HomePage variant="c" content={content} ui={ui} />
+</BaseLayout>
