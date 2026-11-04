@@ -114,19 +114,19 @@ const { nav, labels } = Astro.props;
       height: 44px;
       padding-inline: 9px;
     }
-    /* Centre the logo glyph on the leftmost grid vertical and the hamburger glyph on the rightmost one
-       (the hero card rules sit at viewport 24px and vw−25px). 100% is the header/card width, so
-       (100vw − 100%)/2 is the card's side gutter; subtracting it keeps both glyphs on the columns at any
-       width. On a phone this resolves to the previous 9px insets. */
+    /* Glyph insets relative to the hero card. On phones (card ≈ full-bleed) these land on the outer grid
+       verticals (logo centre ≈ 24px, hamburger centre ≈ vw−25px); on wider/intermediate widths, where the
+       card is centred and narrower, they stay a fixed inset inside the card instead of drifting into the
+       gutter and getting clipped. (The earlier viewport-grid formula went negative there and hid them.) */
     .header__logo {
-      left: calc(17px - (100vw - 100%) / 2);
+      left: 9px;
       top: 10px;
       width: 14px;
       height: 24px;
     }
     .header__menu {
       display: flex;
-      right: calc(3px - (100vw - 100%) / 2);
+      right: -5px;
       top: 0;
       width: 44px;
       height: 44px;

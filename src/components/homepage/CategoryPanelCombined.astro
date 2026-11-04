@@ -64,6 +64,12 @@ const { heading, categories, selectLabel, assistant, messages } = Astro.props;
   .combined {
     background: var(--color-bg);
   }
+  /* Variant C (Desktop - 20/21): flat warm grey at every width — the band's light-blue washes live at
+     its top (Products) and bottom (Contact), not here. Unconditional + data-variant so it overrides both
+     the desktop glow image and the mobile base. */
+  :global([data-variant="c"]) .combined {
+    background: #e8e8e8;
+  }
   .combined__panel {
     position: relative;
     border-radius: var(--radius);
@@ -115,11 +121,6 @@ const { heading, categories, selectLabel, assistant, messages } = Astro.props;
     /* Top part of the 1080px Figma "categories + contact" blobs; ContactBlock continues the same image. */
     .combined {
       background: url("/images/homepage/glow-contact.webp") center top / calc(2560 * var(--u)) auto no-repeat, var(--color-bg);
-    }
-    /* Variant C (Desktop - 20): no glow in the middle of the band — the light-blue washes live at the
-       band's top (Products) and bottom (Contact). */
-    :global([data-variant="c"]) .combined {
-      background: var(--color-bg);
     }
     .combined__frame {
       padding: calc(127 * var(--u)) calc(120 * var(--u)) calc(42 * var(--u));

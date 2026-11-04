@@ -33,6 +33,10 @@ const isC = variant === 'c';
 const firstScene = items.find((item) => item.scene)?.id;
 // Variant C (Desktop - 20) drops the upper horizontal from 93 to 118 so it sits on the "Our Products" baseline.
 const productsHlines = isC ? [118, 696] : [93, 696];
+// Variant C: application buttons under the Ty-Gard portfolio (Figma 1287:4515). IBCs is the active default
+// (it matches the scene shown); the rest get wired to their own scenes later.
+const applications = ['Boxes', 'Totes', 'IBCs', 'Mobile Carts', 'Loose Drums', 'Palletized Drums', 'Shuttles', 'See All Applications...'];
+const activeApplication = 'IBCs';
 ---
 
 <section class:list={['band', 'products', { 'products--c': isC }]} id="explore-products" aria-labelledby="products-heading" data-glow-grow>
@@ -70,6 +74,15 @@ const productsHlines = isC ? [118, 696] : [93, 696];
                 <p class:list={['products__text', { 'products__text--placeholder': !item.description }]}>
                   {item.description ?? placeholder}
                 </p>
+                {isC && item.id === 'ty-gard' && (
+                  <div class="products__apps" role="group" aria-label="Ty-Gard applications">
+                    {applications.map((app) => (
+                      <button class="products__app" type="button" aria-pressed={app === activeApplication ? 'true' : 'false'} data-app={app}>
+                        {app}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -106,14 +119,14 @@ const productsHlines = isC ? [118, 696] : [93, 696];
                 <div class="products__layers" role="group" aria-label={model.layersLabel} data-ty-gard-layers>
                   {item.scene.layers.map((layer) => (
                     <button
-                      class="products__control products__layer"
+                      class:list={['products__layer', isC ? 'products__layer--text' : 'products__control']}
                       type="button"
                       aria-pressed="true"
                       aria-label={layer.label}
                       title={layer.label}
                       data-ty-gard-layer={layer.id}
                     >
-                      <ViewerGlyph name={layer.id} class="products__control-icon" />
+                      {isC ? layer.label : <ViewerGlyph name={layer.id} class="products__control-icon" />}
                     </button>
                   ))}
                 </div>
@@ -158,6 +171,13 @@ const productsHlines = isC ? [118, 696] : [93, 696];
     /* Anchor target for the orange section's "explore products →" link: offset the scroll so the
        section clears the pinned nav (44px mobile / ~64px desktop) rather than tucking under it. */
     scroll-margin-top: 56px;
+  }
+  /* Variant C (Desktop - 20/21): warm grey with a contained light-blue blob at the band's top, at every
+     width. Unconditional + data-variant so it overrides the desktop glow image and the mobile gradient. */
+  :global([data-variant="c"]) .products {
+    background:
+      radial-gradient(62% 46% at 50% 0%, rgba(136, 211, 255, 0.75), rgba(136, 211, 255, 0) 62%),
+      #e8e8e8;
   }
   @media (min-width: 1024px) {
     .products {
@@ -469,13 +489,6 @@ const productsHlines = isC ? [118, 696] : [93, 696];
     .products {
       background: url("/images/homepage/glow-products.webp") center top / calc(2560 * var(--u) * var(--glow-grow, 1)) auto no-repeat, var(--color-bg);
     }
-    /* Variant C (Desktop - 20): a contained light-blue (#88D3FF) blob at the TOP of the band (same soft
-       radial shape as the orange webp it replaces, just blue). */
-    .products--c {
-      background:
-        radial-gradient(62% 46% at 50% 0%, rgba(136, 211, 255, 0.75), rgba(136, 211, 255, 0) 62%),
-        var(--color-bg);
-    }
     .products__frame {
       height: calc(960 * var(--u));
     }
@@ -675,6 +688,104 @@ const productsHlines = isC ? [118, 696] : [93, 696];
     }
     .products__item:last-of-type {
       padding: 4px 20px;
+    }
+  }
+
+  /* ===== Variant C interactive area (Figma "Interactive Area" 1138:1514) ===== */
+  /* Translucent 35% fill on every viewer button so the model shows through (the active/inactive/hover
+     logic is unchanged — hover still inverts to a solid dark pill). */
+  .products--c .products__control {
+    --glyph-surface: transparent;
+    background: rgba(250, 250, 250, 0.35);
+  }
+
+  /* Shared text-button look for the new text layer toggles and the application buttons. */
+  .products--c .products__layer--text,
+  .products--c .products__app {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(250, 250, 250, 0.35);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    color: var(--color-ink);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  /* Inactive (layer off / application not selected): border + label at 35%, same as the icon toggles. */
+  .products--c .products__layer--text[aria-pressed="false"],
+  .products--c .products__app[aria-pressed="false"] {
+    border-color: rgba(32, 32, 32, 0.35);
+    color: rgba(32, 32, 32, 0.35);
+  }
+  @media (hover: hover) {
+    .products--c .products__layer--text:not([data-hover-hold]):hover,
+    .products--c .products__app:hover {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-bg);
+    }
+  }
+
+  .products--c .products__apps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .products--c .products__app {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 1023px) {
+    /* The text toggles replace small square icons, so they need real padding (the base rule set none) and
+       the top-left row has to wrap since the labels are wider than the icons it was built for. */
+    .products--c .products__layer--text {
+      padding: 6px 10px;
+      font-size: 14px;
+    }
+    .products--c .products__layers {
+      flex-wrap: wrap;
+      max-width: calc(100% - 20px);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    /* Viewer controls → horizontal row, top-right. */
+    .products--c .products__controls {
+      flex-direction: row;
+    }
+    /* Layer toggles → a vertical stack of text buttons on the lower-right (Figma y468), clear of the
+       "Explore in the Gardian Tech Hub" link below them. */
+    .products--c .products__layers {
+      top: calc(468 * var(--u));
+      bottom: auto;
+      transform: none;
+      width: calc(144 * var(--u));
+      align-items: stretch;
+    }
+    /* The Tech Hub link is smaller now (Figma 16px) and narrower so it sits clear of the layer stack. */
+    .products--c .products__link {
+      left: calc(891 * var(--u));
+      width: calc(343 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .products--c .products__layer--text {
+      width: 100%;
+      height: calc(36 * var(--u));
+      padding: 0 calc(10 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .products--c .products__apps {
+      gap: calc(15 * var(--u));
+      margin-top: calc(15 * var(--u));
+    }
+    .products--c .products__app {
+      padding: calc(6 * var(--u)) calc(10 * var(--u));
+      font-size: calc(14 * var(--u));
     }
   }
 </style>

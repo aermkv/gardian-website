@@ -160,9 +160,12 @@ const introHlines = isC ? [68, 252] : [68, 401, 479];
       margin-top: calc(16 * var(--u));
     }
     .intro--c .intro__heading {
-      top: calc(204 * var(--u));
-      font-size: calc(52 * var(--u));
-      line-height: calc(59.8 * var(--u));
+      /* Desktop - 21: 44px (down from 52) so it stays on one line, at y211 with the baseline on the y252
+         rule; nowrap guarantees one line as it scales with --u. */
+      top: calc(211 * var(--u));
+      font-size: calc(44 * var(--u));
+      line-height: calc(50.6 * var(--u));
+      white-space: nowrap;
     }
   }
   @media (max-width: 1023px) {
@@ -171,6 +174,15 @@ const introHlines = isC ? [68, 252] : [68, 401, 479];
     }
     .intro--c {
       box-shadow: inset 0 -1px 0 rgba(57, 156, 215, 0.3);
+    }
+    /* Keep "Unmatched results…" on one line on mobile too (scales down with the viewport). max-width:none
+       overrides the tablet cap (720px) so the heading box spans the full frame — otherwise the under-heading
+       rule (::after, pinned to the box) would stop short of the right edge. */
+    .intro--c .intro__heading {
+      white-space: nowrap;
+      font-size: min(40px, 3.8vw);
+      line-height: 1.15;
+      max-width: none;
     }
   }
 </style>

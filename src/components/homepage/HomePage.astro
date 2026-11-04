@@ -44,6 +44,10 @@ const assistantMessages = {
   selectedLabel: ui['assistant-selected-label'],
   noneSelected: ui['assistant-none-selected'],
 };
+
+// Variant C (Figma Desktop - 21) swaps the hero and intro headings.
+const heroHeading = variant === 'c' ? 'Cargo protected by technology' : content.hero.heading;
+const introHeading = variant === 'c' ? 'Unmatched results in cargo securement' : content.intro.heading;
 ---
 
 <!-- data-homepage wraps .page AND the fixed overlays: .page carries container-type (for the --u unit),
@@ -54,9 +58,9 @@ const assistantMessages = {
   <div class="page">
     <div class="site">
       <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
-      <Hero heading={content.hero.heading} image={content.hero.image} nav={content.nav} labels={headerLabels} />
+      <Hero heading={heroHeading} image={content.hero.image} nav={content.nav} labels={headerLabels} />
     <main id="main">
-      <IntroBand variant={variant} heading={content.intro.heading} text={content.intro.text} link={content.intro.link} />
+      <IntroBand variant={variant} heading={introHeading} text={content.intro.text} link={content.intro.link} />
       <ProductsPanel
         variant={variant}
         heading={content.products.heading}

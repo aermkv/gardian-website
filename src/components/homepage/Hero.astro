@@ -107,6 +107,12 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
       font-size: calc(40 * var(--u));
       line-height: calc(46 * var(--u));
     }
+    /* Variant C (Desktop - 21): the one-line "Cargo protected by technology" drops so its baseline sits
+       on the hero's lower horizontal rule (card y634); widened to fit on one line. */
+    :global([data-variant="c"]) .hero__heading {
+      top: calc(597 * var(--u));
+      width: calc(891 * var(--u));
+    }
   }
 
   /* Mobile frame: 16px gutters, card 374x562, heading 22/24.64 bold over a bottom shade. */

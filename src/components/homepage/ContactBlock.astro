@@ -40,6 +40,13 @@ const sectionStart = 1080 - (42 + 180 + bottom);
   .contact {
     background: var(--color-bg);
   }
+  /* Variant C (Desktop - 20/21): warm grey with a contained light-blue blob easing out of the band's
+     bottom. Unconditional + data-variant so it overrides the desktop glow and the mobile gradient too. */
+  :global([data-variant="c"]) .contact {
+    background:
+      radial-gradient(66% 62% at 50% 100%, rgba(136, 211, 255, 0.82), rgba(136, 211, 255, 0) 62%),
+      #e8e8e8;
+  }
   .contact__links {
     display: flex;
     border-radius: var(--radius);
@@ -86,13 +93,6 @@ const sectionStart = 1080 - (42 + 180 + bottom);
        continuity at the boundary.) */
     .contact {
       background: url("/images/homepage/glow-contact.webp") center calc(var(--contact-start) * var(--u) * -1) / calc(2560 * var(--u)) auto no-repeat, var(--color-bg);
-    }
-    /* Variant C (Desktop - 20): a contained light-blue (#88D3FF) blob at the BOTTOM of the band (same
-       soft radial shape as the orange webp it replaces, just blue), easing into the dark case study. */
-    :global([data-variant="c"]) .contact {
-      background:
-        radial-gradient(66% 62% at 50% 100%, rgba(136, 211, 255, 0.82), rgba(136, 211, 255, 0) 62%),
-        var(--color-bg);
     }
     .contact__frame {
       padding: calc(42 * var(--u)) calc(120 * var(--u)) calc(var(--contact-bottom) * var(--u));
