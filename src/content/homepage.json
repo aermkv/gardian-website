@@ -4,7 +4,7 @@
     "stableId": "homepage",
     "locale": "en",
     "title": "Gardian — Cargo protected by technology",
-    "description": "Gardian cargo securement systems: Ty-Gard and Shock-Gard.",
+    "description": "Gardian cargo securement systems: Ty-Gard® and Shock-Gard®.",
     "nav": [
       { "id": "gardian-products", "label": "Gardian Products", "opensMenu": true },
       { "id": "securement-solutions", "label": "Securement Solutions", "opensMenu": true },
@@ -29,35 +29,35 @@
       "items": [
         {
           "id": "ty-gard",
-          "title": "Ty-Gard",
+          "title": "Ty-Gard®",
           "description": "Gardian’s flagship cargo securement system, since 1961.",
           "scene": {
             "image": {
               "src": "/images/homepage/ty-gard-ibc-poster.webp",
-              "alt": "Container truck with the side wall cut away, showing IBC totes secured by Ty-Gard and Ty-Patch"
+              "alt": "Container truck with the side wall cut away, showing IBC totes secured by Ty-Gard® and Ty-Patch®"
             },
-            "label": "Interactive 3D model: container truck with IBC totes secured by Ty-Gard and Ty-Patch. Drag to rotate, right-drag to move, Ctrl + scroll or pinch to zoom.",
+            "label": "Interactive 3D model: container truck with IBC totes secured by Ty-Gard® and Ty-Patch®. Drag to rotate, right-drag to move, Ctrl + scroll or pinch to zoom.",
             "layers": [
               { "id": "container", "label": "Container walls" },
-              { "id": "ty-patch", "label": "Ty-Patch" },
-              { "id": "ty-gard", "label": "Ty-Gard" },
+              { "id": "ty-patch", "label": "Ty-Patch®" },
+              { "id": "ty-gard", "label": "Ty-Gard®" },
               { "id": "cargo", "label": "Cargo" }
             ]
           }
         },
         {
           "id": "shock-gard",
-          "title": "Shock-Gard",
+          "title": "Shock-Gard®",
           "description": "A safe, re-usable shock absorbent damage prevention system.",
           "scene": {
             "image": {
               "src": "/images/homepage/shock-gard-auto-parts-poster.webp",
-              "alt": "Railcar with the side wall cut away, showing transmissions secured by Shock-Gard"
+              "alt": "Railcar with the side wall cut away, showing transmissions secured by Shock-Gard®"
             },
-            "label": "Interactive 3D model: railcar with transmissions secured by Shock-Gard. Drag to rotate, right-drag to move, Ctrl + scroll or pinch to zoom.",
+            "label": "Interactive 3D model: railcar with transmissions secured by Shock-Gard®. Drag to rotate, right-drag to move, Ctrl + scroll or pinch to zoom.",
             "layers": [
               { "id": "railcar", "label": "Railcar walls" },
-              { "id": "shock-gard", "label": "Shock-Gard panel" },
+              { "id": "shock-gard", "label": "Shock-Gard® panel" },
               { "id": "cargo", "label": "Cargo" }
             ]
           }
@@ -75,8 +75,8 @@
       "link": { "id": "tech-hub", "label": "Explore in the Gardian Tech Hub" }
     },
     "assistant": {
-      "title": "Tell us what you ship",
-      "text": "One phrase — cargo, container size, industry or problem — and we point you to the right system.",
+      "title": "Gardian AI Assistant",
+      "text": "Tell us what you ship — cargo, container size, industry, or problem — and we’ll point you to the right system.",
       "placeholder": "Describe your cargo, industry, or container...",
       "submitLabel": "Send your description"
     },
@@ -84,7 +84,7 @@
       "title": "Gardian AI Assistant",
       "status": "Answers instantly · can make mistakes",
       "newReplyLabel": "new reply",
-      "greeting": "One phrase — cargo, container size, industry or problem — and we point you to the right system.",
+      "greeting": "Tell us what you ship — cargo, container size, industry, or problem — and we’ll point you to the right system.",
       "placeholder": "Type your response here…",
       "submitLabel": "Send your message",
       "minimizeLabel": "Minimize the assistant",
@@ -93,18 +93,18 @@
       "newConversation": "New conversation",
       "handoff": "Send this conversation to a specialist",
       "typingLabel": "Gardian AI Assistant is typing…",
-      "suggestions": ["Which Shock-Gard panel?", "Request a sample", "Talk to a specialist"],
+      "suggestions": ["Which Shock-Gard® panel?", "Request a sample", "Talk to a specialist"],
       "sample": {
         "user": "I ship automotive parts by rail and have experienced damage to my loads.",
-        "answer": "Our Shock-Gard panels have been used successfully in that exact scenario. The case study below shows how.",
+        "answer": "Our Shock-Gard® panels have been used successfully in that exact scenario. The case study below shows how.",
         "resources": [
           {
             "id": "shock-gard-case-study",
-            "title": "Shock-Gard Case Study",
+            "title": "Shock-Gard® Case Study",
             "meta": "Case study · Rail",
             "image": { "src": "/images/homepage/chat-case-study.jpg", "alt": "" }
           },
-          { "id": "shock-gard-tech-hub", "title": "Shock-Gard in the Tech Hub", "meta": "Interactive 3D configurator", "tile": "3D" }
+          { "id": "shock-gard-tech-hub", "title": "Shock-Gard® in the Tech Hub", "meta": "Interactive 3D configurator", "tile": "3D" }
         ]
       }
     },
@@ -151,7 +151,7 @@
     },
     "caseStudy": {
       "label": "Case study — General Dynamics",
-      "quoteMain": "Shock-Gard completed its rail trials with perfect results.",
+      "quoteMain": "Shock-Gard® completed its rail trials with perfect results.",
       "quoteAccent": "General Dynamics has called the project a win-win.",
       "links": [
         { "id": "read-case-study", "label": "Read the case study" },
@@ -181,9 +181,9 @@
           "id": "products",
           "title": "Products",
           "links": [
-            { "id": "ty-gard", "label": "Ty-Gard" },
-            { "id": "shock-gard", "label": "Shock-Gard" },
-            { "id": "ty-gard-tools", "label": "Ty-Gard Tools & Accessories" },
+            { "id": "ty-gard", "label": "Ty-Gard®" },
+            { "id": "shock-gard", "label": "Shock-Gard®" },
+            { "id": "ty-gard-tools", "label": "Ty-Gard® Tools & Accessories" },
             { "id": "custom-manufacturing", "label": "Custom Manufacturing" }
           ]
         },

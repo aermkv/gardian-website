@@ -84,7 +84,7 @@ const introHeading = variant === 'c' ? 'Unmatched results in cargo securement' :
             assistant={content.assistant}
             messages={assistantMessages}
           />
-          <ContactBlock heading={content.contact.heading} links={content.contact.links} border={1} bottom={127} />
+          <ContactBlock variant={variant} heading={content.contact.heading} links={content.contact.links} border={1} bottom={127} />
         </>
       )}
       <CaseStudy

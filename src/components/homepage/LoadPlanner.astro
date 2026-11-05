@@ -1,62 +1,37 @@
 ---
-/**
- * Gardian Load Planner (Figma "Frame 67", node 1253:4397). A progressive, conditional question card:
- * Package Type is asked first; answering it reveals the next applicable question, and so on. Which
- * follow-up questions apply (and in what order) depends on the package type — that conditional map lives
- * in scripts/homepage/load-planner.ts (FLOW), ready for the real logic. The Submit button is disabled
- * (greyed) until every question in the current flow is answered, and inverts on hover. All state changes
- * transition over ~300ms.
- *
- * All questions render into the HTML (so the form is present without JS); the script then hides the
- * follow-ups and reveals them one at a time. The selected option in each row is shown extra-bold.
- */
-interface Question {
-  id: string;
-  label: string;
-  options: string[];
-}
+import Icon from './Icon.astro';
 
+/**
+ * Gardian Load Planner — a step-by-step securement wizard (Figma "Contact Bar" 1290:4720 / restyle
+ * 1292:5119). One question per step: Package Type → (Palletization) → (Substrate, Closure) → Quantity →
+ * Summary, with Back / Next navigation and a running "palletized steel drums" phrase in the prompt. Which
+ * middle steps apply depends on the package type; that conditional flow (and all copy) lives in
+ * scripts/homepage/load-planner.ts, mirroring the internal Load Diagram Tool's logic.
+ *
+ * Styling uses the purple section's palette (indigo card, light-blue #88d3ff border + type + options).
+ * Options are a centred group whose rows stay left-aligned. The prompt, options and nav are rendered by
+ * the script on load. "Submit" on the summary is intentionally inert for now; the "General Contact
+ * Information" escape hatch lives in ContactBlock, below the card.
+ */
 interface Props {
   title?: string;
-  intro?: string;
-  questions?: Question[];
-  submitLabel?: string;
 }
-
-const defaultQuestions: Question[] = [
-  { id: 'package-type', label: 'Package Type', options: ['Drums', 'Boxes', 'Paper Rolls', 'Totes', 'IBC', 'FIBC (Supersacks)', 'Pails', 'Kegs'] },
-  { id: 'palletization', label: 'Palletization', options: ['Palletized', 'Non-Palletized'] },
-  { id: 'substrate', label: 'Substrate', options: ['Fiber', 'Steel', 'Plastic'] },
-  { id: 'closure-type', label: 'Closure Type', options: ['Open Head', 'Tight Head'] },
-];
-
-const {
-  title = 'Gardian Load Planner',
-  intro = "Let us know what you’re shipping and we’ll help configure your securement. Begin by selecting your package type below:",
-  questions = defaultQuestions,
-  submitLabel = 'Submit →',
-} = Astro.props;
+const { title = 'Gardian Load Planner' } = Astro.props;
 ---
 
 <div class="lp" data-load-planner>
   <h2 class="lp__title">{title}</h2>
-  <p class="lp__intro">{intro}</p>
-  <div class="lp__questions">
-    {questions.map((q, index) => (
-      <div class="lp__question" data-question={q.id} hidden={index !== 0}>
-        <span class="lp__label" id={`lp-${q.id}`}>{q.label}</span>
-        <div class="lp__options" role="group" aria-labelledby={`lp-${q.id}`}>
-          {q.options.map((option) => (
-            <button class="lp__option" type="button" aria-pressed="false" data-value={option} data-text={option}>
-              {option}
-            </button>
-          ))}
-        </div>
-      </div>
-    ))}
-  </div>
-  <div class="lp__submit-row">
-    <button class="lp__submit" type="submit" data-lp-submit disabled>{submitLabel}</button>
+  <p class="lp__prompt" data-lp-prompt aria-live="polite"></p>
+  <div class="lp__body" data-lp-body></div>
+  <div class="lp__nav" data-lp-nav hidden>
+    <button class="lp__btn lp__back" type="button" data-lp-back>
+      <Icon name="arrow" class="lp__arrow lp__arrow--back" />
+      <span>Back</span>
+    </button>
+    <button class="lp__btn lp__next" type="button" data-lp-next disabled>
+      <span data-lp-next-label>Next</span>
+      <Icon name="arrow" class="lp__arrow" />
+    </button>
   </div>
 </div>
 
@@ -64,177 +39,215 @@ const {
   .lp {
     display: flex;
     flex-direction: column;
-    background: #e8e8e8;
-    color: var(--color-ink);
+    width: 100%;
+    /* Purple-section palette: indigo card, light-blue border + type (Figma 1292:5119). */
+    background: var(--color-indigo);
+    color: #88d3ff;
+    border: 1px solid #88d3ff;
     border-radius: var(--radius);
   }
   .lp__title {
     font-weight: var(--weight-bold);
     line-height: 1.2;
   }
-  .lp__intro {
+  .lp__prompt {
     font-weight: var(--weight-regular);
     line-height: 1.2;
   }
-  .lp__questions {
-    display: flex;
-    flex-direction: column;
+  .lp__prompt :global(strong) {
+    font-weight: var(--weight-bold);
   }
 
-  /* A question row: label + its options. Hidden follow-ups are display:none; revealing adds a 300ms
-     fade + rise (the --enter state is applied for one frame before the transition back to resting). */
-  .lp__question {
-    display: flex;
-    align-items: flex-start;
-    transition: opacity 0.3s ease, transform 0.3s ease;
+  /* Step transition: the prompt + body fade/slide out, swap, then fade/slide back in (driven by the
+     script toggling .lp--leaving). Honoured only when motion is allowed. */
+  .lp__prompt,
+  .lp__body {
+    transition: opacity 0.25s ease, transform 0.25s ease;
   }
-  .lp__question[hidden] {
-    display: none;
-  }
-  .lp__question--enter {
+  .lp__prompt.lp--leaving,
+  .lp__body.lp--leaving {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lp__prompt,
+    .lp__body {
+      transition: none;
+    }
   }
 
-  .lp__label {
-    font-weight: 600;
-    line-height: 1.2;
-    flex: none;
-    white-space: nowrap;
+  /* Options: the group is centred on the block; rows within stay left-aligned (so a second line sits
+     under the first, as in the Figma). Flex centring + a shrink-to-content inner achieves both. */
+  .lp__body {
+    display: flex;
+    justify-content: center;
   }
-  .lp__options {
+  .lp :global(.lp__options) {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
+    justify-content: flex-start;
   }
 
-  /* An option reads regular, bumps to medium on hover, and goes extra-bold when selected. The invisible
-     ::after copy is laid out at the extra-bold weight so the row never reflows as the weight changes
-     (font-weight animates because the self-hosted font is a variable font). */
-  .lp__option {
-    display: inline-grid;
-    line-height: 1.2;
-    font-weight: var(--weight-regular);
-    color: var(--color-ink);
-    cursor: pointer;
-    transition: font-weight 0.3s ease;
-  }
-  .lp__option::after {
-    content: attr(data-text);
-    height: 0;
-    overflow: hidden;
-    visibility: hidden;
-    font-weight: 800;
-  }
-  .lp__option:hover:not([aria-pressed='true']),
-  .lp__option:focus-visible:not([aria-pressed='true']) {
-    font-weight: var(--weight-medium);
-  }
-  .lp__option[aria-pressed='true'] {
-    font-weight: 800;
-  }
-
-  .lp__submit-row {
-    display: flex;
-    justify-content: flex-end;
-  }
-  .lp__submit {
+  /* An option (Figma "Application Option"): translucent fill, light-blue border + label. Hover and the
+     selected (aria-pressed) state fill with light-blue over the indigo. */
+  .lp :global(.lp__option) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    background: rgba(250, 250, 250, 0.15);
+    border: 1px solid #88d3ff;
+    border-radius: var(--radius-sm);
+    color: #88d3ff;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  @media (hover: hover) {
+    .lp :global(.lp__option:hover) {
+      background: #88d3ff;
+      color: var(--color-indigo);
+    }
+  }
+  .lp :global(.lp__option[aria-pressed='true']) {
+    background: #88d3ff;
+    color: var(--color-indigo);
+  }
+  .lp :global(.lp__option:focus-visible) {
+    outline: 2px solid #88d3ff;
+    outline-offset: 2px;
+  }
+
+  .lp :global(.lp__qty) {
+    border: 1px solid #88d3ff;
+    border-radius: var(--radius-sm);
+    background: rgba(250, 250, 250, 0.15);
+    color: #88d3ff;
+    font: inherit;
     text-align: center;
+  }
+  .lp :global(.lp__qty::placeholder) {
+    color: rgba(136, 211, 255, 0.5);
+  }
+
+  /* Pill buttons (Figma "Next Button"): light-blue border + label + arrow; hover fills light-blue. */
+  .lp__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid #88d3ff;
+    border-radius: var(--radius);
+    color: #88d3ff;
     font-weight: 600;
     line-height: 1.2;
-    color: var(--color-ink);
-    background: transparent;
-    border: 1px solid var(--color-ink);
-    border-radius: var(--radius);
     cursor: pointer;
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   }
-  /* Greyed-out disabled state until the flow is complete. */
-  .lp__submit:disabled {
-    color: #a6a6a6;
-    border-color: #c4c4c4;
+  @media (hover: hover) {
+    .lp__btn:not(:disabled):hover {
+      background: #88d3ff;
+      color: var(--color-indigo);
+    }
+  }
+  .lp__btn:focus-visible {
+    outline: 2px solid #88d3ff;
+    outline-offset: 2px;
+  }
+  /* Disabled Next: faded light-blue border + label (Figma Next-inactive). */
+  .lp__next:disabled {
+    border-color: rgba(136, 211, 255, 0.35);
+    color: rgba(136, 211, 255, 0.35);
     cursor: not-allowed;
   }
-  /* Hover / focus (enabled): invert to a solid dark pill. */
-  .lp__submit:not(:disabled):hover,
-  .lp__submit:not(:disabled):focus-visible {
-    background: var(--color-ink);
-    color: #e8e8e8;
+  /* The arrow is rendered by the <Icon> child component, so its sizing must be :global to reach the SVG. */
+  :global(.lp__arrow) {
+    flex: none;
+  }
+  :global(.lp__arrow--back) {
+    transform: rotate(180deg);
   }
 
-  /* Desktop (Figma Frame 67 at 1200px): 36/29 padding, title 36, intro 32, rows 24 with a 149 label and
-     64 gap to the options (36 gap between options), submit 32. */
+  .lp__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .lp__nav[hidden] {
+    display: none;
+  }
+
+  /* Desktop. Scaled down from the Figma px: the title matches the category cell titles (26), the prompt
+     sits a little under it (22), options 18, nav 20. --u keeps it proportional. */
   @media (min-width: 1024px) {
     .lp {
-      gap: calc(48 * var(--u));
-      padding: calc(36 * var(--u)) calc(29 * var(--u));
+      gap: calc(28 * var(--u));
+      padding: calc(29 * var(--u));
     }
     .lp__title {
-      font-size: calc(36 * var(--u));
+      font-size: calc(26 * var(--u));
     }
-    .lp__intro {
-      font-size: calc(32 * var(--u));
+    .lp__prompt {
+      font-size: calc(22 * var(--u));
+      /* Wrap the question at ~2/3 of the block so prompts don't run as one long line. */
+      max-width: 66.6667%;
     }
-    .lp__questions {
-      gap: calc(30 * var(--u));
+    .lp :global(.lp__options) {
+      gap: calc(14 * var(--u)) calc(12 * var(--u));
     }
-    .lp__question {
-      gap: calc(64 * var(--u));
+    .lp :global(.lp__option) {
+      padding: calc(6 * var(--u)) calc(10 * var(--u));
+      font-size: calc(18 * var(--u));
     }
-    .lp__label {
-      /* Wide enough for the longest label ("Palletization") so none wrap; options still align. */
-      width: calc(188 * var(--u));
-      font-size: calc(24 * var(--u));
+    .lp :global(.lp__qty) {
+      width: calc(110 * var(--u));
+      padding: calc(6 * var(--u)) calc(10 * var(--u));
+      font-size: calc(18 * var(--u));
     }
-    .lp__options {
-      /* Tight row-gap (<the 30u between questions) so a wrapped option line groups with its own row
-         rather than drifting toward the next question; 36u column-gap as in the design. */
-      gap: calc(14 * var(--u)) calc(36 * var(--u));
-      font-size: calc(24 * var(--u));
+    .lp__btn {
+      gap: calc(10 * var(--u));
+      padding: calc(8 * var(--u)) calc(22 * var(--u));
+      font-size: calc(20 * var(--u));
     }
-    .lp__submit {
-      min-width: calc(210 * var(--u));
-      padding: calc(8 * var(--u)) calc(24 * var(--u));
-      font-size: calc(32 * var(--u));
+    :global(.lp__arrow) {
+      width: calc(20 * var(--u));
+      height: calc(17 * var(--u));
     }
   }
 
-  /* Mobile: smaller type, label stacked above its options. */
+  /* Mobile: smaller type, options wrap, nav stays a Back/Next row. */
   @media (max-width: 1023px) {
     .lp {
-      gap: 32px;
+      gap: 24px;
       padding: 24px 20px;
     }
     .lp__title {
-      font-size: 26px;
+      font-size: 22px;
     }
-    .lp__intro {
-      font-size: 18px;
+    .lp__prompt {
+      font-size: 17px;
     }
-    .lp__questions {
-      gap: 24px;
+    .lp :global(.lp__options) {
+      gap: 12px;
     }
-    .lp__question {
-      flex-direction: column;
-      gap: 10px;
+    .lp :global(.lp__option) {
+      padding: 6px 10px;
+      font-size: 15px;
     }
-    .lp__label {
-      font-size: 18px;
+    .lp :global(.lp__qty) {
+      width: 96px;
+      padding: 8px 10px;
+      font-size: 16px;
     }
-    .lp__options {
-      gap: 16px 20px;
-      font-size: 18px;
+    .lp__btn {
+      gap: 8px;
+      padding: 10px 18px;
+      font-size: 16px;
     }
-    .lp__submit-row {
-      justify-content: stretch;
-    }
-    .lp__submit {
-      flex: 1;
-      padding: 12px 20px;
-      font-size: 20px;
+    :global(.lp__arrow) {
+      width: 18px;
+      height: 15px;
     }
   }
 </style>

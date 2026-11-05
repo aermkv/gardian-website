@@ -4,7 +4,8 @@ import '../styles/base.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LoadPlanner from '../components/homepage/LoadPlanner.astro';
 
-// Local preview of the Gardian Load Planner block (Figma Frame 67). noindex — not a real site page.
+// Local preview of the Gardian Load Planner wizard (Figma "Contact Bar Load Planner", 1290:4720).
+// noindex — not a real site page.
 const locale = 'en';
 ---
 
@@ -20,7 +21,8 @@ const locale = 'en';
     display: grid;
     place-items: center;
     padding: 40px 24px;
-    background: var(--color-paper);
+    /* The grey section ground the card sits on in context, so the FAFAFA card reads as a card. */
+    background: #e8e8e8;
   }
   .lp-preview__main :global(.lp) {
     width: min(1200px, 100%);

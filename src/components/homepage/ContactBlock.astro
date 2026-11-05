@@ -1,17 +1,21 @@
 ---
 import GridRules from './GridRules.astro';
 import Icon from './Icon.astro';
+import LoadPlanner from './LoadPlanner.astro';
 
-/** "Get in touch with us" — two CTA halves. Variant A draws a 2px border, variant B a 1px border (as in Figma). */
+/** "Get in touch with us" — two CTA halves. Variant A draws a 2px border, variant B a 1px border (as in Figma).
+ *  Variant C (Figma 1290:4720) swaps the two-CTA bar for the Gardian Load Planner wizard. */
 interface Props {
   heading: string;
   links: { id: string; label: string }[];
   border: 1 | 2;
   /** Desktop bottom padding in frame px: 86 after the photo cards (A), 127 after the combined panel (B). */
   bottom: number;
+  variant?: 'a' | 'b' | 'c';
 }
 
-const { heading, links, border, bottom } = Astro.props;
+const { heading, links, border, bottom, variant } = Astro.props;
+const isC = variant === 'c';
 // The Figma blobs belong to the 1080px "categories + contact" container; this block starts at
 // 1080 - (42 + 180 + bottom) inside it (heading 48 + gap 36 + links 96 = 180), so the blob offsets are shifted by that amount.
 const sectionStart = 1080 - (42 + 180 + bottom);
@@ -22,16 +26,30 @@ const sectionStart = 1080 - (42 + 180 + bottom);
     <GridRules tone="light" />
     <div class="contact__inner">
       <h2 class="section-heading" id="contact-heading">{heading}</h2>
-      <ul class="contact__links">
-        {links.map((link) => (
-          <li class="contact__item">
-            <a class="contact__link" href={`#${link.id}`} data-preview-link>
-              <span class="hover-weight" data-text={link.label}>{link.label}</span>
-              <Icon name="arrow" class="contact__arrow" />
-            </a>
-          </li>
-        ))}
-      </ul>
+      {isC ? (
+        <>
+          <div class="contact__planner">
+            <LoadPlanner />
+          </div>
+          <div class="contact__gci-row">
+            <button class="contact__gci" type="button">
+              <span class="hover-weight" data-text="General Contact Information">General Contact Information</span>
+              <Icon name="arrow" class="contact__gci-arrow" />
+            </button>
+          </div>
+        </>
+      ) : (
+        <ul class="contact__links">
+          {links.map((link) => (
+            <li class="contact__item">
+              <a class="contact__link" href={`#${link.id}`} data-preview-link>
+                <span class="hover-weight" data-text={link.label}>{link.label}</span>
+                <Icon name="arrow" class="contact__arrow" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   </div>
 </section>
@@ -51,6 +69,24 @@ const sectionStart = 1080 - (42 + 180 + bottom);
     display: flex;
     border-radius: var(--radius);
     overflow: hidden;
+  }
+  /* Variant C: the "General Contact Information" escape hatch sits below the Load Planner card — a small,
+     borderless text link at the block's bottom-right. Inert for now. */
+  .contact__gci-row {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .contact__gci {
+    display: inline-flex;
+    align-items: center;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--color-ink);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    cursor: pointer;
+    --hover-weight: var(--weight-bold);
   }
   .contact__link {
     display: flex;
@@ -132,6 +168,23 @@ const sectionStart = 1080 - (42 + 180 + bottom);
       width: calc(23 * var(--u));
       height: calc(20 * var(--u));
     }
+    /* Widen just the Load Planner to the Products card's width (1264 at 88u) by breaking it 32u out of
+       the 1200 inner on each side. The heading and the GCI link stay within the 1200 bounds. */
+    .contact__planner {
+      margin-inline: calc(-32 * var(--u));
+    }
+    .contact__gci-row {
+      margin-top: calc(18 * var(--u));
+    }
+    .contact__gci {
+      gap: calc(10 * var(--u));
+      font-size: calc(18 * var(--u));
+    }
+    :global(.contact__gci-arrow) {
+      width: calc(20 * var(--u));
+      height: calc(17 * var(--u));
+      flex: none;
+    }
   }
 
   /* Mobile: paper-to-orange diagonal gradient, 34px heading (.section-heading), stacked rows in one bordered box. */
@@ -165,6 +218,18 @@ const sectionStart = 1080 - (42 + 180 + bottom);
     :global(.contact__arrow) {
       width: 20px;
       height: 18px;
+    }
+    .contact__gci-row {
+      margin-top: 16px;
+    }
+    .contact__gci {
+      gap: 8px;
+      font-size: 15px;
+    }
+    :global(.contact__gci-arrow) {
+      width: 16px;
+      height: 14px;
+      flex: none;
     }
   }
 </style>
