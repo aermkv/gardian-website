@@ -12,13 +12,15 @@ interface Props {
   link: { id: string; label: string };
   placeholder: string;
   theme: 'light' | 'dark';
+  /** Accessible name of the section (defaults to the homepage's). */
+  label?: string;
 }
 
-const { items, image, link, placeholder, theme } = Astro.props;
+const { items, image, link, placeholder, theme, label = 'Sustainability, compliance and the Gardian Tech Hub' } = Astro.props;
 const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
 ---
 
-<section class="band info" data-theme={theme} data-nav-theme={theme === 'dark' ? 'dark' : undefined} aria-label="Sustainability, compliance and the Gardian Tech Hub">
+<section class="band info" data-theme={theme} data-nav-theme={theme === 'dark' ? 'dark' : undefined} aria-label={label}>
   <div class="frame info__frame">
     <GridRules tone="light" hlines={[814]} />
     <div class="info__content">

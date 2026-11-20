@@ -4,13 +4,15 @@ import Icon from './Icon.astro';
 interface Props {
   nav: { id: string; label: string; opensMenu?: boolean }[];
   labels: { homeLink: string; menuOpen: string; menuClose: string; mainNavigation: string };
+  /** Where the logo goes. The homepage keeps "#top"; inner pages link back to the homepage. */
+  homeHref?: string;
 }
 
-const { nav, labels } = Astro.props;
+const { nav, labels, homeHref = '#top' } = Astro.props;
 ---
 
 <header class="header" data-site-header>
-  <a class="header__logo preview-link" href="#top" aria-label={labels.homeLink}>
+  <a class="header__logo preview-link" href={homeHref} aria-label={labels.homeLink}>
     <Icon name="logo-mark" class="header__mark" />
   </a>
   <button

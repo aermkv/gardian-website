@@ -1,0 +1,63 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+
+/**
+ * Tab content band for the brand sub-pages (Figma 1526:1559 / 1527:1871 "Portfolio Container"): the same grey
+ * band with the light-blue glow as the Portfolio products panel, the section heading at (120,80) and the
+ * 1264-wide card below it. The heading is the page's H1 (visible text plus an optional hidden suffix, e.g.
+ * "How to Use" + " Ty-Gard®").
+ */
+interface Props {
+  heading: string;
+  hiddenSuffix?: string;
+  id?: string;
+}
+
+const { heading, hiddenSuffix, id } = Astro.props;
+---
+
+<section class="band bsec" id={id} aria-labelledby="bsec-heading">
+  <div class="frame bsec__frame">
+    <GridRules tone="light" hlines={[118]} />
+    <h1 class="section-heading bsec__heading" id="bsec-heading">
+      {heading}{hiddenSuffix && <span class="visually-hidden">{hiddenSuffix}</span>}
+    </h1>
+    <div class="bsec__card">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .bsec {
+    background:
+      radial-gradient(62% 46% at 50% 0%, rgba(136, 211, 255, 0.75), rgba(136, 211, 255, 0) 62%),
+      #e8e8e8;
+  }
+  .bsec__heading {
+    font-weight: 600;
+  }
+  @media (min-width: 1024px) {
+    .bsec__frame {
+      min-height: calc(960 * var(--u));
+      padding: calc(80 * var(--u)) calc(88 * var(--u)) calc(80 * var(--u));
+    }
+    .bsec__heading {
+      padding-left: calc(32 * var(--u));
+      margin-bottom: calc(36 * var(--u));
+    }
+  }
+  @media (max-width: 1023px) {
+    .bsec__frame {
+      width: 100%;
+      padding: 48px 16px 40px;
+    }
+    .bsec__heading {
+      padding-inline: 8px;
+    }
+    .bsec__card {
+      max-width: 720px;
+      margin-inline: auto;
+    }
+  }
+</style>

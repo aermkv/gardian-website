@@ -1,0 +1,1283 @@
+---
+import Icon from '../homepage/Icon.astro';
+
+/**
+ * Gardian Load Planner — full page version (/resources/load-planner/).
+ *
+ * A developed version of the homepage wizard (components/homepage/LoadPlanner.astro), built from the
+ * internal "Request Load Diagram" intake form. Five steps (Cargo, Load, Transport, Securement, Contact &
+ * review) with a step rail on the left and a running "Your load" summary on the right. Same purple-section
+ * palette as the homepage block: indigo card, light-blue #88d3ff type, borders and options.
+ *
+ * Every step is rendered here (server-side) and the script only shows/hides them, so all questions are in
+ * the initial HTML. Conditional questions follow the homepage wizard's rules: Palletization for every
+ * package type except IBCs and Bins; Substrate and Closure only for Drums. Transport unit options filter
+ * by the chosen mode. Logic lives in scripts/load-planner/full-planner.ts.
+ *
+ * "Send request" is a prototype: it shows the confirmation state but sends nothing. "Save draft" keeps the
+ * answers in this browser only (not the attached files).
+ *
+ * Option lists marked TO CONFIRM below are placeholders until they are checked against the internal tool.
+ */
+
+const STEPS = [
+  { n: '01', label: 'Cargo', title: 'What are you shipping?', hint: 'Start with the package type. We’ll ask only the questions that apply to it.' },
+  { n: '02', label: 'Load', title: 'Tell us about one load', hint: 'Approximate numbers are fine. Leave anything you don’t know blank.' },
+  { n: '03', label: 'Transport', title: 'How is it moving?', hint: 'Choose the mode of transport, then the unit the load ships in.' },
+  { n: '04', label: 'Securement', title: 'How is it secured today?', hint: 'This helps us compare your current method with a Gardian system.' },
+  { n: '05', label: 'Contact & review', title: 'Where should we send your load plan?', hint: 'Check your answers on the right, then send the request to a Gardian specialist.' },
+];
+
+const PACKAGE_TYPES = ['Drums', 'Boxes', 'Paper Rolls', 'Totes', 'IBCs', 'FIBCs (Supersacks)', 'Pails', 'Kegs', 'Bins', '50lb Bags', 'Other'];
+const PALLETIZATION = ['Palletized', 'Non-Palletized'];
+const SUBSTRATE = ['Fiber', 'Steel', 'Plastic'];
+const CLOSURE = ['Open Head', 'Tight Head', 'I don’t know'];
+// TO CONFIRM: commodity list (mirrors the site's industry taxonomy for now).
+const COMMODITIES = ['Food & beverage', 'Chemicals', 'Automotive parts', 'Defense & munitions', 'Pharmaceuticals', 'Consumer goods', 'Construction materials', 'Agricultural products', 'Pulp & paper', 'Other'];
+// UN / DOT hazard classes.
+const HAZARD = [
+  'Not hazardous',
+  'Class 1 – Explosives',
+  'Class 2 – Gases',
+  'Class 3 – Flammable liquids',
+  'Class 4 – Flammable solids',
+  'Class 5 – Oxidizers & organic peroxides',
+  'Class 6 – Toxic & infectious substances',
+  'Class 7 – Radioactive material',
+  'Class 8 – Corrosives',
+  'Class 9 – Miscellaneous',
+  'Not sure',
+];
+const MODES = ['Over the road', 'Ocean', 'Rail', 'Road & ocean', 'Intermodal'];
+// TO CONFIRM: unit types and which modes they belong to (keys match MODE_KEY in the script).
+const UNITS = [
+  { label: '20ft Container', modes: 'ocean road-ocean intermodal' },
+  { label: '40ft Container', modes: 'ocean road-ocean intermodal' },
+  { label: '40ft High Cube Container', modes: 'ocean road-ocean intermodal' },
+  { label: 'Reefer Container', modes: 'ocean road-ocean intermodal' },
+  { label: '53ft Domestic Container', modes: 'intermodal' },
+  { label: '53ft Trailer', modes: 'otr road-ocean' },
+  { label: 'Reefer Trailer', modes: 'otr road-ocean' },
+  { label: 'Railcar (Boxcar)', modes: 'rail' },
+  { label: 'Other', modes: 'otr ocean rail road-ocean intermodal' },
+];
+const SECUREMENT = ['Ty-Gard®', 'Shock-Gard®', 'Both', 'Not sure, recommend one'];
+const CURRENT = [
+  'Non-metallic strapping',
+  'Logistick',
+  'Air dunnage bags',
+  'Wood blocking & bracing',
+  'Ty-Gard®',
+  'Friction mats',
+  'Ratchet straps',
+  'No securement',
+  'Honeycomb void filler',
+  'Risers',
+  'Shock-Gard®',
+  'Other',
+];
+
+interface Props {
+  /** Preselects "Which Gardian system interests you?" (e.g. "Ty-Gard®" on the Ty-Gard Load Planner tab). */
+  presetSecurement?: string;
+}
+const { presetSecurement } = Astro.props;
+
+const SUMMARY_ROWS = [
+  { key: 'package', label: 'Package' },
+  { key: 'commodity', label: 'Commodity' },
+  { key: 'hazard', label: 'Hazard class' },
+  { key: 'count', label: 'Packages per load' },
+  { key: 'dims', label: 'Package size' },
+  { key: 'pkgWeight', label: 'Package weight' },
+  { key: 'loadWeight', label: 'Load weight' },
+  { key: 'mode', label: 'Mode' },
+  { key: 'unit', label: 'Transport unit' },
+  { key: 'monthly', label: 'Monthly volume' },
+  { key: 'securement', label: 'Interested in' },
+  { key: 'current', label: 'Current securement' },
+  { key: 'files', label: 'Attachments' },
+  { key: 'contact', label: 'Contact' },
+];
+---
+
+<div class="lpf" data-lpf data-preset-securement={presetSecurement}>
+  <!-- Step rail (desktop) / progress bar (mobile) -->
+  <nav class="lpf__rail" aria-label="Load Planner steps">
+    <ol class="lpf__steps">
+      {STEPS.map((step, i) => (
+        <li>
+          <button class="lpf__step" type="button" data-goto={i} aria-current={i === 0 ? 'step' : undefined} disabled={i > 0}>
+            <span class="lpf__step-n">{step.n}</span>
+            <span class="lpf__step-label">{step.label}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+    <p class="lpf__mstep" data-lpf-mstep>Step 1 of 5 · Cargo</p>
+    <div class="lpf__bar" aria-hidden="true"><span data-lpf-bar></span></div>
+  </nav>
+
+  <form class="lpf__form" data-lpf-form novalidate>
+    <div class="lpf__resume" data-lpf-resume hidden>
+      <p class="lpf__resume-text" data-lpf-resume-text>You have a saved draft on this device.</p>
+      <div class="lpf__resume-actions">
+        <button class="lpf__small" type="button" data-lpf-resume-yes>Resume draft</button>
+        <button class="lpf__link" type="button" data-lpf-resume-no>Start over</button>
+      </div>
+    </div>
+
+    <!-- 01 Cargo -->
+    <section class="lpf__panel" data-step="0" aria-labelledby="lpf-t0">
+      <h2 class="lpf__title" id="lpf-t0" tabindex="-1">{STEPS[0].title}</h2>
+      <p class="lpf__hint">{STEPS[0].hint}</p>
+      <div class="lpf__fields">
+        <fieldset class="lpf__group" data-field="packageType">
+          <legend class="lpf__label">Package type <span class="lpf__req">Required</span></legend>
+          <div class="lpf__chips">
+            {PACKAGE_TYPES.map((v) => (
+              <label class="lpf__chip"><input type="radio" name="packageType" value={v} /><span>{v}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="lpf__group" data-field="palletization" data-cond="pallet" hidden>
+          <legend class="lpf__label">Palletization <span class="lpf__req">Required</span></legend>
+          <div class="lpf__chips">
+            {PALLETIZATION.map((v) => (
+              <label class="lpf__chip"><input type="radio" name="palletization" value={v} /><span>{v}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="lpf__group" data-field="substrate" data-cond="drums" hidden>
+          <legend class="lpf__label">Drum substrate <span class="lpf__req">Required</span></legend>
+          <div class="lpf__chips">
+            {SUBSTRATE.map((v) => (
+              <label class="lpf__chip"><input type="radio" name="substrate" value={v} /><span>{v}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="lpf__group" data-field="closure" data-cond="drums" hidden>
+          <legend class="lpf__label">Closure type <span class="lpf__req">Required</span></legend>
+          <div class="lpf__chips">
+            {CLOSURE.map((v) => (
+              <label class="lpf__chip"><input type="radio" name="closure" value={v} /><span>{v}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="lpf__rows">
+          <label class="lpf__row" data-field="commodity">
+            <span class="lpf__row-label">Commodity</span>
+            <select class="lpf__select" name="commodity">
+              <option value="">Select</option>
+              {COMMODITIES.map((v) => <option value={v}>{v}</option>)}
+            </select>
+          </label>
+          <label class="lpf__row" data-field="hazard">
+            <span class="lpf__row-label">Hazard class</span>
+            <select class="lpf__select" name="hazard">
+              <option value="">Select</option>
+              {HAZARD.map((v) => <option value={v}>{v}</option>)}
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Load -->
+    <section class="lpf__panel" data-step="1" aria-labelledby="lpf-t1" hidden>
+      <div class="lpf__title-row">
+        <h2 class="lpf__title" id="lpf-t1" tabindex="-1">{STEPS[1].title}</h2>
+        <fieldset class="lpf__units">
+          <legend class="visually-hidden">Units</legend>
+          <label class="lpf__unit"><input type="radio" name="units" value="imperial" checked /><span>Imperial</span></label>
+          <label class="lpf__unit"><input type="radio" name="units" value="metric" /><span>Metric</span></label>
+        </fieldset>
+      </div>
+      <p class="lpf__hint">{STEPS[1].hint}</p>
+      <div class="lpf__fields">
+        <div class="lpf__rows">
+          <div class="lpf__row" data-field="count">
+            <label class="lpf__row-label" for="lpf-count">Number of packages <span class="lpf__req">Required</span></label>
+            <div class="lpf__stepper">
+              <button class="lpf__step-btn" type="button" data-bump="-1" aria-label="One fewer package">−</button>
+              <input class="lpf__input lpf__input--count" id="lpf-count" type="number" name="count" inputmode="numeric" min="1" placeholder="0" />
+              <button class="lpf__step-btn" type="button" data-bump="1" aria-label="One more package">+</button>
+            </div>
+          </div>
+          <div class="lpf__row" data-field="dims">
+            <span class="lpf__row-label" id="lpf-dims">Package dimensions</span>
+            <div class="lpf__dims" role="group" aria-labelledby="lpf-dims">
+              <input class="lpf__input lpf__input--dim" type="number" name="dimW" min="0" step="any" placeholder="W" aria-label="Width" />
+              <span aria-hidden="true">×</span>
+              <input class="lpf__input lpf__input--dim" type="number" name="dimL" min="0" step="any" placeholder="L" aria-label="Length" />
+              <span aria-hidden="true">×</span>
+              <input class="lpf__input lpf__input--dim" type="number" name="dimH" min="0" step="any" placeholder="H" aria-label="Height" />
+              <span class="lpf__suffix" data-unit-len>in</span>
+            </div>
+          </div>
+          <div class="lpf__row" data-field="pkgWeight">
+            <label class="lpf__row-label" for="lpf-pkgw">Package weight</label>
+            <div class="lpf__with-suffix">
+              <input class="lpf__input" id="lpf-pkgw" type="number" name="pkgWeight" min="0" step="any" placeholder="Value" />
+              <span class="lpf__suffix" data-unit-wt>lb</span>
+            </div>
+          </div>
+          <div class="lpf__row" data-field="loadWeight">
+            <label class="lpf__row-label" for="lpf-loadw">Total load weight</label>
+            <div class="lpf__with-suffix">
+              <input class="lpf__input" id="lpf-loadw" type="number" name="loadWeight" min="0" step="any" placeholder="Value" />
+              <span class="lpf__suffix" data-unit-wt>lb</span>
+            </div>
+          </div>
+        </div>
+        <p class="lpf__note" data-lpf-estimate hidden></p>
+      </div>
+    </section>
+
+    <!-- 03 Transport -->
+    <section class="lpf__panel" data-step="2" aria-labelledby="lpf-t2" hidden>
+      <h2 class="lpf__title" id="lpf-t2" tabindex="-1">{STEPS[2].title}</h2>
+      <p class="lpf__hint">{STEPS[2].hint}</p>
+      <div class="lpf__fields">
+        <fieldset class="lpf__group" data-field="mode">
+          <legend class="lpf__label">Mode of transport <span class="lpf__req">Required</span></legend>
+          <div class="lpf__chips">
+            {MODES.map((v) => (
+              <label class="lpf__chip"><input type="radio" name="mode" value={v} /><span>{v}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="lpf__group" data-field="unit" data-cond="unit" hidden>
+          <legend class="lpf__label">Transport unit type <span class="lpf__req">Required</span></legend>
+          <div class="lpf__chips">
+            {UNITS.map((u) => (
+              <label class="lpf__chip" data-modes={u.modes}><input type="radio" name="unit" value={u.label} /><span>{u.label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="lpf__rows">
+          <div class="lpf__row" data-field="monthly">
+            <label class="lpf__row-label" for="lpf-monthly">Monthly load volume</label>
+            <div class="lpf__with-suffix">
+              <input class="lpf__input" id="lpf-monthly" type="number" name="monthly" min="0" inputmode="numeric" placeholder="e.g. 20" />
+              <span class="lpf__suffix">loads</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Securement -->
+    <section class="lpf__panel" data-step="3" aria-labelledby="lpf-t3" hidden>
+      <h2 class="lpf__title" id="lpf-t3" tabindex="-1">{STEPS[3].title}</h2>
+      <p class="lpf__hint">{STEPS[3].hint}</p>
+      <div class="lpf__fields">
+        <fieldset class="lpf__group" data-field="securement">
+          <legend class="lpf__label">Which Gardian system interests you?</legend>
+          <div class="lpf__chips">
+            {SECUREMENT.map((v) => (
+              <label class="lpf__chip"><input type="radio" name="securement" value={v} /><span>{v}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="lpf__group" data-field="current">
+          <legend class="lpf__label">Current securement <span class="lpf__opt">Select all that apply</span></legend>
+          <div class="lpf__checks">
+            {CURRENT.map((v) => (
+              <label class="lpf__check"><input type="checkbox" name="current" value={v} /><span>{v}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="lpf__group" data-field="challenge">
+          <label class="lpf__label" for="lpf-challenge">Describe your securement challenge</label>
+          <textarea class="lpf__textarea" id="lpf-challenge" name="challenge" rows="5" placeholder="Let us know what you’re looking to address or improve"></textarea>
+        </div>
+        <div class="lpf__group" data-field="files">
+          <p class="lpf__label" id="lpf-files-label">Attachments</p>
+          <p class="lpf__note">Photos of loaded cargo, current securement, packaging and load diagrams (if available).</p>
+          <div class="lpf__attach">
+            <input class="visually-hidden" id="lpf-files" type="file" name="files" multiple accept="image/*,.pdf" aria-labelledby="lpf-files-label" />
+            <label class="lpf__small" for="lpf-files">+ Attach files</label>
+            <ul class="lpf__files" data-lpf-files></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Contact & review -->
+    <section class="lpf__panel" data-step="4" aria-labelledby="lpf-t4" hidden>
+      <h2 class="lpf__title" id="lpf-t4" tabindex="-1">{STEPS[4].title}</h2>
+      <p class="lpf__hint">{STEPS[4].hint}</p>
+      <div class="lpf__fields">
+        <div class="lpf__rows">
+          <div class="lpf__row" data-field="shipper">
+            <label class="lpf__row-label" for="lpf-shipper">Shipper <span class="lpf__req">Required</span></label>
+            <input class="lpf__input lpf__input--text" id="lpf-shipper" type="text" name="shipper" autocomplete="organization" placeholder="Company name" />
+          </div>
+          <div class="lpf__row" data-field="name">
+            <label class="lpf__row-label" for="lpf-name">Your name</label>
+            <input class="lpf__input lpf__input--text" id="lpf-name" type="text" name="name" autocomplete="name" placeholder="First and last name" />
+          </div>
+          <div class="lpf__row" data-field="email">
+            <label class="lpf__row-label" for="lpf-email">Email <span class="lpf__req">Required</span></label>
+            <input class="lpf__input lpf__input--text" id="lpf-email" type="email" name="email" autocomplete="email" placeholder="name@company.com" />
+          </div>
+          <div class="lpf__row" data-field="phone">
+            <label class="lpf__row-label" for="lpf-phone">Phone</label>
+            <input class="lpf__input lpf__input--text" id="lpf-phone" type="tel" name="phone" autocomplete="tel" placeholder="Optional" />
+          </div>
+        </div>
+        <p class="lpf__note">A Gardian specialist will review your load and reply with a securement recommendation and load diagram.</p>
+      </div>
+    </section>
+
+    <!-- Sent -->
+    <section class="lpf__panel lpf__done" data-lpf-done hidden aria-labelledby="lpf-done-t">
+      <h2 class="lpf__title" id="lpf-done-t" tabindex="-1">Request received</h2>
+      <p class="lpf__hint" data-lpf-done-text>Thanks. A Gardian specialist will review your load and follow up by email.</p>
+      <p class="lpf__note">Prototype: nothing has been sent.</p>
+      <div class="lpf__done-actions">
+        <button class="lpf__small" type="button" data-lpf-restart>Start a new plan</button>
+      </div>
+    </section>
+
+    <p class="lpf__error" data-lpf-error role="alert" hidden></p>
+
+    <div class="lpf__nav" data-lpf-nav>
+      <button class="lpf__btn lpf__back" type="button" data-lpf-back hidden>
+        <Icon name="arrow" class="lpf__arrow lpf__arrow--back" />
+        <span>Back</span>
+      </button>
+      <span class="lpf__status" data-lpf-status aria-live="polite"></span>
+      <button class="lpf__link lpf__save" type="button" data-lpf-save>Save draft</button>
+      <button class="lpf__btn lpf__next" type="submit" data-lpf-next>
+        <span data-lpf-next-label>Next</span>
+        <Icon name="arrow" class="lpf__arrow" />
+      </button>
+    </div>
+  </form>
+
+  <!-- Running summary -->
+  <aside class="lpf__summary" aria-labelledby="lpf-sum-title">
+    <h2 class="lpf__eyebrow" id="lpf-sum-title">Your load</h2>
+    <p class="lpf__sentence" data-lpf-sentence aria-live="polite">Your answers build up here as you go.</p>
+    <dl class="lpf__list">
+      {SUMMARY_ROWS.map((row) => (
+        <div class="lpf__item" data-sum={row.key} hidden>
+          <dt>{row.label}</dt>
+          <dd data-sum-value></dd>
+        </div>
+      ))}
+    </dl>
+    <div class="lpf__help">
+      <p>Not sure about a detail? Leave it blank. A specialist will follow up.</p>
+      <a class="lpf__help-link hover-weight" href="/gardian-assistant/" data-text="Ask the Gardian Assistant →">Ask the Gardian Assistant →</a>
+    </div>
+  </aside>
+</div>
+
+<style>
+  .lpf {
+    --lb: #88d3ff;
+    --lb-60: rgba(136, 211, 255, 0.6);
+    --lb-45: rgba(136, 211, 255, 0.45);
+    --lb-30: rgba(136, 211, 255, 0.3);
+    --fill: rgba(250, 250, 250, 0.08);
+    --err: #ffb4a6;
+    display: grid;
+    background: var(--color-indigo);
+    color: var(--lb);
+    border: 1px solid var(--lb);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  [hidden] {
+    display: none !important;
+  }
+
+  /* ---------- Rail ---------- */
+  .lpf__rail {
+    border-right: 1px solid var(--lb-30);
+  }
+  .lpf__steps {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lpf__steps::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--lb-30);
+  }
+  .lpf__step {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+    text-align: left;
+    color: var(--lb);
+    transition: opacity 0.2s ease;
+  }
+  .lpf__step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: transparent;
+    transition: background-color 0.2s ease;
+  }
+  .lpf__step[aria-current='step']::before {
+    background: var(--lb);
+  }
+  .lpf__step:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .lpf__step-n {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .lpf__step[aria-current='step'] .lpf__step-label {
+    font-weight: var(--weight-bold);
+  }
+  .lpf__step-n {
+    flex: none;
+    white-space: nowrap;
+  }
+  .lpf__step-label {
+    min-width: 0;
+  }
+  .lpf__step.is-done .lpf__step-label::after {
+    content: ' ✓';
+    font-weight: var(--weight-regular);
+  }
+  .lpf__mstep,
+  .lpf__bar {
+    display: none;
+  }
+
+  /* ---------- Form ---------- */
+  .lpf__form {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .lpf__panel {
+    animation: lpf-in 0.3s ease both;
+  }
+  @keyframes lpf-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .lpf__title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .lpf__title {
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+  }
+  .lpf__title:focus {
+    outline: none;
+  }
+  .lpf__hint {
+    line-height: 1.3;
+    opacity: 0.85;
+  }
+  .lpf__fields {
+    display: flex;
+    flex-direction: column;
+  }
+  .lpf__group {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .lpf__label {
+    display: block;
+    padding: 0;
+    font-weight: 600;
+  }
+  .lpf__req,
+  .lpf__opt {
+    font-weight: var(--weight-regular);
+    opacity: 0.6;
+    margin-left: 0.4em;
+  }
+
+  /* Chips: radio inputs styled as the homepage wizard's options. */
+  .lpf__chips {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .lpf__chip,
+  .lpf__unit {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+  }
+  .lpf__chip input,
+  .lpf__unit input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .lpf__chip span {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(250, 250, 250, 0.15);
+    border: 1px solid var(--lb);
+    border-radius: var(--radius-sm);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  @media (hover: hover) {
+    .lpf__chip:hover span {
+      background: var(--lb);
+      color: var(--color-indigo);
+    }
+  }
+  .lpf__chip input:checked + span {
+    background: var(--lb);
+    color: var(--color-indigo);
+  }
+  .lpf__chip input:focus-visible + span,
+  .lpf__unit input:focus-visible + span,
+  .lpf__check input:focus-visible {
+    outline: 2px solid var(--lb);
+    outline-offset: 2px;
+  }
+
+  /* Units toggle: two underlined labels, like the intake form's Imperial / Metric. */
+  .lpf__units {
+    display: flex;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .lpf__unit span {
+    display: block;
+    border-bottom: 1px solid var(--lb-30);
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+  }
+  .lpf__unit input:checked + span {
+    opacity: 1;
+    font-weight: var(--weight-bold);
+    border-bottom-color: var(--lb);
+  }
+
+  /* Underlined rows, from the intake form: label left, value right. */
+  .lpf__rows {
+    display: flex;
+    flex-direction: column;
+  }
+  .lpf__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--lb-45);
+    cursor: text;
+  }
+  .lpf__row-label {
+    flex: none;
+  }
+  .lpf__input,
+  .lpf__select {
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--lb);
+    font: inherit;
+    text-align: right;
+    -moz-appearance: textfield;
+  }
+  .lpf__input::-webkit-outer-spin-button,
+  .lpf__input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .lpf__input::placeholder {
+    color: var(--lb-45);
+  }
+  .lpf__input:focus-visible,
+  .lpf__select:focus-visible,
+  .lpf__textarea:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .lpf__row:focus-within {
+    border-bottom-color: var(--lb);
+  }
+  .lpf__input--text {
+    flex: 1;
+  }
+  .lpf__select {
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2388d3ff' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right center;
+  }
+  .lpf__select option {
+    color: var(--color-ink);
+    background: var(--color-bg);
+  }
+  .lpf__stepper,
+  .lpf__dims,
+  .lpf__with-suffix {
+    display: flex;
+    align-items: baseline;
+  }
+  .lpf__step-btn {
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--lb-60);
+    border-radius: var(--radius-sm);
+    color: var(--lb);
+    line-height: 1;
+    align-self: center;
+  }
+  @media (hover: hover) {
+    .lpf__step-btn:hover {
+      background: var(--lb);
+      color: var(--color-indigo);
+    }
+  }
+  .lpf__input--count,
+  .lpf__input--dim {
+    text-align: center;
+  }
+  .lpf__suffix {
+    opacity: 0.7;
+  }
+
+  /* Checkboxes */
+  .lpf__checks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lpf__check {
+    display: flex;
+    align-items: flex-start;
+    cursor: pointer;
+    line-height: 1.25;
+  }
+  .lpf__check input {
+    appearance: none;
+    flex: none;
+    margin: 0;
+    border: 1px solid var(--lb);
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .lpf__check input:checked {
+    background: var(--lb);
+    box-shadow: inset 0 0 0 3px var(--color-indigo);
+  }
+
+  .lpf__textarea {
+    display: block;
+    width: 100%;
+    background: var(--fill);
+    border: 1px solid var(--lb-60);
+    border-radius: var(--radius-sm);
+    color: var(--lb);
+    font: inherit;
+    line-height: 1.35;
+    resize: vertical;
+  }
+  .lpf__textarea::placeholder {
+    color: var(--lb-45);
+  }
+  .lpf__textarea:focus {
+    border-color: var(--lb);
+  }
+
+  .lpf__attach {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .lpf__files {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .lpf__files :global(li) {
+    opacity: 0.85;
+  }
+  .lpf__note {
+    line-height: 1.35;
+    opacity: 0.75;
+  }
+
+  /* Invalid fields */
+  [data-invalid] .lpf__label,
+  [data-invalid].lpf__row .lpf__row-label {
+    color: var(--err);
+  }
+  [data-invalid].lpf__row {
+    border-bottom-color: var(--err);
+  }
+  [data-invalid] .lpf__chip span {
+    border-color: var(--err);
+  }
+  .lpf__error {
+    color: var(--err);
+  }
+
+  /* Small outline button + text link buttons */
+  .lpf__small {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--lb);
+    border-radius: var(--radius);
+    color: var(--lb);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  @media (hover: hover) {
+    .lpf__small:hover {
+      background: var(--lb);
+      color: var(--color-indigo);
+    }
+  }
+  .lpf__attach input:focus-visible + .lpf__small {
+    outline: 2px solid var(--lb);
+    outline-offset: 2px;
+  }
+  .lpf__link {
+    color: var(--lb);
+    opacity: 0.8;
+  }
+  @media (hover: hover) {
+    .lpf__link:hover {
+      opacity: 1;
+    }
+  }
+
+  .lpf__resume {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px dashed var(--lb-60);
+    border-radius: var(--radius-sm);
+  }
+  .lpf__resume-actions,
+  .lpf__done-actions {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Nav */
+  .lpf__nav {
+    display: flex;
+    align-items: center;
+    margin-top: auto;
+  }
+  .lpf__status {
+    flex: 1;
+    text-align: right;
+    opacity: 0.75;
+  }
+  .lpf__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--lb);
+    border-radius: var(--radius);
+    color: var(--lb);
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  @media (hover: hover) {
+    .lpf__btn:hover {
+      background: var(--lb);
+      color: var(--color-indigo);
+    }
+  }
+  .lpf__btn:focus-visible,
+  .lpf__small:focus-visible,
+  .lpf__link:focus-visible,
+  .lpf__step:focus-visible {
+    outline: 2px solid var(--lb);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+  .lpf__next {
+    background: var(--lb);
+    color: var(--color-indigo);
+  }
+  @media (hover: hover) {
+    .lpf__next:hover {
+      background: transparent;
+      color: var(--lb);
+    }
+  }
+  :global(.lpf__arrow) {
+    flex: none;
+  }
+  :global(.lpf__arrow--back) {
+    transform: rotate(180deg);
+  }
+
+  /* ---------- Summary ---------- */
+  .lpf__summary {
+    display: flex;
+    flex-direction: column;
+    background: rgba(250, 250, 250, 0.05);
+    border-left: 1px solid var(--lb-30);
+  }
+  .lpf__eyebrow {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-lilac);
+  }
+  .lpf__sentence {
+    font-weight: var(--weight-light);
+    line-height: 1.25;
+    color: var(--color-paper);
+  }
+  .lpf__item {
+    display: grid;
+    border-top: 1px solid var(--lb-30);
+  }
+  .lpf__item dt {
+    opacity: 0.7;
+  }
+  .lpf__item dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .lpf__help {
+    margin-top: auto;
+    line-height: 1.35;
+  }
+  .lpf__help p {
+    opacity: 0.75;
+  }
+  .lpf__help-link {
+    --hover-weight: 700;
+    font-weight: 600;
+  }
+
+  /* ---------- Desktop (1440 frame units) ---------- */
+  @media (min-width: 1024px) {
+    .lpf {
+      grid-template-columns: calc(232 * var(--u)) minmax(0, 1fr) calc(432 * var(--u));
+      min-height: calc(720 * var(--u));
+    }
+    .lpf__rail {
+      padding: calc(36 * var(--u)) calc(24 * var(--u)) calc(36 * var(--u)) calc(32 * var(--u));
+    }
+    .lpf__step {
+      gap: calc(14 * var(--u));
+      padding: calc(14 * var(--u)) 0 calc(14 * var(--u)) calc(20 * var(--u));
+      font-size: calc(18 * var(--u));
+    }
+    .lpf__step::before {
+      left: calc(-1 * var(--u));
+      width: calc(3 * var(--u));
+    }
+    .lpf__step-n {
+      font-size: calc(14 * var(--u));
+    }
+    .lpf__form {
+      padding: calc(36 * var(--u)) calc(40 * var(--u)) calc(32 * var(--u));
+      gap: calc(24 * var(--u));
+    }
+    .lpf__title {
+      font-size: calc(30 * var(--u));
+    }
+    .lpf__hint {
+      margin-top: calc(10 * var(--u));
+      font-size: calc(18 * var(--u));
+      max-width: calc(480 * var(--u));
+    }
+    .lpf__fields {
+      margin-top: calc(32 * var(--u));
+      gap: calc(28 * var(--u));
+    }
+    .lpf__label {
+      margin-bottom: calc(12 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .lpf__req,
+    .lpf__opt {
+      font-size: calc(13 * var(--u));
+    }
+    .lpf__chips {
+      gap: calc(12 * var(--u)) calc(10 * var(--u));
+    }
+    .lpf__chip span {
+      padding: calc(6 * var(--u)) calc(11 * var(--u));
+      font-size: calc(18 * var(--u));
+    }
+    .lpf__units {
+      gap: calc(18 * var(--u));
+      margin-top: calc(8 * var(--u));
+    }
+    .lpf__unit span {
+      padding-bottom: calc(4 * var(--u));
+      font-size: calc(15 * var(--u));
+    }
+    .lpf__row {
+      gap: calc(24 * var(--u));
+      padding: calc(12 * var(--u)) 0 calc(8 * var(--u));
+      font-size: calc(18 * var(--u));
+    }
+    .lpf__select {
+      padding-right: calc(24 * var(--u));
+      background-size: calc(12 * var(--u)) calc(8 * var(--u));
+      max-width: calc(330 * var(--u));
+    }
+    .lpf__input {
+      width: calc(140 * var(--u));
+    }
+    .lpf__input--text {
+      width: auto;
+    }
+    .lpf__input--count {
+      width: calc(72 * var(--u));
+    }
+    .lpf__input--dim {
+      width: calc(56 * var(--u));
+    }
+    .lpf__stepper,
+    .lpf__dims,
+    .lpf__with-suffix {
+      gap: calc(8 * var(--u));
+    }
+    .lpf__step-btn {
+      width: calc(30 * var(--u));
+      height: calc(30 * var(--u));
+      font-size: calc(18 * var(--u));
+    }
+    .lpf__checks {
+      gap: calc(12 * var(--u)) calc(24 * var(--u));
+    }
+    .lpf__check {
+      gap: calc(10 * var(--u));
+      font-size: calc(17 * var(--u));
+    }
+    .lpf__check input {
+      width: calc(18 * var(--u));
+      height: calc(18 * var(--u));
+      margin-top: calc(2 * var(--u));
+    }
+    .lpf__textarea {
+      min-height: calc(140 * var(--u));
+      padding: calc(12 * var(--u)) calc(14 * var(--u));
+      font-size: calc(17 * var(--u));
+    }
+    .lpf__attach {
+      gap: calc(16 * var(--u));
+      margin-top: calc(12 * var(--u));
+    }
+    .lpf__files {
+      font-size: calc(15 * var(--u));
+    }
+    .lpf__note {
+      font-size: calc(15 * var(--u));
+    }
+    .lpf__small {
+      padding: calc(7 * var(--u)) calc(16 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .lpf__link {
+      font-size: calc(17 * var(--u));
+    }
+    .lpf__resume {
+      gap: calc(12 * var(--u)) calc(24 * var(--u));
+      padding: calc(14 * var(--u)) calc(18 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .lpf__resume-actions,
+    .lpf__done-actions {
+      gap: calc(18 * var(--u));
+    }
+    .lpf__done-actions {
+      margin-top: calc(28 * var(--u));
+    }
+    .lpf__error {
+      font-size: calc(16 * var(--u));
+    }
+    .lpf__nav {
+      gap: calc(20 * var(--u));
+      padding-top: calc(12 * var(--u));
+    }
+    .lpf__status {
+      font-size: calc(15 * var(--u));
+    }
+    .lpf__btn {
+      gap: calc(10 * var(--u));
+      padding: calc(8 * var(--u)) calc(22 * var(--u));
+      font-size: calc(20 * var(--u));
+    }
+    :global(.lpf__arrow) {
+      width: calc(20 * var(--u));
+      height: calc(17 * var(--u));
+    }
+    .lpf__summary {
+      padding: calc(36 * var(--u)) calc(32 * var(--u)) calc(32 * var(--u));
+      gap: calc(20 * var(--u));
+    }
+    .lpf__eyebrow {
+      font-size: calc(12 * var(--u));
+    }
+    .lpf__sentence {
+      font-size: calc(26 * var(--u));
+    }
+    .lpf__item {
+      grid-template-columns: calc(150 * var(--u)) minmax(0, 1fr);
+      gap: calc(12 * var(--u));
+      padding: calc(9 * var(--u)) 0;
+      font-size: calc(15 * var(--u));
+    }
+    .lpf__help {
+      font-size: calc(15 * var(--u));
+      padding-top: calc(16 * var(--u));
+    }
+    .lpf__help p {
+      margin-bottom: calc(8 * var(--u));
+    }
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 1023px) {
+    .lpf {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lpf__rail {
+      border-right: 0;
+      border-bottom: 1px solid var(--lb-30);
+      padding: 18px 20px 16px;
+    }
+    .lpf__steps {
+      display: none;
+    }
+    .lpf__mstep {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .lpf__bar {
+      display: block;
+      height: 3px;
+      margin-top: 10px;
+      background: var(--lb-30);
+    }
+    .lpf__bar span {
+      display: block;
+      height: 100%;
+      width: 20%;
+      background: var(--lb);
+      transition: width 0.3s ease;
+    }
+    .lpf__form {
+      padding: 24px 20px;
+      gap: 20px;
+    }
+    .lpf__title-row {
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lpf__title {
+      font-size: 24px;
+    }
+    .lpf__hint {
+      margin-top: 8px;
+      font-size: 16px;
+    }
+    .lpf__fields {
+      margin-top: 24px;
+      gap: 24px;
+    }
+    .lpf__label {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .lpf__req,
+    .lpf__opt {
+      font-size: 12px;
+    }
+    .lpf__chips {
+      gap: 10px 8px;
+    }
+    .lpf__chip span {
+      padding: 7px 10px;
+      font-size: 15px;
+    }
+    .lpf__units {
+      gap: 16px;
+    }
+    .lpf__unit span {
+      padding-bottom: 3px;
+      font-size: 14px;
+    }
+    .lpf__row {
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      padding: 12px 0 8px;
+      font-size: 16px;
+    }
+    .lpf__select {
+      max-width: 60%;
+      padding-right: 20px;
+      background-size: 11px 7px;
+    }
+    .lpf__input {
+      width: 110px;
+      font-size: 16px;
+    }
+    .lpf__input--text {
+      width: auto;
+      min-width: 0;
+      flex: 1 1 160px;
+    }
+    .lpf__input--count {
+      width: 56px;
+    }
+    .lpf__input--dim {
+      width: 46px;
+    }
+    .lpf__stepper,
+    .lpf__dims,
+    .lpf__with-suffix {
+      gap: 6px;
+    }
+    .lpf__step-btn {
+      width: 30px;
+      height: 30px;
+      font-size: 17px;
+    }
+    .lpf__checks {
+      gap: 12px 16px;
+    }
+    .lpf__check {
+      gap: 8px;
+      font-size: 15px;
+    }
+    .lpf__check input {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+    }
+    .lpf__textarea {
+      min-height: 120px;
+      padding: 12px;
+      font-size: 16px;
+    }
+    .lpf__attach {
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .lpf__files,
+    .lpf__note {
+      font-size: 14px;
+    }
+    .lpf__small {
+      padding: 8px 14px;
+      font-size: 15px;
+    }
+    .lpf__link {
+      font-size: 15px;
+    }
+    .lpf__resume {
+      gap: 10px 16px;
+      padding: 12px 14px;
+      font-size: 15px;
+    }
+    .lpf__resume-actions,
+    .lpf__done-actions {
+      gap: 16px;
+    }
+    .lpf__done-actions {
+      margin-top: 24px;
+    }
+    .lpf__error {
+      font-size: 15px;
+    }
+    .lpf__nav {
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      padding-top: 8px;
+    }
+    .lpf__status {
+      order: 5;
+      flex-basis: 100%;
+      text-align: left;
+      font-size: 14px;
+    }
+    .lpf__save {
+      margin-left: auto;
+    }
+    .lpf__btn {
+      gap: 8px;
+      padding: 10px 18px;
+      font-size: 16px;
+    }
+    :global(.lpf__arrow) {
+      width: 18px;
+      height: 15px;
+    }
+    .lpf__summary {
+      border-left: 0;
+      border-top: 1px solid var(--lb-30);
+      padding: 22px 20px 24px;
+      gap: 16px;
+    }
+    .lpf__eyebrow {
+      font-size: 12px;
+    }
+    .lpf__sentence {
+      font-size: 20px;
+    }
+    .lpf__item {
+      grid-template-columns: 130px minmax(0, 1fr);
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 14px;
+    }
+    .lpf__help {
+      font-size: 14px;
+      padding-top: 8px;
+    }
+    .lpf__help p {
+      margin-bottom: 6px;
+    }
+  }
+  @media (max-width: 420px) {
+    .lpf__checks {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  import { initFullPlanner } from '../../scripts/load-planner/full-planner';
+  initFullPlanner();
+</script>

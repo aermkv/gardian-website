@@ -12,6 +12,9 @@ interface Props {
     id: string;
     title: string;
     description?: string;
+    /** Product page link, shown under the description (homepage: Ty-Gard → /products/ty-gard/). */
+    href?: string;
+    hrefLabel?: string;
     scene?: { image: { src: string; alt: string }; label: string; layers: { id: LayerId; label: string }[] };
   }[];
   model: {
@@ -25,9 +28,11 @@ interface Props {
   };
   link: { id: string; label: string };
   placeholder: string;
+  /** Variant C shows application buttons under Ty-Gard on the homepage; the Ty-Gard Portfolio page turns them off. */
+  showApplications?: boolean;
 }
 
-const { variant = 'b', heading, items, model, link, placeholder } = Astro.props;
+const { variant = 'b', heading, items, model, link, placeholder, showApplications = true } = Astro.props;
 const isC = variant === 'c';
 // The scene of the first product is shown first; opening another product with a scene swaps it (products-3d.ts).
 const firstScene = items.find((item) => item.scene)?.id;
@@ -74,7 +79,13 @@ const activeApplication = 'IBCs';
                 <p class:list={['products__text', { 'products__text--placeholder': !item.description }]}>
                   {item.description ?? placeholder}
                 </p>
-                {isC && item.id === 'ty-gard' && (
+                {item.href && (
+                  <a class="products__more" href={item.href}>
+                    <span class="hover-weight" data-text={item.hrefLabel ?? `Explore ${item.title}`}>{item.hrefLabel ?? `Explore ${item.title}`}</span>
+                    <Icon name="arrow" class="products__more-arrow" />
+                  </a>
+                )}
+                {isC && showApplications && item.id === 'ty-gard' && (
                   <div class="products__apps" role="group" aria-label="Ty-Gard applications">
                     {applications.map((app) => (
                       <button class="products__app" type="button" aria-pressed={app === activeApplication ? 'true' : 'false'} data-app={app}>
@@ -242,6 +253,33 @@ const activeApplication = 'IBCs';
   }
   .products__text--placeholder {
     color: var(--color-ink-soft);
+  }
+  /* Link to the product's own page, under its description. */
+  .products__more {
+    --hover-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    color: var(--color-ink);
+    font-weight: var(--weight-medium);
+    font-size: 18px;
+  }
+  :global(.products__more-arrow) {
+    flex: none;
+    width: 18px;
+    height: 15px;
+  }
+  @media (min-width: 1024px) {
+    .products__more {
+      gap: calc(10 * var(--u));
+      margin-top: calc(16 * var(--u));
+      font-size: calc(20 * var(--u));
+    }
+    :global(.products__more-arrow) {
+      width: calc(20 * var(--u));
+      height: calc(17 * var(--u));
+    }
   }
   .products__divider {
     border: 0;

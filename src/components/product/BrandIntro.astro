@@ -1,0 +1,99 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+
+/**
+ * Brand intro band (Figma 1504:27 "Intro band"): the homepage-c band in reverse — light-blue (#88D3FF) field
+ * with indigo type and sky-blue rules. 320 high; statement at (808,47) 513 wide, heading at (120,211).
+ */
+interface Props {
+  heading: string;
+  text: string;
+  link: { id: string; label: string };
+}
+
+const { heading, text, link } = Astro.props;
+---
+
+<section class="band bintro" aria-label={heading}>
+  <div class="frame bintro__frame">
+    <GridRules tone="dark" hlines={[68, 252, 319]} />
+    <div class="bintro__aside">
+      <p class="bintro__text">{text}</p>
+      <a class="bintro__link hover-weight" href={`#${link.id}`} data-preview-link data-text={link.label}>{link.label}</a>
+    </div>
+    <p class="bintro__heading">{heading}</p>
+  </div>
+</section>
+
+<style>
+  .bintro {
+    background: #88d3ff;
+    color: var(--color-indigo);
+  }
+  .bintro :global(.rules) {
+    --rule: rgba(57, 156, 215, 0.3);
+    --rule-m: rgba(57, 156, 215, 0.3);
+  }
+  .bintro :global(.rules__v) {
+    opacity: 1 !important;
+  }
+  .bintro__text,
+  .bintro__link {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+  .bintro__link {
+    --hover-weight: 800;
+    display: inline-grid;
+  }
+  .bintro__heading {
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  @media (min-width: 1024px) {
+    .bintro__frame {
+      height: calc(320 * var(--u));
+    }
+    .bintro__aside {
+      position: absolute;
+      left: calc(808 * var(--u));
+      top: calc(47 * var(--u));
+      width: calc(513 * var(--u));
+    }
+    .bintro__text,
+    .bintro__link {
+      font-size: calc(22 * var(--u));
+    }
+    .bintro__link {
+      margin-top: calc(14 * var(--u));
+    }
+    .bintro__heading {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(211 * var(--u));
+      width: calc(891 * var(--u));
+      font-size: calc(44 * var(--u));
+    }
+  }
+  @media (max-width: 1023px) {
+    .bintro__frame {
+      width: 100%;
+      padding: 36px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .bintro__text {
+      font-size: 19px;
+    }
+    .bintro__link {
+      margin-top: 16px;
+      font-size: 17px;
+    }
+    .bintro__heading {
+      font-size: 34px;
+    }
+  }
+</style>

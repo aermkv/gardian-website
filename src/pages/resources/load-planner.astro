@@ -1,0 +1,410 @@
+---
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GridRules from '../../components/homepage/GridRules.astro';
+import Icon from '../../components/homepage/Icon.astro';
+import SiteFooter from '../../components/homepage/SiteFooter.astro';
+import LoadPlannerFull from '../../components/load-planner/LoadPlannerFull.astro';
+import { getHomepage, getTexts } from '../../lib/content';
+import { homepageUiKeys } from '../../lib/homepage-ui';
+
+// Gardian Load Planner page (/resources/load-planner/, the URL agreed in the sitemap). Built from the
+// internal "Request Load Diagram" intake form, styled after homepage variant C: a light header bar, the
+// short indigo intro band, the planner card on the grey ground, and the shared footer.
+// noindex while it is a prototype. The header links point back to the homepage-c sections; the mega menu
+// is not wired on this page yet.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+
+const NEXT_STEPS = [
+  { n: '01', title: 'We review your load', text: 'A Gardian specialist checks your cargo, transport unit and current securement.' },
+  { n: '02', title: 'We draw your load plan', text: 'You get a load diagram showing where the securement goes and how much you need.' },
+  { n: '03', title: 'We recommend a system', text: 'Ty-Gard®, Shock-Gard® or both, with samples or a demonstration if you want one.' },
+];
+---
+
+<BaseLayout
+  title="Gardian Load Planner | Gardian"
+  description="Tell us what you ship and how it moves, and a Gardian specialist will prepare a securement recommendation and load diagram."
+  locale={locale}
+  noindex
+>
+  <div class="page">
+    <div class="site">
+      <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
+
+      <header class="lp-head">
+        <div class="frame lp-head__frame">
+          <a class="lp-head__logo" href="/homepage-c/" aria-label={ui['home-link']}>
+            <Icon name="logo-mark" class="lp-head__mark" />
+          </a>
+          <nav class="lp-head__nav" aria-label={ui['main-navigation']}>
+            <ul class="lp-head__list">
+              {content.nav.map((item) => (
+                <li>
+                  <a
+                    class:list={['lp-head__link', 'hover-weight', { 'is-current': item.id === 'resources' }]}
+                    href={`/homepage-c/#${item.id}`}
+                    data-text={item.label}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="band lp-intro" aria-labelledby="lp-h1">
+          <div class="frame lp-intro__frame">
+            <GridRules tone="dark" hlines={[68, 252]} />
+            <nav class="lp-intro__crumbs" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="/homepage-c/">Home</a></li>
+                <li><a href="/homepage-c/#resources">Resources</a></li>
+                <li aria-current="page">Load Planner</li>
+              </ol>
+            </nav>
+            <div class="lp-intro__aside">
+              <p class="lp-intro__text">Tell us what you ship and how it moves. A Gardian specialist will prepare a securement recommendation and load diagram for your shipment.</p>
+              <p class="lp-intro__meta">About 5 minutes · Skip anything you don’t know</p>
+            </div>
+            <h1 class="lp-intro__heading" id="lp-h1">Gardian Load Planner</h1>
+          </div>
+        </section>
+
+        <section class="band lp-main">
+          <div class="frame lp-main__frame">
+            <GridRules tone="light" />
+            <div class="lp-main__card">
+              <LoadPlannerFull />
+            </div>
+
+            <div class="lp-next">
+              <h2 class="lp-next__heading">What happens next</h2>
+              <ol class="lp-next__list">
+                {NEXT_STEPS.map((s) => (
+                  <li class="lp-next__item">
+                    <span class="lp-next__n">{s.n}</span>
+                    <h3 class="lp-next__title">{s.title}</h3>
+                    <p class="lp-next__text">{s.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div class="lp-gci">
+              <a class="lp-gci__link" href="/homepage-c/#contact">
+                <span class="hover-weight" data-text="General Contact Information">General Contact Information</span>
+                <Icon name="arrow" class="lp-gci__arrow" />
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter
+        footer={content.footer}
+        labels={{
+          homeLink: ui['home-link'],
+          footerNavigation: ui['footer-navigation'],
+          legalNavigation: ui['legal-navigation'],
+        }}
+      />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  /* ---------- Header bar (light, like the pinned nav) ---------- */
+  .lp-head {
+    position: relative;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--rule-light);
+  }
+  .lp-head__frame {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .lp-head__logo {
+    display: block;
+    color: var(--color-ink);
+  }
+  .lp-head__list {
+    display: flex;
+    align-items: center;
+  }
+  .lp-head__link {
+    --hover-weight: 800;
+    font-weight: var(--weight-bold);
+    color: var(--color-ink);
+  }
+  .lp-head__link.is-current {
+    color: var(--color-indigo);
+    box-shadow: inset 0 -2px 0 var(--color-indigo);
+  }
+
+  /* ---------- Intro band (homepage-c indigo band) ---------- */
+  .lp-intro {
+    background: var(--color-indigo);
+    color: #88d3ff;
+  }
+  .lp-intro :global(.rules) {
+    --rule: rgba(57, 156, 215, 0.3);
+    --rule-m: rgba(57, 156, 215, 0.2);
+  }
+  .lp-intro__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    opacity: 0.85;
+  }
+  .lp-intro__crumbs li + li::before {
+    content: '/';
+    margin: 0 0.5em;
+    opacity: 0.6;
+  }
+  .lp-intro__crumbs a:hover {
+    text-decoration: underline;
+  }
+  .lp-intro__text {
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .lp-intro__meta {
+    opacity: 0.75;
+  }
+  .lp-intro__heading {
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  /* ---------- Main ---------- */
+  .lp-main {
+    background: #e8e8e8;
+  }
+  .lp-next__heading {
+    font-weight: var(--weight-medium);
+    color: var(--color-ink);
+  }
+  .lp-next__list {
+    display: grid;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .lp-next__item {
+    border-top: 1px solid var(--color-ink);
+  }
+  .lp-next__n {
+    display: block;
+    font-weight: 600;
+    color: var(--color-indigo);
+    font-variant-numeric: tabular-nums;
+  }
+  .lp-next__title {
+    font-weight: var(--weight-bold);
+    color: var(--color-ink);
+  }
+  .lp-next__text {
+    font-weight: var(--weight-light);
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+  .lp-gci {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .lp-gci__link {
+    --hover-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  :global(.lp-gci__arrow) {
+    flex: none;
+  }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 1024px) {
+    .lp-head__frame {
+      height: calc(72 * var(--u));
+      padding: 0 calc(120 * var(--u));
+    }
+    :global(.lp-head__mark) {
+      width: calc(21 * var(--u));
+      height: calc(37 * var(--u));
+    }
+    .lp-head__list {
+      gap: calc(58 * var(--u));
+    }
+    .lp-head__link {
+      font-size: calc(16 * var(--u));
+      padding: calc(6 * var(--u)) 0;
+    }
+
+    .lp-intro__frame {
+      height: calc(320 * var(--u));
+    }
+    .lp-intro__crumbs {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(36 * var(--u));
+      font-size: calc(15 * var(--u));
+    }
+    .lp-intro__aside {
+      position: absolute;
+      left: calc(808 * var(--u));
+      top: calc(48 * var(--u));
+      width: calc(480 * var(--u));
+    }
+    .lp-intro__text {
+      font-size: calc(22 * var(--u));
+    }
+    .lp-intro__meta {
+      margin-top: calc(18 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .lp-intro__heading {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(190 * var(--u));
+      font-size: calc(52 * var(--u));
+    }
+
+    .lp-main__frame {
+      padding: calc(78 * var(--u)) calc(88 * var(--u)) calc(120 * var(--u));
+    }
+    .lp-next {
+      margin: calc(96 * var(--u)) calc(32 * var(--u)) 0;
+    }
+    .lp-next__heading {
+      font-size: calc(40 * var(--u));
+      margin-bottom: calc(36 * var(--u));
+    }
+    .lp-next__list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .lp-next__item {
+      padding: calc(20 * var(--u)) calc(40 * var(--u)) 0 0;
+    }
+    .lp-next__n {
+      font-size: calc(14 * var(--u));
+      margin-bottom: calc(14 * var(--u));
+    }
+    .lp-next__title {
+      font-size: calc(24 * var(--u));
+      margin-bottom: calc(10 * var(--u));
+    }
+    .lp-next__text {
+      font-size: calc(18 * var(--u));
+    }
+    .lp-gci {
+      margin: calc(72 * var(--u)) calc(32 * var(--u)) 0;
+    }
+    .lp-gci__link {
+      gap: calc(12 * var(--u));
+      font-size: calc(24 * var(--u));
+    }
+    :global(.lp-gci__arrow) {
+      width: calc(24 * var(--u));
+      height: calc(20 * var(--u));
+    }
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 1023px) {
+    .lp-head__frame {
+      width: 100%;
+      height: 60px;
+      padding: 0 24px;
+    }
+    :global(.lp-head__mark) {
+      width: 18px;
+      height: 32px;
+    }
+    .lp-head__list li:not(:last-child) {
+      display: none;
+    }
+    .lp-head__link {
+      font-size: 15px;
+    }
+
+    .lp-intro__frame {
+      width: 100%;
+      padding: 28px 24px 40px;
+      display: flex;
+      flex-direction: column;
+    }
+    .lp-intro__crumbs {
+      order: 0;
+      font-size: 14px;
+    }
+    .lp-intro__heading {
+      order: 1;
+      margin-top: 28px;
+      font-size: 38px;
+    }
+    .lp-intro__aside {
+      order: 2;
+      margin-top: 20px;
+    }
+    .lp-intro__text {
+      font-size: 18px;
+    }
+    .lp-intro__meta {
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .lp-main__frame {
+      width: 100%;
+      padding: 24px 16px 64px;
+    }
+    .lp-next {
+      margin: 56px 8px 0;
+    }
+    .lp-next__heading {
+      font-size: 30px;
+      margin-bottom: 24px;
+    }
+    .lp-next__list {
+      gap: 24px;
+    }
+    .lp-next__item {
+      padding-top: 16px;
+    }
+    .lp-next__n {
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .lp-next__title {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .lp-next__text {
+      font-size: 16px;
+    }
+    .lp-gci {
+      margin: 40px 8px 0;
+    }
+    .lp-gci__link {
+      gap: 10px;
+      font-size: 18px;
+    }
+    :global(.lp-gci__arrow) {
+      width: 20px;
+      height: 17px;
+    }
+  }
+</style>

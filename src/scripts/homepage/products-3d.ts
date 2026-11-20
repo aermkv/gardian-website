@@ -76,6 +76,29 @@ function setupLayerButtons(
   });
 }
 
+/**
+ * Layer presets from outside the viewer (How to Use step buttons): a `gardian:layers` event on the figure with
+ * `{ detail: { container: true, cargo: false, … } }` shows / hides those layers. A preset set before the scene
+ * was ready is kept in data-layers (JSON) and applied once it is.
+ */
+export const LAYERS_EVENT = 'gardian:layers';
+function setupLayerPresets(figure: HTMLElement, viewer: { setLayerVisible(layer: TyGardLayer, visible: boolean): void }): void {
+  const apply = (preset: Record<string, boolean>) => {
+    Object.entries(preset).forEach(([layer, visible]) => {
+      viewer.setLayerVisible(layer as TyGardLayer, visible);
+      figure.querySelector(`[data-ty-gard-layer="${layer}"]`)?.setAttribute('aria-pressed', String(visible));
+    });
+  };
+  figure.addEventListener(LAYERS_EVENT, (event) => apply((event as CustomEvent<Record<string, boolean>>).detail));
+  if (figure.dataset.layers) {
+    try {
+      apply(JSON.parse(figure.dataset.layers) as Record<string, boolean>);
+    } catch {
+      /* ignore a malformed preset */
+    }
+  }
+}
+
 function webglAvailable(): boolean {
   try {
     const canvas = document.createElement('canvas');
@@ -172,6 +195,7 @@ function initFigure(figure: HTMLElement): void {
       });
       setupZoomButtons(figure, viewer, dismissHint);
       setupLayerButtons(figure, viewer, dismissHint);
+      setupLayerPresets(figure, viewer);
     } catch (error) {
       console.error(`${figure.dataset.productScene} 3D scene could not be loaded`, error);
       stage.replaceChildren();

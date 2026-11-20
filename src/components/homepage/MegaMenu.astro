@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import InputGlow from './InputGlow.astro';
+import { routeFor } from '../../lib/routes';
 
 /**
  * Site mega menu from Figma Desktop - 15 (node 1022:4960): a dark 1440x481 band that opens over the
@@ -14,9 +15,10 @@ interface Props {
   columns: { id: string; title: string; links: { id: string; label: string }[] }[];
   assistant: { title: string; text: string; placeholder: string; submitLabel: string };
   labels: { siteMenu: string; menuClose: string; homeLink: string };
+  homeHref?: string;
 }
 
-const { tagline, columns, assistant, labels } = Astro.props;
+const { tagline, columns, assistant, labels, homeHref = '#top' } = Astro.props;
 const chatLinkId = 'gardian-assistant';
 ---
 
@@ -42,7 +44,7 @@ const chatLinkId = 'gardian-assistant';
       <span class="mega__close-icon" aria-hidden="true"></span>
     </button>
     <div class="mega__brand">
-      <a class="mega__logo" href="#top" aria-label={labels.homeLink} data-mega-home>
+      <a class="mega__logo" href={homeHref} aria-label={labels.homeLink} data-mega-home>
         <Icon name="logo-wordmark-menu" class="mega__wordmark" />
       </a>
       <p class="mega__tagline">{tagline}</p>
@@ -56,6 +58,8 @@ const chatLinkId = 'gardian-assistant';
               <li>
                 {link.id === chatLinkId ? (
                   <button class="mega__link hover-weight" type="button" data-chat-open data-text={link.label}>{link.label}</button>
+                ) : routeFor(column.id, link.id) ? (
+                  <a class="mega__link hover-weight" href={routeFor(column.id, link.id)} data-text={link.label}>{link.label}</a>
                 ) : (
                   <a class="mega__link hover-weight" href={`#menu-${column.id}-${link.id}`} data-preview-link data-text={link.label}>{link.label}</a>
                 )}

@@ -1,0 +1,108 @@
+---
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import AssistantChat from '../homepage/AssistantChat.astro';
+import CaseStudy from '../homepage/CaseStudy.astro';
+import InfoAccordion from '../homepage/InfoAccordion.astro';
+import MegaMenu from '../homepage/MegaMenu.astro';
+import PinnedMenu from '../homepage/PinnedMenu.astro';
+import SiteFooter from '../homepage/SiteFooter.astro';
+import BrandIntro from './BrandIntro.astro';
+import BrandTabs from './BrandTabs.astro';
+import PageHero from './PageHero.astro';
+import SpecsTable from './SpecsTable.astro';
+import { HOME_HREF, TY_GARD_TABS } from '../../lib/routes';
+import { TY_GARD } from '../../lib/products/ty-gard';
+import type { HomepageContent } from '../../lib/content';
+import type { HomepageUiKey } from '../../lib/homepage-ui';
+
+/**
+ * Ty-Gard brand page shell (Figma 1504:27 / 1526:1487 / 1527:1799). Every tab shares the hero, the light-blue
+ * intro band, the tab row, the spec table, the case study, the "more on Ty-Gard" accordion and the footer;
+ * the tab's own content goes in the slot. Wrapped like the homepage (data-homepage, variant C) so the same
+ * scripts run: mega menu, pinned nav, accordions, 3D scenes, chat and preview links.
+ */
+interface Props {
+  tab: 'portfolio' | 'how-to-use' | 'load-planner';
+  content: HomepageContent;
+  ui: Record<HomepageUiKey, string>;
+}
+
+const { tab, content, ui } = Astro.props;
+const headerLabels = {
+  homeLink: ui['home-link'],
+  menuOpen: ui['menu-open'],
+  menuClose: ui['menu-close'],
+  mainNavigation: ui['main-navigation'],
+};
+const tabLabel = TY_GARD_TABS.find((t) => t.id === tab)?.label ?? '';
+const crumbs = [
+  { label: 'Products', href: '#products', preview: true },
+  { label: 'Ty-Gard', href: '/products/ty-gard/' },
+  ...(tab === 'portfolio' ? [] : [{ label: tabLabel }]),
+];
+---
+
+<div class="site-root" data-homepage data-variant="c" data-preview-notice={ui['preview-link-notice']}>
+  <div class="page">
+    <div class="site">
+      <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
+      <PageHero
+        title={TY_GARD.title}
+        headingLevel={tab === 'portfolio' ? 'h1' : 'p'}
+        crumbs={crumbs}
+        image={content.hero.image}
+        nav={content.nav}
+        labels={headerLabels}
+        homeHref={HOME_HREF}
+      />
+      <main id="main">
+        <BrandIntro heading={TY_GARD.intro.heading} text={TY_GARD.intro.text} link={TY_GARD.intro.link} />
+        <BrandTabs tabs={TY_GARD_TABS} current={tab} label="Ty-Gard® pages" />
+        <slot />
+        <SpecsTable heading={TY_GARD.specs.heading} columns={TY_GARD.specs.columns} rows={TY_GARD.specs.rows} />
+        <CaseStudy
+          label={TY_GARD.caseStudy.label}
+          quoteMain={TY_GARD.caseStudy.quoteMain}
+          quoteAccent={TY_GARD.caseStudy.quoteAccent}
+          links={TY_GARD.caseStudy.links}
+        />
+        <InfoAccordion
+          items={TY_GARD.more}
+          image={content.info.image}
+          link={content.info.link}
+          placeholder={ui['accordion-placeholder']}
+          theme="dark"
+          label="More on Ty-Gard®"
+        />
+      </main>
+      <SiteFooter
+        footer={content.footer}
+        homeHref={HOME_HREF}
+        labels={{
+          homeLink: ui['home-link'],
+          footerNavigation: ui['footer-navigation'],
+          legalNavigation: ui['legal-navigation'],
+        }}
+      />
+    </div>
+  </div>
+  <MegaMenu
+    tagline={content.footer.tagline}
+    columns={content.footer.columns}
+    assistant={content.assistant}
+    homeHref={HOME_HREF}
+    labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
+  />
+  <PinnedMenu nav={content.nav} labels={headerLabels} />
+</div>
+<AssistantChat
+  content={content.chat}
+  messages={{
+    demoNotice: ui['assistant-demo-notice'],
+    selectedLabel: ui['assistant-selected-label'],
+    previewNotice: ui['preview-link-notice'],
+  }}
+/>
+
+<script src="../../scripts/homepage/index.ts"></script>

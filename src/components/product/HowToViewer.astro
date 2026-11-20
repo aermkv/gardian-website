@@ -1,0 +1,431 @@
+---
+import Icon from '../homepage/Icon.astro';
+import ViewerGlyph from '../homepage/ViewerGlyph.astro';
+
+/**
+ * How to Use viewer (Figma 1526:1580 "Interactive Area"): the Ty-Gard IBC scene full width in the 1264x716
+ * card, viewer controls in a row top-right (Zoom out, Zoom in, Re-center), four step buttons bottom-left and
+ * the Tech Hub link bottom-right. The scene is mounted by scripts/homepage/products-3d.ts (same markup hooks as
+ * the products panel).
+ *
+ * Added beyond the frame: a caption panel with the selected step's instructions (from ty-gard.com/how-to-use),
+ * and each step shows the layers that matter at that point (Prepare: bands on the walls, no cargo; Load and
+ * Tension: cargo in; Seal: Ty-Patch® on).
+ */
+interface Props {
+  scene: { image: { src: string; alt: string }; label: string };
+  model: { loading: string; hintPointer: string; hintTouch: string; reset: string; zoomIn: string; zoomOut: string };
+  steps: { n: number; title: string; text: string; layers: Record<string, boolean> }[];
+  link: { id: string; label: string };
+}
+
+const { scene, model, steps, link } = Astro.props;
+const first = steps[0];
+---
+
+<div class="howto" data-howto>
+  <figure class="howto__figure" data-ty-gard-3d data-product-scene="ty-gard" data-active="true" data-state="idle">
+    <picture class="howto__poster">
+      <source srcset={scene.image.src} type="image/webp" />
+      <img src={scene.image.src.replace(/\.webp$/, '.jpg')} alt={scene.image.alt} width="1247" height="1074" loading="lazy" decoding="async" />
+    </picture>
+    <div class="howto__stage" role="img" aria-label={scene.label} data-ty-gard-stage></div>
+    <div class="howto__controls" data-ty-gard-controls>
+      <button class="howto__control" type="button" aria-label={model.zoomOut} title={model.zoomOut} data-ty-gard-zoom="out">
+        <ViewerGlyph name="zoom-out" class="howto__glyph" />
+      </button>
+      <button class="howto__control" type="button" aria-label={model.zoomIn} title={model.zoomIn} data-ty-gard-zoom="in">
+        <ViewerGlyph name="zoom-in" class="howto__glyph" />
+      </button>
+      <button class="howto__control" type="button" aria-label={model.reset} title={model.reset} data-ty-gard-reset>
+        <ViewerGlyph name="recenter" class="howto__glyph" />
+      </button>
+    </div>
+    <div class="howto__hint" aria-hidden="true" data-ty-gard-hint>
+      <span data-hint-pointer={model.hintPointer} data-hint-touch={model.hintTouch}>{model.hintPointer}</span>
+    </div>
+    <p class="howto__loading" role="status" data-ty-gard-status>
+      <span class="visually-hidden">{model.loading}</span>
+      <span class="howto__loading-bar" aria-hidden="true"></span>
+    </p>
+  </figure>
+
+  <div class="howto__caption" aria-live="polite">
+    <p class="howto__step-count" data-howto-count>Step {first.n} of {steps.length}</p>
+    <h2 class="howto__step-title" data-howto-title>{first.title}</h2>
+    <p class="howto__step-text" data-howto-text>{first.text}</p>
+  </div>
+
+  <div class="howto__steps" role="group" aria-label="Installation steps">
+    {steps.map((step, i) => (
+      <button
+        class="howto__step"
+        type="button"
+        aria-pressed={i === 0 ? 'true' : 'false'}
+        data-howto-step={i}
+        data-title={step.title}
+        data-text={step.text}
+        data-layers={JSON.stringify(step.layers)}
+      >
+        <span class="howto__step-n">{step.n}</span>
+        <span>{step.title}</span>
+      </button>
+    ))}
+  </div>
+
+  <a class="howto__link" href={`#${link.id}`} data-preview-link>
+    <span class="hover-weight" data-text={link.label}>{link.label}</span>
+    <Icon name="arrow" class="howto__arrow" />
+  </a>
+
+  <ol class="visually-hidden">
+    {steps.map((step) => <li>{step.title}: {step.text}</li>)}
+  </ol>
+</div>
+
+<style>
+  .howto {
+    position: relative;
+    background: var(--color-white);
+    border-radius: var(--radius);
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+    overflow: hidden;
+    color: var(--color-ink);
+  }
+  .howto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+    pointer-events: none;
+  }
+  .howto__figure {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    background: var(--color-white);
+  }
+  .howto__poster,
+  .howto__poster img,
+  .howto__stage {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .howto__poster img {
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+  .howto__stage :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .howto__figure[data-state='ready'] .howto__poster {
+    visibility: hidden;
+  }
+  .howto__figure[data-state='fallback'] .howto__stage {
+    display: none;
+  }
+  .howto__loading {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .howto__figure[data-state='loading'] .howto__loading {
+    opacity: 1;
+  }
+  .howto__loading-bar {
+    display: block;
+    height: 100%;
+    width: calc(var(--progress, 0) * 100%);
+    background: var(--color-indigo);
+  }
+  .howto__hint {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    transform: translate(-50%, -50%);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    background: rgba(250, 250, 250, 0.85);
+    font-size: 14px;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 220ms ease, visibility 220ms ease;
+  }
+  .howto__hint[data-visible='true'] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Viewer controls (Figma 1141:228): #FAFAFA, 1px ink, radius 6, glyph fills the button; hover inverts. */
+  .howto__controls {
+    position: absolute;
+    z-index: 3;
+    display: none;
+  }
+  .howto__figure[data-state='ready'] .howto__controls {
+    display: flex;
+  }
+  .howto__control {
+    --glyph-ink: var(--color-ink);
+    --glyph-surface: var(--color-bg);
+    display: inline-flex;
+    padding: 0;
+    overflow: hidden;
+    background: var(--color-bg);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    touch-action: manipulation;
+    user-select: none;
+    transition: background-color 0.15s ease;
+  }
+  :global(.howto__glyph) {
+    display: block;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    margin: -1px;
+    pointer-events: none;
+  }
+  .howto__control:active {
+    --glyph-ink: var(--color-bg);
+    --glyph-surface: var(--color-ink);
+    background: var(--color-ink);
+  }
+  @media (hover: hover) {
+    .howto__control:hover {
+      --glyph-ink: var(--color-bg);
+      --glyph-surface: var(--color-ink);
+      background: var(--color-ink);
+    }
+  }
+
+  /* Caption with the selected step's instructions. */
+  .howto__caption {
+    z-index: 3;
+    background: rgba(250, 250, 250, 0.88);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+  }
+  .howto__step-count {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-indigo);
+  }
+  .howto__step-title {
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+  }
+  .howto__step-text {
+    font-weight: var(--weight-light);
+    line-height: 1.35;
+  }
+
+  /* Step buttons (Figma "Layer toggle / Container" ×4): 80% white, 1px ink, radius 6, 36 high; selected = bold. */
+  .howto__steps {
+    z-index: 3;
+    display: flex;
+  }
+  .howto__step {
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    background: rgba(250, 250, 250, 0.8);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    color: #000;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .howto__step[aria-pressed='true'] {
+    font-weight: var(--weight-bold);
+  }
+  @media (hover: hover) {
+    .howto__step:hover {
+      background: var(--color-ink);
+      color: var(--color-bg);
+    }
+  }
+  .howto__step-n {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .howto__link {
+    --hover-weight: var(--weight-medium);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    font-weight: var(--weight-light);
+    color: var(--color-ink);
+  }
+  :global(.howto__arrow) {
+    flex: none;
+  }
+
+  /* Desktop (Figma): card 1264x716; controls 48 at (1074,24) gap 12; steps at (20,661) 627 wide, gap 8;
+     link right 30, bottom 19, 16 light. Caption top-left. */
+  @media (min-width: 1024px) {
+    .howto {
+      height: calc(716 * var(--u));
+    }
+    .howto__figure {
+      position: absolute;
+      inset: 0;
+    }
+    .howto__controls {
+      top: calc(24 * var(--u));
+      right: calc(22 * var(--u));
+      gap: calc(12 * var(--u));
+    }
+    .howto__control {
+      width: max(40px, calc(48 * var(--u)));
+      height: max(40px, calc(48 * var(--u)));
+    }
+    .howto__caption {
+      position: absolute;
+      left: calc(20 * var(--u));
+      top: calc(20 * var(--u));
+      width: calc(400 * var(--u));
+      padding: calc(16 * var(--u)) calc(18 * var(--u)) calc(18 * var(--u));
+    }
+    .howto__step-count {
+      font-size: calc(12 * var(--u));
+    }
+    .howto__step-title {
+      margin-top: calc(8 * var(--u));
+      font-size: calc(24 * var(--u));
+    }
+    .howto__step-text {
+      margin-top: calc(8 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .howto__steps {
+      position: absolute;
+      left: calc(20 * var(--u));
+      top: calc(661 * var(--u));
+      width: calc(627 * var(--u));
+      gap: calc(8 * var(--u));
+    }
+    .howto__step {
+      height: calc(36 * var(--u));
+      gap: calc(12 * var(--u));
+      padding: 0 calc(10 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .howto__link {
+      position: absolute;
+      right: calc(30 * var(--u));
+      bottom: calc(19 * var(--u));
+      gap: calc(14 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    :global(.howto__arrow) {
+      width: calc(18 * var(--u));
+      height: calc(15 * var(--u));
+    }
+  }
+
+  /* Mobile: model on top, then the caption, step buttons in a 2x2 grid and the link. */
+  @media (max-width: 1023px) {
+    .howto {
+      display: flex;
+      flex-direction: column;
+      background: var(--color-white);
+    }
+    .howto__figure {
+      height: min(72vw, 460px);
+      margin: 1px;
+    }
+    .howto__controls {
+      top: 10px;
+      right: 10px;
+      gap: 6px;
+    }
+    .howto__control {
+      width: 40px;
+      height: 40px;
+    }
+    .howto__steps {
+      order: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 0 16px;
+    }
+    .howto__step {
+      height: 40px;
+      gap: 10px;
+      padding: 0 12px;
+      font-size: 15px;
+    }
+    .howto__caption {
+      order: 3;
+      margin: 12px 16px 0;
+      padding: 14px 16px 16px;
+    }
+    .howto__step-count {
+      font-size: 11px;
+    }
+    .howto__step-title {
+      margin-top: 6px;
+      font-size: 20px;
+    }
+    .howto__step-text {
+      margin-top: 6px;
+      font-size: 15px;
+    }
+    .howto__link {
+      order: 4;
+      gap: 10px;
+      padding: 14px 16px 16px;
+      font-size: 16px;
+    }
+    :global(.howto__arrow) {
+      width: 18px;
+      height: 15px;
+    }
+  }
+</style>
+
+<script>
+  // Step buttons: select a step, show its instructions in the caption and set the scene's layers. The
+  // preset goes to products-3d.ts as an event (scene ready) and in data-layers (applied once it is ready).
+  document.querySelectorAll<HTMLElement>('[data-howto]').forEach((root) => {
+    const figure = root.querySelector<HTMLElement>('[data-ty-gard-3d]');
+    const count = root.querySelector<HTMLElement>('[data-howto-count]');
+    const title = root.querySelector<HTMLElement>('[data-howto-title]');
+    const text = root.querySelector<HTMLElement>('[data-howto-text]');
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-howto-step]'));
+    buttons.forEach((button, index) =>
+      button.addEventListener('click', () => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        if (count) count.textContent = `Step ${index + 1} of ${buttons.length}`;
+        if (title) title.textContent = button.dataset.title ?? '';
+        if (text) text.textContent = button.dataset.text ?? '';
+        const layers = button.dataset.layers ?? '{}';
+        if (figure) {
+          figure.dataset.layers = layers;
+          figure.dispatchEvent(new CustomEvent('gardian:layers', { detail: JSON.parse(layers) }));
+        }
+      }),
+    );
+  });
+</script>

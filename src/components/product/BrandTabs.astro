@@ -1,0 +1,90 @@
+---
+/**
+ * Brand tab row (Figma 1504:422 "Brand tabs"): #FAFAFA bar, 1px ink rule below, tabs 40 apart from x 120.
+ * The current tab is bold indigo with a 3px indigo underline. Built pages are real links; the rest are
+ * preview links until they exist.
+ */
+interface Props {
+  tabs: { id: string; label: string; href?: string }[];
+  current: string;
+  label: string;
+}
+
+const { tabs, current, label } = Astro.props;
+---
+
+<nav class="btabs" aria-label={label}>
+  <ul class="btabs__list">
+    {tabs.map((tab) => (
+      <li>
+        <a
+          class:list={['btabs__tab', 'hover-weight', { 'is-current': tab.id === current }]}
+          href={tab.href ?? `#${tab.id}`}
+          aria-current={tab.id === current ? 'page' : undefined}
+          data-preview-link={tab.href ? undefined : ''}
+          data-text={tab.label}
+        >
+          {tab.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .btabs {
+    position: relative;
+    z-index: 1;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .btabs__list {
+    display: flex;
+    align-items: stretch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .btabs__tab {
+    --hover-weight: 700;
+    display: inline-grid;
+    color: var(--color-ink);
+    font-weight: var(--weight-regular);
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .btabs__tab.is-current {
+    color: var(--color-indigo);
+    font-weight: var(--weight-bold);
+    border-bottom-color: var(--color-indigo);
+  }
+  @media (min-width: 1024px) {
+    .btabs__list {
+      width: var(--frame);
+      margin-inline: auto;
+      padding: 0 calc(120 * var(--u));
+      gap: calc(40 * var(--u));
+    }
+    .btabs__tab {
+      padding: calc(24 * var(--u)) 0 calc(22 * var(--u));
+      font-size: calc(18 * var(--u));
+      margin-bottom: -1px;
+    }
+  }
+  @media (max-width: 1023px) {
+    .btabs__list {
+      gap: 24px;
+      padding: 0 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .btabs__list::-webkit-scrollbar {
+      display: none;
+    }
+    .btabs__tab {
+      padding: 16px 0 13px;
+      font-size: 16px;
+      margin-bottom: -1px;
+    }
+  }
+</style>

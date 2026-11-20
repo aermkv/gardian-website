@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BrandPage from '../../../components/product/BrandPage.astro';
+import BrandSection from '../../../components/product/BrandSection.astro';
+import LoadPlannerFull from '../../../components/load-planner/LoadPlannerFull.astro';
+import { getHomepage, getTexts } from '../../../lib/content';
+import { homepageUiKeys } from '../../../lib/homepage-ui';
+
+// Ty-Gard Load Planner tab (/products/ty-gard/load-planner/, Figma 1527:1799): the full Load Planner with
+// "Ty-Gard®" preselected as the system of interest. It is the same tool as /resources/load-planner/, so the
+// canonical points there to keep one indexable page.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+---
+
+<BaseLayout
+  title="Ty-Gard® Load Planner | Gardian"
+  description="Tell us what you ship and how it moves, and a Gardian specialist will prepare a Ty-Gard® load plan."
+  locale={locale}
+  noindex
+>
+  <link slot="head" rel="canonical" href="/resources/load-planner/" />
+  <BrandPage tab="load-planner" content={content} ui={ui}>
+    <BrandSection heading="Load Planner" hiddenSuffix=" for Ty-Gard®">
+      <LoadPlannerFull presetSecurement="Ty-Gard®" />
+    </BrandSection>
+  </BrandPage>
+</BaseLayout>

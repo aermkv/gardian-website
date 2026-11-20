@@ -1,0 +1,188 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+import SiteHeader from '../homepage/SiteHeader.astro';
+
+/**
+ * Short photo hero for inner pages (Figma "Ty-Gard — Portfolio" 1504:27, Hero Section Container): the homepage
+ * hero card cut down to 1264x420 inside a 544 band, with a breadcrumb and the page title over the photo.
+ * The title is the page's H1 unless `headingLevel="p"` (sub-pages put their H1 on the section heading so
+ * every page has its own H1, e.g. "How to Use Ty-Gard®").
+ */
+interface Props {
+  title: string;
+  headingLevel?: 'h1' | 'p';
+  crumbs: { label: string; href?: string; preview?: boolean }[];
+  image: { src: string; alt: string };
+  nav: { id: string; label: string; opensMenu?: boolean }[];
+  labels: { homeLink: string; menuOpen: string; menuClose: string; mainNavigation: string };
+  homeHref: string;
+}
+
+const { title, headingLevel = 'h1', crumbs, image, nav, labels, homeHref } = Astro.props;
+const Heading = headingLevel;
+const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
+---
+
+<section class="band phero" id="top" data-nav-theme="dark">
+  <div class="frame phero__frame">
+    <GridRules tone="light" hlines={[96, 400]} />
+    <div class="phero__card">
+      <img
+        class="phero__image"
+        src={image.src}
+        srcset={`${image1264} 1264w, ${image.src} 1920w`}
+        sizes="(min-width: 1024px) 1264px, 100vw"
+        width="1920"
+        height="1080"
+        alt={image.alt}
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="phero__shade" aria-hidden="true"></div>
+      <GridRules tone="dark" offset={88} hlines={[34, 338]} class="phero__rules" />
+      <SiteHeader nav={nav} labels={labels} homeHref={homeHref} />
+      <nav class="phero__crumbs" aria-label="Breadcrumb">
+        <ol>
+          {crumbs.map((crumb, index) => (
+            <li>
+              {crumb.href && index < crumbs.length - 1 ? (
+                <a href={crumb.href} data-preview-link={crumb.preview ? '' : undefined}>{crumb.label}</a>
+              ) : (
+                <span aria-current={index === crumbs.length - 1 ? 'page' : undefined}>{crumb.label}</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <Heading class="phero__title">{title}</Heading>
+    </div>
+  </div>
+</section>
+
+<style>
+  .phero {
+    background: var(--color-bg);
+  }
+  .phero__card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--color-indigo);
+  }
+  .phero__image {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 50%;
+  }
+  .phero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    /* Figma: rgba(57,35,100,.41) at the left edge fading out by ~35 % of the card. */
+    background: linear-gradient(90deg, rgba(57, 35, 100, 0.41) 0%, rgba(57, 35, 100, 0) 34.5%);
+  }
+  .phero__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-bg);
+    font-weight: var(--weight-light);
+  }
+  .phero__crumbs li + li::before {
+    content: '/';
+    margin: 0 0.6em;
+  }
+  .phero__crumbs a {
+    text-decoration: none;
+  }
+  .phero__crumbs a:hover {
+    text-decoration: underline;
+  }
+  .phero__title {
+    position: absolute;
+    z-index: 2;
+    margin: 0;
+    color: var(--color-bg);
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.03em;
+  }
+
+  /* Desktop (Figma 1504:27): band 544, card 1264x420 at (88,62); breadcrumb at card (32,268) 16 light;
+     title at (32,301) 40/46 bold. Rules: frame horizontals at 96 / 400, card horizontals at 34 / 338. */
+  @media (min-width: 1024px) {
+    :global(.phero__rules .rules__v:first-child) {
+      top: calc(61 * var(--u));
+    }
+    :global(.phero__rules .rules__h:nth-last-child(2)) {
+      left: calc(62 * var(--u));
+    }
+    .phero__frame {
+      height: calc(544 * var(--u));
+    }
+    .phero__card {
+      position: absolute;
+      left: calc(88 * var(--u));
+      top: calc(62 * var(--u));
+      width: calc(1264 * var(--u));
+      height: calc(420 * var(--u));
+    }
+    .phero__crumbs {
+      position: absolute;
+      z-index: 2;
+      left: calc(32 * var(--u));
+      top: calc(268 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .phero__title {
+      left: calc(32 * var(--u));
+      top: calc(301 * var(--u));
+      width: calc(891 * var(--u));
+      font-size: calc(40 * var(--u));
+      line-height: calc(46 * var(--u));
+    }
+  }
+
+  /* Mobile: same treatment as the homepage hero card, shorter. */
+  @media (max-width: 1023px) {
+    .phero__frame {
+      width: 100%;
+      padding: 16px 8px 24px;
+    }
+    .phero__card {
+      height: min(340px, 90vw);
+      max-width: 720px;
+      margin-inline: auto;
+    }
+    .phero__shade {
+      background: linear-gradient(180deg, rgba(57, 35, 100, 0.33) 0%, rgba(57, 35, 100, 0) 40%, rgba(23, 19, 29, 0.75) 100%);
+    }
+    :global(.phero__rules) {
+      --rule-m: rgba(250, 250, 250, 0.35);
+    }
+    :global(.phero__rules .rules__m) {
+      left: calc(24px + (100vw - 48px - 1px) / 3 * var(--k) - (100vw - 100%) / 2);
+    }
+    .phero__crumbs {
+      position: absolute;
+      z-index: 2;
+      left: 16px;
+      right: 16px;
+      bottom: 62px;
+      font-size: 14px;
+    }
+    .phero__title {
+      left: 16px;
+      right: 16px;
+      bottom: 20px;
+      font-size: 30px;
+      line-height: 1.1;
+    }
+  }
+</style>

@@ -15,6 +15,7 @@ import PinnedMenu from './PinnedMenu.astro';
 import ProductsPanel from './ProductsPanel.astro';
 import SiteFooter from './SiteFooter.astro';
 import type { HomepageContent } from '../../lib/content';
+import { routeFor } from '../../lib/routes';
 import type { HomepageUiKey } from '../../lib/homepage-ui';
 
 /**
@@ -31,6 +32,9 @@ interface Props {
 }
 
 const { variant, content, ui } = Astro.props;
+
+// Products with a built page (lib/routes.ts) get an "Explore …" link in their accordion panel.
+const productItems = content.products.items.map((item) => ({ ...item, href: routeFor('products', item.id) }));
 
 const headerLabels = {
   homeLink: ui['home-link'],
@@ -64,7 +68,7 @@ const introHeading = variant === 'c' ? 'Unmatched results in cargo securement' :
       <ProductsPanel
         variant={variant}
         heading={content.products.heading}
-        items={content.products.items}
+        items={productItems}
         model={content.products.model}
         link={content.products.link}
         placeholder={ui['accordion-placeholder']}
