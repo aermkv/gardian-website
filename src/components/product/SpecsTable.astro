@@ -92,6 +92,8 @@ const { heading, columns, rows } = Astro.props;
     }
     .specs__heading {
       margin-bottom: calc(36 * var(--u));
+      /* 52 as in Figma (1527:1939), so the header rule lands on the y 250.5 grid rule. */
+      line-height: calc(52 * var(--u));
     }
     .specs__row {
       width: calc(1080 * var(--u));
@@ -106,7 +108,8 @@ const { heading, columns, rows } = Astro.props;
       line-height: calc(24 * var(--u));
     }
     .specs__table thead {
-      padding-bottom: calc(26 * var(--u));
+      /* 25.5: the 1px rule then spans y 250.5–251.5, exactly over the grid rule. */
+      padding-bottom: calc(25.5 * var(--u));
     }
     tbody .specs__row {
       padding-top: calc(12 * var(--u));

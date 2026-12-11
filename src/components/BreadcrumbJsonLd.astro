@@ -1,0 +1,32 @@
+---
+/**
+ * BreadcrumbList structured data (handoff §7: breadcrumbs on every page). Pass the visible trail; Home is added
+ * first. Links to pages that don't exist yet (preview links) are listed by name only. The last item is the current
+ * page. URLs are made absolute against the site URL when one is configured, otherwise the request URL.
+ */
+interface Props {
+  crumbs: { label: string; href?: string; preview?: boolean }[];
+  homeHref?: string;
+}
+
+const { crumbs, homeHref = '/' } = Astro.props;
+const base = Astro.site ?? Astro.url;
+const abs = (href: string) => new URL(href, base).href;
+const trail = [{ label: 'Home', href: homeHref }, ...crumbs];
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((crumb, i) => {
+    const last = i === trail.length - 1;
+    const href = last ? Astro.url.pathname : crumb.preview || !crumb.href || crumb.href.startsWith('#') ? undefined : crumb.href;
+    return {
+      '@type': 'ListItem',
+      position: i + 1,
+      name: crumb.label.replace(/[®™]/g, ''),
+      ...(href ? { item: abs(href) } : {}),
+    };
+  }),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(data)} />

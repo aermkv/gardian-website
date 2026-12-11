@@ -1,0 +1,244 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+
+/**
+ * One 900 screen of topics (Anton 2026-12-10): caption, heading, lead and a grid of cards in the homepage D look
+ * (grey band with the lilac / charcoal glow, lilac-pale cards). Used for the Shock-Gard tabs (How to Use steps, How
+ * It Works components, How It's Made stages, Circular Economy topics) and the sustainability overview topics.
+ * `level` 1 makes the heading the page's H1 (sub-tabs keep their H1 off the hero, as BrandSection does).
+ * A card with `href` is a link (e.g. the circular-economy teaser → the Shock-Gard tab).
+ */
+interface Props {
+  id?: string;
+  caption: string;
+  heading: string;
+  level?: 1 | 2;
+  lead?: string;
+  columns?: number;
+  numbered?: boolean;
+  cards: { title: string; text?: string; meta?: string; href?: string; cta?: string }[];
+  tone?: 'light' | 'dark';
+}
+
+const { id, caption, heading, level = 2, lead, columns = 4, numbered = true, cards, tone = 'light' } = Astro.props;
+const Heading = level === 1 ? 'h1' : 'h2';
+const headingId = `${id ?? 'topics'}-heading`;
+const rows = Math.ceil(cards.length / columns);
+const n = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<section class:list={['band', 'topics', `topics--${tone}`, { 'topics--dense': columns >= 6 }]} id={id} aria-labelledby={headingId} data-nav-theme={tone === 'dark' ? 'dark' : undefined} style={`--cols:${columns};--rows:${rows}`}>
+  <div class="frame topics__frame">
+    <GridRules tone={tone === 'dark' ? 'dark' : 'light'} hlines={[106]} />
+    <p class="topics__caption">{caption}</p>
+    <div class="topics__head">
+      <Heading class="topics__heading" id={headingId}>{heading}</Heading>
+      {lead && <p class="topics__lead">{lead}</p>}
+    </div>
+    <ol class="topics__cards">
+      {cards.map((card, i) => {
+        const Tag = card.href ? 'a' : 'div';
+        return (
+          <li class="topics__item">
+            <Tag class:list={['topics__card', { 'topics__card--link': card.href }]} href={card.href}>
+              <span class="topics__n">{card.meta ?? (numbered ? n(i) : '')}</span>
+              <span class="topics__title">{card.title}</span>
+              {card.text && <span class="topics__text">{card.text}</span>}
+              {card.cta && <span class="topics__cta">{card.cta}</span>}
+            </Tag>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .topics {
+    background:
+      radial-gradient(70% 55% at 85% 100%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
+      radial-gradient(60% 50% at 10% 0%, rgba(32, 32, 32, 0.08), rgba(32, 32, 32, 0) 70%),
+      #e8e8e8;
+    color: var(--color-ink);
+  }
+  .topics--dark {
+    background:
+      radial-gradient(70% 55% at 85% 100%, rgba(161, 134, 194, 0.35), rgba(161, 134, 194, 0) 70%),
+      #202020;
+    color: var(--color-lilac);
+  }
+  .topics__caption,
+  .topics__heading,
+  .topics__lead {
+    margin: 0;
+  }
+  .topics__caption {
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .topics__heading {
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .topics__lead {
+    font-weight: var(--weight-light);
+    line-height: 1.3;
+  }
+  .topics--dark .topics__lead {
+    color: var(--color-bg);
+  }
+  .topics__cards {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+  }
+  .topics__card {
+    box-sizing: border-box;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius);
+    background: #e9e4f1;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .topics--dark .topics__card {
+    background: rgba(210, 195, 228, 0.08);
+    border: 1px solid rgba(210, 195, 228, 0.35);
+    color: var(--color-lilac);
+  }
+  .topics__card--link {
+    background: var(--color-ink);
+    color: var(--color-lilac);
+    transition: background-color 0.3s ease;
+  }
+  .topics__card--link:hover {
+    background: #362460;
+  }
+  .topics__n {
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .topics__title {
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+  }
+  .topics__text {
+    font-weight: var(--weight-light);
+    line-height: 1.35;
+  }
+  .topics__cta {
+    margin-top: auto;
+    font-weight: 600;
+  }
+
+  /* Desktop: one 900 screen. Caption y92 on the y106 rule (as the products panel), heading y128, lead y188; the
+     cards fill the 1264 card width from y380 (y300 without a lead) down to y836. */
+  @media (min-width: 1024px) {
+    .topics__frame {
+      height: calc(900 * var(--u));
+    }
+    .topics__caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(92 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    /* heading and lead stack in flow, so a two-line heading pushes the lead down */
+    .topics__head {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(136 * var(--u));
+      width: calc(1100 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(18 * var(--u));
+    }
+    .topics__heading {
+      font-size: calc(49 * var(--u));
+    }
+    .topics__lead {
+      width: calc(680 * var(--u));
+      font-size: calc(20 * var(--u));
+    }
+    .topics__cards {
+      position: absolute;
+      left: calc(88 * var(--u));
+      width: calc(1264 * var(--u));
+      top: calc(380 * var(--u));
+      bottom: calc(64 * var(--u));
+      gap: calc(16 * var(--u));
+      grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+    }
+    .topics__head:not(:has(.topics__lead)) + .topics__cards {
+      top: calc(300 * var(--u));
+    }
+    .topics__card {
+      padding: calc(24 * var(--u));
+      gap: calc(10 * var(--u));
+    }
+    .topics__n {
+      font-size: calc(13 * var(--u));
+    }
+    .topics__title {
+      font-size: calc(25 * var(--u));
+    }
+    .topics__text,
+    .topics__cta {
+      font-size: calc(16 * var(--u));
+    }    /* six across: smaller titles so two rows of narrow cards still fit the screen */
+    .topics--dense .topics__card {
+      padding: calc(20 * var(--u));
+    }
+    .topics--dense .topics__title {
+      font-size: calc(20 * var(--u));
+    }
+    .topics--dense .topics__text {
+      font-size: calc(15 * var(--u));
+    }
+  }
+  @media (max-width: 1023px) {
+    .topics__head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .topics__frame {
+      padding: 64px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .topics__caption {
+      font-size: 13px;
+    }
+    .topics__heading {
+      font-size: 31px;
+    }
+    .topics__lead {
+      font-size: 17px;
+    }
+    .topics__cards {
+      margin-top: 16px;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .topics__card {
+      padding: 18px;
+      gap: 6px;
+    }
+    .topics__n {
+      font-size: 12px;
+    }
+    .topics__title {
+      font-size: 20px;
+    }
+    .topics__text,
+    .topics__cta {
+      font-size: 15px;
+    }
+  }
+</style>

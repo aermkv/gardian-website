@@ -4,12 +4,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getHomepage, getTexts } from '../lib/content';
 import { homepageUiKeys } from '../lib/homepage-ui';
 
-// Variant B — Figma "Desktop - 14": categories and assistant combined in one bordered panel.
+// /homepage-b/ shows variant C (Anton 04.11): this URL was already shared with the team, so it must carry
+// Anton's latest homepage (variant C, Figma "Desktop - 20/21"). Variant C keeps the variant B composition
+// (combined categories panel). /homepage-c/ stays as Anton's own working URL.
 const locale = 'en';
 const content = await getHomepage(locale);
 const ui = await getTexts(locale, homepageUiKeys);
 ---
 
 <BaseLayout title={content.title} description={content.description} locale={locale}>
-  <HomePage variant="b" content={content} ui={ui} />
+  <HomePage variant="c" content={content} ui={ui} />
 </BaseLayout>

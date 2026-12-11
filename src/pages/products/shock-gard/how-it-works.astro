@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BrandPage from '../../../components/product/BrandPage.astro';
+import VideoBand from '../../../components/product/VideoBand.astro';
+import Register from '../../../components/product/Register.astro';
+import { getHomepage, getTexts } from '../../../lib/content';
+import { homepageUiKeys } from '../../../lib/homepage-ui';
+import { SHOCK_GARD } from '../../../lib/products/shock-gard';
+
+// How Shock-Gard Works (/products/shock-gard/how-it-works/; sitemap: intro + autoplay video). Anton 2026-12-11: the
+// "How it works" film from shock-gard.com/product (hosted here, since the Vimeo link expires) in the screen under the
+// tabs, then the panel's components as a register like the Compliance page's dangerous goods list.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+---
+
+<BaseLayout title="How Shock-Gard® Works | Gardian" description="How a Shock-Gard® panel absorbs impact and springs back: a shock-absorbent EPS foam core, spring-back sidewalls and fiber-reinforced facings." locale={locale} noindex>
+  <BrandPage brand="shock-gard" tab="how-it-works" content={content} ui={ui}>
+    <h1 class="visually-hidden">How Shock-Gard® Works</h1>
+    <VideoBand
+      id="film"
+      caption="How it works"
+      src="/videos/shock-gard/how-it-works.mp4"
+      poster="/videos/shock-gard/how-it-works-poster.jpg"
+      label="Animation: how a Shock-Gard® panel is built and how it absorbs impact"
+    />
+    <Register
+      id="components"
+      caption="Anatomy of a panel"
+      heading="Built to take the impact, again and again"
+      lead="A shock-absorbent foam core and spring-back sidewalls take the impact; fiber-reinforced facings take the wear."
+      items={SHOCK_GARD.components.map((c) => ({ name: c.title, text: c.text }))}
+    />
+  </BrandPage>
+</BaseLayout>

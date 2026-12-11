@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BrandPage from '../../../components/product/BrandPage.astro';
+import ProductsPanel from '../../../components/homepage/ProductsPanel.astro';
+import TopicGrid from '../../../components/product/TopicGrid.astro';
+import { getHomepage, getTexts } from '../../../lib/content';
+import { homepageUiKeys } from '../../../lib/homepage-ui';
+import { SHOCK_GARD } from '../../../lib/products/shock-gard';
+
+// Shock-Gard Portfolio (/products/shock-gard/, sitemap: carousel → overview → link to Circular Economy → specs).
+// The carousel is the homepage products panel listing the range, with the railcar 3D scene on the panel.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+const scene = content.products.items.find((item) => item.id === 'shock-gard')?.scene;
+const items = SHOCK_GARD.portfolio.map((item) => (item.id === 'shock-gard' ? { ...item, scene } : item));
+---
+
+<BaseLayout
+  title="Shock-Gard® | Gardian"
+  description="Shock-Gard® is a safe, re-usable shock-absorbent damage prevention system: impact-tested panels that protect cargo by rail, then go back into service."
+  locale={locale}
+  noindex
+>
+  <BrandPage brand="shock-gard" tab="portfolio" content={content} ui={ui}>
+    <ProductsPanel
+      variant="c"
+      heading="Portfolio"
+      items={items}
+      model={content.products.model}
+      link={content.products.link}
+      placeholder={ui['accordion-placeholder']}
+      showApplications={false}
+      studio
+    />
+    <TopicGrid
+      id="overview"
+      tone="dark"
+      caption="Overview"
+      heading="Proven to prevent damage, built to go round again"
+      lead="Lightweight panels with a shock-absorbent foam core, impact-tested on the railroad and stacked for the return trip."
+      columns={3}
+      numbered={false}
+      cards={[
+        { meta: SHOCK_GARD.facts[0].stat, title: 'Railcars secured', text: SHOCK_GARD.facts[0].text },
+        { meta: SHOCK_GARD.facts[1].stat, title: 'Tested and approved', text: SHOCK_GARD.facts[1].text },
+        { meta: 'Circular economy', title: 'Back into service, not to landfill', text: 'See how Shock-Gard® keeps securement in the loop.', href: '/products/shock-gard/circular-economy/', cta: 'Shock-Gard® circular economy →' },
+      ]}
+    />
+  </BrandPage>
+</BaseLayout>

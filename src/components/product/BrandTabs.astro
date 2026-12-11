@@ -3,6 +3,10 @@
  * Brand tab row (Figma 1504:422 "Brand tabs"): #FAFAFA bar, 1px ink rule below, tabs 40 apart from x 120.
  * The current tab is bold indigo with a 3px indigo underline. Built pages are real links; the rest are
  * preview links until they exist.
+ *
+ * Tab links to this brand's pages end in #tabs (Anton 2026-12-11), so the next tab opens already scrolled to this row,
+ * tucked under the pinned nav: the row stays put while the content below changes. Same URLs for search engines
+ * (they ignore the #fragment); without JS it still works, it's plain anchor scrolling.
  */
 interface Props {
   tabs: { id: string; label: string; href?: string }[];
@@ -13,13 +17,13 @@ interface Props {
 const { tabs, current, label } = Astro.props;
 ---
 
-<nav class="btabs" aria-label={label}>
+<nav class="btabs" id="tabs" aria-label={label}>
   <ul class="btabs__list">
     {tabs.map((tab) => (
       <li>
         <a
           class:list={['btabs__tab', 'hover-weight', { 'is-current': tab.id === current }]}
-          href={tab.href ?? `#${tab.id}`}
+          href={tab.href ? (tab.href.startsWith('/products/') ? `${tab.href}#tabs` : tab.href) : `#${tab.id}`}
           aria-current={tab.id === current ? 'page' : undefined}
           data-preview-link={tab.href ? undefined : ''}
           data-text={tab.label}
@@ -33,6 +37,8 @@ const { tabs, current, label } = Astro.props;
 
 <style>
   .btabs {
+    /* the pinned nav bar's height, so #tabs lands just under it */
+    scroll-margin-top: calc(64 * var(--u));
     position: relative;
     z-index: 1;
     background: var(--color-bg);
@@ -72,6 +78,9 @@ const { tabs, current, label } = Astro.props;
     }
   }
   @media (max-width: 1023px) {
+    .btabs {
+      scroll-margin-top: 44px;
+    }
     .btabs__list {
       gap: 24px;
       padding: 0 24px;

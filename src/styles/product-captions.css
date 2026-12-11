@@ -1,0 +1,226 @@
+/*
+ * Ty-Gard brand pages on the homepage's captions style (/homepage-c-900-captions/, Figma 1593:1182).
+ * BrandPage sets [data-type-scale][data-captions][data-brand-page]: the shared homepage blocks (case study,
+ * accordion, footer) pick up the 1.25 scale from type-scale.css, and the section titles below become
+ * Scale/13 Caption/Semibold all-caps captions with their baseline on the grid rule, as on the homepage
+ * (caption top = rule − 14, card = rule + 41).
+ */
+[data-brand-page][data-captions] .products .products__heading,
+[data-brand-page][data-captions] .bsec .bsec__heading,
+[data-brand-page][data-captions] .specs .specs__heading,
+[data-brand-page][data-captions] .case .case__label {
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+@media (min-width: 1024px) {
+  [data-brand-page][data-captions] .products .products__heading,
+  [data-brand-page][data-captions] .bsec .bsec__heading,
+  [data-brand-page][data-captions] .specs .specs__heading,
+  [data-brand-page][data-captions] .case .case__label {
+    font-size: calc(13 * var(--u));
+    line-height: 1.5;
+  }
+
+  /* Portfolio: rule at y118 → caption y104, card y159 */
+  [data-brand-page][data-captions] .products .products__heading {
+    top: calc(104 * var(--u));
+  }
+  [data-brand-page][data-captions] .products .products__card {
+    top: calc(159 * var(--u));
+  }
+
+  /* How to Use / Load Planner tab band: rule at y118 → caption y104 (frame padding 80 + 24), card y159 */
+  [data-brand-page][data-captions] .bsec .bsec__heading {
+    padding-left: 0;
+    margin-top: calc(24 * var(--u));
+    margin-bottom: calc(35.5 * var(--u));
+    line-height: 1.5;
+  }
+  [data-brand-page][data-captions] .bsec .bsec__heading {
+    margin-left: calc(32 * var(--u));
+  }
+
+  /* Specs: the table header keeps its place on the y250.5 rule; the caption sits 35.5 above the table */
+  [data-brand-page][data-captions] .specs .specs__heading {
+    margin-top: calc(33 * var(--u));
+    margin-bottom: calc(35.5 * var(--u));
+  }
+}
+
+@media (max-width: 1023px) {
+  [data-brand-page][data-captions] .products .products__heading,
+  [data-brand-page][data-captions] .bsec .bsec__heading,
+  [data-brand-page][data-captions] .specs .specs__heading,
+  [data-brand-page][data-captions] .case .case__label {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/*
+ * Full Load Planner (/products/ty-gard/load-planner/) on the same system as the homepage "Get in touch" planner
+ * in the captions version: questions 25 (like .lp__prompt), answer rows and options 20 (like .lp__option), body
+ * text 16, small print and the "Your load" eyebrow as 13 Semibold all-caps captions. Every size snaps to the
+ * 1.25 scale (13 / 16 / 20 / 25 / 31).
+ */
+[data-captions] .lpf .lpf__eyebrow,
+[data-captions] .lpf .lpf__step-n,
+[data-captions] .lpf .lpf__status {
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+[data-captions] .lpf .lpf__title,
+[data-captions] .lpf .lpf__sentence {
+  line-height: 1.25;
+}
+/* questions are 25 Regular, like the homepage prompt */
+[data-captions] .lpf .lpf__title {
+  font-weight: var(--weight-regular);
+}
+
+@media (min-width: 1024px) {
+  /* rail */
+  [data-captions] .lpf .lpf__step { font-size: calc(16 * var(--u)); }
+  [data-captions] .lpf .lpf__step-n { font-size: calc(13 * var(--u)); }
+
+  /* panel */
+  [data-captions] .lpf .lpf__title { font-size: calc(25 * var(--u)); }
+  [data-captions] .lpf .lpf__hint { font-size: calc(16 * var(--u)); line-height: 1.25; }
+  [data-captions] .lpf .lpf__label { font-size: calc(16 * var(--u)); }
+  [data-captions] .lpf .lpf__opt { font-size: calc(13 * var(--u)); }
+  [data-captions] .lpf .lpf__chip span { font-size: calc(16 * var(--u)); }
+  [data-captions] .lpf .lpf__unit span { font-size: calc(16 * var(--u)); }
+  [data-captions] .lpf .lpf__row,
+  [data-captions] .lpf .lpf__step-btn { font-size: calc(20 * var(--u)); }
+  [data-captions] .lpf .lpf__check,
+  [data-captions] .lpf .lpf__textarea,
+  [data-captions] .lpf .lpf__files,
+  [data-captions] .lpf .lpf__small,
+  [data-captions] .lpf .lpf__link,
+  [data-captions] .lpf .lpf__resume,
+  [data-captions] .lpf .lpf__error { font-size: calc(16 * var(--u)); }
+  [data-captions] .lpf .lpf__note,
+  [data-captions] .lpf .lpf__status { font-size: calc(13 * var(--u)); }
+  [data-captions] .lpf .lpf__btn { font-size: calc(20 * var(--u)); }
+
+  /* summary column */
+  [data-captions] .lpf .lpf__eyebrow { font-size: calc(13 * var(--u)); }
+  [data-captions] .lpf .lpf__sentence { font-size: calc(25 * var(--u)); }
+  [data-captions] .lpf .lpf__item,
+  [data-captions] .lpf .lpf__help { font-size: calc(16 * var(--u)); }
+}
+
+@media (max-width: 1023px) {
+  [data-captions] .lpf .lpf__eyebrow,
+  [data-captions] .lpf .lpf__step-n,
+  [data-captions] .lpf .lpf__status { font-size: 13px; }
+  [data-captions] .lpf .lpf__title { font-size: 25px; }
+  [data-captions] .lpf .lpf__row { font-size: 16px; }
+}
+
+/*
+ * Brand pages on version D (Anton 2026-12-10): BrandPage adds [data-screens][data-version-d][data-scroll-steps], so the
+ * Portfolio panel, case study, accordion and footer pick up the homepage D look and the 900 sections from
+ * screens.css / type-scale.css. The brand-only bands follow here. (The hero, intro band and tab row are left as
+ * they are while the new 900 brand header is designed.)
+ *   tab band (How to Use, Load Planner): 900 (or taller if the planner needs it), caption y92 / card y147 / rule
+ *   y106, as the homepage products panel
+ *   specs: 640 → 900, content moved down 130 (centred), its rule with it
+ * Captions in sentence case, as on homepage D.
+ */
+[data-brand-page][data-captions][data-version-d][data-screens] .bsec .bsec__heading,
+[data-brand-page][data-captions][data-version-d][data-screens] .specs .specs__heading {
+  text-transform: none;
+}
+@media (min-width: 1024px) {
+  [data-brand-page][data-captions][data-version-d][data-screens] .bsec .bsec__frame {
+    box-sizing: border-box;
+    min-height: calc(900 * var(--u));
+    padding-top: calc(68 * var(--u));
+    padding-bottom: calc(32 * var(--u));
+  }
+  [data-brand-page][data-captions][data-version-d][data-screens] .bsec .rules {
+    --h-shift: -12;
+  }
+  [data-brand-page][data-captions][data-version-d][data-screens] .specs .specs__frame {
+    height: calc(900 * var(--u));
+  }
+  [data-brand-page][data-captions][data-version-d][data-screens] .specs .specs__inner {
+    top: calc(243 * var(--u));
+  }
+  [data-brand-page][data-captions][data-version-d][data-screens] .specs .rules {
+    --h-shift: 130;
+  }
+}
+
+/*
+ * First screen under the product tabs (Anton 2026-12-11): the tab row counts towards the 900. Arriving on a tab, the
+ * pinned bar (64) + tab row (70) + this section (766) fill one 900 screen, so the next gesture lands on the next
+ * section exactly 900 further down. Its small caption is hidden visually (it stays in the markup as the section's
+ * heading for screen readers and search) and the content moves up into the room it left: cards 43 from the top.
+ * The circular economy sequence (.lin) keeps its own pinned layout.
+ */
+[data-brand-page][data-version-d] .btabs ~ section:not(.btabs ~ section ~ section):not(.lin) :is(.products__heading, .bsec__heading, .topics__caption, .pvideo__caption) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+@media (min-width: 1024px) {
+  [data-brand-page][data-version-d] .btabs {
+    box-sizing: border-box;
+    height: calc(70 * var(--u));
+  }
+  /* Portfolio / Tools & Accessories: card 680 at y43 (was y165 under the caption); its rule moves with it */
+  [data-brand-page][data-version-d] .btabs ~ section.products:not(.btabs ~ section ~ section) .products__frame {
+    height: calc(766 * var(--u));
+  }
+  [data-brand-page][data-version-d] .btabs ~ section.products:not(.btabs ~ section ~ section) .products__card {
+    top: calc(43 * var(--u));
+  }
+  [data-brand-page][data-version-d] .btabs ~ section.products:not(.btabs ~ section ~ section) .products__frame > .rules > .rules__h:nth-child(12) {
+    display: none;
+  }
+  [data-brand-page][data-version-d] .btabs ~ section.products:not(.btabs ~ section ~ section) .products__frame > .rules > .rules__h:nth-child(13) {
+    --top: 522 !important;
+  }
+  /* How to Use / Load Planner band: the 716 card centred in 766 (taller planners still grow the band) */
+  [data-brand-page][data-captions][data-version-d][data-screens] .btabs ~ section.bsec:not(.btabs ~ section ~ section) .bsec__frame {
+    min-height: calc(766 * var(--u));
+    padding-top: calc(25 * var(--u));
+    padding-bottom: calc(25 * var(--u));
+  }
+  /* topic grids: heading y43, cards to 43 above the bottom */
+  [data-brand-page][data-version-d] .btabs ~ section.topics:not(.btabs ~ section ~ section) .topics__frame {
+    height: calc(766 * var(--u));
+  }
+  [data-brand-page][data-version-d] .btabs ~ section.topics:not(.btabs ~ section ~ section) .topics__head {
+    top: calc(43 * var(--u));
+  }
+  [data-brand-page][data-version-d] .btabs ~ section.topics:not(.btabs ~ section ~ section) .topics__cards {
+    top: calc(267 * var(--u));
+    bottom: calc(43 * var(--u));
+  }
+  [data-brand-page][data-version-d] .btabs ~ section.topics:not(.btabs ~ section ~ section) .topics__head:not(:has(.topics__lead)) + .topics__cards {
+    top: calc(187 * var(--u));
+  }
+  /* film (Shock-Gard How It Works): the 1264×680 card at y43, as the Portfolio panel */
+  [data-brand-page][data-version-d] .btabs ~ section.pvideo:not(.btabs ~ section ~ section) .pvideo__frame {
+    height: calc(766 * var(--u));
+  }
+  [data-brand-page][data-version-d] .btabs ~ section.pvideo:not(.btabs ~ section ~ section) .pvideo__card {
+    top: calc(43 * var(--u));
+  }
+  [data-brand-page][data-version-d] .btabs ~ :is(section.bsec, section.topics, section.pvideo):not(.btabs ~ section ~ section) .rules__h {
+    display: none;
+  }
+}

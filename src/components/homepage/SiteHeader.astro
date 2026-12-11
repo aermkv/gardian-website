@@ -104,7 +104,7 @@ const { nav, labels, homeHref = '#top' } = Astro.props;
       width: calc(711 * var(--u));
     }
     .header__link {
-      font-size: calc(16 * var(--u));
+      font-size: calc(var(--fs-16, 16) * var(--u));
       line-height: 1.2;
     }
   }

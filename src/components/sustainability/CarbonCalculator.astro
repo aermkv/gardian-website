@@ -1,0 +1,240 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+
+/**
+ * Carbon calculator (Figma "08 Carbon calculator" 1663:121), built into the site rather than linking to the AAR
+ * calculator. Layout only for now: the Calculate button is a preview link until the estimate is wired up.
+ * Shared by /about/sustainability/ and /products/shock-gard/circular-economy/ (Anton 2026-12-10).
+ */
+const fields = [
+  { id: 'origin', label: 'Origin', hint: 'City or ZIP code' },
+  { id: 'destination', label: 'Destination', hint: 'City or ZIP code' },
+  { id: 'shipment', label: 'Shipment', hint: 'Number of truckloads or tons' },
+  { id: 'commodity', label: 'Commodity (optional)', hint: 'What you ship' },
+];
+---
+
+<section class="band calc" id="carbon-calculator" aria-labelledby="calc-heading">
+  <div class="frame calc__frame">
+    <GridRules tone="light" />
+    <p class="calc__caption">Carbon calculator</p>
+    <h2 class="calc__heading" id="calc-heading">Estimate the emissions you save by rail</h2>
+    <form class="calc__card" onsubmit="return false">
+      <div class="calc__inputs">
+        {fields.map((field) => (
+          <label class="calc__field">
+            <span class="calc__label">{field.label}</span>
+            <input class="calc__input" name={field.id} type="text" placeholder={field.hint} />
+          </label>
+        ))}
+        <button class="calc__button" type="button" data-preview-link>
+          Calculate
+          <svg viewBox="0 0 25 21" aria-hidden="true"><path d="M1 10.5H23M14 1.5L23 10.5L14 19.5" /></svg>
+        </button>
+      </div>
+      <dl class="calc__results">
+        <div><dt>By truck</dt><dd>— t CO₂</dd></div>
+        <div><dt>By rail</dt><dd>— t CO₂</dd></div>
+        <div class="calc__save"><dt>You save</dt><dd>— t CO₂ (—%)</dd></div>
+      </dl>
+    </form>
+    <p class="calc__note">Estimates use published EPA SmartWay and AAR emission factors (draft: methodology to confirm).</p>
+  </div>
+</section>
+
+<style>
+  .calc {
+    background: #e8e8e8;
+    color: var(--color-ink);
+  }
+  .calc__caption {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .calc__heading,
+  .calc__note {
+    margin: 0;
+  }
+  .calc__heading {
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .calc__card {
+    display: flex;
+    margin: 0;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #e9e4f1;
+  }
+  .calc__inputs {
+    display: flex;
+    flex-direction: column;
+  }
+  .calc__field {
+    display: flex;
+    flex-direction: column;
+  }
+  .calc__label {
+    font-weight: 600;
+  }
+  .calc__input {
+    font: inherit;
+    font-weight: var(--weight-light);
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+  }
+  .calc__input::placeholder {
+    color: var(--color-ink-soft);
+  }
+  .calc__button {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    font: inherit;
+    font-weight: 600;
+    color: var(--color-bg);
+    background: var(--color-ink);
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .calc__button svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .calc__results {
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-bg);
+    display: flex;
+    flex-direction: column;
+  }
+  .calc__results dt {
+    color: var(--color-lilac);
+    font-weight: 600;
+  }
+  .calc__results dd {
+    margin: 0;
+  }
+  .calc__save dd {
+    color: #88d3ff;
+    font-weight: 600;
+  }
+  .calc__note {
+    line-height: 1.5;
+  }
+  @media (min-width: 1024px) {
+    .calc__frame {
+      height: calc(900 * var(--u));
+    }
+    .calc__caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(140 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    .calc__heading {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(176 * var(--u));
+      font-size: calc(39 * var(--u));
+    }
+    .calc__card {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(268 * var(--u));
+      width: calc(1202 * var(--u));
+      height: calc(482 * var(--u));
+    }
+    .calc__inputs {
+      width: calc(800 * var(--u));
+      padding: calc(32 * var(--u));
+      gap: calc(16 * var(--u));
+    }
+    .calc__field {
+      gap: calc(6 * var(--u));
+    }
+    .calc__label,
+    .calc__input,
+    .calc__button {
+      font-size: calc(16 * var(--u));
+    }
+    .calc__input {
+      padding: calc(10 * var(--u)) calc(14 * var(--u));
+    }
+    .calc__button {
+      gap: calc(10 * var(--u));
+      padding: calc(12 * var(--u)) calc(20 * var(--u));
+    }
+    .calc__button svg {
+      width: calc(25 * var(--u));
+      height: calc(21 * var(--u));
+    }
+    .calc__results {
+      flex: 1;
+      padding: calc(32 * var(--u));
+      gap: calc(20 * var(--u));
+    }
+    .calc__results dt {
+      font-size: calc(13 * var(--u));
+    }
+    .calc__results dd {
+      font-size: calc(25 * var(--u));
+    }
+    .calc__save dd {
+      font-size: calc(31 * var(--u));
+    }
+    .calc__note {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(820 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+  }
+  @media (max-width: 1023px) {
+    .calc__frame {
+      padding: 56px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .calc__caption,
+    .calc__note,
+    .calc__results dt {
+      font-size: 13px;
+    }
+    .calc__heading {
+      font-size: 31px;
+    }
+    .calc__card {
+      flex-direction: column;
+    }
+    .calc__inputs,
+    .calc__results {
+      padding: 20px;
+      gap: 14px;
+    }
+    .calc__input {
+      padding: 10px 14px;
+    }
+    .calc__button {
+      gap: 10px;
+      padding: 12px 20px;
+    }
+    .calc__button svg {
+      width: 22px;
+      height: 18px;
+    }
+    .calc__results dd {
+      font-size: 22px;
+    }
+  }
+</style>

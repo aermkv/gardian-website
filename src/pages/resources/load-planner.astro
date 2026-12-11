@@ -1,6 +1,14 @@
 ---
+import { VERSION_D_HOME, VERSION_D_ROUTES } from '../../lib/routes';
 import '../../styles/tokens.css';
 import '../../styles/base.css';
+import '../../styles/screens.css';
+import '../../styles/type-scale.css';
+import AssistantChat from '../../components/homepage/AssistantChat.astro';
+import MegaMenu from '../../components/homepage/MegaMenu.astro';
+import PinnedMenu from '../../components/homepage/PinnedMenu.astro';
+import SolidHero from '../../components/SolidHero.astro';
+import { assetVersions } from '../../lib/asset-versions';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GridRules from '../../components/homepage/GridRules.astro';
 import Icon from '../../components/homepage/Icon.astro';
@@ -18,6 +26,12 @@ const locale = 'en';
 const content = await getHomepage(locale);
 const ui = await getTexts(locale, homepageUiKeys);
 
+const headerLabels = {
+  homeLink: ui['home-link'],
+  menuOpen: ui['menu-open'],
+  menuClose: ui['menu-close'],
+  mainNavigation: ui['main-navigation'],
+};
 const NEXT_STEPS = [
   { n: '01', title: 'We review your load', text: 'A Gardian specialist checks your cargo, transport unit and current securement.' },
   { n: '02', title: 'We draw your load plan', text: 'You get a load diagram showing where the securement goes and how much you need.' },
@@ -31,61 +45,37 @@ const NEXT_STEPS = [
   locale={locale}
   noindex
 >
+  <div class="site-root lpage" data-homepage data-variant="c" data-screens data-type-scale data-captions data-version-d data-scroll-steps data-preview-notice={ui['preview-link-notice']}>
   <div class="page">
     <div class="site">
       <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
+      <SolidHero
+        heading="Gardian Load Planner"
+        text="Tell us what you ship and how it moves. A Gardian specialist will prepare a securement recommendation and load diagram for your shipment."
+        cta={{ label: 'Get started', href: '#planner' }}
+        crumbs={[{ label: 'Resources', href: '/resources/', preview: true }, { label: 'Load Planner' }]}
+        nav={content.nav}
+        labels={headerLabels}
+        homeHref={VERSION_D_HOME}
+      />
 
-      <header class="lp-head">
-        <div class="frame lp-head__frame">
-          <a class="lp-head__logo" href="/homepage-c/" aria-label={ui['home-link']}>
-            <Icon name="logo-mark" class="lp-head__mark" />
-          </a>
-          <nav class="lp-head__nav" aria-label={ui['main-navigation']}>
-            <ul class="lp-head__list">
-              {content.nav.map((item) => (
-                <li>
-                  <a
-                    class:list={['lp-head__link', 'hover-weight', { 'is-current': item.id === 'resources' }]}
-                    href={`/homepage-c/#${item.id}`}
-                    data-text={item.label}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </header>
 
       <main id="main">
-        <section class="band lp-intro" aria-labelledby="lp-h1">
-          <div class="frame lp-intro__frame">
-            <GridRules tone="dark" hlines={[68, 252]} />
-            <nav class="lp-intro__crumbs" aria-label="Breadcrumb">
-              <ol>
-                <li><a href="/homepage-c/">Home</a></li>
-                <li><a href="/homepage-c/#resources">Resources</a></li>
-                <li aria-current="page">Load Planner</li>
-              </ol>
-            </nav>
-            <div class="lp-intro__aside">
-              <p class="lp-intro__text">Tell us what you ship and how it moves. A Gardian specialist will prepare a securement recommendation and load diagram for your shipment.</p>
-              <p class="lp-intro__meta">About 5 minutes · Skip anything you don’t know</p>
-            </div>
-            <h1 class="lp-intro__heading" id="lp-h1">Gardian Load Planner</h1>
-          </div>
-        </section>
 
-        <section class="band lp-main">
+        <section class="band lp-main" id="planner" aria-label="Load Planner form">
           <div class="frame lp-main__frame">
             <GridRules tone="light" />
             <div class="lp-main__card">
               <LoadPlannerFull />
             </div>
 
+          </div>
+        </section>
+        <section class="band lp-after" aria-labelledby="lp-next-heading">
+          <div class="frame lp-after__frame">
+            <GridRules tone="light" />
             <div class="lp-next">
-              <h2 class="lp-next__heading">What happens next</h2>
+              <h2 class="lp-next__heading" id="lp-next-heading">What happens next</h2>
               <ol class="lp-next__list">
                 {NEXT_STEPS.map((s) => (
                   <li class="lp-next__item">
@@ -98,7 +88,7 @@ const NEXT_STEPS = [
             </div>
 
             <div class="lp-gci">
-              <a class="lp-gci__link" href="/homepage-c/#contact">
+              <a class="lp-gci__link" href="/homepage-d/#contact">
                 <span class="hover-weight" data-text="General Contact Information">General Contact Information</span>
                 <Icon name="arrow" class="lp-gci__arrow" />
               </a>
@@ -109,6 +99,8 @@ const NEXT_STEPS = [
 
       <SiteFooter
         footer={content.footer}
+        homeHref="/homepage-d/"
+        routes={VERSION_D_ROUTES}
         labels={{
           homeLink: ui['home-link'],
           footerNavigation: ui['footer-navigation'],
@@ -117,9 +109,55 @@ const NEXT_STEPS = [
       />
     </div>
   </div>
+  <MegaMenu
+    tagline={content.footer.tagline}
+    columns={content.footer.columns}
+    assistant={content.assistant}
+    homeHref={VERSION_D_HOME}
+    routes={VERSION_D_ROUTES}
+    labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
+  />
+  <PinnedMenu nav={content.nav} labels={headerLabels} homeHref={VERSION_D_HOME} />
+  </div>
+  <AssistantChat
+    content={content.chat}
+    messages={{
+      demoNotice: ui['assistant-demo-notice'],
+      selectedLabel: ui['assistant-selected-label'],
+      previewNotice: ui['preview-link-notice'],
+    }}
+  />
+  <script type="application/json" id="asset-versions" set:html={JSON.stringify(assetVersions())} />
+  <script src="../../scripts/homepage/index.ts"></script>
 </BaseLayout>
 
 <style>
+  /* ---------- 900 screens (Anton 2026-12-10): the shared site shell (pinned nav from the top), the intro band as
+     the opening 900 screen (content re-centred, +290 like the homepage intro band), the planner on its own screen
+     (taller when a step needs it) and "what happens next" + contact on the next. ---------- */
+  @media (min-width: 1024px) {
+    .lpage .lp-main__frame {
+      box-sizing: border-box;
+      min-height: calc(900 * var(--u));
+      padding-bottom: calc(64 * var(--u)) !important;
+    }
+    .lpage .lp-after__frame {
+      box-sizing: border-box;
+      height: calc(900 * var(--u));
+      padding: 0 calc(120 * var(--u));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: calc(48 * var(--u));
+    }
+    .lpage .lp-after .lp-next,
+    .lpage .lp-after .lp-gci {
+      margin: 0;
+    }
+  }
+  .lp-after {
+    background: #e8e8e8;
+  }
   /* ---------- Header bar (light, like the pinned nav) ---------- */
   .lp-head {
     position: relative;

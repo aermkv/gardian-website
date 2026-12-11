@@ -1,0 +1,411 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "babylon.js glTF exporter for 3dsmax 2020 v20251022.3"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "mesh": 0,
+      "translation": [
+        -0.0249938965,
+        3.085924,
+        -0.424375
+      ],
+      "rotation": [
+        0,
+        -1.509958e-7,
+        0,
+        1
+      ],
+      "name": "Railroad_Refrigerator_Car001_Railroad_Refrigerator_Car_ID_1",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 1,
+      "translation": [
+        -0.0249938965,
+        3.670963,
+        -9.758288
+      ],
+      "rotation": [
+        0,
+        -1.509958e-7,
+        0,
+        1
+      ],
+      "name": "Railroad_Refrigerator_Car001_aggregate_ID_2",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 2,
+      "translation": [
+        -0.0257226564,
+        2.984818,
+        -0.496879876
+      ],
+      "rotation": [
+        0,
+        -1.509958e-7,
+        0,
+        1
+      ],
+      "name": "Railroad_Refrigerator_Car001_refrigerator_details_ID_3",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TEXCOORD_0": 3
+          },
+          "indices": 0,
+          "material": 0,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 0,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "Railroad_Refrigerator_Car001_Railroad_Refrigerator_Car_ID_1"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 5,
+            "NORMAL": 6,
+            "TEXCOORD_0": 7
+          },
+          "indices": 4,
+          "material": 1,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 1,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "Railroad_Refrigerator_Car001_aggregate_ID_2"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 9,
+            "NORMAL": 10,
+            "TEXCOORD_0": 11
+          },
+          "indices": 8,
+          "material": 2,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 2,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "Railroad_Refrigerator_Car001_refrigerator_details_ID_3"
+    }
+  ],
+  "accessors": [
+    {
+      "componentType": 5123,
+      "count": 164703,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 45854,
+      "max": [
+        1.710785614832448,
+        1.9528975565580171,
+        10.064118455105902
+      ],
+      "min": [
+        -1.7104618551059025,
+        -1.9523612251059026,
+        -10.064118455105902
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 45854,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 45854,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 92622,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 37497,
+      "max": [
+        1.0374062034139044,
+        1.0749309891533907,
+        0.30489070565323806
+      ],
+      "min": [
+        -1.0374041391533908,
+        -1.0749309891533907,
+        -0.30483823015339073
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 37497,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 37497,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5125,
+      "count": 463995,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 136498,
+      "max": [
+        1.890521591166453,
+        1.6338601746267472,
+        10.386126814276993
+      ],
+      "min": [
+        -1.8902469542769944,
+        -1.8512979442769946,
+        -10.401756614276994
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 136498,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 136498,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 106157
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 106160,
+      "byteLength": 86302
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 192464,
+      "byteLength": 320108
+    }
+  ],
+  "buffers": [
+    {
+      "name": "railcar_reefer_top",
+      "byteLength": 512576,
+      "uri": "railcar_reefer_top.bin"
+    }
+  ],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0,
+          "texCoord": 0
+        },
+        "metallicFactor": 0,
+        "roughnessFactor": 0.3,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "doubleSided": true,
+      "name": "Railroad_Refrigerator_Car001_Railroad_Refrigerator_Car_ID_1_Physical",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1,
+          "texCoord": 0
+        },
+        "metallicFactor": 0,
+        "roughnessFactor": 0.149999976,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "doubleSided": true,
+      "name": "Railroad_Refrigerator_Car001_aggregate_ID_2_Physical",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 2,
+          "texCoord": 0
+        },
+        "metallicFactor": 0,
+        "roughnessFactor": 0.3,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "doubleSided": true,
+      "name": "Railroad_Refrigerator_Car001_refrigerator_details_ID_3_Physical",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0,
+      "name": "Railroad_Refrigerator_Car_cryotrans_diffuse.jpg"
+    },
+    {
+      "sampler": 0,
+      "source": 1,
+      "name": "aggregate_cryotrans_diffuse.jpg"
+    },
+    {
+      "sampler": 0,
+      "source": 2,
+      "name": "refrigerator_details_cryotrans_diffuse.jpg"
+    }
+  ],
+  "images": [
+    {
+      "name": "Railroad_Refrigerator_Car_cryotrans_diffuse",
+      "uri": "../MAPS/Railroad_Refrigerator_Car_cryotrans_diffuse.jpg"
+    },
+    {
+      "name": "aggregate_cryotrans_diffuse",
+      "uri": "../MAPS/aggregate_cryotrans_diffuse.jpg"
+    },
+    {
+      "name": "refrigerator_details_cryotrans_diffuse",
+      "uri": "../MAPS/refrigerator_details_cryotrans_diffuse.jpg"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "extensionsRequired": [
+    "KHR_draco_mesh_compression"
+  ],
+  "extensionsUsed": [
+    "KHR_draco_mesh_compression"
+  ]
+}

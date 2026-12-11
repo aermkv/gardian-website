@@ -1,4 +1,5 @@
 ---
+import { DEFAULT_APPLICATION } from '../../scripts/homepage/ty-gard-3d.config';
 import Icon from '../homepage/Icon.astro';
 import ViewerGlyph from '../homepage/ViewerGlyph.astro';
 
@@ -24,10 +25,11 @@ const first = steps[0];
 ---
 
 <div class="howto" data-howto>
-  <figure class="howto__figure" data-ty-gard-3d data-product-scene="ty-gard" data-active="true" data-state="idle">
+  <figure class="howto__figure" data-ty-gard-3d data-product-scene="ty-gard"
+    data-application={DEFAULT_APPLICATION} data-active="true" data-state="idle">
     <picture class="howto__poster">
-      <source srcset={scene.image.src} type="image/webp" />
-      <img src={scene.image.src.replace(/\.webp$/, '.jpg')} alt={scene.image.alt} width="1247" height="1074" loading="lazy" decoding="async" />
+      <source srcset="/images/homepage/ty-gard-fibc-poster.webp" type="image/webp" />
+      <img src="/images/homepage/ty-gard-fibc-poster.jpg" alt="Container truck with the side wall cut away, showing FIBC bags secured by Ty-Gard® and Ty-Patch®" width="1247" height="1074" loading="lazy" decoding="async" />
     </picture>
     <div class="howto__stage" role="img" aria-label={scene.label} data-ty-gard-stage></div>
     <div class="howto__controls" data-ty-gard-controls>

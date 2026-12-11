@@ -1,17 +1,21 @@
 ---
 import '../../styles/tokens.css';
 import '../../styles/base.css';
+import '../../styles/screens.css';
+import '../../styles/type-scale.css';
+import '../../styles/product-captions.css';
 import AssistantChat from '../homepage/AssistantChat.astro';
 import CaseStudy from '../homepage/CaseStudy.astro';
 import InfoAccordion from '../homepage/InfoAccordion.astro';
 import MegaMenu from '../homepage/MegaMenu.astro';
 import PinnedMenu from '../homepage/PinnedMenu.astro';
 import SiteFooter from '../homepage/SiteFooter.astro';
-import BrandIntro from './BrandIntro.astro';
 import BrandTabs from './BrandTabs.astro';
 import PageHero from './PageHero.astro';
 import SpecsTable from './SpecsTable.astro';
-import { HOME_HREF, TY_GARD_TABS } from '../../lib/routes';
+import { assetVersions } from '../../lib/asset-versions';
+import { HOME_HREF, SHOCK_GARD_TABS, TY_GARD_TABS, VERSION_D_ROUTES } from '../../lib/routes';
+import { SHOCK_GARD } from '../../lib/products/shock-gard';
 import { TY_GARD } from '../../lib/products/ty-gard';
 import type { HomepageContent } from '../../lib/content';
 import type { HomepageUiKey } from '../../lib/homepage-ui';
@@ -23,62 +27,78 @@ import type { HomepageUiKey } from '../../lib/homepage-ui';
  * scripts run: mega menu, pinned nav, accordions, 3D scenes, chat and preview links.
  */
 interface Props {
-  tab: 'portfolio' | 'how-to-use' | 'load-planner';
+  /** Which brand (default Ty-Gard). Shock-Gard pages added 2026-12-10 on the same shell. */
+  brand?: 'ty-gard' | 'shock-gard';
+  tab: string;
+  /** false: the tab ends on its own content, straight into the footer (no specs, case study or accordion), e.g. the
+   * Shock-Gard Circular Economy tab (Anton 2026-12-10). */
+  brandSections?: boolean;
+  /** This tab's own spec table (e.g. Tools & Accessories); default: the brand's. */
+  specs?: { heading: string; columns: string[]; rows: string[][] };
   content: HomepageContent;
   ui: Record<HomepageUiKey, string>;
 }
 
-const { tab, content, ui } = Astro.props;
+const { brand = 'ty-gard', tab, brandSections = true, specs, content, ui } = Astro.props;
+const BRAND = brand === 'shock-gard' ? SHOCK_GARD : TY_GARD;
+const TABS = brand === 'shock-gard' ? SHOCK_GARD_TABS : TY_GARD_TABS;
+const SPECS = specs ?? BRAND.specs;
+const brandHref = `/products/${brand}/`;
 const headerLabels = {
   homeLink: ui['home-link'],
   menuOpen: ui['menu-open'],
   menuClose: ui['menu-close'],
   mainNavigation: ui['main-navigation'],
 };
-const tabLabel = TY_GARD_TABS.find((t) => t.id === tab)?.label ?? '';
+const tabLabel = TABS.find((t) => t.id === tab)?.label ?? '';
 const crumbs = [
   { label: 'Products', href: '#products', preview: true },
-  { label: 'Ty-Gard', href: '/products/ty-gard/' },
+  { label: BRAND.title, href: brandHref },
   ...(tab === 'portfolio' ? [] : [{ label: tabLabel }]),
 ];
 ---
 
-<div class="site-root" data-homepage data-variant="c" data-preview-notice={ui['preview-link-notice']}>
+<div class="site-root" data-homepage data-brand-page data-variant="c" data-screens data-type-scale data-captions data-version-d data-scroll-steps data-preview-notice={ui['preview-link-notice']}>
   <div class="page">
     <div class="site">
       <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
       <PageHero
-        title={TY_GARD.title}
+        title={BRAND.intro.heading}
+        text={BRAND.intro.text}
         headingLevel={tab === 'portfolio' ? 'h1' : 'p'}
         crumbs={crumbs}
-        image={content.hero.image}
+        image={BRAND.heroImage ?? content.hero.image}
         nav={content.nav}
         labels={headerLabels}
         homeHref={HOME_HREF}
       />
       <main id="main">
-        <BrandIntro heading={TY_GARD.intro.heading} text={TY_GARD.intro.text} link={TY_GARD.intro.link} />
-        <BrandTabs tabs={TY_GARD_TABS} current={tab} label="Ty-Gard® pages" />
+        <BrandTabs tabs={TABS} current={tab} label={`${BRAND.title} pages`} />
         <slot />
-        <SpecsTable heading={TY_GARD.specs.heading} columns={TY_GARD.specs.columns} rows={TY_GARD.specs.rows} />
-        <CaseStudy
-          label={TY_GARD.caseStudy.label}
-          quoteMain={TY_GARD.caseStudy.quoteMain}
-          quoteAccent={TY_GARD.caseStudy.quoteAccent}
-          links={TY_GARD.caseStudy.links}
-        />
-        <InfoAccordion
-          items={TY_GARD.more}
-          image={content.info.image}
-          link={content.info.link}
-          placeholder={ui['accordion-placeholder']}
-          theme="dark"
-          label="More on Ty-Gard®"
-        />
+        {brandSections && (
+          <>
+            <SpecsTable heading={SPECS.heading} columns={SPECS.columns} rows={SPECS.rows} />
+            <CaseStudy
+              label={BRAND.caseStudy.label}
+              quoteMain={BRAND.caseStudy.quoteMain}
+              quoteAccent={BRAND.caseStudy.quoteAccent}
+              links={BRAND.caseStudy.links}
+            />
+            <InfoAccordion
+              items={BRAND.more}
+              image={content.info.image}
+              link={content.info.link}
+              placeholder={ui['accordion-placeholder']}
+              theme="dark"
+              label={`More on ${BRAND.title}`}
+            />
+          </>
+        )}
       </main>
       <SiteFooter
         footer={content.footer}
         homeHref={HOME_HREF}
+        routes={VERSION_D_ROUTES}
         labels={{
           homeLink: ui['home-link'],
           footerNavigation: ui['footer-navigation'],
@@ -92,9 +112,10 @@ const crumbs = [
     columns={content.footer.columns}
     assistant={content.assistant}
     homeHref={HOME_HREF}
+    routes={VERSION_D_ROUTES}
     labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
   />
-  <PinnedMenu nav={content.nav} labels={headerLabels} />
+  <PinnedMenu nav={content.nav} labels={headerLabels} homeHref={HOME_HREF} />
 </div>
 <AssistantChat
   content={content.chat}
@@ -105,4 +126,5 @@ const crumbs = [
   }}
 />
 
+<script type="application/json" id="asset-versions" set:html={JSON.stringify(assetVersions())} />
 <script src="../../scripts/homepage/index.ts"></script>

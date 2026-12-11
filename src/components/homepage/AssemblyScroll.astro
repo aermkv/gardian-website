@@ -1,0 +1,517 @@
+---
+/**
+ * Scroll-driven Ty-Gard® assembly (prototype). A pre-rendered Blender sequence of the IBC load
+ * (Claude outputs/blender/gardian_assembly.py) is scrubbed on a canvas while the section is pinned: the container
+ * walls land, the IBC totes lower in, the Ty-Gard® bands draw on and Ty-Patch® seals them, as the camera spins
+ * once around the truck and comes down to eye level.
+ *
+ * Frames are transparent WebP; the dark indigo gradient behind them is CSS, so it can change without re-rendering.
+ * The four steps sit in a bar along the bottom (the active one lights up) so the captions never cover the truck.
+ * Placed straight under the indigo intro band; no visible heading (a hidden one names the section for screen readers).
+ * Reduced motion / no JS: the final frame is shown still, with all four steps.
+ */
+import { readdirSync } from 'node:fs';
+import GridRules from './GridRules.astro';
+import Icon from './Icon.astro';
+import SiteHeader from './SiteHeader.astro';
+import { join } from 'node:path';
+
+interface Props {
+  /** Folder of the frames under /public, e.g. /sequences/ty-gard-fibc/ (files f001.webp, f002.webp, …). */
+  base: string;
+  /**
+   * Opening screen (Figma "Desktop - 24 · 900 sections", the former intro band): the section starts as the flat
+   * indigo intro with its copy, heading and grid lines. The first screen of scroll floats the copy and heading up
+   * and away, fades the lines and the flat indigo into the dark gradient and fades the truck and step bar in;
+   * the rest of the scroll plays the steps. `link` ("explore products", Figma 1593:1095) sits under the copy and
+   * jumps straight to the first step of the sequence.
+   */
+  intro?: { heading: string; text: string; link?: string };
+  /**
+   * The page opens here (no hero, Figma 1604:1690): the intro screen carries the site menu, in the hero card's
+   * place, and the heading is the page's h1. The menu leaves with the copy; the pinned bar then takes over.
+   */
+  header?: {
+    nav: { id: string; label: string; opensMenu?: boolean }[];
+    labels: { homeLink: string; menuOpen: string; menuClose: string; mainNavigation: string };
+  };
+}
+
+const { base, intro, header } = Astro.props;
+const first = !!(intro && header);
+// The intro's horizontal rules: under the copy and the heading; opening the page, also under the menu and lower down.
+const introRules = first ? [96, 296, 553, 756] : [256, 512];
+// Share of the pinned scroll spent on the intro: one screen of the five (the section gets one screen taller).
+const INTRO_PORTION = intro ? 0.2 : 0;
+// Count the frames at build time, so a new render only means replacing the files.
+let count = 0;
+try {
+  count = readdirSync(join(process.cwd(), 'public', base)).filter((f) => /^f\d{3}\.webp$/.test(f)).length;
+} catch {
+  count = 0; // no frames yet: the section is left out
+}
+// Poster: the last frame, shown before the canvas is ready and when motion is reduced.
+const poster = `${base}f${String(count).padStart(3, '0')}.webp`;
+
+// Progress ranges follow the animation in the Blender script (180 frames): walls 1–40, cargo 38–84,
+// Ty-Gard® 80–128, Ty-Patch® 130–162 (all inside Seal, none of it during Tension), then the camera settles. Each range ends where its step's animation
+// completes: with section stepping on, the page rests just inside that end.
+const STEPS = [
+  { n: '01', title: 'Prepare', text: 'Start with the empty container. No anchor points, nails or wood bracing.', from: 0, to: 0.22 },
+  { n: '02', title: 'Load', text: 'Load the cargo as usual, here IBC totes, two high.', from: 0.22, to: 0.47 },
+  { n: '03', title: 'Tension', text: 'Ty-Gard® bands are pulled across the face of the load and tensioned.', from: 0.47, to: 0.71 },
+  { n: '04', title: 'Seal', text: 'Ty-Patch® seals each band to the container wall. The load is secured for the journey.', from: 0.71, to: 1.01 },
+];
+---
+
+{count > 0 && (
+<section class:list={['asm', { 'asm--intro': intro, 'asm--first': first }]} id={first ? 'top' : undefined} data-nav-theme="dark" data-assembly data-frames-base={base} data-frames-count={count} data-intro-portion={INTRO_PORTION} aria-labelledby="asm-heading">
+  <div class="asm__sticky">
+    {intro && <div class="asm__flat" aria-hidden="true"></div>}
+    {intro && (
+      <div class="asm__intro">
+        <GridRules tone="dark" hlines={introRules} class="asm__rules" />
+        {first && <div class="asm__shade" aria-hidden="true"></div>}
+        {first && (
+          <div class="asm__header">
+            <SiteHeader nav={header!.nav} labels={header!.labels} />
+          </div>
+        )}
+        <div class="asm__intro-copy" data-asm-copy>
+          <p class="asm__intro-text">{intro.text}</p>
+          {intro.link && (
+            <a class="asm__intro-link" href="#asm-steps" data-asm-explore>
+              <span class="hover-weight" data-text={intro.link}>{intro.link}</span>
+              <Icon name="arrow" class="asm__intro-arrow" />
+            </a>
+          )}
+        </div>
+        {first
+          ? <h1 class="asm__intro-heading" id="asm-heading">{intro.heading}</h1>
+          : <h2 class="asm__intro-heading" id="asm-heading">{intro.heading}</h2>}
+      </div>
+    )}
+    <img
+      class="asm__poster"
+      src={poster}
+      alt="A container truck carrying IBC totes secured by Ty-Gard® bands and Ty-Patch®"
+      width="1920"
+      height="1080"
+      decoding="async"
+    />
+    <canvas class="asm__canvas" data-asm-canvas aria-hidden="true"></canvas>
+
+    {intro
+      ? <h3 class="visually-hidden">How Ty-Gard® secures a load, in four steps</h3>
+      : <h2 class="visually-hidden" id="asm-heading">How Ty-Gard® secures a load, in four steps</h2>}
+
+    <div class="asm__bar">
+      <div class="asm__progress" aria-hidden="true"><span data-asm-progress></span></div>
+      <ol class="asm__steps" id="asm-steps">
+        {STEPS.map((s) => (
+          <li class="asm__step" data-asm-step data-from={s.from} data-to={s.to}>
+            <span class="asm__n">{s.n}</span>
+            <span class="asm__title">{s.title}</span>
+            <span class="asm__text">{s.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+)}
+
+<script>
+  import { initAssemblyScroll } from '../../scripts/homepage/assembly-scroll';
+  initAssemblyScroll();
+</script>
+
+<style>
+  .asm {
+    position: relative;
+    /* Pinned for 4 extra screens of scroll: the whole sequence plays over that distance. */
+    height: 500vh;
+    color: #f3f1ed;
+    background:
+      radial-gradient(60% 55% at 52% 46%, rgba(75, 49, 134, 0.85), rgba(75, 49, 134, 0) 70%),
+      /* starts at the intro band's indigo, so the two sections run together */
+      linear-gradient(180deg, var(--color-indigo) 0%, #1c1236 35%, #0e081c 100%);
+  }
+  /* The indigo intro band directly above: its grid rules fade out towards its bottom edge, so the band runs
+     into the assembly block without lines being cut off at the seam. Only the vertical lines are masked; the
+     horizontal rules, the band's background and copy are untouched. Applies only when this block follows the band. */
+  :global(.intro:has(+ .asm) .rules__v),
+  :global(.intro:has(+ .asm) .rules__m) {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 100%);
+  }
+  /* With the intro screen: one screen taller, for the intro's own scroll. */
+  .asm--intro {
+    height: 600vh;
+  }
+  .asm__sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .asm__poster,
+  .asm__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .asm__poster {
+    object-fit: contain;
+    object-position: 50% 40%;
+  }
+  .asm__canvas {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  :global(.asm.is-ready) .asm__canvas {
+    opacity: 1;
+  }
+  :global(.asm.is-ready) .asm__poster {
+    visibility: hidden;
+  }
+
+
+  .asm__bar {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  /* ---- intro screen. assembly-scroll.ts drives the intro with eased 0 → 1 values: --asm-k (the whole intro),
+     --asm-k-a (the copy, first), --asm-k-b (the heading, a beat later), --asm-show (the truck and step bar);
+     on the way in, --asm-e-a / --asm-e-b bring the copy and heading up from below as the section arrives. */
+  .asm__flat {
+    position: absolute;
+    inset: 0;
+    background: var(--color-indigo);
+    opacity: calc(1 - var(--asm-k, 0));
+    pointer-events: none;
+  }
+  .asm__intro {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    isolation: isolate;
+    color: #88d3ff;
+    pointer-events: none;
+  }
+  .asm__intro :global(.asm__rules) {
+    --rule: rgba(57, 156, 215, 0.3);
+    --rule-m: rgba(57, 156, 215, 0.2);
+    opacity: calc(1 - var(--asm-k, 0));
+  }
+  /* Opening the page (asm--first): the site menu sits where the hero card's top was (the card is 1264 wide at
+     88, 62 down), so SiteHeader's own offsets put the mark at (110, 78) and the nav on the y96 rule. It leaves
+     with the copy; assembly-scroll.ts marks it away (data-away) so the pinned bar takes over. */
+  .asm__header {
+    position: absolute;
+    z-index: 3;
+    pointer-events: auto;
+    opacity: calc(1 - var(--asm-k-a, 0));
+    transform: translateY(calc(var(--asm-k-a, 0) * -80px));
+  }
+  /* opening the page, the rules are lilac (Figma 1604:1690), like the other dark screens */
+  .asm--first .asm__intro :global(.asm__rules) {
+    --rule: rgba(161, 134, 194, 0.35);
+    --rule-m: rgba(161, 134, 194, 0.25);
+  }
+  .asm__header :global([data-site-header][data-away]) {
+    visibility: hidden;
+  }
+  /* The hero card's left-hand shade (Figma "Hero Image" fill), over the opening screen, fading with the intro. */
+  .asm__shade {
+    position: absolute;
+    pointer-events: none;
+    border-radius: var(--radius);
+    background: linear-gradient(270deg, rgba(57, 35, 100, 0) 65.467%, rgba(57, 35, 100, 0.41) 100%);
+    opacity: calc(1 - var(--asm-k, 0));
+  }
+  .asm__intro-copy,
+  .asm__intro-heading {
+    position: absolute;
+    margin: 0;
+    will-change: transform, opacity;
+  }
+  /* the copy and its link: in from below while the section arrives (--asm-e-a), out upwards once it is
+     pinned (--asm-k-a) */
+  .asm__intro-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    opacity: calc(var(--asm-e-a, 1) - var(--asm-k-a, 0));
+    transform: translateY(calc((1 - var(--asm-e-a, 1)) * 140px - var(--asm-k-a, 0) * 160px));
+  }
+  .asm__intro-text {
+    margin: 0;
+    font-weight: var(--weight-light);
+    line-height: 1.2;
+  }
+  /* "explore products →" (Figma 1593:1095): 22 semibold, +0.04em tracking; heavier on hover, eased. The intro
+     layer ignores the pointer, so the link opts back in; assembly-scroll.ts hides it once it has floated away. */
+  .asm__intro-link {
+    --hover-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    color: inherit;
+    font-weight: var(--weight-semibold, 600);
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    pointer-events: auto;
+  }
+  .asm__intro-link .hover-weight {
+    transition: font-weight 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  :global(.asm__intro-arrow) {
+    flex: none;
+    transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .asm__intro-link:is(:hover, :focus-visible) :global(.asm__intro-arrow) {
+    transform: translateX(4px);
+  }
+  .asm__intro-heading {
+    font-weight: var(--weight-bold);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    opacity: calc(var(--asm-e-b, 1) - var(--asm-k-b, 0));
+    transform: translateY(calc((1 - var(--asm-e-b, 1)) * 180px - var(--asm-k-b, 0) * 220px));
+  }
+  .asm--intro .asm__poster,
+  .asm--intro .asm__bar,
+  :global(.asm--intro.is-ready) .asm__canvas {
+    opacity: var(--asm-show, 0);
+  }
+  .asm--intro .asm__bar {
+    transform: translateY(calc((1 - var(--asm-show, 0)) * 24px));
+  }
+  .asm__progress {
+    height: 1px;
+    background: rgba(136, 211, 255, 0.25);
+  }
+  .asm__progress span {
+    display: block;
+    height: 100%;
+    width: calc(var(--asm-p, 0) * 100%);
+    background: #88d3ff;
+  }
+  .asm__steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .asm__step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: start;
+    opacity: 0.4;
+    transition: opacity 0.35s ease;
+  }
+  .asm__step.is-active,
+  :global(.asm.is-static) .asm__step {
+    opacity: 1;
+  }
+  .asm__n {
+    font-weight: 600;
+    color: #88d3ff;
+    font-variant-numeric: tabular-nums;
+  }
+  .asm__title {
+    font-weight: var(--weight-bold);
+  }
+  .asm__text {
+    grid-column: 2;
+    line-height: 1.35;
+    color: rgba(243, 241, 237, 0.8);
+  }
+
+  /* Reduced motion / no JS: a normal-height section with the final frame and all four steps. */
+  :global(html:not(.js)) .asm {
+    height: auto;
+  }
+  :global(.asm.is-static) {
+    height: auto;
+  }
+  :global(.asm.is-static) .asm__sticky {
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+  }
+  /* Reduced motion / no JS with the intro: the copy and heading sit above the still truck, no animation. */
+  :global(html:not(.js)) .asm--intro,
+  :global(.asm--intro.is-static) {
+    --asm-k: 0;
+    --asm-show: 1;
+  }
+  :global(html:not(.js)) .asm__flat,
+  :global(.asm--intro.is-static) .asm__flat {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    /* The intro layer is full-bleed (its rules run edge to edge), but its content follows the centred 1440 frame:
+       --asm-x is the frame's left margin, 0 up to 1440 wide. */
+    .asm__intro {
+      --asm-x: max(0px, (100cqw - var(--frame)) / 2);
+    }
+    .asm__intro :global(.asm__rules) {
+      --rules-x: var(--asm-x);
+    }
+    /* Figma: copy at (808, 235) 513 wide 22/1.2, its baseline on the y256 rule; heading at (120, 471) 891 wide
+       44/1.15 bold, its baseline on the y512 rule. */
+    .asm__header,
+    .asm__shade {
+      left: calc(var(--asm-x) + 88 * var(--u));
+      top: calc(62 * var(--u));
+      width: calc(1264 * var(--u));
+    }
+    .asm__shade {
+      height: calc(776 * var(--u));
+      z-index: 2;
+    }
+    /* nav text baseline on the y96 rule (the hero's own offset lands it a pixel low here) */
+    .asm__header :global(.header__nav) {
+      top: calc(19 * var(--u));
+    }
+    /* the rules stop short of the logo mark (Figma: a gap 89–151 on the y96 rule, 66–127 on the x120 rule) */
+    .asm--first :global(.asm__rules) {
+      -webkit-mask: linear-gradient(#000 0 0) calc(var(--asm-x) + 89 * var(--u)) calc(66 * var(--u)) / calc(62 * var(--u)) calc(61 * var(--u)) no-repeat, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) calc(var(--asm-x) + 89 * var(--u)) calc(66 * var(--u)) / calc(62 * var(--u)) calc(61 * var(--u)) no-repeat exclude, linear-gradient(#000 0 0);
+    }
+    .asm__intro-copy {
+      left: calc(var(--asm-x) + 808 * var(--u));
+      top: calc(235 * var(--u));
+      width: calc(513 * var(--u));
+      gap: calc(15 * var(--u));
+      font-size: calc(var(--fs-22, 22) * var(--u));
+    }
+    .asm__intro-link {
+      gap: calc(10 * var(--u));
+    }
+    :global(.asm__intro-arrow) {
+      width: calc(25 * var(--u));
+      height: calc(21 * var(--u));
+    }
+    .asm__intro-heading {
+      left: calc(var(--asm-x) + 120 * var(--u));
+      top: calc(471 * var(--u));
+      width: calc(891 * var(--u));
+      font-size: calc(var(--fs-44, 44) * var(--u));
+      white-space: nowrap;
+    }
+    .asm__steps {
+      width: calc(1200 * var(--u));
+      margin-inline: auto;
+      /* bottom room for the AI assistant button that floats bottom-right */
+      padding: calc(24 * var(--u)) 0 calc(96 * var(--u));
+      gap: calc(32 * var(--u));
+    }
+    .asm__step {
+      column-gap: calc(12 * var(--u));
+      row-gap: calc(6 * var(--u));
+    }
+    .asm__n {
+      font-size: calc(var(--fs-14, 14) * var(--u));
+      padding-top: calc(4 * var(--u));
+    }
+    .asm__title {
+      font-size: calc(var(--fs-22, 22) * var(--u));
+    }
+    .asm__text {
+      font-size: calc(var(--fs-15, 15) * var(--u));
+    }
+  }
+  @media (max-width: 1023px) {
+    .asm__header {
+      left: 0;
+      right: 0;
+      top: 0;
+    }
+    /* the hero heading runs to two lines on phones: a little more room under the link */
+    .asm--first .asm__intro-heading {
+      top: 52svh;
+    }
+    .asm__shade {
+      display: none;
+    }
+    .asm__intro-copy {
+      left: 24px;
+      right: 24px;
+      top: 22svh;
+      gap: 14px;
+      font-size: calc(var(--fs-18, 18) * 1px);
+    }
+    .asm__intro-link {
+      gap: 8px;
+    }
+    :global(.asm__intro-arrow) {
+      width: 20px;
+      height: 17px;
+    }
+    .asm__intro-heading {
+      left: 24px;
+      right: 24px;
+      top: 44svh;
+      font-size: calc(var(--fs-32, 32) * 1px);
+    }
+    /* Phones: only the active step shows, the others stay as numbers in a row. */
+    .asm__steps {
+      grid-template-columns: repeat(4, auto) 1fr;
+      padding: 16px 20px 84px;
+      gap: 6px 14px;
+    }
+    .asm__step {
+      display: contents;
+    }
+    .asm__step .asm__title,
+    .asm__step .asm__text {
+      display: none;
+    }
+    .asm__step.is-active .asm__title,
+    .asm__step.is-active .asm__text {
+      display: block;
+      grid-column: 1 / -1;
+    }
+    .asm__step.is-active .asm__title {
+      grid-row: 2;
+      font-size: calc(var(--fs-20, 20) * 1px);
+      margin-top: 6px;
+    }
+    .asm__step.is-active .asm__text {
+      grid-row: 3;
+      font-size: calc(var(--fs-15, 15) * 1px);
+    }
+    .asm__n {
+      grid-row: 1;
+      font-size: calc(var(--fs-13, 13) * 1px);
+      opacity: 0.45;
+    }
+    .asm__step.is-active .asm__n {
+      opacity: 1;
+    }
+    :global(.asm.is-static) .asm__steps {
+      display: block;
+    }
+    :global(.asm.is-static) .asm__step {
+      display: grid;
+      margin-bottom: 14px;
+    }
+    :global(.asm.is-static) .asm__step .asm__title,
+    :global(.asm.is-static) .asm__step .asm__text {
+      display: block;
+      grid-column: 2;
+    }
+  }
+</style>

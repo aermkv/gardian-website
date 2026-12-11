@@ -36,14 +36,22 @@ const { title = 'Gardian Load Planner' } = Astro.props;
 </div>
 
 <style>
+  /* Colours are hooks so a section can re-skin the planner (styles/screens.css: lavender on the dark
+     contact screen). Defaults are the purple-section palette. */
   .lp {
+    --lp-ink: #88d3ff;
+    --lp-ink-faint: rgba(136, 211, 255, 0.35);
+    --lp-ink-dim: rgba(136, 211, 255, 0.5);
+    --lp-bg: var(--color-indigo);
+    --lp-on-ink: var(--color-indigo);
+    --lp-chip-bg: rgba(250, 250, 250, 0.15);
     display: flex;
     flex-direction: column;
     width: 100%;
     /* Purple-section palette: indigo card, light-blue border + type (Figma 1292:5119). */
-    background: var(--color-indigo);
-    color: #88d3ff;
-    border: 1px solid #88d3ff;
+    background: var(--lp-bg);
+    color: var(--lp-ink);
+    border: 1px solid var(--lp-ink);
     border-radius: var(--radius);
   }
   .lp__title {
@@ -95,10 +103,10 @@ const { title = 'Gardian Load Planner' } = Astro.props;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: rgba(250, 250, 250, 0.15);
-    border: 1px solid #88d3ff;
+    background: var(--lp-chip-bg);
+    border: 1px solid var(--lp-ink);
     border-radius: var(--radius-sm);
-    color: #88d3ff;
+    color: var(--lp-ink);
     line-height: 1.15;
     letter-spacing: -0.03em;
     cursor: pointer;
@@ -106,29 +114,29 @@ const { title = 'Gardian Load Planner' } = Astro.props;
   }
   @media (hover: hover) {
     .lp :global(.lp__option:hover) {
-      background: #88d3ff;
-      color: var(--color-indigo);
+      background: var(--lp-ink);
+      color: var(--lp-on-ink);
     }
   }
   .lp :global(.lp__option[aria-pressed='true']) {
-    background: #88d3ff;
-    color: var(--color-indigo);
+    background: var(--lp-ink);
+    color: var(--lp-on-ink);
   }
   .lp :global(.lp__option:focus-visible) {
-    outline: 2px solid #88d3ff;
+    outline: 2px solid var(--lp-ink);
     outline-offset: 2px;
   }
 
   .lp :global(.lp__qty) {
-    border: 1px solid #88d3ff;
+    border: 1px solid var(--lp-ink);
     border-radius: var(--radius-sm);
-    background: rgba(250, 250, 250, 0.15);
-    color: #88d3ff;
+    background: var(--lp-chip-bg);
+    color: var(--lp-ink);
     font: inherit;
     text-align: center;
   }
   .lp :global(.lp__qty::placeholder) {
-    color: rgba(136, 211, 255, 0.5);
+    color: var(--lp-ink-dim);
   }
 
   /* Pill buttons (Figma "Next Button"): light-blue border + label + arrow; hover fills light-blue. */
@@ -137,9 +145,9 @@ const { title = 'Gardian Load Planner' } = Astro.props;
     align-items: center;
     justify-content: center;
     background: transparent;
-    border: 1px solid #88d3ff;
+    border: 1px solid var(--lp-ink);
     border-radius: var(--radius);
-    color: #88d3ff;
+    color: var(--lp-ink);
     font-weight: 600;
     line-height: 1.2;
     cursor: pointer;
@@ -147,18 +155,18 @@ const { title = 'Gardian Load Planner' } = Astro.props;
   }
   @media (hover: hover) {
     .lp__btn:not(:disabled):hover {
-      background: #88d3ff;
-      color: var(--color-indigo);
+      background: var(--lp-ink);
+      color: var(--lp-on-ink);
     }
   }
   .lp__btn:focus-visible {
-    outline: 2px solid #88d3ff;
+    outline: 2px solid var(--lp-ink);
     outline-offset: 2px;
   }
   /* Disabled Next: faded light-blue border + label (Figma Next-inactive). */
   .lp__next:disabled {
-    border-color: rgba(136, 211, 255, 0.35);
-    color: rgba(136, 211, 255, 0.35);
+    border-color: var(--lp-ink-faint);
+    color: var(--lp-ink-faint);
     cursor: not-allowed;
   }
   /* The arrow is rendered by the <Icon> child component, so its sizing must be :global to reach the SVG. */
@@ -186,10 +194,10 @@ const { title = 'Gardian Load Planner' } = Astro.props;
       padding: calc(29 * var(--u));
     }
     .lp__title {
-      font-size: calc(26 * var(--u));
+      font-size: calc(var(--fs-26, 26) * var(--u));
     }
     .lp__prompt {
-      font-size: calc(22 * var(--u));
+      font-size: calc(var(--fs-22, 22) * var(--u));
       /* Wrap the question at ~2/3 of the block so prompts don't run as one long line. */
       max-width: 66.6667%;
     }
@@ -198,17 +206,17 @@ const { title = 'Gardian Load Planner' } = Astro.props;
     }
     .lp :global(.lp__option) {
       padding: calc(6 * var(--u)) calc(10 * var(--u));
-      font-size: calc(18 * var(--u));
+      font-size: calc(var(--fs-18, 18) * var(--u));
     }
     .lp :global(.lp__qty) {
       width: calc(110 * var(--u));
       padding: calc(6 * var(--u)) calc(10 * var(--u));
-      font-size: calc(18 * var(--u));
+      font-size: calc(var(--fs-18, 18) * var(--u));
     }
     .lp__btn {
       gap: calc(10 * var(--u));
       padding: calc(8 * var(--u)) calc(22 * var(--u));
-      font-size: calc(20 * var(--u));
+      font-size: calc(var(--fs-20, 20) * var(--u));
     }
     :global(.lp__arrow) {
       width: calc(20 * var(--u));
@@ -223,27 +231,27 @@ const { title = 'Gardian Load Planner' } = Astro.props;
       padding: 24px 20px;
     }
     .lp__title {
-      font-size: 22px;
+      font-size: calc(var(--fs-22, 22) * 1px);
     }
     .lp__prompt {
-      font-size: 17px;
+      font-size: calc(var(--fs-17, 17) * 1px);
     }
     .lp :global(.lp__options) {
       gap: 12px;
     }
     .lp :global(.lp__option) {
       padding: 6px 10px;
-      font-size: 15px;
+      font-size: calc(var(--fs-15, 15) * 1px);
     }
     .lp :global(.lp__qty) {
       width: 96px;
       padding: 8px 10px;
-      font-size: 16px;
+      font-size: calc(var(--fs-16, 16) * 1px);
     }
     .lp__btn {
       gap: 8px;
       padding: 10px 18px;
-      font-size: 16px;
+      font-size: calc(var(--fs-16, 16) * 1px);
     }
     :global(.lp__arrow) {
       width: 18px;

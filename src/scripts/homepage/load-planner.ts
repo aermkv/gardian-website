@@ -96,6 +96,52 @@ function optionsHTML(options: string[], selected: string): string {
   return `<div class="lp__options">${buttons}</div>`;
 }
 
+// When the option buttons wrap, the top row is always the widest (Anton, 2026-12-02). The browser's own wrapping
+// fills the top row first but can leave it shorter than the next one (a long label that just misses the end of the
+// line drops down). So find the narrowest group width, for the fewest rows possible, at which the top row is the
+// widest, and set it on the group.
+function balanceOptions(group: HTMLElement | null, space: number): void {
+  if (!group) return;
+  group.style.width = '';
+  group.style.maxWidth = '';
+  const widths = Array.from(group.children, (c) => (c as HTMLElement).getBoundingClientRect().width);
+  if (widths.length < 2) return;
+  const cs = getComputedStyle(group);
+  const gap = parseFloat(cs.columnGap) || 0;
+  const cap = parseFloat(cs.maxWidth);
+  const avail = Math.min(space, Number.isFinite(cap) ? cap : Infinity);
+  const rowsAt = (w: number): number[] => {
+    const rows: number[] = [];
+    let cur = -1;
+    for (const x of widths) {
+      if (cur >= 0 && cur + gap + x <= w + 0.5) cur += gap + x;
+      else { if (cur >= 0) rows.push(cur); cur = x; }
+    }
+    rows.push(cur);
+    return rows;
+  };
+  const count = rowsAt(avail).length;
+  if (count < 2) return;
+  const topWidest = (r: number[]) => r.every((x) => x <= r[0] + 0.5);
+  // For the fewest rows that can work (starting at what fits now), find the narrowest width that keeps that many
+  // rows with the top row the widest. The group may go past its own max-width for this, up to
+  // the space the card has (on a phone that can mean one more row instead).
+  for (let n = count; n <= widths.length; n++) {
+    let lo = Math.max(...widths), hi = space;
+    if (rowsAt(hi).length > n) continue;
+    while (hi - lo > 0.5) { const mid = (lo + hi) / 2; if (rowsAt(mid).length <= n) hi = mid; else lo = mid; }
+    for (let w = hi; w <= space + 0.5; w += 1) {
+      const r = rowsAt(w);
+      if (r.length < n) break;
+      if (topWidest(r)) {
+        group.style.maxWidth = 'none';
+        group.style.width = `${Math.ceil(Math.max(...r)) + 1}px`;
+        return;
+      }
+    }
+  }
+}
+
 export function initLoadPlanner(): void {
   document.querySelectorAll<HTMLElement>('[data-load-planner]').forEach(setup);
 }
@@ -146,6 +192,7 @@ function setup(root: HTMLElement): void {
     else if (step === 'quantity')
       bodyEl.innerHTML = `<input class="lp__qty" type="number" inputmode="numeric" min="1" value="${esc(state.quantity)}" aria-label="How many ${esc(phrase(state))} are you shipping?" placeholder="0">`;
     else bodyEl.innerHTML = ''; // summary has no inputs
+    balance();
 
     const isFirst = state.index === 0;
     const isSummary = step === 'summary';
@@ -155,6 +202,11 @@ function setup(root: HTMLElement): void {
     // Summary's Submit is intentionally inert for now, but reads as enabled.
     nextBtn.disabled = !isSummary && !answered(step);
   }
+
+  // Wrapped option rows: widest on top (re-run when the card's width or the web font changes).
+  const balance = () => balanceOptions(bodyEl.querySelector<HTMLElement>('.lp__options'), bodyEl.clientWidth);
+  new ResizeObserver(balance).observe(bodyEl);
+  document.fonts?.ready.then(balance);
 
   // Step changes fade/slide the prompt + body out, swap, then back in. `busy` ignores clicks mid-change.
   const motionOK = typeof matchMedia === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches;

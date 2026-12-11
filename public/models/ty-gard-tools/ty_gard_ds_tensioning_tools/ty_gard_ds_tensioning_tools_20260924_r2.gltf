@@ -1,0 +1,1316 @@
+{
+  "asset": {
+    "generator": "Khronos glTF Blender I/O v5.2.41",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "mesh": 0,
+      "name": "DS_Long_Wrench_Body",
+      "translation": [
+        -0.15663151443004608,
+        0.6835518479347229,
+        0.1565605103969574
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 1,
+      "name": "DS_Long_Wrench_Pivot_Pin",
+      "translation": [
+        -0.027755847200751305,
+        0.6828845143318176,
+        0.0077391089871525764
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 2,
+      "name": "DS_Long_Wrench_Rubber_Grip",
+      "translation": [
+        -0.19193845987319946,
+        0.6828849911689758,
+        0.1918555349111557
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 3,
+      "name": "DS_Magnetic_Base_Orange",
+      "translation": [
+        0,
+        0.017666922882199287,
+        -8.450508175883442e-06
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 4,
+      "name": "DS_Main_Ratchet_Hub",
+      "translation": [
+        0.00028386784833855927,
+        0.68288254737854,
+        -0.0007327537750825286
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 5,
+      "name": "DS_Ratchet_Release_Lever",
+      "translation": [
+        -0.030201775953173637,
+        0.6827574372291565,
+        0.06730945408344269
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 6,
+      "name": "DS_Short_Wrench_Carrier_Lower",
+      "translation": [
+        0.02961873449385166,
+        0.7216675877571106,
+        0.009864471852779388
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 7,
+      "name": "DS_Short_Wrench_Carrier_Upper",
+      "translation": [
+        0.04161975532770157,
+        0.7022557854652405,
+        0.01051305141299963
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 8,
+      "name": "DS_Short_Wrench_HiVis_Label_38p1mm",
+      "translation": [
+        0.08369875699281693,
+        0.712122917175293,
+        0.02174345962703228
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 9,
+      "name": "DS_Short_Wrench_Magnet",
+      "translation": [
+        0.008209342136979103,
+        0.7280807495117188,
+        0.001808966975659132
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 10,
+      "name": "DS_Short_Wrench_Ratchet_Ring",
+      "translation": [
+        0.04496665298938751,
+        0.7115203142166138,
+        0.008812972344458103
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 11,
+      "name": "DS_Short_Wrench_Rubber_Grip",
+      "translation": [
+        0.13700735569000244,
+        0.7121425867080688,
+        0.03536292910575867
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 12,
+      "name": "DS_Short_Wrench_Screw_Inserts",
+      "translation": [
+        0.041893571615219116,
+        0.6996604204177856,
+        0.01068332139402628
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 13,
+      "name": "DS_Short_Wrench_Screws",
+      "translation": [
+        0.04189353808760643,
+        0.6997675895690918,
+        0.010684533044695854
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 14,
+      "name": "DS_Tensioning_Shaft",
+      "translation": [
+        -6.242752533580642e-06,
+        0.3696505129337311,
+        -5.110645361128263e-05
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "doubleSided": true,
+      "name": "TyTool_Wrench_Matte_Steel",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.529411792755127,
+          0.5490196347236633,
+          0.5686274766921997,
+          1
+        ],
+        "roughnessFactor": 0.6499999761581421,
+        "metallicFactor": 1
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "doubleSided": true,
+      "name": "TyTool_Ratchet_Dark_Steel",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.21568627655506134,
+          0.22745098173618317,
+          0.239215686917305,
+          1
+        ],
+        "metallicFactor": 0.8999999761581421,
+        "roughnessFactor": 0.30000001192092896
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "doubleSided": true,
+      "name": "TyTool_Grip_Black_Rubber",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.03529411926865578,
+          0.03529411926865578,
+          0.03529411926865578,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.550000011920929
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "doubleSided": true,
+      "name": "TyTool_Magnetic_Base_Safety_Orange",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1,
+          0.23529411852359772,
+          0,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.3700000047683716
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "doubleSided": true,
+      "name": "TyTool_High_Visibility_Yellow",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9607843160629272,
+          0.9411764740943909,
+          0.09803921729326248,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.41999998688697815
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "doubleSided": true,
+      "name": "TyTool_Shaft_Satin_Steel",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.529411792755127,
+          0.5490196347236633,
+          0.5686274766921997,
+          1
+        ],
+        "roughnessFactor": 0.3799999952316284,
+        "metallicFactor": 1
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    }
+  ],
+  "meshes": [
+    {
+      "name": "DS_Long_Wrench_Body",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TEXCOORD_0": 3
+          },
+          "indices": 0,
+          "material": 0,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 0,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DS_Long_Wrench_Pivot_Pin",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 5,
+            "NORMAL": 6,
+            "TEXCOORD_0": 7
+          },
+          "indices": 4,
+          "material": 1,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 1,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DS_Long_Wrench_Rubber_Grip",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 9,
+            "NORMAL": 10,
+            "TEXCOORD_0": 11
+          },
+          "indices": 8,
+          "material": 2,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 2,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DS_Magnetic_Base_Orange",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 13,
+            "NORMAL": 14,
+            "TEXCOORD_0": 15
+          },
+          "indices": 12,
+          "material": 3,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 3,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DS_Main_Ratchet_Hub",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 17,
+            "NORMAL": 18,
+            "TEXCOORD_0": 19
+          },
+          "indices": 16,
+          "material": 1,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 4,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DS_Ratchet_Release_Lever",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 21,
+            "NORMAL": 22,
+            "TEXCOORD_0": 23
+          },
+          "indices": 20,
+          "material": 0,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 5,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DS_Short_Wrench_Carrier_Lower",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 25,
+            "NORMAL": 26
+          },
+          "indices": 24,
+          "material": 0,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 6,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DS_Short_Wrench_Carrier_Upper",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 28,
+            "NORMAL": 29
+          },
+          "indices": 27,
+          "material": 0,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 7,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DS_Short_Wrench_HiVis_Label_38p1mm",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 31,
+            "NORMAL": 32
+          },
+          "indices": 30,
+          "material": 4,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 8,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DS_Short_Wrench_Magnet",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 34,
+            "NORMAL": 35
+          },
+          "indices": 33,
+          "material": 1,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 9,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DS_Short_Wrench_Ratchet_Ring",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 37,
+            "NORMAL": 38
+          },
+          "indices": 36,
+          "material": 5,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 10,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DS_Short_Wrench_Rubber_Grip",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 40,
+            "NORMAL": 41
+          },
+          "indices": 39,
+          "material": 2,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 11,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DS_Short_Wrench_Screw_Inserts",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 43,
+            "NORMAL": 44
+          },
+          "indices": 42,
+          "material": 1,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 12,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DS_Short_Wrench_Screws",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 46,
+            "NORMAL": 47
+          },
+          "indices": 45,
+          "material": 1,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 13,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DS_Tensioning_Shaft",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 49,
+            "NORMAL": 50,
+            "TEXCOORD_0": 51
+          },
+          "indices": 48,
+          "material": 5,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 14,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "accessors": [
+    {
+      "componentType": 5125,
+      "count": 455718,
+      "type": "SCALAR"
+    },
+    {
+      "componentType": 5126,
+      "count": 90741,
+      "max": [
+        0.17935733801387338,
+        0.016559628213792796,
+        0.17935717410110025
+      ],
+      "min": [
+        -0.17935698038600473,
+        -0.01656425117217093,
+        -0.17935714429877786
+      ],
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 90741,
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 90741,
+      "type": "VEC2"
+    },
+    {
+      "componentType": 5123,
+      "count": 45858,
+      "type": "SCALAR"
+    },
+    {
+      "componentType": 5126,
+      "count": 14299,
+      "max": [
+        0.004763841199010032,
+        0.014098400053387014,
+        0.004763840733348745
+      ],
+      "min": [
+        -0.004762991600488749,
+        -0.014098340448742239,
+        -0.004762992066150037
+      ],
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 14299,
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 14299,
+      "type": "VEC2"
+    },
+    {
+      "componentType": 5123,
+      "count": 12300,
+      "type": "SCALAR"
+    },
+    {
+      "componentType": 5126,
+      "count": 2428,
+      "max": [
+        0.1487701184966222,
+        0.01588560111112613,
+        0.14876999928733264
+      ],
+      "min": [
+        -0.14876988007804307,
+        -0.015893159798587887,
+        -0.14876999928733262
+      ],
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 2428,
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 2428,
+      "type": "VEC2"
+    },
+    {
+      "componentType": 5123,
+      "count": 21090,
+      "type": "SCALAR"
+    },
+    {
+      "componentType": 5126,
+      "count": 7392,
+      "max": [
+        0.016298224283165713,
+        0.0176690796206333,
+        0.016302347360930912
+      ],
+      "min": [
+        -0.01629872040847319,
+        -0.0176690796206333,
+        -0.01630322428444403
+      ],
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 7392,
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 7392,
+      "type": "VEC2"
+    },
+    {
+      "componentType": 5123,
+      "count": 69102,
+      "type": "SCALAR"
+    },
+    {
+      "componentType": 5126,
+      "count": 24510,
+      "max": [
+        0.01904876585516571,
+        0.015495374324955902,
+        0.019048665272327653
+      ],
+      "min": [
+        -0.019048564689489598,
+        -0.0154963448590362,
+        -0.019048665272327656
+      ],
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 24510,
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 24510,
+      "type": "VEC2"
+    },
+    {
+      "componentType": 5123,
+      "count": 4434,
+      "type": "SCALAR"
+    },
+    {
+      "componentType": 5126,
+      "count": 1638,
+      "max": [
+        0.033220128935331356,
+        0.0031857526286011217,
+        0.06715446853385931
+      ],
+      "min": [
+        -0.03321709626661307,
+        -0.0031833681588030512,
+        -0.06715446853385931
+      ],
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 1638,
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 1638,
+      "type": "VEC2"
+    },
+    {
+      "componentType": 5123,
+      "count": 3786,
+      "type": "SCALAR"
+    },
+    {
+      "componentType": 5126,
+      "count": 1282,
+      "max": [
+        0.03022108496741658,
+        0.009528022941977542,
+        0.01635729182955656
+      ],
+      "min": [
+        -0.030221083104771434,
+        -0.009528689921063243,
+        -0.01635562525705701
+      ],
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 1282,
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5123,
+      "count": 7926,
+      "type": "SCALAR"
+    },
+    {
+      "componentType": 5126,
+      "count": 2107,
+      "max": [
+        0.01821859907612422,
+        0.009889581808557167,
+        0.01570579935819582
+      ],
+      "min": [
+        -0.01821860280141452,
+        -0.009889025057407408,
+        -0.015705581570716887
+      ],
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 2107,
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5123,
+      "count": 1080,
+      "type": "SCALAR"
+    },
+    {
+      "componentType": 5126,
+      "count": 360,
+      "max": [
+        0.0225511227178936,
+        0.01614849706247075,
+        0.020493830837114264
+      ],
+      "min": [
+        -0.0225511227178936,
+        -0.016148399226701735,
+        -0.02049319598857212
+      ],
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 360,
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5123,
+      "count": 1308,
+      "type": "SCALAR"
+    },
+    {
+      "componentType": 5126,
+      "count": 224,
+      "max": [
+        0.006341593298938953,
+        0.001586572206630027,
+        0.00634306934479969
+      ],
+      "min": [
+        -0.006341448377858571,
+        -0.00158631740887063,
+        -0.0063430693447996895
+      ],
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 224,
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5123,
+      "count": 15774,
+      "type": "SCALAR"
+    },
+    {
+      "componentType": 5126,
+      "count": 4565,
+      "max": [
+        0.06132576391096335,
+        0.005340443486689444,
+        0.02558474584132376
+      ],
+      "min": [
+        -0.06132576391096336,
+        -0.0053415052592299585,
+        -0.025586804002477946
+      ],
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 4565,
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5123,
+      "count": 13995,
+      "type": "SCALAR"
+    },
+    {
+      "componentType": 5126,
+      "count": 2630,
+      "max": [
+        0.08310675276813437,
+        0.015886660424470248,
+        0.035490146465156136
+      ],
+      "min": [
+        -0.08310676021871495,
+        -0.015885126128768204,
+        -0.03548916085061955
+      ],
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 2630,
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5123,
+      "count": 4944,
+      "type": "SCALAR"
+    },
+    {
+      "componentType": 5126,
+      "count": 1918,
+      "max": [
+        0.012486950112167373,
+        0.002997218116345674,
+        0.006879930981008361
+      ],
+      "min": [
+        -0.012486950112167371,
+        -0.002997432453218473,
+        -0.0068804822765622265
+      ],
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 1918,
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5123,
+      "count": 4842,
+      "type": "SCALAR"
+    },
+    {
+      "componentType": 5126,
+      "count": 2276,
+      "max": [
+        0.009737678113439133,
+        0.0035022257983608135,
+        0.004125708769269022
+      ],
+      "min": [
+        -0.009737678113439134,
+        -0.0035022462336802987,
+        -0.004125613960483125
+      ],
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 2276,
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5123,
+      "count": 85452,
+      "type": "SCALAR"
+    },
+    {
+      "componentType": 5126,
+      "count": 30019,
+      "max": [
+        0.012321185006934639,
+        0.3568341882119124,
+        0.012512666833726437
+      ],
+      "min": [
+        -0.012331625554913683,
+        -0.3568341882119123,
+        -0.012532149549776717
+      ],
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 30019,
+      "type": "VEC3"
+    },
+    {
+      "componentType": 5126,
+      "count": 30019,
+      "type": "VEC2"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 321336
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 321336,
+      "byteLength": 50208
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 371544,
+      "byteLength": 9786
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 381336,
+      "byteLength": 32291
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 413632,
+      "byteLength": 88717
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 502352,
+      "byteLength": 5998
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 508352,
+      "byteLength": 3754
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 512112,
+      "byteLength": 8498
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 520616,
+      "byteLength": 1213
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 521832,
+      "byteLength": 1678
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 523512,
+      "byteLength": 16975
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 540488,
+      "byteLength": 10208
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 550696,
+      "byteLength": 6990
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 557688,
+      "byteLength": 6655
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 564344,
+      "byteLength": 128852
+    }
+  ],
+  "buffers": [
+    {
+      "name": "ty_gard_ds_tensioning_tools_20260924_r2",
+      "byteLength": 693200,
+      "uri": "ty_gard_ds_tensioning_tools_20260924_r2.bin"
+    }
+  ],
+  "extensionsRequired": [
+    "KHR_draco_mesh_compression"
+  ],
+  "extensionsUsed": [
+    "KHR_draco_mesh_compression"
+  ]
+}

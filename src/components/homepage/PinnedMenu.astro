@@ -15,9 +15,11 @@ import Icon from './Icon.astro';
 interface Props {
   nav: { id: string; label: string; opensMenu?: boolean }[];
   labels: { homeLink: string; menuOpen: string; menuClose: string; mainNavigation: string };
+  /** Where the logo goes; defaults to the top of this page (a homepage). Other pages pass the latest homepage. */
+  homeHref?: string;
 }
 
-const { nav, labels } = Astro.props;
+const { nav, labels, homeHref = Astro.url.pathname } = Astro.props;
 // Vertical grid rules that continue the page's 200px column grid through the bar (Figma: x 120/520/1320).
 const ruleColumns = [120, 520, 1320];
 ---
@@ -27,7 +29,7 @@ const ruleColumns = [120, 520, 1320];
     {ruleColumns.map((x) => <span class="pinned__rv" style={`--x:${x}`} />)}
   </div>
   <div class="pinned__bar">
-    <a class="pinned__logo" href={Astro.url.pathname} aria-label={labels.homeLink}>
+    <a class="pinned__logo" href={homeHref} aria-label={labels.homeLink}>
       <Icon name="logo-mark" class="pinned__mark" />
     </a>
     <button
@@ -176,7 +178,7 @@ const ruleColumns = [120, 520, 1320];
       width: calc(711 * var(--u));
     }
     .pinned__link {
-      font-size: calc(16 * var(--u));
+      font-size: calc(var(--fs-16, 16) * var(--u));
       line-height: 1.2;
     }
   }

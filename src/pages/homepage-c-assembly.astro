@@ -1,0 +1,16 @@
+---
+import HomePage from '../components/homepage/HomePage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getHomepage, getTexts } from '../lib/content';
+import { homepageUiKeys } from '../lib/homepage-ui';
+
+// Prototype: homepage variant C with the scroll-driven Ty-Gard® assembly block after Our Products.
+// Frames: pre-rendered in Blender (Claude outputs/blender/gardian_assembly.py), intermediate quality, 90 frames.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+---
+
+<BaseLayout title={content.title} description={content.description} locale={locale} noindex>
+  <HomePage variant="c" content={content} ui={ui} assembly steps />
+</BaseLayout>

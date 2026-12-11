@@ -23,17 +23,17 @@ const PHRASE: Record<string, string> = {
   Other: 'items',
 };
 const MODE_KEY: Record<string, string> = {
-  'Over the road': 'otr',
+  'Over the Road': 'otr',
   Ocean: 'ocean',
   Rail: 'rail',
-  'Road & ocean': 'road-ocean',
+  'Road & Ocean': 'road-ocean',
   Intermodal: 'intermodal',
 };
 const MODE_PHRASE: Record<string, string> = {
-  'Over the road': 'over the road',
+  'Over the Road': 'over the road',
   Ocean: 'by ocean',
   Rail: 'by rail',
-  'Road & ocean': 'by road and ocean',
+  'Road & Ocean': 'by road and ocean',
   Intermodal: 'by intermodal',
 };
 const STEP_LABELS = ['Cargo', 'Load', 'Transport', 'Securement', 'Contact & review'];
@@ -289,6 +289,7 @@ function setup(root: HTMLElement): void {
     doneEl.hidden = true;
     navEl.hidden = false;
     panels.forEach((p, k) => (p.hidden = k !== i));
+    form.scrollTop = 0; // the form column scrolls inside the fixed-height card on desktop
     railBtns.forEach((b, k) => {
       b.disabled = k > maxReached;
       if (k === i) b.setAttribute('aria-current', 'step');

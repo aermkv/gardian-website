@@ -5,22 +5,51 @@
  *
  * Keys are `${column id}/${link id}` from homepage.json's footer columns, which the mega menu shares.
  */
-export const HOME_HREF = '/homepage-c/';
+/** The latest homepage: every logo / home link outside the homepages goes here (Anton 2026-12-10: version D). */
+export const HOME_HREF = '/homepage-d/';
 
 export const ROUTES: Record<string, string> = {
   'products/ty-gard': '/products/ty-gard/',
+  'products/shock-gard': '/products/shock-gard/',
   'resources/load-planner': '/resources/load-planner/',
+  'resources/compliance': '/resources/compliance/',
 };
 
-export function routeFor(columnId: string, linkId: string): string | undefined {
-  return ROUTES[`${columnId}/${linkId}`];
+/** Compliance page (sitemap URL); also the homepage accordion's Compliance "Learn more". */
+export const COMPLIANCE_HREF = '/resources/compliance/';
+
+/**
+ * Version D (/homepage-d/, Anton 2026-12-09): the Sustainability page is clickable there only; the other homepage
+ * versions keep it as a preview link. Pages pass these as `routes` to the footer and mega menu.
+ */
+export const VERSION_D_HOME = '/homepage-d/';
+export const VERSION_D_ROUTES: Record<string, string> = {
+  // the general page sits at the sitemap URL (Anton 2026-12-10); /sustainability/ forwards there
+  'about/sustainability': '/about/sustainability/',
+};
+
+/** Sitemap URL of the general sustainability page. */
+export const SUSTAINABILITY_HREF = '/about/sustainability/';
+
+export function routeFor(columnId: string, linkId: string, extra?: Record<string, string>): string | undefined {
+  return extra?.[`${columnId}/${linkId}`] ?? ROUTES[`${columnId}/${linkId}`];
 }
 
 /** Ty-Gard brand pages (tab row). A tab without `href` is not built yet and renders as a preview link. */
 export const TY_GARD_TABS: { id: string; label: string; href?: string }[] = [
   { id: 'portfolio', label: 'Portfolio', href: '/products/ty-gard/' },
   { id: 'how-to-use', label: 'How to Use', href: '/products/ty-gard/how-to-use/' },
-  { id: 'tools-accessories', label: 'Tools & Accessories' },
+  { id: 'tools-accessories', label: 'Tools & Accessories', href: '/products/ty-gard/tools-accessories/' },
   { id: 'technology', label: 'Technology' },
   { id: 'load-planner', label: 'Load Planner', href: '/products/ty-gard/load-planner/' },
+];
+
+/** Shock-Gard brand pages (tab row, sitemap / handoff §6). Load Planner is the shared page, never duplicated. */
+export const SHOCK_GARD_TABS: { id: string; label: string; href?: string }[] = [
+  { id: 'portfolio', label: 'Portfolio', href: '/products/shock-gard/' },
+  { id: 'how-to-use', label: 'How to Use', href: '/products/shock-gard/how-to-use/' },
+  { id: 'how-it-works', label: 'How It Works', href: '/products/shock-gard/how-it-works/' },
+  { id: 'how-its-made', label: 'How It’s Made', href: '/products/shock-gard/how-its-made/' },
+  { id: 'circular-economy', label: 'Circular Economy', href: '/products/shock-gard/circular-economy/' },
+  { id: 'load-planner', label: 'Load Planner', href: '/resources/load-planner/' },
 ];

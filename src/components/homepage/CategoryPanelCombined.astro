@@ -155,12 +155,12 @@ const { heading, categories, selectLabel, assistant, messages } = Astro.props;
       gap: calc(8 * var(--u));
     }
     .cell__title {
-      font-size: calc(26 * var(--u));
+      font-size: calc(var(--fs-26, 26) * var(--u));
       line-height: 1.2;
     }
     .cell__tags {
       width: calc(300 * var(--u));
-      font-size: calc(14 * var(--u));
+      font-size: calc(var(--fs-14, 14) * var(--u));
       line-height: 1.2;
     }
     .cell {
@@ -185,7 +185,7 @@ const { heading, categories, selectLabel, assistant, messages } = Astro.props;
       position: absolute;
       left: calc(20 * var(--u));
       top: calc(20 * var(--u));
-      font-size: calc(26 * var(--u));
+      font-size: calc(var(--fs-26, 26) * var(--u));
       line-height: 1.2;
       font-weight: var(--weight-bold);
     }
@@ -198,7 +198,7 @@ const { heading, categories, selectLabel, assistant, messages } = Astro.props;
       grid-auto-flow: column;
       grid-auto-columns: calc(170 * var(--u));
       column-gap: calc(26 * var(--u));
-      font-size: calc(16 * var(--u));
+      font-size: calc(var(--fs-16, 16) * var(--u));
       line-height: calc(40 * var(--u));
       font-weight: var(--weight-regular);
       white-space: nowrap;
@@ -257,10 +257,10 @@ const { heading, categories, selectLabel, assistant, messages } = Astro.props;
       min-height: 112px;
     }
     .cell__title {
-      font-size: 26px;
+      font-size: calc(var(--fs-26, 26) * 1px);
     }
     .cell__tags {
-      font-size: 15px;
+      font-size: calc(var(--fs-15, 15) * 1px);
       line-height: 1.3;
     }
   }

@@ -1,0 +1,398 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "babylon.js glTF exporter for 3dsmax 2020 v20251022.3"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "mesh": 0,
+      "translation": [
+        0.793862462,
+        1.16783249,
+        -6.95854855
+      ],
+      "rotation": [
+        4.371139e-8,
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        1.232395,
+        -1,
+        1.232395
+      ],
+      "name": "Tube168"
+    },
+    {
+      "mesh": 1,
+      "translation": [
+        0.793862462,
+        1.16783249,
+        -6.95854855
+      ],
+      "rotation": [
+        4.37113918e-8,
+        4.371139e-8,
+        1,
+        -1.91068568e-15
+      ],
+      "scale": [
+        1.232395,
+        -1,
+        1.232395
+      ],
+      "name": "Object026"
+    },
+    {
+      "mesh": 2,
+      "translation": [
+        0.793862462,
+        1.16783249,
+        -6.95854855
+      ],
+      "rotation": [
+        4.37113918e-8,
+        4.371139e-8,
+        1,
+        -1.91068568e-15
+      ],
+      "scale": [
+        1.232395,
+        -1,
+        1.232395
+      ],
+      "name": "Object027"
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TEXCOORD_0": 3
+          },
+          "indices": 0,
+          "material": 0,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 0,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "Tube168"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 5,
+            "NORMAL": 6,
+            "TEXCOORD_0": 7
+          },
+          "indices": 4,
+          "material": 1,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 1,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "Object026"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 9,
+            "NORMAL": 10,
+            "TEXCOORD_0": 11
+          },
+          "indices": 8,
+          "material": 2,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 2,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "Object027"
+    }
+  ],
+  "accessors": [
+    {
+      "componentType": 5123,
+      "count": 165888,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 35520,
+      "max": [
+        1.7775331932429956,
+        2.405879678721846,
+        11.747112435634499
+      ],
+      "min": [
+        -0.4931511356344992,
+        -0.000746935634499176,
+        -0.49142793563449916
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 35520,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 35520,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 41472,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 10656,
+      "max": [
+        1.777533186379601,
+        2.366164479129897,
+        11.747112435632241
+      ],
+      "min": [
+        -0.4931511356322408,
+        0.03871304906775926,
+        -0.4914278986322408
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 10656,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 10656,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 41472,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 10368,
+      "max": [
+        1.7775331932429956,
+        2.405879678721846,
+        11.747112435634499
+      ],
+      "min": [
+        -0.4931511356344992,
+        -0.000746935634499176,
+        -0.49142793563449916
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 10368,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 10368,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 116331
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 116336,
+      "byteLength": 30569
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 146912,
+      "byteLength": 35964
+    }
+  ],
+  "buffers": [
+    {
+      "name": "cargo_multi_layer_roll_paper",
+      "byteLength": 182880,
+      "uri": "cargo_multi_layer_roll_paper.bin"
+    }
+  ],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0,
+          "texCoord": 0
+        },
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "doubleSided": true,
+      "name": "Material #2097697369",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.02673797,
+          0.0009637205,
+          0.0003697864,
+          1
+        ],
+        "roughnessFactor": 0.3,
+        "metallicFactor": 1
+      },
+      "doubleSided": true,
+      "name": "Material #2097697366",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1,
+          "texCoord": 0
+        },
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "doubleSided": true,
+      "name": "Material #2097697370",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0,
+      "name": "cardboard_new.jpg"
+    },
+    {
+      "sampler": 0,
+      "source": 1,
+      "name": "paper_top_001.jpg"
+    }
+  ],
+  "images": [
+    {
+      "name": "cardboard_new",
+      "uri": "../MAPS/cardboard_new.jpg"
+    },
+    {
+      "name": "paper_top_001",
+      "uri": "../MAPS/paper_top_001.jpg"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "extensionsRequired": [
+    "KHR_draco_mesh_compression"
+  ],
+  "extensionsUsed": [
+    "KHR_draco_mesh_compression"
+  ]
+}

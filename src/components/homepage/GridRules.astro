@@ -51,7 +51,8 @@ const mobile = [0, 1, 2, 3];
     top: 0;
     bottom: 0;
     width: 1px;
-    left: calc((120 - var(--offset) + 200 * var(--k)) * var(--u));
+    /* --rules-x (default 0) shifts the columns when the rules box is wider than the 1440 frame (the assembly intro). */
+    left: calc((120 - var(--offset) + 200 * var(--k)) * var(--u) + var(--rules-x, 0px));
   }
   /* The five inner verticals read fainter than the two outer (leftmost/rightmost) ones — the seven
      .rules__v are the first seven children, so this targets k=1..5. */
@@ -63,7 +64,9 @@ const mobile = [0, 1, 2, 3];
     left: -50vw;
     right: -50vw;
     height: 1px;
-    top: calc(var(--top) * var(--u));
+    /* --h-shift (default 0) moves every horizontal rule of a section at once, e.g. when a taller section re-centres
+       its content (styles/screens.css). */
+    top: calc((var(--top) + var(--h-shift, 0)) * var(--u));
   }
   .rules__m {
     display: none;

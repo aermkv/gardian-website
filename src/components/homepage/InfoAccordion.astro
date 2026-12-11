@@ -14,9 +14,13 @@ interface Props {
   theme: 'light' | 'dark';
   /** Accessible name of the section (defaults to the homepage's). */
   label?: string;
+  /** Built pages by item id: "Learn more" follows the open item there; items without one stay preview links. */
+  hrefs?: Record<string, string | undefined>;
 }
 
-const { items, image, link, placeholder, theme, label = 'Sustainability, compliance and the Gardian Tech Hub' } = Astro.props;
+const { items, image, link, placeholder, theme, label = 'Sustainability, compliance and the Gardian Tech Hub', hrefs = {} } = Astro.props;
+const linked = Object.values(hrefs).some(Boolean);
+const firstHref = hrefs[items[0]?.id ?? ''];
 const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
 ---
 
@@ -26,7 +30,7 @@ const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
     <div class="info__content">
       <div class="info__list" data-accordion="exclusive">
         {items.map((item, index) => (
-          <div class="info__item" data-accordion-item>
+          <div class="info__item" data-accordion-item data-info-href={hrefs[item.id]}>
             <h3 class="info__title">
               <button
                 class="info__toggle"
@@ -75,11 +79,38 @@ const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
           <span class="info__photo-v" style="--x:512"></span>
           <span class="info__photo-h"></span>
         </span>
-        <a class="info__link hover-weight" href={`#${link.id}`} data-preview-link data-text={link.label}>{link.label}</a>
+        {linked
+          ? <a class="info__link hover-weight" href={firstHref ?? `#${link.id}`} data-info-link data-text={link.label}>{link.label}</a>
+          : <a class="info__link hover-weight" href={`#${link.id}`} data-preview-link data-text={link.label}>{link.label}</a>}
       </figure>
     </div>
   </div>
 </section>
+
+<script>
+  // "Learn more" follows the open accordion item to its page (hrefs prop); an item without a page shows the
+  // preview-link toast instead.
+  import { showToast } from '../../scripts/homepage/toast';
+  document.querySelectorAll<HTMLElement>('.info').forEach((section) => {
+    const link = section.querySelector<HTMLAnchorElement>('[data-info-link]');
+    if (!link) return;
+    const items = Array.from(section.querySelectorAll<HTMLElement>('[data-info-href], [data-accordion-item]'));
+    let current: string | undefined = items[0]?.dataset.infoHref;
+    const sync = () => {
+      const open = items.find((item) => item.querySelector('[data-accordion-toggle]')?.getAttribute('aria-expanded') === 'true');
+      current = open?.dataset.infoHref;
+      link.href = current ?? '#';
+    };
+    section.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('[data-accordion-toggle]')) requestAnimationFrame(sync);
+    });
+    link.addEventListener('click', (event) => {
+      if (current) return;
+      event.preventDefault();
+      showToast(document.querySelector<HTMLElement>('[data-preview-notice]')?.dataset.previewNotice ?? '');
+    });
+  });
+</script>
 
 <style>
   .info[data-theme="light"] {
@@ -241,7 +272,7 @@ const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
     }
     .info__toggle {
       min-height: calc(52 * var(--u));
-      font-size: calc(40 * var(--u));
+      font-size: calc(var(--fs-40, 40) * var(--u));
       line-height: 1.2;
     }
     .info__icon {
@@ -259,7 +290,7 @@ const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
     .info__text {
       padding-top: calc(14 * var(--u));
       min-height: calc(62 * var(--u));
-      font-size: calc(24 * var(--u));
+      font-size: calc(var(--fs-24, 24) * var(--u));
       line-height: 1.3;
     }
     .info__figure {
@@ -272,7 +303,7 @@ const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
     .info__link {
       right: calc(33 * var(--u));
       top: calc(608 * var(--u));
-      font-size: calc(24 * var(--u));
+      font-size: calc(var(--fs-24, 24) * var(--u));
       line-height: calc(27.6 * var(--u));
     }
   }
@@ -301,7 +332,7 @@ const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
     }
     .info__toggle {
       min-height: 56px;
-      font-size: 26px;
+      font-size: calc(var(--fs-26, 26) * 1px);
     }
     .info__icon {
       width: 24px;
@@ -317,7 +348,7 @@ const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
     }
     .info__text {
       padding-bottom: 20px;
-      font-size: 20px;
+      font-size: calc(var(--fs-20, 20) * 1px);
       line-height: 26px;
       font-weight: var(--weight-regular);
     }
@@ -333,7 +364,7 @@ const retina = image.src.replace(/\.jpg$/, '@2x.jpg');
     .info__link {
       right: 20px;
       bottom: 20px;
-      font-size: 20px;
+      font-size: calc(var(--fs-20, 20) * 1px);
       color: var(--color-bg);
     }
   }

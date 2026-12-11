@@ -3,7 +3,9 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
-import { TY_GARD_SCENE as C, type ProductScene } from './ty-gard-3d.config';
+import type { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { createVersionedManager } from './asset-versions';
+import { FLOOR_TINT, TY_GARD_SCENE as C, type BakedShadow, type ProductScene } from './ty-gard-3d.config';
 
 /**
  * Interactive Ty-Gard / IBC scene for the products card. A port of the Gardian Tech Hub viewer
@@ -16,7 +18,7 @@ import { TY_GARD_SCENE as C, type ProductScene } from './ty-gard-3d.config';
  */
 
 /** Layer ids of the product scenes (`layer` in ty-gard-3d.config.ts, ids of the layer buttons). */
-export type TyGardLayer = 'container' | 'ty-patch' | 'ty-gard' | 'railcar' | 'cargo' | 'shock-gard';
+export type TyGardLayer = 'container' | 'ty-patch' | 'ty-gard' | 'railcar' | 'cargo' | 'shock-gard' | 'details';
 
 /** A material of a layer with the values it had after loading, restored once the layer is fully shown again. */
 interface FadeMaterial {
@@ -70,6 +72,76 @@ function applyLayerAlpha(layer: LayerFade): void {
 
 function toVector3(value: readonly number[]): THREE.Vector3 {
   return new THREE.Vector3(value[0] ?? 0, value[1] ?? 0, value[2] ?? 0);
+}
+
+/** Recolours materials listed in C.materialColors (e.g. the white cab, a touch greyer than the page). */
+function applyMaterialColors(root: THREE.Object3D): void {
+  root.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach((material) => {
+      const hex = material && C.materialColors[material.name];
+      const colored = material as THREE.MeshStandardMaterial;
+      if (hex && colored.color) colored.color.set(hex);
+    });
+  });
+}
+
+/**
+ * Light floor grid (Anton 04.11): anti-aliased lines (screen-space width via fwidth, so no moiré towards the horizon)
+ * on the y = 0 plane, fading out with the horizontal distance from the middle of the scene.
+ */
+function createFloorGrid(): THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial> {
+  const material = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: {
+      uColor: { value: new THREE.Color(C.floorGridColor) },
+      uOpacity: { value: C.floorGridOpacity },
+      uCell: { value: C.floorGridCell },
+      uLineWidth: { value: C.floorGridLineWidth },
+      uCenter: { value: new THREE.Vector2() },
+      uFadeStart: { value: C.floorGridFadeStart },
+      uFadeEnd: { value: C.floorGridFadeEnd },
+    },
+    vertexShader: /* glsl */ `
+      varying vec2 vWorld;
+      void main() {
+        vec4 world = modelMatrix * vec4(position, 1.0);
+        vWorld = world.xz;
+        gl_Position = projectionMatrix * viewMatrix * world;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uColor;
+      uniform float uOpacity;
+      uniform float uCell;
+      uniform float uLineWidth;
+      uniform vec2 uCenter;
+      uniform float uFadeStart;
+      uniform float uFadeEnd;
+      varying vec2 vWorld;
+      void main() {
+        vec2 coord = vWorld / uCell;
+        vec2 width = fwidth(coord);
+        vec2 dist = abs(fract(coord - 0.5) - 0.5) / max(width, vec2(1e-4));
+        float line = 1.0 - min(min(dist.x, dist.y) / uLineWidth, 1.0);
+        // Cells smaller than ~2 px (grazing view) would shimmer: let the lines go before they get that dense.
+        float density = 1.0 - smoothstep(0.25, 0.5, max(width.x, width.y));
+        float fade = 1.0 - smoothstep(uFadeStart, uFadeEnd, distance(vWorld, uCenter));
+        float alpha = line * density * fade * uOpacity;
+        if (alpha <= 0.001) discard;
+        gl_FragColor = vec4(uColor, alpha);
+        #include <colorspace_fragment>
+      }
+    `,
+  });
+  const grid = new THREE.Mesh(new THREE.PlaneGeometry(C.floorGridFadeEnd * 2.2, C.floorGridFadeEnd * 2.2), material);
+  grid.rotation.x = -Math.PI / 2;
+  grid.position.y = -0.002;
+  grid.renderOrder = 0;
+  grid.frustumCulled = false;
+  return grid;
 }
 
 /** Shadow-only floor material whose opacity fades along the sun direction (scene.js createGradientShadowMaterial). */
@@ -237,6 +309,12 @@ export interface TyGardViewer {
   setZoomHold(direction: 1 | -1 | 0): void;
   /** Fades a layer in or out (layerFadeMs, ease-in-out); a toggle during a fade reverses it from where it is. */
   setLayerVisible(layer: TyGardLayer, visible: boolean): void;
+  /**
+   * Swaps the models for another scene (Ty-Gard application buttons): the new models are loaded first, then they
+   * replace the current ones; each layer keeps its toggle state and the camera flies to the new start view.
+   * A newer call wins over one that is still loading.
+   */
+  setScene(product: ProductScene, onProgress?: (fraction: number) => void): Promise<void>;
   dispose(): void;
 }
 
@@ -248,7 +326,25 @@ export async function mountTyGardViewer(
   container: HTMLElement,
   onProgress: (fraction: number) => void = () => {},
   product: ProductScene = C,
+  options: { soft?: boolean; studio?: boolean } = {},
 ): Promise<TyGardViewer> {
+  const soft = options.soft === true;
+  // White studio (Tech Hub 2026-12-08: baked shadows, truck closer, camera 25% out) only where the page asks for it
+  // (version D); elsewhere the scenes load as before: original trailer, no offsets, real-time sun shadow.
+  const studio = options.studio === true;
+  const view = (target: ProductScene): ProductScene =>
+    studio
+      ? { ...target, ...(target.studio ?? {}) }
+      : {
+          ...target,
+          cameraDistanceScale: undefined,
+          bakedShadow: undefined,
+          models: target.models.map(({ offset: _offset, ...entry }) => ({
+            ...entry,
+            file: entry.file.replace('trailer_for_container_close_cab.gltf', 'trailer_for_container.gltf'),
+          })),
+        };
+  product = view(product);
   const width = Math.max(container.clientWidth, 1);
   const height = Math.max(container.clientHeight, 1);
 
@@ -259,8 +355,10 @@ export async function mountTyGardViewer(
   const startPosition = toVector3(product.startCameraPosition);
   const startTarget = toVector3(product.startCameraTarget);
   const zoomOut = Math.min(C.mobileCameraZoomOut, Math.max(1, C.referenceAspect / (width / height)));
-  if (zoomOut > 1) {
-    startPosition.sub(startTarget).multiplyScalar(zoomOut).add(startTarget);
+  // Tech Hub camera_distance_scale (white studio, 1.25) times the mobile back-off.
+  const startBackOff = (target: ProductScene) => zoomOut * (target.cameraDistanceScale ?? 1);
+  if (startBackOff(product) !== 1) {
+    startPosition.sub(startTarget).multiplyScalar(startBackOff(product)).add(startTarget);
   }
   camera.position.copy(startPosition);
 
@@ -272,7 +370,7 @@ export async function mountTyGardViewer(
   renderer.toneMapping = THREE.LinearToneMapping;
   renderer.toneMappingExposure = C.toneMappingExposure;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = soft ? THREE.VSMShadowMap : THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = true;
   const canvas = renderer.domElement;
   canvas.style.display = 'block';
@@ -286,7 +384,7 @@ export async function mountTyGardViewer(
   controls.screenSpacePanning = true;
   controls.minDistance = 0.001;
   controls.maxDistance = 100;
-  controls.maxPolarAngle = Math.PI;
+  controls.maxPolarAngle = C.maxPolarAngle;
   controls.enableZoom = false;
   controls.enableRotate = true;
   controls.enablePan = true;
@@ -313,7 +411,34 @@ export async function mountTyGardViewer(
   let interacting = false;
   let stillFrames = 0;
   let lastTick = performance.now();
-  const render = () => renderer.render(scene, camera);
+  // Soft look: the frame goes through N8AO + the output pass (tone mapping); loaded only on that page.
+  let composer: EffectComposer | null = null;
+  if (soft) {
+    const [{ EffectComposer: Composer }, { OutputPass }, n8ao] = await Promise.all([
+      import('three/examples/jsm/postprocessing/EffectComposer.js'),
+      import('three/examples/jsm/postprocessing/OutputPass.js'),
+      import('n8ao'),
+    ]);
+    composer = new Composer(renderer);
+    const ao = new n8ao.N8AOPass(scene, camera, width, height);
+    Object.assign(ao.configuration, {
+      aoRadius: C.soft.aoRadius,
+      distanceFalloff: C.soft.aoDistanceFalloff,
+      intensity: C.soft.aoIntensity,
+      halfRes: width < 1024,
+      gammaCorrection: false,
+    });
+    composer.addPass(ao);
+    composer.addPass(new OutputPass());
+    // The output pass tone-maps the whole frame (exposure 0.6), background included: lift it so it ends up white.
+    const lift = 1 / C.toneMappingExposure;
+    (scene.background as THREE.Color).setRGB(lift, lift, lift, THREE.LinearSRGBColorSpace);
+  }
+  const setPixelRatio = (ratio: number) => {
+    renderer.setPixelRatio(ratio);
+    composer?.setPixelRatio(ratio);
+  };
+  const render = () => (composer ? composer.render() : renderer.render(scene, camera));
 
   // ---- Smooth zoom (buttons): the camera-target distance follows zoomTarget through a critically damped
   // spring (Unity-style SmoothDamp): starts from rest, accelerates, decelerates, never overshoots.
@@ -418,7 +543,7 @@ export async function mountTyGardViewer(
       stillFrames = 0;
       requestRender();
     } else if (renderer.getPixelRatio() !== basePixelRatio && ++stillFrames >= 5) {
-      renderer.setPixelRatio(basePixelRatio);
+      setPixelRatio(basePixelRatio);
       render();
     } else if (renderer.getPixelRatio() !== basePixelRatio) {
       requestRender();
@@ -431,10 +556,18 @@ export async function mountTyGardViewer(
     frameId = requestAnimationFrame(tick);
   };
   controls.addEventListener('change', requestRender);
+  // Anton 04.11: the camera never goes below the floor — the polar limit keeps it above the target, and panning
+  // cannot push the target under y = 0.
+  controls.addEventListener('change', () => {
+    if (controls.target.y >= 0) return;
+    const lift = -controls.target.y;
+    controls.target.y = 0;
+    camera.position.y += lift;
+  });
   controls.addEventListener('start', () => {
     flight = null;
     interacting = true;
-    renderer.setPixelRatio(Math.min(C.lowQualityPixelRatio, basePixelRatio));
+    setPixelRatio(Math.min(C.lowQualityPixelRatio, basePixelRatio));
     requestRender();
   });
   controls.addEventListener('end', () => {
@@ -573,6 +706,142 @@ export async function mountTyGardViewer(
   floor.visible = C.planeVisible;
   scene.add(floor);
 
+  // ---- Light floor grid under the shadows, centred on the scene's start target.
+  const grid = createFloorGrid();
+  const centerGrid = () => grid.material.uniforms.uCenter.value.set(startTarget.x, startTarget.z);
+  centerGrid();
+  grid.visible = C.floorGrid;
+  scene.add(grid);
+
+  // ---- Tech Hub white studio (contactShadows.js, we224.com 2026-12-08): a light grey disc under the model that fades
+  // to the white background, and the baked shadow of the scene (Blender, its alpha is the shadow) in place of the
+  // real-time sun shadow. Scenes without bakedShadow (Shock-Gard) and the soft-shadow page keep the sun shadow.
+  const tint = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1),
+    new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        uColor: { value: new THREE.Color(FLOOR_TINT.color) },
+        uCenter: { value: new THREE.Vector2() },
+        uInner: { value: 1 },
+        uOuter: { value: 10 },
+      },
+      vertexShader: /* glsl */ `
+        varying vec2 vWorld;
+        void main() {
+          vec4 world = modelMatrix * vec4(position, 1.0);
+          vWorld = world.xz;
+          gl_Position = projectionMatrix * viewMatrix * world;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform vec3 uColor;
+        uniform vec2 uCenter;
+        uniform float uInner;
+        uniform float uOuter;
+        varying vec2 vWorld;
+        void main() {
+          float alpha = 1.0 - smoothstep(uInner, uOuter, distance(vWorld, uCenter));
+          if (alpha <= 0.002) discard;
+          gl_FragColor = vec4(uColor, alpha);
+          #include <colorspace_fragment>
+        }
+      `,
+    }),
+  );
+  tint.rotation.x = -Math.PI / 2;
+  tint.position.y = -0.003;
+  tint.renderOrder = -1;
+  tint.frustumCulled = false;
+  tint.visible = false;
+  scene.add(tint);
+
+  const baked = new THREE.Mesh(
+    // XY plane turned flat: the texture's top (v = 1) points to -z and its left edge to -x, as rendered in Blender.
+    new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
+    new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      toneMapped: false,
+      uniforms: { tShadow: { value: null as THREE.Texture | null }, uOpacity: { value: 1 } },
+      vertexShader: /* glsl */ `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform sampler2D tShadow;
+        uniform float uOpacity;
+        varying vec2 vUv;
+        void main() {
+          float alpha = texture2D(tShadow, vUv).a * uOpacity;
+          if (alpha <= 0.002) discard;
+          gl_FragColor = vec4(0.0, 0.0, 0.0, alpha);
+        }
+      `,
+    }),
+  );
+  baked.renderOrder = 2;
+  baked.frustumCulled = false;
+  baked.visible = false;
+  scene.add(baked);
+  const textureLoader = new THREE.TextureLoader();
+  let bakedUrl = '';
+
+  const applyGround = (target: ProductScene, roots: THREE.Object3D[]) => {
+    const shadow: BakedShadow | undefined = soft ? undefined : target.bakedShadow;
+    floor.visible = C.planeVisible && !shadow;
+    if (!shadow) {
+      baked.visible = false;
+      tint.visible = false;
+      bakedUrl = '';
+      return;
+    }
+    baked.position.set(shadow.center[0], 0.0015, shadow.center[1]);
+    baked.scale.set(shadow.size[0], 1, shadow.size[1]);
+    baked.material.uniforms.uOpacity.value = shadow.opacity;
+    if (shadow.url !== bakedUrl) {
+      bakedUrl = shadow.url;
+      baked.visible = false;
+      textureLoader.load(shadow.url, (texture) => {
+        if (bakedUrl !== shadow.url) {
+          texture.dispose();
+          return;
+        }
+        texture.generateMipmaps = true;
+        texture.minFilter = THREE.LinearMipmapLinearFilter;
+        texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        baked.material.uniforms.tShadow.value?.dispose();
+        baked.material.uniforms.tShadow.value = texture;
+        baked.visible = true;
+        requestRender();
+      });
+    } else {
+      baked.visible = Boolean(baked.material.uniforms.tShadow.value);
+    }
+    // Grey disc: centred on the models, inner / outer in half-diagonals of their footprint.
+    const box = new THREE.Box3();
+    roots.forEach((root) => box.expandByObject(root));
+    if (box.isEmpty()) {
+      tint.visible = false;
+      return;
+    }
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const halfDiagonal = Math.max(Math.hypot(size.x, size.z) / 2, 0.01);
+    const uniforms = tint.material.uniforms;
+    uniforms.uCenter.value.set(center.x, center.z);
+    uniforms.uInner.value = halfDiagonal * FLOOR_TINT.inner;
+    uniforms.uOuter.value = halfDiagonal * FLOOR_TINT.outer;
+    const extent = uniforms.uOuter.value * 2.2;
+    tint.scale.set(extent, extent, 1);
+    tint.position.set(center.x, -0.003, center.z);
+    tint.visible = true;
+  };
+
   // ---- Sun (lighting.js setupDirectionalLight + setupShadows).
   const sun = new THREE.DirectionalLight(C.sunColor, C.sunBrightness);
   const vertical = THREE.MathUtils.degToRad(C.sunAngle[0]);
@@ -584,7 +853,11 @@ export async function mountTyGardViewer(
   );
   sun.castShadow = true;
   sun.shadow.mapSize.set(C.shadowMapSize, C.shadowMapSize);
-  sun.shadow.bias = C.shadowBias;
+  sun.shadow.bias = soft ? C.soft.shadowBias : C.shadowBias;
+  if (soft) {
+    sun.shadow.radius = C.soft.shadowRadius;
+    sun.shadow.blurSamples = C.soft.shadowBlurSamples;
+  }
   sun.shadow.normalBias = C.shadowNormalBias;
   Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 0.1, far: 50 });
   sun.shadow.camera.updateProjectionMatrix();
@@ -596,22 +869,25 @@ export async function mountTyGardViewer(
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
+    composer?.setSize(w, h);
     requestRender();
   });
   resizeObserver.observe(container);
 
   // ---- Load HDRI + all models (progress = loaded parts / total parts).
-  const draco = new DRACOLoader();
+  // Every file request carries its content fingerprint (?v=…), so changed models and textures load at once.
+  const manager = createVersionedManager();
+  const draco = new DRACOLoader(manager);
   draco.setDecoderPath(C.dracoDecoderPath);
   draco.setDecoderConfig({ type: 'wasm' });
-  const gltfLoader = new GLTFLoader();
+  const gltfLoader = new GLTFLoader(manager);
   gltfLoader.setDRACOLoader(draco);
 
   const total = product.models.length + 1;
   let done = 0;
   const step = () => onProgress(++done / total);
 
-  const environment = new RGBELoader()
+  const environment = new RGBELoader(manager)
     .loadAsync(`${C.base}${C.hdriPath}`)
     .then((hdr) => {
       hdr.mapping = THREE.EquirectangularReflectionMapping;
@@ -625,29 +901,124 @@ export async function mountTyGardViewer(
       step();
     });
 
-  const models = product.models.map((entry) =>
-    gltfLoader.loadAsync(`${product.base}${entry.file}`).then((gltf) => {
-      processModel(gltf.scene, entry.mipmaps);
-      if (product.scale !== 1) gltf.scene.scale.setScalar(product.scale);
-      step();
-      return gltf.scene;
-    }),
-  );
+  /** Models of the scene being loaded, so a failed load can free the parts that did arrive. */
+  let loadingRoots: THREE.Object3D[] = [];
+  const loadModels = (target: ProductScene, onStep: () => void) =>
+    Promise.all(
+      target.models.map((entry) =>
+        gltfLoader.loadAsync(`${target.base}${entry.file}`).then((gltf) => {
+          loadingRoots.push(gltf.scene);
+          processModel(gltf.scene, entry.mipmaps);
+          applyMaterialColors(gltf.scene);
+          if (target.scale !== 1) gltf.scene.scale.setScalar(target.scale);
+          // Tech Hub `offset` (modelLoader.js): the model's position in the scene, e.g. the container moved
+          // 0.862 m towards the cab.
+          if (entry.offset) gltf.scene.position.set(entry.offset[0], entry.offset[1], entry.offset[2]);
+          onStep();
+          return gltf.scene;
+        }),
+      ),
+    );
 
-  const loaded = await Promise.all(models);
+  /** Puts loaded models into the scene and groups the layer models; `visibility` keeps toggled-off layers hidden. */
+  let current: THREE.Object3D[] = [];
+  const attach = (target: ProductScene, roots: THREE.Object3D[], visibility: Map<TyGardLayer, number>) => {
+    roots.forEach((model) => scene.add(model));
+    current = roots;
+    layers.clear();
+    target.models.forEach((entry, index) => {
+      if (!entry.layer) return;
+      const name = entry.layer as TyGardLayer;
+      const alpha = visibility.get(name) ?? 1;
+      const layer = layers.get(name);
+      if (layer) layer.roots.push(roots[index]!);
+      else layers.set(name, { roots: [roots[index]!], materials: [], alpha, from: alpha, target: alpha, start: 0, duration: 0 });
+    });
+    layers.forEach((layer) => {
+      layer.materials = collectMaterials(layer.roots);
+      applyLayerAlpha(layer);
+    });
+  };
+
+  const disposeModels = (roots: THREE.Object3D[]) => {
+    roots.forEach((root) => {
+      scene.remove(root);
+      root.traverse((object) => {
+        const mesh = object as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        mesh.geometry?.dispose();
+        (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach((material) => {
+          if (!material) return;
+          Object.values(material).forEach((value) => {
+            if (value instanceof THREE.Texture) value.dispose();
+          });
+          material.dispose();
+        });
+      });
+    });
+  };
+
+
+  /**
+   * Centres the start view horizontally: the models' on-screen extent gets equal empty space on the
+   * left and on the right of the canvas. The start camera and target slide sideways along the camera's right
+   * axis; distance and angle stay as in the Tech Hub. A few passes absorb the perspective.
+   */
+  const centerStartView = (roots: THREE.Object3D[]) => {
+    // Sample points of the real geometry (not the bounding-box corners, which stick out of the silhouette).
+    const points: THREE.Vector3[] = [];
+    roots.forEach((root) => {
+      root.updateMatrixWorld(true);
+      root.traverse((object) => {
+        const mesh = object as THREE.Mesh;
+        const position = mesh.isMesh ? mesh.geometry?.attributes.position : undefined;
+        if (!position) return;
+        const stride = Math.max(1, Math.floor(position.count / 400));
+        for (let k = 0; k < position.count; k += stride) {
+          points.push(new THREE.Vector3().fromBufferAttribute(position, k).applyMatrix4(mesh.matrixWorld));
+        }
+      });
+    });
+    if (points.length === 0) return;
+    const corners = points;
+    const probe = camera.clone();
+    probe.aspect = camera.aspect;
+    for (let pass = 0; pass < 4; pass++) {
+      probe.position.copy(startPosition);
+      probe.lookAt(startTarget);
+      probe.updateMatrixWorld();
+      probe.updateProjectionMatrix();
+      let minX = Infinity;
+      let maxX = -Infinity;
+      corners.forEach((corner) => {
+        const ndc = corner.clone().project(probe);
+        minX = Math.min(minX, ndc.x);
+        maxX = Math.max(maxX, ndc.x);
+      });
+      const offset = (minX + maxX) / 2; // NDC: 0 = centred
+      if (!Number.isFinite(offset) || Math.abs(offset) < 0.002) break;
+      const distance = startPosition.distanceTo(startTarget);
+      const halfWidth = Math.tan(THREE.MathUtils.degToRad(probe.fov / 2)) * distance * probe.aspect;
+      const right = new THREE.Vector3().setFromMatrixColumn(probe.matrixWorld, 0).setY(0).normalize();
+      const shift = right.multiplyScalar(offset * halfWidth);
+      startPosition.add(shift);
+      startTarget.add(shift);
+    }
+  };
+
+  const loaded = await loadModels(product, step);
+  loadingRoots = [];
   await environment;
-  loaded.forEach((model) => scene.add(model));
-  product.models.forEach((entry, index) => {
-    if (!entry.layer) return;
-    const name = entry.layer as TyGardLayer;
-    const layer = layers.get(name);
-    if (layer) layer.roots.push(loaded[index]!);
-    else layers.set(name, { roots: [loaded[index]!], materials: [], alpha: 1, from: 1, target: 1, start: 0, duration: 0 });
-  });
-  layers.forEach((layer) => (layer.materials = collectMaterials(layer.roots)));
+  attach(product, loaded, new Map());
+  applyGround(product, loaded);
+  centerStartView(loaded);
+  camera.position.copy(startPosition);
+  controls.target.copy(startTarget);
+  controls.update();
+  centerGrid();
   scene.add(sun);
   render();
-  draco.dispose();
+  let sceneRequest = 0;
 
   return {
     reset() {
@@ -673,7 +1044,7 @@ export async function mountTyGardViewer(
         flight = null;
         zoomHold = { direction, since: performance.now(), from: zoomTarget ?? cameraDistance() };
         // Lower resolution while the camera keeps moving (Tech Hub does the same during repeats).
-        renderer.setPixelRatio(Math.min(C.lowQualityPixelRatio, basePixelRatio));
+        setPixelRatio(Math.min(C.lowQualityPixelRatio, basePixelRatio));
       }
       requestRender();
     },
@@ -689,10 +1060,48 @@ export async function mountTyGardViewer(
       layer.duration = reducedMotion.matches ? 0 : C.layerFadeMs * Math.abs(target - layer.alpha);
       requestRender();
     },
+    async setScene(target, onSceneProgress = () => {}) {
+      target = view(target);
+      const request = ++sceneRequest;
+      let parts = 0;
+      let roots: THREE.Object3D[];
+      try {
+        roots = await loadModels(target, () => onSceneProgress(++parts / target.models.length));
+      } catch (error) {
+        loadingRoots.forEach((root) => disposeModels([root]));
+        loadingRoots = [];
+        throw error;
+      }
+      loadingRoots = [];
+      if (request !== sceneRequest) {
+        disposeModels(roots);
+        return;
+      }
+      const visibility = new Map<TyGardLayer, number>();
+      layers.forEach((layer, name) => visibility.set(name, layer.target));
+      disposeModels(current);
+      attach(target, roots, visibility);
+      applyGround(target, roots);
+      // The new scene's start view (same mobile back-off as at mount), reached with the home-button flight.
+      startPosition.copy(toVector3(target.startCameraPosition));
+      startTarget.copy(toVector3(target.startCameraTarget));
+      if (startBackOff(target) !== 1) startPosition.sub(startTarget).multiplyScalar(startBackOff(target)).add(startTarget);
+      centerStartView(roots);
+      centerGrid();
+      stopSmoothZoom();
+      zoomHold = null;
+      flight = { start: performance.now(), duration: 1500, fromPos: camera.position.clone(), fromTarget: controls.target.clone() };
+      requestRender();
+    },
     dispose() {
+      sceneRequest++;
+      draco.dispose();
       if (frameId) cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
       controls.dispose();
+      grid.geometry.dispose();
+      grid.material.dispose();
+      composer?.dispose();
       renderer.dispose();
       canvas.remove();
     },

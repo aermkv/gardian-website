@@ -1,0 +1,837 @@
+---
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import '../../styles/screens.css';
+import '../../styles/type-scale.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AssistantChat from '../../components/homepage/AssistantChat.astro';
+import GridRules from '../../components/homepage/GridRules.astro';
+import SolidHero from '../../components/SolidHero.astro';
+import MegaMenu from '../../components/homepage/MegaMenu.astro';
+import PinnedMenu from '../../components/homepage/PinnedMenu.astro';
+import SiteFooter from '../../components/homepage/SiteFooter.astro';
+import { APPROVALS, DANGEROUS_GOODS, MODES, TESTS } from '../../lib/compliance';
+import { getHomepage, getTexts } from '../../lib/content';
+import { homepageUiKeys } from '../../lib/homepage-ui';
+import { assetVersions } from '../../lib/asset-versions';
+import { VERSION_D_HOME, VERSION_D_ROUTES } from '../../lib/routes';
+
+// Compliance, /resources/compliance/ (sitemap URL and H1; Anton 2026-12-11). Same shell and scrolling as the
+// version D pages: a solid hero, then 900 screens that step one gesture at a time, their content rising in as it
+// arrives (data-reveal). Sections follow the wireframe (intro, then Rail / Over-The-Road / … cards and "Connect
+// with us", plus "Dangerous Goods"), with the approval logos from the company overview deck and the test films.
+// Copy and sources: lib/compliance.ts.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+const headerLabels = {
+  homeLink: ui['home-link'],
+  menuOpen: ui['menu-open'],
+  menuClose: ui['menu-close'],
+  mainNavigation: ui['main-navigation'],
+};
+const n = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<BaseLayout
+  title="Compliance | Gardian"
+  description="Ty-Gard® is tested and approved for general cargo and dangerous goods by the AAR, the U.S. Department of Transportation, the U.S. Coast Guard, the U.S. Department of War and the IMO."
+  locale={locale}
+  noindex
+>
+  <div class="site-root cmp" data-homepage data-variant="c" data-screens data-type-scale data-captions data-version-d data-scroll-steps data-preview-notice={ui['preview-link-notice']}>
+    <div class="page">
+      <div class="site">
+        <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
+        <SolidHero
+          heading="Compliance"
+          text="Our experience across industries has made us leaders in compliance solutions: Gardian securement is tested and approved for general cargo and dangerous goods on road, rail and ocean."
+          cta={{ label: 'See our approvals', href: '#approvals' }}
+          crumbs={[{ label: 'Resources', href: '/resources/', preview: true }, { label: 'Compliance' }]}
+          nav={content.nav}
+          labels={headerLabels}
+          homeHref={VERSION_D_HOME}
+        />
+        <main id="main">
+          <!-- Approvals: the deck's "Selected Regulatory Approvals" slide -->
+          <section class="band cmp-sec cmp-approvals" id="approvals" aria-labelledby="approvals-heading" data-nav-theme="dark">
+            <div class="frame cmp-sec__frame">
+              <GridRules tone="dark" hlines={[106]} />
+              <p class="cmp-caption">Selected regulatory approvals</p>
+              <div class="cmp-head" data-reveal>
+                <h2 class="cmp-heading" id="approvals-heading">Approved by all pertinent regulatory bodies</h2>
+                <p class="cmp-lead">Ty-Gard® is approved for general cargo and dangerous goods.</p>
+              </div>
+              <ul class="cmp-logos">
+                {APPROVALS.map((a, i) => (
+                  <li class="cmp-logo" data-reveal style={`--reveal-order:${i + 1}`}>
+                    <img src={a.logo} alt="" width="150" height="150" loading="lazy" decoding="async" />
+                    <span class="cmp-logo__name">{a.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <!-- Dangerous goods: the ty-gard.com regulations list -->
+          <section class="band cmp-sec cmp-dg" id="dangerous-goods" aria-labelledby="dg-heading">
+            <div class="frame cmp-sec__frame">
+              <GridRules tone="light" hlines={[106]} />
+              <p class="cmp-caption">Dangerous goods</p>
+              <div class="cmp-head" data-reveal>
+                <h2 class="cmp-heading" id="dg-heading">Ty-Gard DS™ is approved to secure dangerous goods</h2>
+                <p class="cmp-lead">Tested and approved for meeting the regulations and guidelines set forth below.</p>
+              </div>
+              <ul class="cmp-regs">
+                {DANGEROUS_GOODS.map((r, i) => (
+                  <li class="cmp-reg" data-reveal style={`--reveal-order:${(i % 2) + Math.floor(i / 2) + 1}`}>
+                    <span class="cmp-reg__name">{r.name}</span>
+                    <span class="cmp-reg__ref">{r.ref}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <!-- By mode: the wireframe's cards, with the ty-gard.com rail / highway / ocean notes -->
+          <section class="band cmp-sec cmp-modes" id="modes" aria-labelledby="modes-heading" data-nav-theme="dark" data-modes data-scroll-stops="1" style={`--count:${MODES.length + 1}`}>
+            <div class="cmp-modes__stage">
+            <div class="frame cmp-sec__frame">
+              <GridRules tone="dark" hlines={[106]} />
+              <p class="cmp-caption">By mode of transport</p>
+              <div class="cmp-head" data-reveal>
+                <h2 class="cmp-heading" id="modes-heading">Compliant on rail, road and ocean</h2>
+                <p class="cmp-lead">Each mode has its own regulator and its own forces on the load.</p>
+              </div>
+              <div class="cmp-cards__viewport">
+              <ol class="cmp-cards" data-modes-track>
+                {MODES.map((m, i) => (
+                  <li class="cmp-card" id={m.id} data-reveal style={`--reveal-order:${i + 1}`}>
+                    <span class="cmp-card__n">{n(i)}</span>
+                    <h3 class="cmp-card__title">{m.title}</h3>
+                    <p class="cmp-card__text">{m.text}</p>
+                  </li>
+                ))}
+                <li class="cmp-card cmp-card--cta" data-reveal style={`--reveal-order:${MODES.length + 1}`}>
+                  <a class="cmp-card__link" href="/resources/load-planner/">
+                    <span class="cmp-card__n">{n(MODES.length)}</span>
+                    <span class="cmp-card__title">Connect with us</span>
+                    <span class="cmp-card__text">Shipping dangerous goods or a load with special requirements? Tell us about it and a Gardian specialist will recommend a compliant securement plan.</span>
+                    <span class="cmp-card__cta">Plan your load <svg viewBox="0 0 25 21" aria-hidden="true"><path d="M1 10.5H23M14 1.5L23 10.5L14 19.5" /></svg></span>
+                  </a>
+                </li>
+              </ol>
+              </div>
+            </div>
+            </div>
+          </section>
+
+          <!-- Testing: the test films -->
+          <section class="band cmp-sec cmp-tests" id="testing" aria-labelledby="tests-heading">
+            <div class="frame cmp-sec__frame">
+              <GridRules tone="light" hlines={[106]} />
+              <p class="cmp-caption">Independent testing</p>
+              <div class="cmp-head" data-reveal>
+                <h2 class="cmp-heading" id="tests-heading">Proven in impact and transportability testing</h2>
+              </div>
+              <div class="cmp-tests__grid">
+                {TESTS.map((t, i) => (
+                  <article class="cmp-test" data-reveal style={`--reveal-order:${i + 1}`} aria-labelledby={`test-${t.id}`}>
+                    <div class="cmp-test__media">
+                      <video
+                        class="cmp-test__video"
+                        data-test-video
+                        data-loop={t.loop}
+                        data-full={t.full}
+                        poster={t.poster}
+                        muted
+                        loop
+                        playsinline
+                        preload="none"
+                        aria-label={`${t.product} ${t.title.toLowerCase()}`}
+                      ></video>
+                      <button class="cmp-test__play" type="button" data-test-play>
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5L16 10L5 16.5Z" /></svg>
+                        <span>Watch the full test · {t.duration}</span>
+                      </button>
+                    </div>
+                    <div class="cmp-test__body">
+                      <p class="cmp-test__meta">{t.product} · {t.meta}</p>
+                      <h3 class="cmp-test__title" id={`test-${t.id}`}>{t.title}</h3>
+                      <ul class="cmp-test__facts">
+                        {t.facts.map((f) => <li>{f}</li>)}
+                      </ul>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        </main>
+        <SiteFooter
+          footer={content.footer}
+          homeHref={VERSION_D_HOME}
+          routes={VERSION_D_ROUTES}
+          labels={{ homeLink: ui['home-link'], footerNavigation: ui['footer-navigation'], legalNavigation: ui['legal-navigation'] }}
+        />
+      </div>
+    </div>
+    <MegaMenu
+      tagline={content.footer.tagline}
+      columns={content.footer.columns}
+      assistant={content.assistant}
+      homeHref={VERSION_D_HOME}
+      routes={VERSION_D_ROUTES}
+      labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
+    />
+    <PinnedMenu nav={content.nav} labels={headerLabels} homeHref={VERSION_D_HOME} />
+  </div>
+  <AssistantChat
+    content={content.chat}
+    messages={{
+      demoNotice: ui['assistant-demo-notice'],
+      selectedLabel: ui['assistant-selected-label'],
+      previewNotice: ui['preview-link-notice'],
+    }}
+  />
+  <script type="application/json" id="asset-versions" set:html={JSON.stringify(assetVersions())} />
+  <script src="../../scripts/homepage/index.ts"></script>
+</BaseLayout>
+
+<script>
+  // By mode: the section pins while the card row moves. Desktop shows three cards; one scroll gesture (data-scroll-stops)
+  // slides the row on to the fourth and back. Phones show one card with the edges of its neighbours, and the
+  // vertical scroll steps the row sideways one card at a time.
+  const modes = document.querySelector<HTMLElement>('[data-modes]');
+  const track = modes?.querySelector<HTMLElement>('[data-modes-track]');
+  if (modes && track) {
+    const desktop = matchMedia('(min-width: 1024px)');
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const count = track.children.length;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (still.matches && !desktop.matches) {
+        track.style.removeProperty('--x');
+        return;
+      }
+      const rect = modes.getBoundingClientRect();
+      const span = Math.max(rect.height - innerHeight, 1);
+      const p = Math.min(Math.max(-rect.top / span, 0), 1);
+      const steps = desktop.matches ? count - 3 : count - 1;
+      const x = desktop.matches && !still.matches ? p * steps : Math.round(p * steps);
+      track.style.setProperty('--x', x.toFixed(4));
+    };
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request);
+    desktop.addEventListener('change', request);
+    update();
+  }
+
+  // Test films: a short muted loop plays while the card is on screen (not with reduced motion); "Watch the full
+  // test" swaps in the full film with sound and controls.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('[data-test-video]'));
+  const full = new WeakSet<HTMLVideoElement>();
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const v = target as HTMLVideoElement;
+        if (full.has(v)) {
+          if (!isIntersecting) v.pause();
+          continue;
+        }
+        if (isIntersecting && !reduced) {
+          if (!v.src) v.src = v.dataset.loop!;
+          v.play().catch(() => {});
+        } else v.pause();
+      }
+    },
+    { threshold: 0.35 },
+  );
+  videos.forEach((v) => io.observe(v));
+  document.querySelectorAll<HTMLButtonElement>('[data-test-play]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const v = button.parentElement!.querySelector<HTMLVideoElement>('[data-test-video]')!;
+      full.add(v);
+      v.src = v.dataset.full!;
+      v.loop = false;
+      v.muted = false;
+      v.controls = true;
+      v.play().catch(() => {});
+      button.hidden = true;
+      v.focus();
+    });
+  });
+</script>
+
+<style>
+  .cmp-sec {
+    position: relative;
+  }
+  .cmp-approvals {
+    background:
+      radial-gradient(70% 55% at 85% 100%, rgba(161, 134, 194, 0.3), rgba(161, 134, 194, 0) 70%),
+      #2a2530;
+    color: #dbd6eb;
+  }
+  .cmp-dg,
+  .cmp-tests {
+    background:
+      radial-gradient(70% 55% at 85% 100%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
+      radial-gradient(60% 50% at 10% 0%, rgba(32, 32, 32, 0.08), rgba(32, 32, 32, 0) 70%),
+      #e8e8e8;
+    color: var(--color-ink);
+  }
+  .cmp-modes {
+    background: var(--color-indigo);
+    color: #88d3ff;
+  }
+  .cmp-approvals :global(.rules),
+  .cmp-modes :global(.rules) {
+    --rule: rgba(161, 134, 194, 0.35);
+    --rule-m: rgba(161, 134, 194, 0.25);
+  }
+  .cmp-caption,
+  .cmp-heading,
+  .cmp-lead {
+    margin: 0;
+  }
+  .cmp-caption {
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .cmp-heading {
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .cmp-lead {
+    font-weight: var(--weight-light);
+    line-height: 1.3;
+  }
+  .cmp-approvals .cmp-lead,
+  .cmp-modes .cmp-lead {
+    color: var(--color-bg);
+  }
+
+  /* approvals: the deck's outlined logo cards */
+  .cmp-logos,
+  .cmp-regs,
+  .cmp-cards,
+  .cmp-test__facts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cmp-logos {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .cmp-logo {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid rgba(219, 214, 235, 0.7);
+    border-radius: 12px;
+  }
+  .cmp-logo img {
+    display: block;
+    object-fit: contain;
+  }
+  .cmp-logo__name {
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  /* dangerous goods: a two-column register of the regulations */
+  .cmp-regs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
+  }
+  .cmp-reg {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-top: 1px solid rgba(32, 32, 32, 0.35);
+  }
+  .cmp-reg__name {
+    font-weight: var(--weight-regular);
+    line-height: 1.3;
+  }
+  .cmp-reg__ref {
+    flex: none;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-indigo);
+  }
+
+  /* modes */
+  .cmp-cards {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--card-w);
+    transform: translateX(calc(var(--x, 0) * -1 * (var(--card-w) + var(--card-gap))));
+  }
+  .cmp-cards__viewport {
+    overflow: hidden;
+  }
+  .cmp-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(136, 211, 255, 0.35);
+    border-radius: var(--radius);
+    background: rgba(136, 211, 255, 0.05);
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+  }
+  /* hover / focus: the filled light-blue card */
+  .cmp-card:is(:hover, :focus-within) {
+    border-color: transparent;
+    background: #88d3ff;
+    color: var(--color-indigo);
+  }
+  .cmp-card .cmp-card__text {
+    transition: color 0.35s ease;
+  }
+  .cmp-card:is(:hover, :focus-within) .cmp-card__text {
+    color: var(--color-indigo);
+  }
+  .cmp-card__n {
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .cmp-card__title {
+    margin: 0;
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+  }
+  .cmp-card__text {
+    margin: 0;
+    color: var(--color-bg);
+    font-weight: var(--weight-light);
+    line-height: 1.4;
+  }
+  .cmp-card__link {
+    box-sizing: border-box;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+  }
+  .cmp-card__link:focus-visible {
+    outline: none;
+  }
+  .cmp-card__cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+  }
+  .cmp-card__cta svg,
+  .cmp-test__play svg {
+    flex: none;
+  }
+  .cmp-card__cta svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .cmp-card__link:is(:hover, :focus-visible) .cmp-card__cta svg {
+    transform: translateX(4px);
+  }
+
+  /* testing */
+  .cmp-tests__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .cmp-test {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #e9e4f1;
+  }
+  .cmp-test__media {
+    position: relative;
+    aspect-ratio: 2 / 1;
+    background: var(--color-ink);
+  }
+  .cmp-test__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cmp-test__play {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(250, 250, 250, 0.92);
+    color: var(--color-ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .cmp-test__play:hover {
+    background: #fff;
+  }
+  .cmp-test__play svg {
+    fill: currentColor;
+  }
+  .cmp-test__meta {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--color-indigo);
+  }
+  .cmp-test__title {
+    margin: 0;
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+  }
+  .cmp-test__facts li {
+    position: relative;
+    font-weight: var(--weight-light);
+    line-height: 1.4;
+  }
+  .cmp-test__facts li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 0.35em;
+    height: 0.35em;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* ---- Desktop: 900 screens on the 1440 grid. Caption y92 on the y106 rule, heading y136, content to y836. ---- */
+  @media (min-width: 1024px) {
+    .cmp-sec__frame {
+      height: calc(900 * var(--u));
+    }
+    .cmp-caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(92 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    .cmp-head {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(136 * var(--u));
+      width: calc(1200 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(18 * var(--u));
+    }
+    .cmp-heading {
+      font-size: calc(49 * var(--u));
+    }
+    .cmp-lead {
+      width: calc(760 * var(--u));
+      font-size: calc(20 * var(--u));
+    }
+
+    .cmp-logos {
+      position: absolute;
+      left: calc(120 * var(--u));
+      width: calc(1200 * var(--u));
+      top: calc(380 * var(--u));
+      height: calc(400 * var(--u));
+      gap: calc(16 * var(--u));
+    }
+    .cmp-logo {
+      gap: calc(40 * var(--u));
+      padding: 0 calc(10 * var(--u));
+    }
+    .cmp-logo img {
+      width: calc(150 * var(--u));
+      height: calc(150 * var(--u));
+    }
+    .cmp-logo__name {
+      min-height: 2.5em;
+      font-size: calc(20 * var(--u));
+    }
+
+    .cmp-regs {
+      position: absolute;
+      left: calc(120 * var(--u));
+      width: calc(1200 * var(--u));
+      top: calc(380 * var(--u));
+      bottom: calc(64 * var(--u));
+      column-gap: calc(80 * var(--u));
+    }
+    .cmp-reg {
+      gap: calc(24 * var(--u));
+      padding-top: calc(18 * var(--u));
+    }
+    .cmp-reg__name {
+      font-size: calc(20 * var(--u));
+    }
+    .cmp-reg__ref {
+      font-size: calc(16 * var(--u));
+    }
+
+    /* pinned for one extra screen: three cards in the 1264 frame, the row slides one card on */
+    .cmp-modes {
+      height: calc(100svh * 2);
+      overflow: visible;
+    }
+    .cmp-modes__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .cmp-modes .cmp-sec__frame :global(.rules) {
+      top: min(0px, (900 * var(--u) - 100svh) / 2);
+      bottom: min(0px, (900 * var(--u) - 100svh) / 2);
+    }
+    .cmp-cards__viewport {
+      position: absolute;
+      left: calc(88 * var(--u));
+      width: calc(1264 * var(--u));
+      top: calc(380 * var(--u));
+      bottom: calc(64 * var(--u));
+    }
+    .cmp-cards {
+      --card-gap: calc(16 * var(--u));
+      --card-w: calc((1264 * var(--u) - 2 * var(--card-gap)) / 3);
+      height: 100%;
+      gap: var(--card-gap);
+    }
+    .cmp-card,
+    .cmp-card__link {
+      padding: calc(24 * var(--u));
+      gap: calc(12 * var(--u));
+    }
+    .cmp-card--cta {
+      padding: 0;
+    }
+    .cmp-card__n {
+      font-size: calc(13 * var(--u));
+    }
+    .cmp-card__title {
+      font-size: calc(25 * var(--u));
+    }
+    .cmp-card__text {
+      font-size: calc(16 * var(--u));
+    }
+    .cmp-card__cta {
+      gap: calc(10 * var(--u));
+      font-size: calc(20 * var(--u));
+    }
+    .cmp-card__cta svg {
+      width: calc(25 * var(--u));
+      height: calc(21 * var(--u));
+    }
+
+    .cmp-tests__grid {
+      position: absolute;
+      left: calc(88 * var(--u));
+      width: calc(1264 * var(--u));
+      top: calc(240 * var(--u));
+      bottom: calc(64 * var(--u));
+      gap: calc(16 * var(--u));
+    }
+    .cmp-test__play {
+      left: calc(20 * var(--u));
+      bottom: calc(20 * var(--u));
+      gap: calc(10 * var(--u));
+      padding: calc(10 * var(--u)) calc(18 * var(--u)) calc(10 * var(--u)) calc(14 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .cmp-test__play svg {
+      width: calc(16 * var(--u));
+      height: calc(16 * var(--u));
+    }
+    .cmp-test__body {
+      display: flex;
+      flex-direction: column;
+      gap: calc(10 * var(--u));
+      padding: calc(24 * var(--u)) calc(32 * var(--u));
+    }
+    .cmp-test__meta {
+      font-size: calc(13 * var(--u));
+    }
+    .cmp-test__title {
+      font-size: calc(25 * var(--u));
+    }
+    .cmp-test__facts {
+      display: flex;
+      flex-direction: column;
+      gap: calc(6 * var(--u));
+      margin-top: calc(4 * var(--u));
+    }
+    .cmp-test__facts li {
+      padding-left: calc(18 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+  }
+
+  /* ---- Phones and tablets: the same blocks in flow ---- */
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .cmp-modes {
+      height: calc(100svh * var(--count));
+      overflow: visible;
+    }
+    .cmp-modes__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+    }
+    .cmp-modes .cmp-sec__frame {
+      box-sizing: border-box;
+      height: 100%;
+      justify-content: center;
+    }
+  }
+  /* phones with reduced motion: a plain sideways swipe */
+  @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+    .cmp-cards__viewport {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 0 36px;
+    }
+    .cmp-card {
+      scroll-snap-align: start;
+    }
+  }
+  @media (max-width: 1023px) {
+    .cmp-sec__frame {
+      padding: 72px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .cmp-caption {
+      font-size: 13px;
+    }
+    .cmp-head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cmp-heading {
+      font-size: 32px;
+    }
+    .cmp-lead {
+      font-size: 18px;
+    }
+    .cmp-logos {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .cmp-logo {
+      gap: 18px;
+      padding: 24px 12px;
+    }
+    .cmp-logo img {
+      width: 96px;
+      height: 96px;
+    }
+    .cmp-logo__name {
+      font-size: 15px;
+    }
+    .cmp-regs {
+      grid-template-columns: 1fr;
+    }
+    .cmp-reg {
+      gap: 16px;
+      padding: 12px 0;
+    }
+    .cmp-reg__name {
+      font-size: 16px;
+    }
+    .cmp-reg__ref {
+      font-size: 14px;
+    }
+    /* one card at a time with its neighbours' edges showing; the vertical scroll steps the row sideways */
+    .cmp-cards__viewport {
+      margin: 0 -24px;
+      padding: 0 36px;
+    }
+    .cmp-cards {
+      --card-gap: 12px;
+      --card-w: calc(100vw - 72px);
+      gap: var(--card-gap);
+      transition: transform 0.6s cubic-bezier(0.45, 0, 0.15, 1);
+    }
+    .cmp-card,
+    .cmp-card__link {
+      padding: 20px;
+      gap: 8px;
+    }
+    .cmp-card--cta {
+      padding: 0;
+    }
+    .cmp-card__n {
+      font-size: 13px;
+    }
+    .cmp-card__title {
+      font-size: 22px;
+    }
+    .cmp-card__text {
+      font-size: 15px;
+    }
+    .cmp-card__cta {
+      margin-top: 8px;
+      gap: 8px;
+      font-size: 17px;
+    }
+    .cmp-card__cta svg {
+      width: 20px;
+      height: 17px;
+    }
+    .cmp-tests__grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .cmp-test__play {
+      left: 12px;
+      bottom: 12px;
+      gap: 8px;
+      padding: 8px 14px 8px 12px;
+      font-size: 14px;
+    }
+    .cmp-test__play svg {
+      width: 14px;
+      height: 14px;
+    }
+    .cmp-test__body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 20px;
+    }
+    .cmp-test__meta {
+      font-size: 13px;
+    }
+    .cmp-test__title {
+      font-size: 22px;
+    }
+    .cmp-test__facts li {
+      padding-left: 16px;
+      font-size: 15px;
+    }
+  }
+</style>

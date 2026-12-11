@@ -6,9 +6,12 @@ interface Props {
   heading: string;
   text: string;
   link: { id: string; label: string };
+  /** 1 when the band opens the page (no hero above it), so its heading is the page's h1. */
+  headingLevel?: 1 | 2;
 }
 
-const { variant = 'b', heading, text, link } = Astro.props;
+const { variant = 'b', heading, text, link, headingLevel = 2 } = Astro.props;
+const Heading = headingLevel === 1 ? 'h1' : 'h2';
 const isC = variant === 'c';
 // Variant C (Desktop - 20) is a short indigo band; its two horizontals sit at 68 / 252 (vs 68/401/479).
 const introHlines = isC ? [68, 252] : [68, 401, 479];
@@ -21,7 +24,7 @@ const introHlines = isC ? [68, 252] : [68, 401, 479];
       <p class="intro__text" data-reveal>{text}</p>
       <a class="intro__link hover-weight" href={`#${link.id}`} data-reveal style="--reveal-order: 1" data-text={link.label}>{link.label}</a>
     </div>
-    <h2 class="intro__heading" id="intro-heading" data-reveal>{heading}</h2>
+    <Heading class="intro__heading" id="intro-heading" data-reveal>{heading}</Heading>
   </div>
 </section>
 
@@ -60,7 +63,7 @@ const introHlines = isC ? [68, 252] : [68, 401, 479];
     }
     .intro__text,
     .intro__link {
-      font-size: calc(24 * var(--u));
+      font-size: calc(var(--fs-24, 24) * var(--u));
       line-height: calc(28.8 * var(--u));
     }
     .intro__link {
@@ -71,7 +74,7 @@ const introHlines = isC ? [68, 252] : [68, 401, 479];
       left: calc(120 * var(--u));
       top: calc(342 * var(--u));
       width: calc(891 * var(--u));
-      font-size: calc(64 * var(--u));
+      font-size: calc(var(--fs-64, 64) * var(--u));
       line-height: calc(73.6 * var(--u));
     }
   }
@@ -86,15 +89,15 @@ const introHlines = isC ? [68, 252] : [68, 401, 479];
       gap: 56px;
     }
     .intro__text {
-      font-size: 22px;
+      font-size: calc(var(--fs-22, 22) * 1px);
       line-height: 1.25;
     }
     .intro__link {
       margin-top: 20px;
-      font-size: 18px;
+      font-size: calc(var(--fs-18, 18) * 1px);
     }
     .intro__heading {
-      font-size: 40px;
+      font-size: calc(var(--fs-40, 40) * 1px);
       line-height: 42px;
       position: relative;
     }
@@ -126,7 +129,7 @@ const introHlines = isC ? [68, 252] : [68, 401, 479];
       margin-left: auto;
     }
     .intro__heading {
-      font-size: 52px;
+      font-size: calc(var(--fs-52, 52) * 1px);
       line-height: 1.1;
       max-width: 720px;
     }
@@ -153,7 +156,7 @@ const introHlines = isC ? [68, 252] : [68, 401, 479];
     }
     .intro--c .intro__text,
     .intro--c .intro__link {
-      font-size: calc(22 * var(--u));
+      font-size: calc(var(--fs-22, 22) * var(--u));
       line-height: calc(26.4 * var(--u));
     }
     .intro--c .intro__link {
@@ -163,7 +166,7 @@ const introHlines = isC ? [68, 252] : [68, 401, 479];
       /* Desktop - 21: 44px (down from 52) so it stays on one line, at y211 with the baseline on the y252
          rule; nowrap guarantees one line as it scales with --u. */
       top: calc(211 * var(--u));
-      font-size: calc(44 * var(--u));
+      font-size: calc(var(--fs-44, 44) * var(--u));
       line-height: calc(50.6 * var(--u));
       white-space: nowrap;
     }

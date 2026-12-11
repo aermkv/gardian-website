@@ -1,0 +1,349 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+
+/**
+ * Sustainability page: why rail (Anton 2026-12-10, after the Awwwards "SOTD / SCORE" block). One pinned section in
+ * place of the three separate rail stat screens: a large heading, an arrow pointing at the big figure of the active
+ * stat, and three columns along the bottom, each with its caption, a shared bar and its sentence.
+ *
+ * Scroll (sustainability.ts, initRailImpact): the first column's bar fills as the section arrives; each next gesture
+ * fills the next one and swaps the big figure to it (data-scroll-stops). The facts stay as real text in the columns;
+ * the big figure repeats them for show and is hidden from assistive tech.
+ */
+interface Props {
+  caption: string;
+  heading: string;
+  items: { id: string; caption: string; stat: string; big: string; unit: string; text: string }[];
+}
+
+const { caption, heading, items } = Astro.props;
+const stops = items.slice(1).map((_, i) => ((i + 1) / (items.length - 1)).toFixed(4)).join(',');
+---
+
+<section class="band why" id="why-rail" aria-labelledby="why-heading" data-nav-theme="dark" data-why data-scroll-stops={stops} style={`--count:${items.length}`}>
+  <div class="why__stage">
+    <div class="frame why__frame">
+      <GridRules tone="dark" />
+      <p class="why__caption">{caption}</p>
+      <h2 class="why__heading" id="why-heading">{heading}</h2>
+      <div class="why__figure" aria-hidden="true">
+        <svg class="why__arrow" viewBox="0 0 80 70"><path d="M2.5 35H72.5" /><path d="M42.5 5L72.5 35L42.5 65" /></svg>
+        <span class="why__bigs">
+          {items.map((item, i) => (
+            <span class="why__big" data-why-big data-active={i === 0 ? 'true' : 'false'}>
+              <span class="why__num">{item.big}</span>
+              <span class="why__unit">{item.unit}</span>
+            </span>
+          ))}
+        </span>
+      </div>
+      <ol class="why__cols">
+        {items.map((item, i) => (
+          <li class="why__col" id={item.id} data-why-col data-active={i === 0 ? 'true' : 'false'}>
+            <p class="why__label">{item.caption}</p>
+            <p class="why__stat">{item.stat}</p>
+            <span class="why__bar" aria-hidden="true"><span class="why__fill"></span></span>
+            <p class="why__text">{item.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRailImpact } from '../../scripts/sustainability';
+  initRailImpact();
+</script>
+
+<style>
+  .why {
+    background: var(--color-indigo);
+    color: #88d3ff;
+  }
+  .why :global(.rules) {
+    --rule: rgba(57, 156, 215, 0.3);
+    --rule-m: rgba(57, 156, 215, 0.2);
+  }
+  .why__caption,
+  .why__heading,
+  .why__label,
+  .why__stat,
+  .why__text {
+    margin: 0;
+  }
+  .why__caption {
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  /* Figma 1710:63 (Anton 2026-12-11): 61 Regular, 110%, -3% */
+  .why__heading {
+    font-weight: var(--weight-regular);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .why__figure {
+    display: flex;
+    align-items: center;
+  }
+  .why__arrow {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 7.5;
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
+    overflow: hidden;
+  }
+  /* the three figures share one spot; the active one rises in, the others drop out */
+  .why__bigs {
+    position: relative;
+    display: grid;
+  }
+  .why__big {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    translate: 0 0.25em;
+    transition: opacity 0.45s ease, translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .why__big[data-active="true"] {
+    opacity: 1;
+    translate: 0 0;
+  }
+  /* Figma 1710:63 (Anton 2026-12-10): "Title" style, 96 Semibold, line height 1.2, -2% */
+  .why__num {
+    white-space: nowrap;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-bg);
+  }
+  .why__unit {
+    font-weight: var(--weight-regular);
+    line-height: 1.25;
+  }
+  .why__cols {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(var(--count), 1fr);
+  }
+  .why__col {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px dashed rgba(136, 211, 255, 0.35);
+    transition: color 0.45s ease;
+    color: rgba(136, 211, 255, 0.6);
+  }
+  .why__col[data-active="true"] {
+    color: #88d3ff;
+  }
+  .why__label {
+    line-height: 1.5;
+  }
+  .why__stat {
+    font-weight: var(--weight-bold);
+    line-height: 1.5;
+  }
+  /* one continuous bar across the columns; each column fills its own share (--f, sustainability.ts) */
+  .why__bar {
+    position: relative;
+    display: block;
+    background: rgba(136, 211, 255, 0.06);
+    border-top: 1px solid rgba(136, 211, 255, 0.3);
+    border-bottom: 1px solid rgba(136, 211, 255, 0.3);
+  }
+  .why__col:last-child .why__bar {
+    border-right: 1px solid rgba(136, 211, 255, 0.3);
+  }
+  .why__fill {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform: scaleX(var(--f, 1));
+    background: rgba(136, 211, 255, 0.32);
+    transition: background-color 0.45s ease;
+  }
+  .why__col[data-active="true"] .why__fill {
+    background: #88d3ff;
+  }
+  .why__text {
+    color: var(--color-bg);
+    font-weight: var(--weight-light);
+    line-height: 1.5;
+    opacity: 0.6;
+    transition: opacity 0.45s ease;
+  }
+  .why__col[data-active="true"] .why__text {
+    opacity: 1;
+  }
+
+  /* ---- Desktop: one 1440×900 screen, pinned while the three bars fill ---- */
+  @media (min-width: 1024px) {
+    .why {
+      height: calc(100svh * var(--count));
+      overflow: visible;
+    }
+    .why__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .why__frame {
+      height: calc(900 * var(--u));
+    }
+    .why__frame :global(.rules) {
+      top: min(0px, (900 * var(--u) - 100svh) / 2);
+      bottom: min(0px, (900 * var(--u) - 100svh) / 2);
+    }
+    .why__caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(112 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    .why__heading {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(148 * var(--u));
+      width: calc(1200 * var(--u));
+      font-size: calc(61 * var(--u));
+    }
+    /* the figure moves one grid column right per stat (x 121 / 321 / 521), following the active column */
+    .why__figure {
+      position: absolute;
+      left: calc((121 + 200 * var(--active, 0)) * var(--u));
+      top: calc(296 * var(--u));
+      gap: calc(28 * var(--u));
+      transition: left 0.7s cubic-bezier(0.45, 0, 0.15, 1);
+    }
+    .why__arrow {
+      width: calc(80 * var(--u));
+      height: calc(70 * var(--u));
+    }
+    .why__big {
+      gap: calc(14 * var(--u));
+    }
+    .why__num {
+      font-size: calc(96 * var(--u));
+    }
+    .why__unit {
+      width: calc(220 * var(--u));
+      padding-bottom: calc(18 * var(--u));
+      font-size: calc(25 * var(--u));
+    }
+    .why__cols {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(560 * var(--u));
+      width: calc(1200 * var(--u));
+    }
+    .why__col {
+      padding-top: calc(12 * var(--u));
+    }
+    .why__label,
+    .why__stat {
+      padding-left: calc(14 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .why__bar {
+      margin-top: calc(48 * var(--u));
+      height: calc(64 * var(--u));
+    }
+    .why__text {
+      margin-top: calc(24 * var(--u));
+      padding: 0 calc(40 * var(--u)) 0 calc(14 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+  }
+
+  /* ---- Phones / tablets with motion: same pinned steps; the columns become rows ---- */
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .why {
+      height: calc(100svh * var(--count));
+      overflow: visible;
+    }
+    .why__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+    }
+    .why__frame {
+      box-sizing: border-box;
+      height: 100%;
+    }
+  }
+  @media (max-width: 1023px) {
+    .why__frame {
+      padding: 96px 24px 32px;
+      display: flex;
+      flex-direction: column;
+    }
+    .why__caption {
+      font-size: 13px;
+    }
+    .why__heading {
+      margin-top: 10px;
+      font-size: 36px;
+    }
+    .why__figure {
+      margin-top: 24px;
+      gap: 14px;
+    }
+    .why__arrow {
+      width: 36px;
+      height: 32px;
+    }
+    .why__big {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .why__num {
+      font-size: 60px;
+    }
+    .why__unit {
+      font-size: 16px;
+    }
+    .why__cols {
+      margin-top: auto;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .why__col {
+      display: block;
+      border-left: 0;
+    }
+    .why__label,
+    .why__stat {
+      display: inline;
+      font-size: 14px;
+    }
+    .why__stat::before {
+      content: " · ";
+      font-weight: var(--weight-regular);
+    }
+    .why__bar {
+      margin-top: 6px;
+      height: 22px;
+      border: 1px solid rgba(136, 211, 255, 0.3);
+    }
+    .why__text {
+      margin-top: 6px;
+      font-size: 13px;
+    }
+  }
+  /* short phones: only the active row keeps its sentence, so all three bars stay on screen */
+  @media (max-width: 1023px) and (max-height: 760px) {
+    .why__col:not([data-active="true"]) .why__text {
+      display: none;
+    }
+  }
+</style>

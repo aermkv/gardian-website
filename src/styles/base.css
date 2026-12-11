@@ -1,3 +1,64 @@
+/*
+ * Adelle Sans from the viewer's own machine (Anton 2026-12-11). The installed Adelle Sans family registers its faces
+ * at weights that don't match CSS (on Anton's Mac Semibold sits at 500, so font-weight 600 drew Bold, and 300 / 350
+ * drew a hairline cut and Regular). Naming each face here pins it to its real weight, so Light, Semibold and Bold
+ * render as in Figma. local() only: Adelle Sans isn't licensed for the web, so everyone else still gets Figtree.
+ */
+@font-face {
+  font-family: "Adelle Sans";
+  font-style: normal;
+  font-weight: 100;
+  src: local("AdelleSans-Thin"), local("Adelle Sans Thin");
+}
+@font-face {
+  font-family: "Adelle Sans";
+  font-style: normal;
+  font-weight: 300;
+  src: local("AdelleSans-Light"), local("Adelle Sans Light");
+}
+@font-face {
+  font-family: "Adelle Sans";
+  font-style: normal;
+  font-weight: 400;
+  src: local("AdelleSans-Regular"), local("Adelle Sans Regular");
+}
+@font-face {
+  font-family: "Adelle Sans";
+  font-style: normal;
+  font-weight: 600;
+  src: local("AdelleSans-Semibold"), local("AdelleSans-SemiBold"), local("Adelle Sans Semibold");
+}
+@font-face {
+  font-family: "Adelle Sans";
+  font-style: normal;
+  font-weight: 700;
+  src: local("AdelleSans-Bold"), local("Adelle Sans Bold");
+}
+@font-face {
+  font-family: "Adelle Sans";
+  font-style: normal;
+  font-weight: 800;
+  src: local("AdelleSans-Extrabold"), local("AdelleSans-ExtraBold"), local("Adelle Sans Extrabold");
+}
+@font-face {
+  font-family: "Adelle Sans";
+  font-style: normal;
+  font-weight: 900;
+  src: local("AdelleSans-Heavy"), local("Adelle Sans Heavy");
+}
+@font-face {
+  font-family: "Adelle Sans";
+  font-style: italic;
+  font-weight: 400;
+  src: local("AdelleSans-Italic"), local("Adelle Sans Italic");
+}
+@font-face {
+  font-family: "Adelle Sans";
+  font-style: italic;
+  font-weight: 600;
+  src: local("AdelleSans-SemiboldItalic"), local("Adelle Sans Semibold Italic");
+}
+
 @font-face {
   font-family: "Figtree";
   font-style: normal;
@@ -132,7 +193,7 @@ a {
 .section-heading {
   max-width: 720px;
   margin: 0 auto 28px;
-  font-size: 34px;
+  font-size: calc(var(--fs-34, 34) * 1px);
   line-height: 1.1;
   font-weight: var(--weight-medium);
   color: var(--color-ink);
@@ -141,7 +202,7 @@ a {
   .section-heading {
     max-width: none;
     margin: 0 0 calc(36 * var(--u));
-    font-size: calc(40 * var(--u));
+    font-size: calc(var(--fs-40, 40) * var(--u));
     line-height: 1.2;
   }
 }
@@ -229,7 +290,7 @@ a {
   border-radius: var(--radius);
   background: var(--color-ink);
   color: var(--color-bg);
-  font-size: 15px;
+  font-size: calc(var(--fs-15, 15) * 1px);
   line-height: 1.35;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
   opacity: 0;

@@ -90,7 +90,7 @@ const { label, quoteMain, quoteAccent, links } = Astro.props;
       position: absolute;
       left: calc(120 * var(--u));
       top: calc(120 * var(--u));
-      font-size: calc(12 * var(--u));
+      font-size: calc(var(--fs-12, 12) * var(--u));
       line-height: 1.2;
     }
     .case__quote {
@@ -98,7 +98,7 @@ const { label, quoteMain, quoteAccent, links } = Astro.props;
       left: calc(120 * var(--u));
       top: calc(164 * var(--u));
       width: calc(1000 * var(--u));
-      font-size: calc(44 * var(--u));
+      font-size: calc(var(--fs-44, 44) * var(--u));
       line-height: calc(53.68 * var(--u));
     }
     .case__links {
@@ -112,7 +112,7 @@ const { label, quoteMain, quoteAccent, links } = Astro.props;
     }
     .case__link {
       gap: calc(8 * var(--u));
-      font-size: calc(16 * var(--u));
+      font-size: calc(var(--fs-16, 16) * var(--u));
       line-height: 1.2;
     }
     :global(.case__arrow) {
@@ -136,10 +136,10 @@ const { label, quoteMain, quoteAccent, links } = Astro.props;
       margin-inline: auto;
     }
     .case__label {
-      font-size: 11px;
+      font-size: calc(var(--fs-11, 11) * 1px);
     }
     .case__quote {
-      font-size: 30px;
+      font-size: calc(var(--fs-30, 30) * 1px);
       line-height: 36px;
       font-weight: var(--weight-regular);
     }
@@ -151,7 +151,7 @@ const { label, quoteMain, quoteAccent, links } = Astro.props;
       display: flex;
       min-height: 48px;
       gap: 16px;
-      font-size: 17px;
+      font-size: calc(var(--fs-17, 17) * 1px);
       line-height: 1.25;
     }
     .case__link span {

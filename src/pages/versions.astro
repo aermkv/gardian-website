@@ -1,0 +1,194 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Internal tracker of the homepage versions in progress (Anton, 2026-12-02): what each URL is, what it builds on,
+// and its Figma frame. noindex, not linked from the root page (that one is shared with the team).
+// Keep it current: add a row whenever a new homepage page is made.
+const figma = (node: string) => `https://www.figma.com/design/KVVVx65NU6o0NjI28zxGJS/Untitled?node-id=${node}`;
+
+type Version = { href: string; name: string; note: string; builds?: string; frame?: { label: string; url: string } };
+
+const current: Version[] = [
+  {
+    href: '/homepage-d/',
+    name: 'Version D',
+    note: 'The captions version with Anton’s 2026-12-08 edits: dark Ty-Gard®/Shock-Gard® selector panel with lilac names and chips, no blue glow behind Our products, lilac category cards over a lilac-to-charcoal glow, captions in sentence case, and the Tech Hub white-studio 3D scenes (baked shadows, truck closer to the container, camera 25% further out).',
+    builds: 'Captions',
+    frame: { label: 'Figma 1649:2768', url: figma('1649-2768') },
+  },
+  {
+    href: '/homepage-c-900-intro/',
+    name: 'Opens on the animation',
+    note: 'No hero. The page opens on the assembly’s intro screen, which takes the hero heading (“Cargo protected by technology”) and the menu; the pinned bar takes over once the copy floats away. Everything after it is the captions version.',
+    builds: 'Captions',
+    frame: { label: 'Figma 1604:1690', url: figma('1604-1690') },
+  },
+  {
+    href: '/homepage-c-900-captions/',
+    name: 'Captions',
+    note: '1.25 type scale with the section titles as all-caps 13 Semibold captions (Our Products, Cargo Protection by Category, Get in Touch, and the case-study label), each on its rule. Smaller Load Planner type.',
+    builds: '1.25 type scale',
+    frame: { label: 'Figma 1593:1182', url: figma('1593-1182') },
+  },
+  {
+    href: '/homepage-c-900-scale/',
+    name: '1.25 type scale',
+    note: 'Every font size on the 1.25 scale (13 · 16 · 20 · 25 · 31 · 39 · 49), section titles at 31 Regular, baselines on the horizontal rules. Figma text styles “Scale / …”.',
+    builds: '900 sections',
+    frame: { label: 'Figma 1597:70', url: figma('1597-70') },
+  },
+  {
+    href: '/homepage-c-900/',
+    name: '900 sections',
+    note: 'Every section one 1440×900 screen with section-by-section scrolling; the intro band merged into the scroll-driven Ty-Gard® assembly; dark Load Planner with the glass card. Original type sizes.',
+    builds: 'Variant C',
+    frame: { label: 'Figma 1574:25', url: figma('1574-25') },
+  },
+];
+
+const earlier: Version[] = [
+  { href: '/homepage-c-assembly/', name: 'Variant C + assembly', note: 'Variant C with the Ty-Gard® assembly animation after Our Products; normal section heights.', builds: 'Variant C' },
+  { href: '/homepage-c/', name: 'Variant C', note: 'Anton’s working URL for variant C (indigo intro band, combined categories panel).' },
+  { href: '/homepage-b/', name: 'Variant C (shared URL)', note: 'Shows variant C under the URL already shared with the team.' },
+  { href: '/homepage-b-shadows/', name: 'Variant C, soft shadows', note: 'Variant C with softer, more diffuse shadows in the 3D product scenes.' },
+  { href: '/homepage-a/', name: 'Variant A', note: 'Separate assistant panel followed by three photo cards.' },
+];
+
+const other: Version[] = [
+  { href: '/about/sustainability/', name: 'Sustainability (overview)', note: 'General sustainability page at its sitemap URL (/sustainability/ forwards here), linked from version D. Ty-Gard®-first materials, a teaser to the Shock-Gard® circular economy, Why rail and the carbon calculator (layout only).' },
+  { href: '/products/shock-gard/', name: 'Shock-Gard® pages', note: 'Portfolio, How to Use, How It Works, How It’s Made and Circular Economy (with the animated linear → circular economy sequence). Copy from shock-gard.com; placeholders where it has none.' },
+  { href: '/sustainability-hero/', name: 'Sustainability (with hero)', note: 'The Sustainability page as it was on 2026-12-10, opening on the “Securement built for a circular economy” hero.' },
+  { href: '/load-planner-preview/', name: 'Load Planner (preview)', note: 'The homepage Load Planner wizard on its own.' },
+  { href: '/resources/load-planner/', name: 'Load Planner (full page)', note: 'The full Load Planner page.' },
+  { href: '/resources/compliance/', name: 'Compliance', note: 'Regulatory approvals (deck logos), the Ty-Gard DS™ dangerous goods list, compliance by mode and the impact test films. Linked from the footer, the menu and the homepage accordion.' },
+];
+
+const groups = [
+  { id: 'current', title: 'Current: the 900-section prototypes', intro: 'Desktop first, newest at the top. Each builds on the one below it.', items: current },
+  { id: 'earlier', title: 'Earlier homepage versions', intro: '', items: earlier },
+  { id: 'other', title: 'Other pages', intro: '', items: other },
+];
+---
+
+<BaseLayout title="Homepage versions" locale="en" noindex bodyClass="versions">
+  <main class="v" id="main">
+    <h1 class="v__title">Homepage versions</h1>
+    <p class="v__lede">Every homepage version in progress, what changed in each, and its Figma frame.</p>
+    {groups.map((g) => (
+      <section class="v__group" aria-labelledby={`v-${g.id}`}>
+        <h2 class="v__group-title" id={`v-${g.id}`}>{g.title}</h2>
+        {g.intro && <p class="v__group-intro">{g.intro}</p>}
+        <ol class="v__list">
+          {g.items.map((v) => (
+            <li class="v__item">
+              <div class="v__head">
+                <a class="v__name" href={v.href}>{v.name}</a>
+                <code class="v__url">{v.href}</code>
+              </div>
+              <p class="v__note">{v.note}</p>
+              {(v.builds || v.frame) && (
+                <p class="v__meta">
+                  {v.builds && <span>Builds on: {v.builds}</span>}
+                  {v.frame && <a href={v.frame.url} target="_blank" rel="noopener">{v.frame.label} ↗</a>}
+                </p>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </main>
+</BaseLayout>
+
+<style>
+  .v {
+    max-width: 760px;
+    margin-inline: auto;
+    padding: 64px 24px 96px;
+    color: var(--color-ink);
+  }
+  .v__title {
+    font-size: 39px;
+    line-height: 1.2;
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.02em;
+  }
+  .v__lede {
+    margin-top: 12px;
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: var(--weight-light);
+    color: var(--color-ink-soft);
+  }
+  .v__group {
+    margin-top: 48px;
+  }
+  .v__group-title {
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .v__group-intro {
+    margin-top: 4px;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: var(--weight-light);
+    color: var(--color-ink-soft);
+  }
+  .v__list {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+  }
+  .v__item {
+    padding: 18px 22px;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius);
+    background: var(--color-white);
+  }
+  .v__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+  }
+  .v__name {
+    font-size: 20px;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .v__name:hover {
+    text-decoration: underline;
+  }
+  .v__url {
+    font-size: 13px;
+    color: var(--color-ink-soft);
+  }
+  .v__note {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: var(--weight-light);
+  }
+  .v__meta {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  .v__meta a {
+    color: inherit;
+  }
+</style>

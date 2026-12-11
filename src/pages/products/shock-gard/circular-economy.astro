@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BrandPage from '../../../components/product/BrandPage.astro';
+import EconomySequence from '../../../components/sustainability/EconomySequence.astro';
+import RailImpact from '../../../components/sustainability/RailImpact.astro';
+import CarbonCalculator from '../../../components/sustainability/CarbonCalculator.astro';
+import { CIRCULAR_ECONOMY, LINEAR_ECONOMY, RAIL } from '../../../lib/sustainability';
+import { getHomepage, getTexts } from '../../../lib/content';
+import { homepageUiKeys } from '../../../lib/homepage-ui';
+
+// Shock-Gard Circular Economy (/products/shock-gard/circular-economy/; sitemap). The detailed sustainability story
+// for Shock-Gard: the animated linear → circular economy sequence (moved here from the general page, which now
+// links to it), Why rail right after it and the carbon calculator (Anton 2026-12-10: the reuse topics and the
+// links to the general page are left out for now). The general page (/about/sustainability/) covers
+// Gardian as a whole, so the two pages don't repeat each other.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+---
+
+<BaseLayout
+  title="Shock-Gard® Circular Economy | Gardian"
+  description="One-way blocking and bracing is used once and thrown away. Shock-Gard® panels are built for reuse, stacked for returns and tracked by RFID, so they go back into service."
+  locale={locale}
+  noindex
+>
+  <BrandPage brand="shock-gard" tab="circular-economy" brandSections={false} content={content} ui={ui}>
+    <h1 class="visually-hidden">Shock-Gard® Circular Economy</h1>
+    <EconomySequence linear={LINEAR_ECONOMY} circular={CIRCULAR_ECONOMY} />
+    <RailImpact caption="Why rail" heading="Rail moves more with less" items={RAIL} />
+    <CarbonCalculator />
+  </BrandPage>
+</BaseLayout>

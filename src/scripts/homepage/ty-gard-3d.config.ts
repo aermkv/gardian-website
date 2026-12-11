@@ -6,6 +6,44 @@
  * homepage has four toggle buttons from Anton's Figma (Interactive Area 1138:1514, components 1141:229): Container,
  * Ty-Patch, Ty-Gard and Cargo (2026-11-02).
  */
+/*
+ * Tech Hub white "studio" floor (we224.com, read 2026-12-08; files in Claude outputs/we224-2026-12-08):
+ *  - the truck sits closer to the container: container trailer `trailer_for_container_close_cab.gltf` (kingpin plate
+ *    moved +0.862 m, same .bin) and every model of the container scenes moved by `offset` [0, 0, -0.862];
+ *  - a baked shadow under each vehicle (container_20.webp / dry_van_trailer.webp) instead of the sun shadow;
+ *  - a very light grey disc under the model (floor_tint #e3e3e3, inner 0.35 / outer 2.6 half-diagonals);
+ *  - the camera 25% further out (camera_distance_scale 1.25).
+ */
+export const CONTAINER_OFFSET = [0, 0, -0.862] as const;
+export const STUDIO_CAMERA_DISTANCE_SCALE = 1.25;
+export const BAKED_SHADOW_CONTAINER_20: BakedShadow = {
+  url: '/models/ty-gard-ibc/shadows/container_20.webp',
+  center: [1.2283, -4.3429],
+  size: [8.0493, 12.5564],
+  opacity: 1,
+};
+export const BAKED_SHADOW_DRY_VAN: BakedShadow = {
+  url: '/models/ty-gard-ibc/shadows/dry_van_trailer.webp',
+  center: [1.2283, -1.6798],
+  size: [8.0493, 17.8825],
+  opacity: 1,
+};
+export const FLOOR_TINT = { color: '#e3e3e3', inner: 0.35, outer: 2.6 } as const;
+/** Tech Hub railcar baked shadows (we224.com config, read 2026-12-10): TTX (auto parts etc.) and the shortened TTX
+ * of the multi-layer roll paper option. */
+export const BAKED_SHADOW_RAILCAR_TTX: BakedShadow = {
+  url: '/models/shock-gard-auto-parts/shadows/railcar_ttx.webp',
+  center: [-0.0002, -0.0185],
+  size: [4.6567, 17.3984],
+  opacity: 1,
+};
+export const BAKED_SHADOW_RAILCAR_TTX_SHORT: BakedShadow = {
+  url: '/models/shock-gard-auto-parts/shadows/railcar_ttx_short.webp',
+  center: [-0.0002, 0.01],
+  size: [4.6567, 15.0348],
+  opacity: 1,
+};
+
 export const TY_GARD_SCENE = {
   /** Root of the copied files in /public (folder structure mirrors models/MODELS of the Tech Hub). */
   base: '/models/ty-gard-ibc/',
@@ -16,13 +54,13 @@ export const TY_GARD_SCENE = {
   // floor always stay. Ty-Gard and Ty-Patch are Tech Hub layers 4 and 5; the Cargo toggle is a homepage addition.
   models: [
     { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
-    { name: 'Trailer', file: 'MODELS/0021/trailer_for_container.gltf' },
-    { name: 'Container bottom', file: 'MODELS/0022/container_bottom.gltf' },
-    { name: 'Cargo', file: 'MODELS/0061/cargo_ibc.gltf', layer: 'cargo' },
-    { name: 'Ty-Gard', file: 'MODELS/0062/ty_gard_ibc.gltf', layer: 'ty-gard' },
-    { name: 'Ty-Patch', file: 'MODELS/0063/ty_patch_ibc.gltf', layer: 'ty-patch' },
+    { name: 'Trailer', file: 'MODELS/0021/trailer_for_container_close_cab.gltf', offset: CONTAINER_OFFSET },
+    { name: 'Container bottom', file: 'MODELS/0022/container_bottom.gltf', offset: CONTAINER_OFFSET },
+    { name: 'Cargo', file: 'MODELS/0061/cargo_ibc.gltf', layer: 'cargo', offset: CONTAINER_OFFSET },
+    { name: 'Ty-Gard', file: 'MODELS/0062/ty_gard_ibc.gltf', layer: 'ty-gard', offset: CONTAINER_OFFSET },
+    { name: 'Ty-Patch', file: 'MODELS/0063/ty_patch_ibc.gltf', layer: 'ty-patch', offset: CONTAINER_OFFSET },
     // "mipmaps": 9729 (LINEAR, no mipmaps) for the container walls, as in the Tech Hub config.
-    { name: 'Container walls', file: 'MODELS/0023/container_top.gltf', mipmaps: 9729, layer: 'container' },
+    { name: 'Container walls', file: 'MODELS/0023/container_top.gltf', mipmaps: 9729, layer: 'container', offset: CONTAINER_OFFSET },
   ],
   /**
    * Layer toggles (homepage addition, Anton 30.10: "layer functionality with gradual animation"): a layer fades
@@ -40,6 +78,8 @@ export const TY_GARD_SCENE = {
   far: 1000,
   startCameraPosition: [5.98, 5.21, 7.09] as [number, number, number],
   startCameraTarget: [1.77, 2.05, -0.13] as [number, number, number],
+  cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+  bakedShadow: BAKED_SHADOW_CONTAINER_20,
   /**
    * Tech Hub: viewports up to 992px move the camera 1.8x further away (mobile_camera_zoom_out), because
    * its mobile viewer is a full-screen portrait canvas. The homepage stage is a landscape card, so the
@@ -89,6 +129,45 @@ export const TY_GARD_SCENE = {
   shadowNormalBias: 0.01,
   shadowFloorRadius: 15,
 
+  /**
+   * Light floor grid (Anton 04.11: "a light floor grid … that fades out towards the horizon. I would make the grid even
+   * lighter than in my example"). His cabinet demo: #888888 lines at 50 % opacity fading into white fog 10–40 units
+   * away. Here the grid itself fades (fog would also grey the truck): lines of floorGridColor at floorGridOpacity
+   * (≈ #dbdbdb on white, lighter than his ≈ #c3c3c3), one cell = floorGridCell metres, full strength up to
+   * floorGridFadeStart from the middle of the scene and gone at floorGridFadeEnd.
+   */
+  floorGrid: true,
+  floorGridColor: '#888888',
+  floorGridOpacity: 0.3,
+  floorGridCell: 1,
+  floorGridLineWidth: 1.0,
+  floorGridFadeStart: 6,
+  floorGridFadeEnd: 32,
+  /**
+   * Colour overrides applied after loading (the glTF files stay byte copies of the Tech Hub). The white cab merged
+   * with the white page background, so it is a touch greyer — still white, but its silhouette reads.
+   * Keys are glTF material names; values are sRGB hex colours.
+   */
+  materialColors: {
+    cabin_white_paint_ID_4_Physical: '#d4d4d4',
+  } as Record<string, string>,
+  /** Anton 04.11: "limit the camera from going below the floor" — the orbit stops just above the horizon. */
+  maxPolarAngle: Math.PI / 2 - 0.02,
+
+  /**
+   * "Soft" look, only on /homepage-b-shadows/ (answer to Anton 04.11: "baking in more diffuse shadows/reflections for
+   * a higher quality rendered look"): soft-edged sun shadows (VSM) and real-time ambient occlusion (N8AO), so it
+   * still follows the layer toggles — baked shadows would stay when walls or cargo are hidden.
+   */
+  soft: {
+    shadowRadius: 12,
+    shadowBlurSamples: 24,
+    shadowBias: -0.0005,
+    aoRadius: 1.2,
+    aoDistanceFalloff: 0.4,
+    aoIntensity: 4,
+  },
+
   // Render quality.
   maxDevicePixelRatio: 1.5,
   lowQualityPixelRatio: 0.9,
@@ -98,11 +177,27 @@ export const TY_GARD_SCENE = {
 /** What differs between the product scenes; lights, controls and quality settings are shared (TY_GARD_SCENE). */
 export interface ProductScene {
   base: string;
-  models: readonly { name: string; file: string; layer?: string; mipmaps?: number }[];
+  /** offset: where the model sits in the scene (Tech Hub `offset`, set as its position). */
+  models: readonly { name: string; file: string; layer?: string; mipmaps?: number; offset?: readonly [number, number, number] }[];
   scale: number;
   startCameraPosition: readonly [number, number, number];
   startCameraTarget: readonly [number, number, number];
+  /** Tech Hub camera_distance_scale: the start camera sits this many times further from its target. */
+  cameraDistanceScale?: number;
+  /** Tech Hub baked_shadow: a shadow rendered in Blender, laid on the floor instead of the real-time sun shadow. */
+  bakedShadow?: BakedShadow;
+  /** What changes in the white studio (version D and the brand pages); other pages load the scene without it. */
+  studio?: Partial<Pick<ProductScene, 'models' | 'startCameraPosition' | 'startCameraTarget' | 'cameraDistanceScale' | 'bakedShadow'>>;
 }
+
+/** config.baked_shadow of the Tech Hub: the texture's alpha is the shadow; centre [x, z] and size [w, d] in metres. */
+export interface BakedShadow {
+  url: string;
+  center: readonly [number, number];
+  size: readonly [number, number];
+  opacity: number;
+}
+
 
 /**
  * Shock-Gard scene (Anton 30.10: "add the Shock-Gard preview (let's use the train car carrying transmissions)"):
@@ -112,6 +207,26 @@ export interface ProductScene {
  * 1177:1848: Railcar = the wagon walls only (Tech Hub layer 4, Anton 02.11; the floor and bogies stay), Shock-Gard
  * panel (layer 3) and Cargo (layer 2).
  */
+/**
+ * Tech Hub option "Multi-layer roll paper" (we224.com/?p=applications&option_id=multi_layer_roll_paper, config read
+ * 2026-12-10; Anton: "use the up-to-date Shock-Gard styling from the tech hub"): the shortened TTX railcar, stacked
+ * paper rolls and the new blue Shock-Gard panels (Tech Hub layer "Securement"), with its baked shadow and camera.
+ */
+export const SHOCK_GARD_ROLL_PAPER_MODELS: ProductScene['models'] = [
+  { name: 'TTX Railcar', file: 'MODELS/0158/railcar_shorted_ttx_bottom.gltf' },
+  { name: 'Cargo', file: 'MODELS/0162/cargo_multi_layer_roll_paper.gltf', layer: 'cargo' },
+  { name: 'Shock-Gard', file: 'MODELS/0163/securement_multi_layer_roll_paper.gltf', layer: 'shock-gard' },
+  { name: 'TTX Railcar Walls', file: 'MODELS/0159/railcar_shorted_ttx_top.gltf', layer: 'railcar' },
+];
+// Start view: the card's three-quarter railcar camera (the Tech Hub's [12.32, 5.48, 1.4] is side-on and far in the
+// card), as in Anton's Tech Hub screenshot of 2026-12-10.
+const SHOCK_GARD_STUDIO = {
+  models: SHOCK_GARD_ROLL_PAPER_MODELS,
+  startCameraPosition: [14.23, 7.22, 8.3],
+  startCameraTarget: [0.4, 1.4, 0.31],
+  bakedShadow: BAKED_SHADOW_RAILCAR_TTX_SHORT,
+} as const;
+
 export const SHOCK_GARD_SCENE: ProductScene = {
   base: '/models/shock-gard-auto-parts/',
   models: [
@@ -123,10 +238,326 @@ export const SHOCK_GARD_SCENE: ProductScene = {
   scale: 0.7,
   startCameraPosition: [14.23, 7.22, 8.3],
   startCameraTarget: [0.4, 1.4, 0.31],
+  // white studio: the Tech Hub's current Shock-Gard scene (roll paper, blue panels) instead of Auto Parts
+  studio: SHOCK_GARD_STUDIO,
 };
 
-/** Scene of each product id in homepage.json (products.items[].id). */
+/**
+ * Ty-Gard Tools & Accessories (/products/ty-gard/tools-accessories/, Anton 2026-12-11): the Tech Hub "Ty-Gard products"
+ * options ty_gard_ds_tensioning_tools, mobile_dispenser and installation_cart (we224.com config, read 2026-12-11).
+ * Models unchanged from the Tech Hub, each option's model scale and start camera; the dispenser and cart have a
+ * "Details" layer (Tech Hub layer 1) that the card toggles. No baked shadow there; the white studio backs the camera
+ * off 1.25x as on the Tech Hub.
+ */
+const TOOLS_BASE = '/models/ty-gard-tools/';
+export const TY_GARD_TOOL_SCENES: Record<string, ProductScene> = {
+  'ty-tool': {
+    base: TOOLS_BASE,
+    models: [{ name: 'Ty-Gard DS Tensioning Tools', file: 'ty_gard_ds_tensioning_tools/ty_gard_ds_tensioning_tools_20260924_r2.gltf' }],
+    scale: 9,
+    startCameraPosition: [0.98, 10.1, 8.45],
+    startCameraTarget: [-0.3, 3.5, 0.8],
+    studio: { cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE },
+  },
+  'mobile-dispenser': {
+    base: TOOLS_BASE,
+    models: [
+      { name: 'Mobile Dispenser', file: 'mobile_dispenser/mobile_dispenser_001.gltf' },
+      { name: 'Details', file: 'mobile_dispenser/mobile_dispenser_002.gltf', layer: 'details' },
+    ],
+    scale: 4,
+    startCameraPosition: [10.47, 16.28, 15.34],
+    startCameraTarget: [-0.74, 3.55, -3.72],
+    studio: { cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE },
+  },
+  'installation-cart': {
+    base: TOOLS_BASE,
+    models: [
+      { name: 'Installation Cart', file: 'installation_cart/installation_cart_001.gltf' },
+      { name: 'Details', file: 'installation_cart/installation_cart_002.gltf', layer: 'details' },
+    ],
+    scale: 2,
+    startCameraPosition: [1.92, 9.93, 11.89],
+    startCameraTarget: [-1.21, 1.89, -1.82],
+    studio: { cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE },
+  },
+};
+
+/** Scene of each product id in homepage.json (products.items[].id), plus the Ty-Gard tools. */
 export const PRODUCT_SCENES: Record<string, ProductScene> = {
   'ty-gard': TY_GARD_SCENE,
   'shock-gard': SHOCK_GARD_SCENE,
+  ...TY_GARD_TOOL_SCENES,
+};
+
+/** A Ty-Gard application scene: a Tech Hub option with its own cargo, Ty-Gard and Ty-Patch models. */
+export interface ApplicationScene extends ProductScene {
+  /** Tech Hub option_id (https://www.gardiantechhub.com/?p=applications&option_id=…). */
+  id: string;
+  /** Text of the application button in the Ty-Gard card. */
+  label: string;
+}
+
+/**
+ * Ty-Gard application buttons (Figma Interactive Area 1138:1514 + FIBCs, Anton 04.11: "Let's make the default
+ * application the FIBCs … we'll need to add that button also" and "link up the various application buttons under
+ * Ty-Gard to load up relevant models"). Every scene is the Tech Hub option of the same name, models copied unchanged
+ * from interactive_website_2.0/models (settings/services.py, read 2026-11-05) — all models of the new
+ * site come from the Tech Hub. Layers map onto the four homepage toggles: Cargo, Ty-Gard, Ty-Patch and the walls
+ * (Tech Hub "Container Walls" or, on trailer scenes, "Trailer Walls" → the Container walls toggle).
+ * "Boxes" = option boxes_with_pallets (20' container; the 40' option is the same load in a longer box).
+ */
+export const TY_GARD_APPLICATIONS: readonly ApplicationScene[] = [
+  {
+    id: 'boxes_with_pallets',
+    label: 'Boxes',
+    base: '/models/ty-gard-ibc/',
+    models: [
+      { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+      { name: 'Trailer', file: 'MODELS/0021/trailer_for_container_close_cab.gltf', offset: CONTAINER_OFFSET },
+      { name: 'Container bottom', file: 'MODELS/0022/container_bottom.gltf', offset: CONTAINER_OFFSET },
+      { name: 'Cargo', file: 'MODELS/0030/cargo_boxes_with_pallets.gltf', layer: 'cargo', offset: CONTAINER_OFFSET },
+      { name: 'Ty-Gard', file: 'MODELS/0031/ty_gard_boxes_with_pallets.gltf', layer: 'ty-gard', offset: CONTAINER_OFFSET },
+      { name: 'Ty-Patch', file: 'MODELS/0032/ty_patch_boxes_with_pallets.gltf', layer: 'ty-patch', offset: CONTAINER_OFFSET },
+      { name: 'Container Walls', file: 'MODELS/0023/container_top.gltf', layer: 'container', mipmaps: 9729, offset: CONTAINER_OFFSET },
+    ],
+    scale: 1,
+    startCameraPosition: [5.98, 5.21, 7.09],
+    startCameraTarget: [1.77, 2.05, -0.13],
+    cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+    bakedShadow: BAKED_SHADOW_CONTAINER_20,
+  },
+  {
+    id: 'totes_double_stacked',
+    label: 'Totes',
+    base: '/models/ty-gard-ibc/',
+    models: [
+      { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+      { name: 'Trailer', file: 'MODELS/0002/trailer.gltf' },
+      { name: 'Cargo', file: 'MODELS/0011/cargo_totes_double_stacked.gltf', layer: 'cargo' },
+      { name: 'Ty-Gard', file: 'MODELS/0012/ty_gard_totes_double_stacked.gltf', layer: 'ty-gard' },
+      { name: 'Ty-Patch', file: 'MODELS/0013/ty_patch_totes_double_stacked.gltf', layer: 'ty-patch' },
+      { name: 'Trailer Walls', file: 'MODELS/0003/trailer_top.gltf', layer: 'container', mipmaps: 9729 },
+    ],
+    scale: 1,
+    startCameraPosition: [4.88, 4.33, 11.79],
+    startCameraTarget: [1.68, 2.17, 4.92],
+    cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+    bakedShadow: BAKED_SHADOW_DRY_VAN,
+  },
+  {
+    id: 'ibc',
+    label: 'IBCs',
+    base: '/models/ty-gard-ibc/',
+    models: [
+      { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+      { name: 'Trailer', file: 'MODELS/0021/trailer_for_container_close_cab.gltf', offset: CONTAINER_OFFSET },
+      { name: 'Container bottom', file: 'MODELS/0022/container_bottom.gltf', offset: CONTAINER_OFFSET },
+      { name: 'Cargo', file: 'MODELS/0061/cargo_ibc.gltf', layer: 'cargo', offset: CONTAINER_OFFSET },
+      { name: 'Ty-Gard', file: 'MODELS/0062/ty_gard_ibc.gltf', layer: 'ty-gard', offset: CONTAINER_OFFSET },
+      { name: 'Ty-Patch', file: 'MODELS/0063/ty_patch_ibc.gltf', layer: 'ty-patch', offset: CONTAINER_OFFSET },
+      { name: 'Container Walls', file: 'MODELS/0023/container_top.gltf', layer: 'container', mipmaps: 9729, offset: CONTAINER_OFFSET },
+    ],
+    scale: 1,
+    startCameraPosition: [5.98, 5.21, 7.09],
+    startCameraTarget: [1.77, 2.05, -0.13],
+    cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+    bakedShadow: BAKED_SHADOW_CONTAINER_20,
+  },
+  {
+    id: 'fibc',
+    label: 'FIBCs',
+    base: '/models/ty-gard-ibc/',
+    models: [
+      { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+      { name: 'Trailer', file: 'MODELS/0021/trailer_for_container_close_cab.gltf', offset: CONTAINER_OFFSET },
+      { name: 'Container bottom', file: 'MODELS/0022/container_bottom.gltf', offset: CONTAINER_OFFSET },
+      { name: 'Cargo', file: 'MODELS/0033/cargo_fibc.gltf', layer: 'cargo', offset: CONTAINER_OFFSET },
+      { name: 'Ty-Gard', file: 'MODELS/0034/ty_gard_fibc.gltf', layer: 'ty-gard', offset: CONTAINER_OFFSET },
+      { name: 'Ty-Patch', file: 'MODELS/0035/ty_patch_fibc.gltf', layer: 'ty-patch', offset: CONTAINER_OFFSET },
+      { name: 'Container Walls', file: 'MODELS/0023/container_top.gltf', layer: 'container', mipmaps: 9729, offset: CONTAINER_OFFSET },
+    ],
+    scale: 1,
+    startCameraPosition: [5.98, 5.21, 7.09],
+    startCameraTarget: [1.77, 2.05, -0.13],
+    cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+    bakedShadow: BAKED_SHADOW_CONTAINER_20,
+  },
+  {
+    id: 'mobile_carts',
+    label: 'Mobile Carts',
+    base: '/models/ty-gard-ibc/',
+    models: [
+      { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+      { name: 'Trailer', file: 'MODELS/0002/trailer.gltf' },
+      { name: 'Cargo', file: 'MODELS/0077/cargo_amazon_carts.gltf', layer: 'cargo' },
+      { name: 'Ty-Gard', file: 'MODELS/0079/ty-gard_03.gltf', layer: 'ty-gard' },
+      { name: 'Ty-Patch', file: 'MODELS/0080/ty_patch_03.gltf', layer: 'ty-patch' },
+      { name: 'Trailer Walls', file: 'MODELS/0003/trailer_top.gltf', layer: 'container', mipmaps: 9729 },
+    ],
+    scale: 1,
+    startCameraPosition: [4.88, 4.33, 11.79],
+    startCameraTarget: [1.68, 2.17, 4.92],
+    cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+    bakedShadow: BAKED_SHADOW_DRY_VAN,
+  },
+  {
+    id: 'loose_drums',
+    label: 'Loose Drums',
+    base: '/models/ty-gard-ibc/',
+    models: [
+      { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+      { name: 'Trailer', file: 'MODELS/0021/trailer_for_container_close_cab.gltf', offset: CONTAINER_OFFSET },
+      { name: 'Container bottom', file: 'MODELS/0022/container_bottom.gltf', offset: CONTAINER_OFFSET },
+      { name: 'Cargo', file: 'MODELS/0027/cargo_loose_drums.gltf', layer: 'cargo', offset: CONTAINER_OFFSET },
+      { name: 'Ty-Gard', file: 'MODELS/0028/ty_gard_loose_drums.gltf', layer: 'ty-gard', offset: CONTAINER_OFFSET },
+      { name: 'Ty-Patch', file: 'MODELS/0029/ty_patch_loose_drums.gltf', layer: 'ty-patch', offset: CONTAINER_OFFSET },
+      { name: 'Container Walls', file: 'MODELS/0023/container_top.gltf', layer: 'container', mipmaps: 9729, offset: CONTAINER_OFFSET },
+    ],
+    scale: 1,
+    startCameraPosition: [5.98, 5.21, 7.09],
+    startCameraTarget: [1.77, 2.05, -0.13],
+    cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+    bakedShadow: BAKED_SHADOW_CONTAINER_20,
+  },
+  {
+    id: 'palletized_drums',
+    label: 'Palletized Drums',
+    base: '/models/ty-gard-ibc/',
+    models: [
+      { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+      { name: 'Trailer', file: 'MODELS/0021/trailer_for_container_close_cab.gltf', offset: CONTAINER_OFFSET },
+      { name: 'Container bottom', file: 'MODELS/0022/container_bottom.gltf', offset: CONTAINER_OFFSET },
+      { name: 'Cargo', file: 'MODELS/0024/cargo_palletized_drums.gltf', layer: 'cargo', offset: CONTAINER_OFFSET },
+      { name: 'Ty-Gard', file: 'MODELS/0025/ty_gard_palletized_drums.gltf', layer: 'ty-gard', offset: CONTAINER_OFFSET },
+      { name: 'Ty-Patch', file: 'MODELS/0026/ty_patch_palletized_drums.gltf', layer: 'ty-patch', offset: CONTAINER_OFFSET },
+      { name: 'Container Walls', file: 'MODELS/0023/container_top.gltf', layer: 'container', mipmaps: 9729, offset: CONTAINER_OFFSET },
+    ],
+    scale: 1,
+    startCameraPosition: [5.98, 5.21, 7.09],
+    startCameraTarget: [1.77, 2.05, -0.13],
+    cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+    bakedShadow: BAKED_SHADOW_CONTAINER_20,
+  },
+  {
+    id: 'shuttles',
+    label: 'Shuttles',
+    base: '/models/ty-gard-ibc/',
+    models: [
+      { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+      { name: 'Trailer', file: 'MODELS/0002/trailer.gltf' },
+      { name: 'Cargo', file: 'MODELS/0014/cargo_shuttles.gltf', layer: 'cargo' },
+      { name: 'Ty-Gard', file: 'MODELS/0015/ty_gard_shuttles.gltf', layer: 'ty-gard' },
+      { name: 'Ty-Patch', file: 'MODELS/0016/ty_patch_shuttles.gltf', layer: 'ty-patch' },
+      { name: 'Trailer Walls', file: 'MODELS/0003/trailer_top.gltf', layer: 'container', mipmaps: 9729 },
+    ],
+    scale: 1,
+    startCameraPosition: [4.88, 4.33, 11.79],
+    startCameraTarget: [1.68, 2.17, 4.92],
+    cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+    bakedShadow: BAKED_SHADOW_DRY_VAN,
+  },
+];
+
+/** The application shown first in the variant C card (Anton 04.11). */
+export const DEFAULT_APPLICATION = 'fibc';
+
+/**
+ * Shock-Gard application buttons (our addition, 05.11 — not in Anton's brief): five Tech Hub railcar options with
+ * the same three layers as the Auto Parts scene (Railcar walls, Shock-Gard panel, Cargo). Models copied unchanged
+ * from the Tech Hub; scale 0.7 as there. The start view is the homepage Shock-Gard camera (the Tech Hub one crops
+ * the railcar in the card). Palletized Cases is a reefer railcar; its walls use the same Railcar walls toggle.
+ */
+export const SHOCK_GARD_APPLICATIONS: readonly ApplicationScene[] = [
+  {
+    id: 'multi_layer_roll_paper',
+    label: 'Roll Paper',
+    base: '/models/shock-gard-auto-parts/',
+    models: SHOCK_GARD_ROLL_PAPER_MODELS,
+    scale: 0.7,
+    startCameraPosition: SHOCK_GARD_STUDIO.startCameraPosition,
+    startCameraTarget: SHOCK_GARD_STUDIO.startCameraTarget,
+    bakedShadow: BAKED_SHADOW_RAILCAR_TTX_SHORT,
+  },
+  {
+    id: 'auto_parts',
+    label: 'Auto Parts',
+    base: '/models/shock-gard-auto-parts/',
+    models: [
+      { name: 'TTX Railcar', file: 'MODELS/0048/railcar_ttx_bottom.gltf' },
+      { name: 'Cargo', file: 'MODELS/0055/cargo_auto_parts.gltf', layer: 'cargo' },
+      { name: 'Shock-Gard', file: 'MODELS/0056/shock_auto_parts.gltf', layer: 'shock-gard' },
+      { name: 'TTX Railcar Walls', file: 'MODELS/0049/railcar_ttx_top.gltf', layer: 'railcar' },
+    ],
+    scale: 0.7,
+    startCameraPosition: SHOCK_GARD_SCENE.startCameraPosition,
+    startCameraTarget: SHOCK_GARD_SCENE.startCameraTarget,
+    bakedShadow: BAKED_SHADOW_RAILCAR_TTX,
+  },
+  {
+    id: '50_lbs_bags',
+    label: '50 lbs Bags',
+    base: '/models/shock-gard-auto-parts/',
+    models: [
+      { name: 'TTX Railcar', file: 'MODELS/0048/railcar_ttx_bottom.gltf' },
+      { name: 'Cargo', file: 'MODELS/0050/cargo_50_lbs_bags.gltf', layer: 'cargo' },
+      { name: 'Shock-Gard', file: 'MODELS/0051/shock_gard_50_lbs_bags.gltf', layer: 'shock-gard' },
+      { name: 'TTX Railcar Walls', file: 'MODELS/0049/railcar_ttx_top.gltf', layer: 'railcar' },
+    ],
+    scale: 0.7,
+    startCameraPosition: SHOCK_GARD_SCENE.startCameraPosition,
+    startCameraTarget: SHOCK_GARD_SCENE.startCameraTarget,
+    bakedShadow: BAKED_SHADOW_RAILCAR_TTX,
+  },
+  {
+    id: 'palletized_cans',
+    label: 'Palletized Cans',
+    base: '/models/shock-gard-auto-parts/',
+    models: [
+      { name: 'TTX Railcar', file: 'MODELS/0048/railcar_ttx_bottom.gltf' },
+      { name: 'Cargo', file: 'MODELS/0052/cargo_palletized_cans.gltf', layer: 'cargo' },
+      { name: 'Shock-Gard', file: 'MODELS/0053/shock_gard_palletized_cans.gltf', layer: 'shock-gard' },
+      { name: 'TTX Railcar Walls', file: 'MODELS/0049/railcar_ttx_top.gltf', layer: 'railcar' },
+    ],
+    scale: 0.7,
+    startCameraPosition: SHOCK_GARD_SCENE.startCameraPosition,
+    startCameraTarget: SHOCK_GARD_SCENE.startCameraTarget,
+    bakedShadow: BAKED_SHADOW_RAILCAR_TTX,
+  },
+  {
+    id: 'bins',
+    label: 'Bins',
+    base: '/models/shock-gard-auto-parts/',
+    models: [
+      { name: 'TTX Railcar', file: 'MODELS/0048/railcar_ttx_bottom.gltf' },
+      { name: 'Cargo', file: 'MODELS/0054/cargo_bins.gltf', layer: 'cargo' },
+      { name: 'Shock-Gard', file: 'MODELS/0053/shock_gard_palletized_cans.gltf', layer: 'shock-gard' },
+      { name: 'TTX Railcar Walls', file: 'MODELS/0049/railcar_ttx_top.gltf', layer: 'railcar' },
+    ],
+    scale: 0.7,
+    startCameraPosition: SHOCK_GARD_SCENE.startCameraPosition,
+    startCameraTarget: SHOCK_GARD_SCENE.startCameraTarget,
+    bakedShadow: BAKED_SHADOW_RAILCAR_TTX,
+  },
+  {
+    id: 'palletized_cases',
+    label: 'Palletized Cases',
+    base: '/models/shock-gard-auto-parts/',
+    models: [
+      { name: 'Reefer Railcar', file: 'MODELS/0057/railcar_reefer_bottom.gltf' },
+      { name: 'Cargo', file: 'MODELS/0059/cargo_palletized_cases.gltf', layer: 'cargo' },
+      { name: 'Shock-Gard', file: 'MODELS/0053/shock_gard_palletized_cans.gltf', layer: 'shock-gard' },
+      { name: 'Reefer Railcar Walls', file: 'MODELS/0058/railcar_reefer_top.gltf', layer: 'railcar' },
+    ],
+    scale: 0.7,
+    startCameraPosition: SHOCK_GARD_SCENE.startCameraPosition,
+    startCameraTarget: SHOCK_GARD_SCENE.startCameraTarget,
+  },
+];
+
+/** Application buttons of each product card in variant C, and the one shown first. */
+export const PRODUCT_APPLICATIONS: Record<string, { scenes: readonly ApplicationScene[]; default: string; studioDefault?: string; allUrl?: string }> = {
+  'ty-gard': { scenes: TY_GARD_APPLICATIONS, default: DEFAULT_APPLICATION, allUrl: 'https://www.gardiantechhub.com/?p=applications' },
+  // studioDefault: version D (white studio) opens on the Tech Hub's current Shock-Gard scene
+  'shock-gard': { scenes: SHOCK_GARD_APPLICATIONS, default: 'auto_parts', studioDefault: 'multi_layer_roll_paper' },
 };

@@ -1,0 +1,102 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+
+/**
+ * A film in the product-panel card (Anton 2026-12-11): the Shock-Gard® "How it works" animation from
+ * shock-gard.com/product, hosted here. Plays muted on a loop while it is on screen (not with reduced motion), with no
+ * controls (Anton 2026-12-11). Same card frame as the Portfolio 3D panel: 1264 wide, 680 high.
+ */
+interface Props {
+  id?: string;
+  caption: string;
+  src: string;
+  poster: string;
+  label: string;
+}
+
+const { id = 'film', caption, src, poster, label } = Astro.props;
+---
+
+<section class="band pvideo" id={id} aria-label={label} data-nav-theme="dark">
+  <div class="frame pvideo__frame">
+    <GridRules tone="dark" hlines={[106]} />
+    <p class="pvideo__caption">{caption}</p>
+    <div class="pvideo__card" data-reveal>
+      <video class="pvideo__video" data-pvideo data-src={src} poster={poster} muted loop playsinline preload="none" aria-label={label}></video>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Muted autoplay on a loop while the film is on screen; paused off screen. With reduced motion it stays on its poster.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLVideoElement>('[data-pvideo]').forEach((video) => {
+    if (reduced) return;
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry!.isIntersecting) {
+          if (!video.src) video.src = video.dataset.src!;
+          video.play().catch(() => {});
+        } else video.pause();
+      },
+      { threshold: 0.2 },
+    ).observe(video);
+  });
+</script>
+
+<style>
+  .pvideo {
+    background:
+      radial-gradient(70% 55% at 85% 100%, rgba(161, 134, 194, 0.3), rgba(161, 134, 194, 0) 70%),
+      #202020;
+    color: var(--color-lilac);
+  }
+  .pvideo__caption {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .pvideo__card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #fff;
+  }
+  .pvideo__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 1024px) {
+    .pvideo__frame {
+      height: calc(900 * var(--u));
+    }
+    .pvideo__caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(92 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    .pvideo__card {
+      position: absolute;
+      left: calc(88 * var(--u));
+      width: calc(1264 * var(--u));
+      top: calc(148 * var(--u));
+      height: calc(680 * var(--u));
+    }
+  }
+  @media (max-width: 1023px) {
+    .pvideo__frame {
+      padding: 24px 8px;
+    }
+    .pvideo__caption {
+      padding: 0 16px 12px;
+      font-size: 13px;
+    }
+    .pvideo__card {
+      aspect-ratio: 16 / 9;
+    }
+  }
+</style>

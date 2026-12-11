@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BrandPage from '../../../components/product/BrandPage.astro';
+import ProductsPanel from '../../../components/homepage/ProductsPanel.astro';
+import { getHomepage, getTexts } from '../../../lib/content';
+import { homepageUiKeys } from '../../../lib/homepage-ui';
+import { TY_GARD } from '../../../lib/products/ty-gard';
+
+// Ty-Gard Tools & Accessories (/products/ty-gard/tools-accessories/, sitemap: carousel Ty-Tool, Mobile Dispenser,
+// Installation Cart; Anton 2026-12-11). The Portfolio page as the template: the products panel lists the three tools,
+// each with its Tech Hub 3D model (ty-gard-3d.config.ts TY_GARD_TOOL_SCENES); opening one swaps the scene.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+const poster = { src: '/images/products/tools-poster.webp', alt: '' };
+const items = TY_GARD.tools.map((tool) => ({
+  id: tool.id,
+  title: tool.title,
+  description: tool.description,
+  scene: {
+    image: { ...poster, alt: `${tool.title}, 3D model` },
+    label: `Interactive 3D model: ${tool.title}. Drag to rotate, right-drag to move, Ctrl + scroll or pinch to zoom.`,
+    layers: tool.id === 'ty-tool' ? [] : [{ id: 'details' as const, label: 'Details' }],
+  },
+}));
+const specs = {
+  heading: 'Ty-Gard® Tools & Accessories',
+  columns: ['Product', 'Size', 'Use'],
+  rows: TY_GARD.tools.map((tool) => tool.spec),
+};
+---
+
+<BaseLayout
+  title="Ty-Gard® Tools & Accessories | Gardian"
+  description="The Ty-Gard® Tensioning Tool (in three sizes, for Ty-Gard®, Ty-Gard DS™ and Ty-Gard LP™), the Mobile Dispenser III™ and the Installation Cart."
+  locale={locale}
+  noindex
+>
+  <BrandPage tab="tools-accessories" specs={specs} content={content} ui={ui}>
+    <h1 class="visually-hidden">Ty-Gard® Tools & Accessories</h1>
+    <ProductsPanel
+      variant="c"
+      heading="Tools & Accessories"
+      items={items}
+      model={content.products.model}
+      link={content.products.link}
+      placeholder={ui['accordion-placeholder']}
+      showApplications={false}
+      studio
+    />
+  </BrandPage>
+</BaseLayout>

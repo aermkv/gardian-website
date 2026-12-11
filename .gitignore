@@ -20,3 +20,6 @@
 /dist/
 /.astro/
 /.local-preview/
+
+# Local working files (renders, scripts, exports)
+/Claude outputs/

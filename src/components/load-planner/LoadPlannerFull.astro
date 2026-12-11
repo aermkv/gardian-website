@@ -33,22 +33,10 @@ const PALLETIZATION = ['Palletized', 'Non-Palletized'];
 const SUBSTRATE = ['Fiber', 'Steel', 'Plastic'];
 const CLOSURE = ['Open Head', 'Tight Head', 'I don’t know'];
 // TO CONFIRM: commodity list (mirrors the site's industry taxonomy for now).
-const COMMODITIES = ['Food & beverage', 'Chemicals', 'Automotive parts', 'Defense & munitions', 'Pharmaceuticals', 'Consumer goods', 'Construction materials', 'Agricultural products', 'Pulp & paper', 'Other'];
-// UN / DOT hazard classes.
-const HAZARD = [
-  'Not hazardous',
-  'Class 1 – Explosives',
-  'Class 2 – Gases',
-  'Class 3 – Flammable liquids',
-  'Class 4 – Flammable solids',
-  'Class 5 – Oxidizers & organic peroxides',
-  'Class 6 – Toxic & infectious substances',
-  'Class 7 – Radioactive material',
-  'Class 8 – Corrosives',
-  'Class 9 – Miscellaneous',
-  'Not sure',
-];
-const MODES = ['Over the road', 'Ocean', 'Rail', 'Road & ocean', 'Intermodal'];
+const COMMODITIES = ['Food & Beverage', 'Chemicals', 'Automotive Parts', 'Defense & Munitions', 'Pharmaceuticals', 'Consumer Goods', 'Construction Materials', 'Agricultural Products', 'Pulp & Paper', 'Other'];
+// Hazard class options as in the internal load diagram tool.
+const HAZARD = ['General Cargo', 'Dangerous Goods'];
+const MODES = ['Over the Road', 'Ocean', 'Rail', 'Road & Ocean', 'Intermodal'];
 // TO CONFIRM: unit types and which modes they belong to (keys match MODE_KEY in the script).
 const UNITS = [
   { label: '20ft Container', modes: 'ocean road-ocean intermodal' },
@@ -371,7 +359,7 @@ const SUMMARY_ROWS = [
     </dl>
     <div class="lpf__help">
       <p>Not sure about a detail? Leave it blank. A specialist will follow up.</p>
-      <a class="lpf__help-link hover-weight" href="/gardian-assistant/" data-text="Ask the Gardian Assistant →">Ask the Gardian Assistant →</a>
+      <a class="lpf__help-link hover-weight" href="/homepage-d/" data-chat-open data-text="Ask the Gardian Assistant →">Ask the Gardian Assistant →</a>
     </div>
   </aside>
 </div>
@@ -888,7 +876,10 @@ const SUMMARY_ROWS = [
   @media (min-width: 1024px) {
     .lpf {
       grid-template-columns: calc(232 * var(--u)) minmax(0, 1fr) calc(432 * var(--u));
-      min-height: calc(720 * var(--u));
+      grid-template-rows: minmax(0, 1fr);
+      /* Figma 1528:2088: the card is a fixed 1264 x 733. Longer steps scroll inside the form column, with
+         the Back / Save draft / Next row pinned to the bottom; the summary scrolls on its own if it runs long. */
+      height: calc(733 * var(--u));
     }
     .lpf__rail {
       padding: calc(36 * var(--u)) calc(24 * var(--u)) calc(36 * var(--u)) calc(32 * var(--u));
@@ -906,8 +897,37 @@ const SUMMARY_ROWS = [
       font-size: calc(14 * var(--u));
     }
     .lpf__form {
-      padding: calc(36 * var(--u)) calc(40 * var(--u)) calc(32 * var(--u));
+      padding: calc(36 * var(--u)) calc(40 * var(--u)) 0;
       gap: calc(24 * var(--u));
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--lb-45) transparent;
+    }
+    .lpf__nav {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+      background: var(--color-indigo);
+      padding-bottom: calc(32 * var(--u));
+    }
+    /* Fade above the pinned nav so scrolled fields don't stop at a hard edge. */
+    .lpf__nav::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;
+      height: calc(28 * var(--u));
+      background: linear-gradient(to bottom, rgba(57, 37, 100, 0), var(--color-indigo));
+      pointer-events: none;
+    }
+    .lpf__summary {
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--lb-30) transparent;
     }
     .lpf__title {
       font-size: calc(30 * var(--u));
@@ -918,8 +938,8 @@ const SUMMARY_ROWS = [
       max-width: calc(480 * var(--u));
     }
     .lpf__fields {
-      margin-top: calc(32 * var(--u));
-      gap: calc(28 * var(--u));
+      margin-top: calc(24 * var(--u));
+      gap: calc(20 * var(--u));
     }
     .lpf__label {
       margin-bottom: calc(12 * var(--u));
@@ -934,7 +954,7 @@ const SUMMARY_ROWS = [
     }
     .lpf__chip span {
       padding: calc(6 * var(--u)) calc(11 * var(--u));
-      font-size: calc(18 * var(--u));
+      font-size: calc(16 * var(--u));
     }
     .lpf__units {
       gap: calc(18 * var(--u));
@@ -1049,7 +1069,7 @@ const SUMMARY_ROWS = [
       font-size: calc(12 * var(--u));
     }
     .lpf__sentence {
-      font-size: calc(26 * var(--u));
+      font-size: calc(24 * var(--u));
     }
     .lpf__item {
       grid-template-columns: calc(150 * var(--u)) minmax(0, 1fr);

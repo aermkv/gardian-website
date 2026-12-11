@@ -43,8 +43,11 @@ const { heading, hiddenSuffix, id } = Astro.props;
       padding: calc(80 * var(--u)) calc(88 * var(--u)) calc(80 * var(--u));
     }
     .bsec__heading {
-      padding-left: calc(32 * var(--u));
+      /* 30, not 32: the L has a ~2px wider left side bearing than the T, so this puts its stem at the same x as the
+         T of the spec heading below. Line height 52 as in Figma, so the card lands at y 88. */
+      padding-left: calc(30 * var(--u));
       margin-bottom: calc(36 * var(--u));
+      line-height: calc(52 * var(--u));
     }
   }
   @media (max-width: 1023px) {

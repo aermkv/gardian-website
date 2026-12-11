@@ -7,9 +7,11 @@ interface Props {
   image: { src: string; alt: string };
   nav: { id: string; label: string }[];
   labels: { homeLink: string; menuOpen: string; menuClose: string; mainNavigation: string };
+  /** Where the logo goes (default: the top of this page). */
+  homeHref?: string;
 }
 
-const { heading, image, nav, labels } = Astro.props;
+const { heading, image, nav, labels, homeHref } = Astro.props;
 const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
 ---
 
@@ -31,7 +33,7 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
       />
       <div class="hero__shade" aria-hidden="true"></div>
       <GridRules tone="dark" offset={88} hlines={[34, 634]} class="hero__rules" />
-      <SiteHeader nav={nav} labels={labels} />
+      <SiteHeader nav={nav} labels={labels} homeHref={homeHref} />
       <h1 class="hero__heading" data-reveal>{heading}</h1>
     </div>
   </div>
@@ -104,7 +106,7 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
       left: calc(32 * var(--u));
       top: calc(551 * var(--u));
       width: calc(600 * var(--u));
-      font-size: calc(40 * var(--u));
+      font-size: calc(var(--fs-40, 40) * var(--u));
       line-height: calc(46 * var(--u));
     }
     /* Variant C (Desktop - 21): the one-line "Cargo protected by technology" drops so its baseline sits
@@ -185,13 +187,13 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
       left: 16px;
       right: 16px;
       bottom: 20px;
-      font-size: 22px;
+      font-size: calc(var(--fs-22, 22) * 1px);
       line-height: 1.12;
     }
   }
   @media (min-width: 600px) and (max-width: 1023px) {
     .hero__heading {
-      font-size: 28px;
+      font-size: calc(var(--fs-28, 28) * 1px);
       max-width: 560px;
     }
   }

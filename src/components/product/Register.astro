@@ -1,0 +1,240 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+
+/**
+ * A 900 screen with a two-column register under a ruled line per item, in the style of the Compliance page's
+ * "Dangerous goods" list (Anton 2026-12-11). Each item has a name and either a short reference (right-aligned,
+ * like "IMDG §7.5.2.2") or a sentence under it. The items float in one after another with the scroll that brings
+ * the section up (Anton 2026-12-11): all of them within that one gesture, in reverse when scrolling back.
+ * Used for the Shock-Gard® How It Works components.
+ */
+interface Props {
+  id?: string;
+  caption: string;
+  heading: string;
+  lead?: string;
+  items: { name: string; ref?: string; text?: string }[];
+}
+
+const { id = 'register', caption, heading, lead, items } = Astro.props;
+const headingId = `${id}-heading`;
+const rows = Math.ceil(items.length / 2);
+---
+
+<section class="band reg" data-reg id={id} aria-labelledby={headingId} style={`--rows:${rows}`}>
+  <div class="frame reg__frame">
+    <GridRules tone="light" hlines={[106]} />
+    <p class="reg__caption">{caption}</p>
+    <div class="reg__head" data-reveal>
+      <h2 class="reg__heading" id={headingId}>{heading}</h2>
+      {lead && <p class="reg__lead">{lead}</p>}
+    </div>
+    <ul class="reg__list">
+      {items.map((item, i) => (
+        <li class:list={['reg__item', { 'reg__item--text': item.text }]} data-reg-item style={`--p:1`}>
+          <span class="reg__name">{item.name}</span>
+          {item.ref && <span class="reg__ref">{item.ref}</span>}
+          {item.text && <span class="reg__text">{item.text}</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  // Scroll-linked entrance. Desktop: driven by the section's own approach (its top travelling from the bottom of the
+  // screen to the top, i.e. the one step that brings it in), each item taking a short slice of it in reading order.
+  // Phones: each item eases in over a short stretch as it comes up the screen.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = matchMedia('(min-width: 1024px)');
+  const clamp = (v: number) => Math.min(Math.max(v, 0), 1);
+  const ease = (v: number) => 1 - Math.pow(1 - v, 3);
+  document.querySelectorAll<HTMLElement>('[data-reg]').forEach((section) => {
+    const items = Array.from(section.querySelectorAll<HTMLElement>('[data-reg-item]'));
+    const n = items.length;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const vh = innerHeight;
+      if (reduced.matches) {
+        items.forEach((item) => item.style.setProperty('--p', '1'));
+        return;
+      }
+      if (desktop.matches) {
+        const t = clamp(1 - section.getBoundingClientRect().top / vh);
+        items.forEach((item, i) => {
+          const start = 0.2 + (i * 0.5) / Math.max(n - 1, 1);
+          item.style.setProperty('--p', ease(clamp((t - start) / 0.3)).toFixed(3));
+        });
+      } else {
+        items.forEach((item) => {
+          const top = item.getBoundingClientRect().top;
+          item.style.setProperty('--p', ease(clamp((vh * 0.95 - top) / (vh * 0.22))).toFixed(3));
+        });
+      }
+    };
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request);
+    update();
+  });
+</script>
+
+<style>
+  .reg {
+    background:
+      radial-gradient(70% 55% at 85% 100%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
+      radial-gradient(60% 50% at 10% 0%, rgba(32, 32, 32, 0.08), rgba(32, 32, 32, 0) 70%),
+      #e8e8e8;
+    color: var(--color-ink);
+  }
+  .reg__caption,
+  .reg__heading,
+  .reg__lead {
+    margin: 0;
+  }
+  .reg__caption {
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .reg__heading {
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .reg__lead {
+    font-weight: var(--weight-light);
+    line-height: 1.3;
+  }
+  .reg__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
+  }
+  .reg__item {
+    opacity: var(--p);
+    transform: translateY(calc((1 - var(--p)) * 48px));
+    will-change: opacity, transform;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-top: 1px solid rgba(32, 32, 32, 0.35);
+  }
+  .reg__item--text {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  .reg__name {
+    font-weight: var(--weight-regular);
+    line-height: 1.3;
+  }
+  .reg__ref {
+    flex: none;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-indigo);
+  }
+  .reg__text {
+    font-weight: var(--weight-light);
+    line-height: 1.35;
+    color: #4a4a4a;
+  }
+
+  /* Desktop: one 900 screen. Caption y92 on the y106 rule, heading y136, the register from y380 to 64 above the bottom. */
+  @media (min-width: 1024px) {
+    .reg__frame {
+      height: calc(900 * var(--u));
+    }
+    .reg__caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(92 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    .reg__head {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(136 * var(--u));
+      width: calc(1200 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(18 * var(--u));
+    }
+    .reg__heading {
+      font-size: calc(49 * var(--u));
+    }
+    .reg__lead {
+      width: calc(760 * var(--u));
+      font-size: calc(20 * var(--u));
+    }
+    .reg__list {
+      position: absolute;
+      left: calc(120 * var(--u));
+      width: calc(1200 * var(--u));
+      top: calc(340 * var(--u));
+      bottom: calc(64 * var(--u));
+      column-gap: calc(80 * var(--u));
+    }
+    .reg__item {
+      gap: calc(24 * var(--u));
+      padding-top: calc(16 * var(--u));
+    }
+    .reg__item--text {
+      gap: calc(4 * var(--u));
+    }
+    .reg__name {
+      font-size: calc(20 * var(--u));
+    }
+    .reg__ref,
+    .reg__text {
+      font-size: calc(16 * var(--u));
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .reg__frame {
+      padding: 72px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .reg__caption {
+      font-size: 13px;
+    }
+    .reg__head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .reg__heading {
+      font-size: 32px;
+    }
+    .reg__lead {
+      font-size: 18px;
+    }
+    .reg__list {
+      grid-template-columns: 1fr;
+      grid-auto-rows: auto;
+    }
+    .reg__item {
+      gap: 16px;
+      padding: 12px 0;
+    }
+    .reg__item--text {
+      gap: 4px;
+    }
+    .reg__name {
+      font-size: 16px;
+    }
+    .reg__ref,
+    .reg__text {
+      font-size: 14px;
+    }
+  }
+</style>

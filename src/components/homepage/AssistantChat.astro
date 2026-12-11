@@ -336,14 +336,14 @@ const { sample } = content;
     gap: 2px;
   }
   .chat__title {
-    font-size: 16px;
+    font-size: calc(var(--fs-16, 16) * 1px);
     line-height: 20.8px;
     font-weight: var(--weight-bold);
     white-space: nowrap;
   }
   .chat__status {
     color: var(--color-ink-muted);
-    font-size: 12px;
+    font-size: calc(var(--fs-12, 12) * 1px);
     line-height: 15.6px;
     font-weight: var(--weight-light);
   }
@@ -372,7 +372,7 @@ const { sample } = content;
     background: rgba(32, 32, 32, 0.08);
   }
   .chat__glyph {
-    font-size: 20px;
+    font-size: calc(var(--fs-20, 20) * 1px);
     line-height: 20px;
     font-weight: var(--weight-medium);
   }
@@ -409,7 +409,7 @@ const { sample } = content;
     border-radius: var(--radius-sm);
     text-align: left;
     color: var(--color-ink);
-    font-size: 14px;
+    font-size: calc(var(--fs-14, 14) * 1px);
     line-height: 18.2px;
     font-weight: var(--weight-light);
   }
@@ -450,7 +450,7 @@ const { sample } = content;
     flex: none;
     padding: 10px 12px;
     border-radius: var(--radius);
-    font-size: 15px;
+    font-size: calc(var(--fs-15, 15) * 1px);
     line-height: 21px;
     font-weight: var(--weight-light);
     overflow-wrap: anywhere;
@@ -474,7 +474,7 @@ const { sample } = content;
     align-items: center;
     gap: 6px;
     color: var(--color-ink-muted);
-    font-size: 12px;
+    font-size: calc(var(--fs-12, 12) * 1px);
     line-height: 15.6px;
     font-weight: var(--weight-medium);
   }
@@ -555,7 +555,7 @@ const { sample } = content;
     justify-content: center;
     background: var(--color-assistant);
     color: var(--color-lilac);
-    font-size: 14px;
+    font-size: calc(var(--fs-14, 14) * 1px);
     font-weight: var(--weight-medium);
   }
   .chat__log :global(.chat__resource-text) {
@@ -566,13 +566,13 @@ const { sample } = content;
     gap: 2px;
   }
   .chat__log :global(.chat__resource-title) {
-    font-size: 14px;
+    font-size: calc(var(--fs-14, 14) * 1px);
     line-height: 18.2px;
     font-weight: var(--weight-medium);
   }
   .chat__log :global(.chat__resource-meta) {
     color: var(--color-ink-muted);
-    font-size: 12px;
+    font-size: calc(var(--fs-12, 12) * 1px);
     line-height: 15.6px;
     font-weight: var(--weight-light);
   }
@@ -595,7 +595,7 @@ const { sample } = content;
     background: rgba(255, 255, 255, 0.6);
     box-shadow: inset 0 0 0 1px rgba(64, 47, 117, 0.35);
     color: var(--color-assistant);
-    font-size: 13px;
+    font-size: calc(var(--fs-13, 13) * 1px);
     line-height: 16.9px;
     font-weight: var(--weight-regular);
     transition: box-shadow 0.15s ease, background-color 0.15s ease;
@@ -623,7 +623,7 @@ const { sample } = content;
     align-items: center;
     gap: 6px;
     color: var(--color-assistant);
-    font-size: 13px;
+    font-size: calc(var(--fs-13, 13) * 1px);
     line-height: 16.9px;
     font-weight: var(--weight-medium);
   }
@@ -654,7 +654,7 @@ const { sample } = content;
     background: transparent;
     color: var(--color-ink);
     font: inherit;
-    font-size: 16px;
+    font-size: calc(var(--fs-16, 16) * 1px);
     line-height: 19.5px;
     font-weight: var(--weight-light);
     text-overflow: ellipsis;
@@ -662,7 +662,7 @@ const { sample } = content;
   @media (min-width: 1024px) {
     /* Figma 15/19.5; phones keep 16px so iOS does not zoom into the field. */
     .chat__input {
-      font-size: 15px;
+      font-size: calc(var(--fs-15, 15) * 1px);
     }
   }
   .chat__input::placeholder {

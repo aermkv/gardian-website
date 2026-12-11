@@ -1,6 +1,7 @@
 ---
 import GridRules from '../homepage/GridRules.astro';
 import SiteHeader from '../homepage/SiteHeader.astro';
+import BreadcrumbJsonLd from '../BreadcrumbJsonLd.astro';
 
 /**
  * Short photo hero for inner pages (Figma "Ty-Gard — Portfolio" 1504:27, Hero Section Container): the homepage
@@ -10,6 +11,8 @@ import SiteHeader from '../homepage/SiteHeader.astro';
  */
 interface Props {
   title: string;
+  /** Intro sentence under the heading (900 header, Figma 1717:1917). */
+  text?: string;
   headingLevel?: 'h1' | 'p';
   crumbs: { label: string; href?: string; preview?: boolean }[];
   image: { src: string; alt: string };
@@ -18,14 +21,14 @@ interface Props {
   homeHref: string;
 }
 
-const { title, headingLevel = 'h1', crumbs, image, nav, labels, homeHref } = Astro.props;
+const { title, text, headingLevel = 'h1', crumbs, image, nav, labels, homeHref } = Astro.props;
 const Heading = headingLevel;
 const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
 ---
 
 <section class="band phero" id="top" data-nav-theme="dark">
   <div class="frame phero__frame">
-    <GridRules tone="light" hlines={[96, 400]} />
+    <GridRules tone="dark" hlines={[96, 756]} />
     <div class="phero__card">
       <img
         class="phero__image"
@@ -39,8 +42,9 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
         decoding="async"
       />
       <div class="phero__shade" aria-hidden="true"></div>
-      <GridRules tone="dark" offset={88} hlines={[34, 338]} class="phero__rules" />
+      <GridRules tone="dark" offset={88} hlines={[34, 694]} class="phero__rules" />
       <SiteHeader nav={nav} labels={labels} homeHref={homeHref} />
+      <BreadcrumbJsonLd crumbs={crumbs} homeHref={homeHref} />
       <nav class="phero__crumbs" aria-label="Breadcrumb">
         <ol>
           {crumbs.map((crumb, index) => (
@@ -55,13 +59,35 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
         </ol>
       </nav>
       <Heading class="phero__title">{title}</Heading>
+      {text && <p class="phero__text">{text}</p>}
     </div>
   </div>
 </section>
 
 <style>
+  /* 900 header (Figma 1718:576 / 1717:1917, Anton 2026-12-11): dark ground, the homepage-size photo card with the nav
+     in it, breadcrumb + heading + intro sentence bottom left; no intro band below, the tab row follows. */
   .phero {
-    background: var(--color-bg);
+    position: relative;
+    overflow: hidden;
+    background: #202020;
+  }
+  /* indigo glow under the card (Figma 1724:2310 "Ellipse 4": 1786×990 at (-173, 424), #392364 at 41%, layer blur 250) */
+  .phero__frame {
+    isolation: isolate;
+  }
+  .phero__frame::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: calc(-173 * var(--u));
+    top: calc(424 * var(--u));
+    width: calc(1786 * var(--u));
+    height: calc(990 * var(--u));
+    border-radius: 50%;
+    background: rgba(57, 35, 100, 0.41);
+    filter: blur(calc(125 * var(--u)));
+    pointer-events: none;
   }
   .phero__card {
     position: relative;
@@ -83,8 +109,8 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
     position: absolute;
     inset: 0;
     z-index: -2;
-    /* Figma: rgba(57,35,100,.41) at the left edge fading out by ~35 % of the card. */
-    background: linear-gradient(90deg, rgba(57, 35, 100, 0.41) 0%, rgba(57, 35, 100, 0) 34.5%);
+    /* Figma 1717:1937: indigo rising from the bottom, clear above 30.6 % */
+    background: linear-gradient(180deg, rgba(57, 35, 100, 0) 30.566%, rgba(57, 35, 100, 0.6) 100%);
   }
   .phero__crumbs ol {
     display: flex;
@@ -111,11 +137,22 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
     margin: 0;
     color: var(--color-bg);
     font-weight: var(--weight-bold);
-    letter-spacing: -0.03em;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .phero__text {
+    position: absolute;
+    z-index: 2;
+    margin: 0;
+    color: var(--color-bg);
+    /* Figma text style "Scale/20 H4 · Lead/Regular" */
+    font-weight: var(--weight-regular);
+    line-height: 1.25;
   }
 
-  /* Desktop (Figma 1504:27): band 544, card 1264x420 at (88,62); breadcrumb at card (32,268) 16 light;
-     title at (32,301) 40/46 bold. Rules: frame horizontals at 96 / 400, card horizontals at 34 / 338. */
+  /* Desktop (Figma 1717:1917): band 900, card 1264x776 at (88,62); breadcrumb at card (32,519) 16 light; heading at
+     (32,557) 39 bold ("Scale/39 H1/Bold"); sentence at (33,624) 513 wide, 20 regular ("Scale/20 H4 · Lead/Regular"). Rules: frame horizontals at 96 / 756, card
+     horizontals at 34 / 694. */
   @media (min-width: 1024px) {
     :global(.phero__rules .rules__v:first-child) {
       top: calc(61 * var(--u));
@@ -124,28 +161,33 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
       left: calc(62 * var(--u));
     }
     .phero__frame {
-      height: calc(544 * var(--u));
+      height: calc(900 * var(--u));
     }
     .phero__card {
       position: absolute;
       left: calc(88 * var(--u));
       top: calc(62 * var(--u));
       width: calc(1264 * var(--u));
-      height: calc(420 * var(--u));
+      height: calc(776 * var(--u));
     }
     .phero__crumbs {
       position: absolute;
       z-index: 2;
       left: calc(32 * var(--u));
-      top: calc(268 * var(--u));
+      top: calc(519 * var(--u));
       font-size: calc(16 * var(--u));
     }
     .phero__title {
       left: calc(32 * var(--u));
-      top: calc(301 * var(--u));
+      top: calc(557 * var(--u));
       width: calc(891 * var(--u));
-      font-size: calc(40 * var(--u));
-      line-height: calc(46 * var(--u));
+      font-size: calc(39 * var(--u));
+    }
+    .phero__text {
+      left: calc(33 * var(--u));
+      top: calc(624 * var(--u));
+      width: calc(513 * var(--u));
+      font-size: calc(20 * var(--u));
     }
   }
 
@@ -156,7 +198,7 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
       padding: 16px 8px 24px;
     }
     .phero__card {
-      height: min(340px, 90vw);
+      height: min(560px, 140vw);
       max-width: 720px;
       margin-inline: auto;
     }
@@ -174,15 +216,21 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
       z-index: 2;
       left: 16px;
       right: 16px;
-      bottom: 62px;
+      bottom: 176px;
       font-size: 14px;
     }
     .phero__title {
       left: 16px;
       right: 16px;
-      bottom: 20px;
-      font-size: 30px;
+      bottom: 106px;
+      font-size: 28px;
       line-height: 1.1;
+    }
+    .phero__text {
+      left: 16px;
+      right: 16px;
+      bottom: 20px;
+      font-size: 17px;
     }
   }
 </style>

@@ -1,0 +1,248 @@
+---
+import GridRules from './homepage/GridRules.astro';
+import SiteHeader from './homepage/SiteHeader.astro';
+import BreadcrumbJsonLd from './BreadcrumbJsonLd.astro';
+
+/**
+ * "Solid" hero (Figma "Load Planner Hero" 1717:1963, Anton 2026-12-11): the opening 900 screen of a page that has no
+ * hero photo — a solid indigo ground with the grid rules, the site header in the same 1264 frame as the photo heroes,
+ * the intro sentence and a call to action top right, the page's H1 bottom left and the breadcrumb under it.
+ * The template for every page that opens this way (the photo version is the standard hero / PageHero).
+ */
+interface Props {
+  heading: string;
+  text: string;
+  cta?: { label: string; href: string };
+  /** Visible trail after Home; the last item is this page. */
+  crumbs: { label: string; href?: string; preview?: boolean }[];
+  nav: { id: string; label: string; opensMenu?: boolean }[];
+  labels: { homeLink: string; menuOpen: string; menuClose: string; mainNavigation: string };
+  homeHref: string;
+}
+
+const { heading, text, cta, crumbs, nav, labels, homeHref } = Astro.props;
+const trail = [{ label: 'Home', href: homeHref }, ...crumbs];
+---
+
+<section class="band solid" id="top" data-nav-theme="dark" aria-labelledby="solid-heading">
+  <div class="frame solid__frame">
+    <GridRules tone="dark" hlines={[96, 296, 553, 756]} class="solid__rules" />
+    <div class="solid__header">
+      <SiteHeader nav={nav} labels={labels} homeHref={homeHref} />
+    </div>
+    <div class="solid__aside">
+      <p class="solid__text">{text}</p>
+      {cta && (
+        <a class="solid__cta hover-weight" href={cta.href} data-text={cta.label}>
+          <span>{cta.label}</span>
+          <svg viewBox="0 0 25 21" aria-hidden="true"><path d="M1 10.5H23M14 1.5L23 10.5L14 19.5" /></svg>
+        </a>
+      )}
+    </div>
+    <h1 class="solid__heading" id="solid-heading">{heading}</h1>
+    <BreadcrumbJsonLd crumbs={crumbs} homeHref={homeHref} />
+    <nav class="solid__crumbs" aria-label="Breadcrumb">
+      <ol>
+        {trail.map((crumb, index) => (
+          <li>
+            {crumb.href && index < trail.length - 1 ? (
+              <a href={crumb.href} data-preview-link={crumb.preview ? '' : undefined}>{crumb.label}</a>
+            ) : (
+              <span aria-current={index === trail.length - 1 ? 'page' : undefined}>{crumb.label}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .solid {
+    background: var(--color-indigo);
+    color: #88d3ff;
+  }
+  .solid :global(.solid__rules) {
+    --rule: rgba(161, 134, 194, 0.35);
+    --rule-m: rgba(161, 134, 194, 0.25);
+  }
+  .solid__text,
+  .solid__heading {
+    margin: 0;
+  }
+  .solid__text,
+  .solid__cta {
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  /* the sentence in Adelle Sans Light; its first baseline sits on the y296 rule (see .solid__aside) */
+  .solid__text {
+    font-weight: var(--weight-light);
+  }
+  .solid__cta {
+    --hover-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+  }
+  .solid__cta svg {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+  .solid__heading {
+    font-weight: var(--weight-bold);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+  .solid__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: var(--weight-light);
+    line-height: 1.5;
+  }
+  .solid__crumbs li + li::before {
+    content: '/';
+    margin: 0 0.35em;
+  }
+  .solid__crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .solid__crumbs a:hover {
+    text-decoration: underline;
+  }
+
+  /* Desktop (Figma 1717:1963): rules at y 96 / 296 / 553 / 756; header in the 1264 frame at (88, 62) as on the photo
+     heroes; sentence (808, 276) 513 wide, 20 semibold; "Get started →" at (808, 369), arrow 25×21, gap 10; H1 at
+     (120, 507.5) 49 bold, 1.15, -3%; breadcrumb (120, 742) 13 light. */
+  @media (min-width: 1024px) {
+    /* The rules break around the logo exactly as on the photo heroes (PageHero): inside the 1264 card frame the x120
+       rule starts at y123 and the y96 rule at x150, so the mark sits in a clear corner. */
+    .solid :global(.solid__rules .rules__v:first-child) {
+      background: linear-gradient(
+        to bottom,
+        var(--rule) calc(62 * var(--u)),
+        transparent calc(62 * var(--u)) calc(123 * var(--u)),
+        var(--rule) calc(123 * var(--u))
+      );
+    }
+    .solid :global(.solid__rules .rules__h:nth-last-child(4)) {
+      background: linear-gradient(
+        to right,
+        var(--rule) calc(50vw + 88 * var(--u)),
+        transparent calc(50vw + 88 * var(--u)) calc(50vw + 150 * var(--u)),
+        var(--rule) calc(50vw + 150 * var(--u))
+      );
+    }
+    .solid__frame {
+      height: calc(900 * var(--u));
+    }
+    .solid__header {
+      position: absolute;
+      left: calc(88 * var(--u));
+      top: calc(62 * var(--u));
+      width: calc(1264 * var(--u));
+      height: calc(776 * var(--u));
+      pointer-events: none;
+    }
+    .solid__header :global(.header) {
+      pointer-events: auto;
+    }
+    .solid__aside {
+      position: absolute;
+      left: calc(808 * var(--u));
+      top: calc(276 * var(--u));
+      width: calc(513 * var(--u));
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: calc(18 * var(--u));
+      font-size: calc(20 * var(--u));
+    }
+    /* Trim the first line down to its cap height, then lift the block by one cap: the first baseline lands exactly
+       on the y296 rule whatever font is loaded (Adelle Sans or the Figtree fallback). */
+    @supports (text-box: trim-start cap alphabetic) {
+      .solid__aside {
+        top: calc(296 * var(--u) - 1cap);
+      }
+      .solid__text {
+        text-box: trim-start cap alphabetic;
+      }
+    }
+    .solid__text,
+    .solid__cta {
+      font-size: calc(20 * var(--u));
+    }
+    .solid__cta {
+      gap: calc(10 * var(--u));
+    }
+    .solid__cta svg {
+      width: calc(25 * var(--u));
+      height: calc(21 * var(--u));
+    }
+    .solid__heading {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(507.5 * var(--u));
+      width: calc(891 * var(--u));
+      font-size: calc(49 * var(--u));
+    }
+    .solid__crumbs {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(742 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+  }
+
+  /* Phones: header on top, then H1, sentence, call to action and breadcrumb in reading order. */
+  @media (max-width: 1023px) {
+    .solid__frame {
+      position: relative;
+      box-sizing: border-box;
+      min-height: 100svh;
+      padding: 120px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 18px;
+    }
+    .solid__header {
+      position: absolute;
+      inset: 8px 8px auto 8px;
+      height: 64px;
+    }
+    .solid__heading {
+      order: 1;
+      font-size: 36px;
+    }
+    .solid__aside {
+      order: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .solid__text,
+    .solid__cta {
+      font-size: 18px;
+    }
+    .solid__cta {
+      gap: 10px;
+    }
+    .solid__cta svg {
+      width: 22px;
+      height: 18px;
+    }
+    .solid__crumbs {
+      order: 3;
+      font-size: 13px;
+    }
+  }
+</style>

@@ -8,6 +8,7 @@ import { initPinnedNav } from './pinned-nav';
 import { initPreviewLinks } from './preview-links';
 import { initProducts3d } from './products-3d';
 import { initScrollFx } from './scroll-fx';
+import { initScrollSteps } from './scroll-steps';
 
 export function initHomepage(): void {
   const root = document.querySelector<HTMLElement>('[data-homepage]');
@@ -22,6 +23,7 @@ export function initHomepage(): void {
   initPreviewLinks(root, root.dataset.previewNotice ?? '');
   initScrollFx(root);
   initPinnedNav(root);
+  initScrollSteps(root);
 }
 
 initHomepage();

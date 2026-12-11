@@ -1,0 +1,294 @@
+/*
+ * 1.25 type scale (major third), base 16 (prototype, /homepage-c-900-scale/; Figma text styles "Scale / …").
+ * Only active under [data-type-scale] (HomePage `typeScale` prop); every other page keeps its sizes.
+ *
+ *   step        size   = 16 × 1.25ⁿ        Figma style
+ *   caption      13     12.8                Scale / Caption
+ *   body         16     16                  Scale / Body
+ *   h4 / lead    20     20                  Scale / H4, Scale / Body large
+ *   h3           25     25                  Scale / H3
+ *   h2           31     31.25               Scale / H2
+ *   h1           39     39.06               Scale / H1
+ *   display      49     48.83               Scale / Display
+ *   hero         61     61.04               Scale / Hero
+ *
+ * Every font size on the homepage is written as calc(var(--fs-N, N) * …), N being the size in the Figma frame
+ * (desktop px at 1440, or mobile px). Here each N is moved to the nearest step (a tie goes up), so the whole page
+ * follows the scale without touching the layout rules. Desktop and mobile share the mapping.
+ */
+[data-type-scale] {
+  /* → 13 caption */
+  --fs-11: 13;
+  --fs-12: 13;
+  --fs-13: 13;
+  --fs-14: 13;
+  /* → 16 body */
+  --fs-15: 16;
+  --fs-16: 16;
+  --fs-17: 16;
+  /* → 20 h4 / lead */
+  --fs-18: 20;
+  --fs-20: 20;
+  --fs-22: 20;
+  /* → 25 h3 */
+  --fs-24: 25;
+  --fs-26: 25;
+  /* → 31 h2 */
+  --fs-28: 31;
+  --fs-30: 31;
+  --fs-32: 31;
+  --fs-34: 31;
+  /* → 39 h1 (section headings) */
+  --fs-36: 39;
+  --fs-40: 39;
+  /* → 49 display */
+  --fs-44: 49;
+  --fs-52: 49;
+  /* → 61 hero */
+  --fs-64: 61;
+}
+
+/*
+ * Layout on the 1.25 page, from Figma "Desktop - 25 · 900 sections · 1.25 type scale" (Anton's edits, 2026-12-02):
+ * section headings drop to 31 Regular (Scale/31 H2/Regular) and every heading's baseline sits on its rule.
+ * Line heights and letter spacing follow the Figma styles (39: 120%, 31/25/20: 125%).
+ */
+@media (min-width: 1024px) {
+  /* ---- intro: heading 49 at y467 (baseline on the y512 rule); copy 20/125% at y236, link 20 untracked at y329 */
+  [data-type-scale] .asm .asm__intro-heading {
+    top: calc(467 * var(--u));
+  }
+  [data-type-scale] .asm .asm__intro-copy {
+    top: calc(236 * var(--u));
+    gap: calc(18 * var(--u));
+  }
+  [data-type-scale] .asm .asm__intro-text,
+  [data-type-scale] .asm .asm__intro-link {
+    line-height: 1.25;
+  }
+  [data-type-scale] .asm .asm__intro-link {
+    letter-spacing: 0;
+  }
+
+  /* ---- section headings: 31 Regular, 125%, -1% (Our Products, Cargo Protection by Category, Get in Touch) */
+  [data-type-scale] .products .products__heading,
+  [data-type-scale] .combined .section-heading,
+  [data-type-scale][data-screens] .contact .section-heading {
+    font-size: calc(31 * var(--u));
+    font-weight: var(--weight-regular);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---- our products: heading at y76 with its baseline on the y106 rule, card at y151 */
+  [data-type-scale][data-screens] .products .products__heading {
+    top: calc(77 * var(--u));
+  }
+  [data-type-scale][data-screens] .products__frame > .rules > .rules__h:nth-child(12) {
+    --top: 106 !important;
+  }
+  [data-type-scale][data-screens] .products .products__card {
+    top: calc(151 * var(--u));
+  }
+
+  /* ---- categories: heading at y172.5, panel at y247.5; the rule moves up to the row divider at y608.5 */
+  [data-type-scale][data-screens] .combined .combined__frame {
+    padding-top: calc(172.5 * var(--u));
+  }
+  [data-type-scale][data-screens] .combined .rules {
+    --h-shift: 37.5;
+  }
+
+  /* ---- get in touch: the column (heading, 440-high card, link) stays centred, so it lands at y155 */
+  [data-type-scale][data-screens] .contact .lp {
+    min-height: calc(440 * var(--u));
+  }
+  [data-type-scale][data-screens] .contact .lp .lp__title {
+    line-height: 1.2;
+  }
+  [data-type-scale][data-screens] .contact .lp .lp__prompt,
+  [data-type-scale][data-screens] .contact .lp .lp__option {
+    line-height: 1.25;
+  }
+  [data-type-scale][data-screens] .contact .contact__gci {
+    line-height: 1.25;
+  }
+
+  /* ---- case study quote: 49 at 115% */
+  [data-type-scale] .case .case__quote {
+    line-height: 1.15;
+  }
+}
+
+/*
+ * Captions version (/homepage-c-900-captions/, Figma 1593:1182): the section titles become all-caps captions,
+ * Scale/13 Caption/Semibold, like the case-study label, each with its baseline on its rule. Positions from the
+ * Figma frame: products caption y91 (rule y106) and card y147; categories caption y182 and panel y238, its rule
+ * following the row divider to y599; the contact column stays centred (caption y164.5, card y220.5).
+ */
+@media (min-width: 1024px) {
+  [data-type-scale][data-captions][data-screens] .products .products__heading,
+  [data-type-scale][data-captions][data-screens] .combined .section-heading,
+  [data-type-scale][data-captions][data-screens] .contact .section-heading,
+  [data-type-scale][data-captions][data-screens] .case .case__label {
+    font-size: calc(13 * var(--u));
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+  [data-type-scale][data-captions][data-screens] .products .products__heading {
+    top: calc(92 * var(--u));
+  }
+  [data-type-scale][data-captions][data-screens] .products .products__card {
+    top: calc(147 * var(--u));
+  }
+  [data-type-scale][data-captions][data-screens] .combined .combined__frame {
+    padding-top: calc(182 * var(--u));
+  }
+  [data-type-scale][data-captions][data-screens] .combined .section-heading {
+    margin-bottom: calc(36.5 * var(--u));
+  }
+  [data-type-scale][data-captions][data-screens] .combined .rules {
+    --h-shift: 28;
+  }
+
+  /* get in touch (Figma 1593:1425): prompt 25 Regular, package buttons 20 Regular, General Contact Information
+     31 Light (-1%); the card shrinks to 412.5 and the centred column follows */
+  [data-type-scale][data-captions][data-screens] .contact .lp {
+    min-height: calc(412.5 * var(--u));
+  }
+  [data-type-scale][data-captions][data-screens] .contact .lp .lp__prompt {
+    font-size: calc(25 * var(--u));
+  }
+  [data-type-scale][data-captions][data-screens] .contact .lp .lp__option {
+    font-size: calc(20 * var(--u));
+  }
+  [data-type-scale][data-captions][data-screens] .contact .contact__gci {
+    font-size: calc(31 * var(--u));
+    letter-spacing: -0.01em;
+  }
+}
+
+/*
+ * Opening on the assembly intro (/homepage-c-900-intro/, Figma 1604:1690): no hero; the intro screen takes the hero
+ * heading ("Cargo protected by technology", 49 Bold) and the menu. Copy 20/125% at y277 (baseline on the y296
+ * rule), link at y370, heading baseline on the y553 rule. The rest is the captions version.
+ */
+@media (min-width: 1024px) {
+  [data-type-scale][data-intro-first] .asm .asm__intro-copy {
+    top: calc(277 * var(--u));
+  }
+  [data-type-scale][data-intro-first] .asm .asm__intro-heading {
+    top: calc(508 * var(--u));
+  }
+}
+
+/*
+ * Version D (/homepage-d/): the captions version with Anton's edits of 2026-12-08 (Figma 1649:2768, a copy of 1593:1182):
+ *  - Our Products: the product selector (left 432) is a dark panel, #202020. Names 31/125%, -1%, lilac #D2C3E4:
+ *    Semibold when open, Regular when closed (Scale/31 H2). Description off-white; application chips lilac
+ *    (fill #A186C2 at 35%, border #D2C3E4, label off-white); lilac divider. No light-blue glow behind the section.
+ *  - Cargo Protection by Category: cells #E9E4F1 (lilac tint), and the section gets a lilac glow (#D2C3E4 at 45%)
+ *    with a charcoal one under it (#202020 at 30%) that deepens the lower edge (Figma "Background Gradient" 1649:3257).
+ */
+@media (min-width: 1024px) {
+  [data-version-d][data-screens] .products {
+    background: #e8e8e8;
+  }
+  [data-version-d][data-screens] .products .products__card::before {
+    left: 0;
+    width: calc(432 * var(--u));
+    z-index: 0;
+    background: var(--color-ink);
+  }
+  [data-version-d][data-screens] .products .products__item,
+  [data-version-d][data-screens] .products .products__divider {
+    position: relative;
+    z-index: 1;
+  }
+  [data-version-d][data-screens] .products .products__divider {
+    background: var(--color-lilac);
+  }
+  [data-version-d][data-screens] .products .products__toggle {
+    color: var(--color-lilac);
+    font-size: calc(31 * var(--u));
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  [data-version-d][data-screens] .products .products__toggle[aria-expanded="true"] {
+    font-weight: 600;
+  }
+  [data-version-d][data-screens] .products .products__toggle[aria-expanded="false"] {
+    font-weight: var(--weight-regular);
+  }
+  [data-version-d][data-screens] .products .products__text,
+  [data-version-d][data-screens] .products .products__more {
+    color: var(--color-bg);
+  }
+  [data-version-d][data-screens] .products .products__text--placeholder {
+    color: rgba(250, 250, 250, 0.6);
+  }
+  [data-version-d][data-screens] .products .products__app {
+    background: rgba(161, 134, 194, 0.35);
+    border-color: var(--color-lilac);
+    color: var(--color-bg);
+  }
+  /* not selected: the same chip, dimmed (the light version used 35% ink) */
+  [data-version-d][data-screens] .products .products__app[aria-pressed="false"],
+  [data-version-d][data-screens] .products .products__app--link {
+    background: rgba(161, 134, 194, 0.15);
+    border-color: rgba(210, 195, 228, 0.5);
+    color: rgba(250, 250, 250, 0.65);
+  }
+  @media (hover: hover) {
+    [data-version-d][data-screens] .products .products__app:hover {
+      background: var(--color-lilac);
+      border-color: var(--color-lilac);
+      color: var(--color-ink);
+    }
+  }
+
+  [data-version-d][data-screens] .combined {
+    background:
+      /* the two blurred ellipses as radial gradients (centres 1032 / 1246 below the section top, radii
+         1613x712 / 1455x510, blur 150 / 125): solid out to r - 2 blur, gone by r + 2 blur */
+      radial-gradient(150.6% 84% at 50% 138.4%, rgba(32, 32, 32, 0.3) 34%, rgba(32, 32, 32, 0) 100%),
+      radial-gradient(159% 112.4% at 50% 114.7%, rgba(210, 195, 228, 0.45) 41%, rgba(210, 195, 228, 0) 100%),
+      #e8e8e8;
+  }
+  [data-version-d][data-screens] .combined .cell,
+  [data-version-d][data-screens] .combined .combined__panel,
+  [data-version-d][data-screens] .combined .assistant[data-variant="combined"] .assistant__input-wrap {
+    background-color: #e9e4f1;
+  }
+}
+
+/* Version D: the captions in sentence case (Figma text style "Scale/13 Caption/Semibold · Sentence case"). */
+@media (min-width: 1024px) {
+  [data-type-scale][data-captions][data-version-d][data-screens] .products .products__heading,
+  [data-type-scale][data-captions][data-version-d][data-screens] .combined .section-heading,
+  [data-type-scale][data-captions][data-version-d][data-screens] .contact .section-heading,
+  [data-type-scale][data-captions][data-version-d][data-screens] .case .case__label {
+    text-transform: none;
+  }
+}
+
+/*
+ * Intro copy: its first baseline sits exactly on the grid rule (y256, or y296 when the page opens on the intro).
+ * The first line is trimmed to its cap height and the block lifted by one cap, so this holds for Adelle Sans and
+ * the Figtree fallback alike. Browsers without text-box keep the Figma offsets above.
+ */
+@supports (text-box: trim-start cap alphabetic) {
+  @media (min-width: 1024px) {
+    [data-type-scale] .asm .asm__intro-text {
+      text-box: trim-start cap alphabetic;
+    }
+    [data-type-scale] .asm .asm__intro-copy {
+      top: calc(256 * var(--u) - 1cap);
+    }
+    [data-type-scale][data-intro-first] .asm .asm__intro-copy {
+      top: calc(296 * var(--u) - 1cap);
+    }
+  }
+}

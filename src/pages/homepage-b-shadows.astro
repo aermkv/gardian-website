@@ -1,0 +1,16 @@
+---
+import HomePage from '../components/homepage/HomePage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getHomepage, getTexts } from '../lib/content';
+import { homepageUiKeys } from '../lib/homepage-ui';
+
+// The homepage of /homepage-b/ (variant C) with a softer 3D look for comparison: soft-edged sun shadows and
+// real-time ambient occlusion in the product scenes (answer to Anton 04.11 about "more diffuse shadows").
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+---
+
+<BaseLayout title={content.title} description={content.description} locale={locale}>
+  <HomePage variant="c" softShadows content={content} ui={ui} />
+</BaseLayout>

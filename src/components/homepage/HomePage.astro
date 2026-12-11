@@ -1,6 +1,7 @@
 ---
 import '../../styles/tokens.css';
 import '../../styles/base.css';
+import AssemblyScroll from './AssemblyScroll.astro';
 import AssistantChat from './AssistantChat.astro';
 import AssistantPanel from './AssistantPanel.astro';
 import CaseStudy from './CaseStudy.astro';
@@ -27,11 +28,37 @@ import type { HomepageUiKey } from '../../lib/homepage-ui';
  */
 interface Props {
   variant: 'a' | 'b' | 'c';
+  /** Scroll-driven Ty-Gard® assembly block after Our Products (/homepage-c-assembly/ only, prototype). */
+  assembly?: boolean;
+  /** One scroll gesture = one section (prototype, see scripts/homepage/scroll-steps.ts). */
+  steps?: boolean;
+  /** Every section one 1440×900 screen, content re-centred (prototype, see styles/screens.css). */
+  screens?: boolean;
+  /** Every font size snapped to the 1.25 type scale (prototype, see styles/type-scale.css). */
+  typeScale?: boolean;
+  /** With typeScale: section titles become all-caps 13 Semibold captions (styles/type-scale.css). */
+  captions?: boolean;
+  /**
+   * Version D (/homepage-d/, Anton 2026-12-08): the captions version plus the dark product panel and lilac categories
+   * (Figma 1649:2768), sentence-case captions and the Tech Hub white-studio 3D scenes (baked shadows, truck closer).
+   */
+  versionD?: boolean;
+  /**
+   * With assembly + assemblyIntro: no hero. The page opens on the assembly's intro screen, which takes the hero's
+   * heading and its menu (Figma 1604:1690).
+   */
+  introFirst?: boolean;
+  /** The intro band becomes the opening screen of the assembly block (needs `assembly`). */
+  assemblyIntro?: boolean;
+  /** Softer sun shadows + ambient occlusion in the 3D scenes (/homepage-b-shadows/ only). */
+  softShadows?: boolean;
   content: HomepageContent;
   ui: Record<HomepageUiKey, string>;
 }
 
-const { variant, content, ui } = Astro.props;
+const { variant, content, ui, softShadows = false, assembly = false, steps = false, screens = false, assemblyIntro = false, typeScale = false, captions = false, introFirst = false, versionD = false } = Astro.props;
+// Version D: the captions in sentence case (the CSS caption no longer forces capitals).
+const sentence = (text: string) => (versionD ? text.charAt(0) + text.slice(1).toLowerCase() : text);
 
 // Products with a built page (lib/routes.ts) get an "Explore …" link in their accordion panel.
 const productItems = content.products.items.map((item) => ({ ...item, href: routeFor('products', item.id) }));
@@ -52,26 +79,40 @@ const assistantMessages = {
 // Variant C (Figma Desktop - 21) swaps the hero and intro headings.
 const heroHeading = variant === 'c' ? 'Cargo protected by technology' : content.hero.heading;
 const introHeading = variant === 'c' ? 'Unmatched results in cargo securement' : content.intro.heading;
+import { assetVersions } from '../../lib/asset-versions';
+import { VERSION_D_ROUTES, SUSTAINABILITY_HREF, COMPLIANCE_HREF } from '../../lib/routes';
+import '../../styles/screens.css';
+import '../../styles/type-scale.css';
 ---
 
 <!-- data-homepage wraps .page AND the fixed overlays: .page carries container-type (for the --u unit),
      which would otherwise make it the containing block for position:fixed children. The mega menu and
      pinned nav must be viewport-fixed, so they live outside .page but inside the data-homepage root so
      the homepage scripts still find them (same reason AssistantChat sits outside .page). -->
-<div class="site-root" data-homepage data-variant={variant} data-preview-notice={ui['preview-link-notice']}>
+<div class="site-root" data-homepage data-variant={variant} data-render-quality={softShadows ? 'soft' : undefined} data-preview-notice={ui['preview-link-notice']} data-scroll-steps={steps ? '' : undefined} data-screens={screens ? '' : undefined} data-type-scale={typeScale ? '' : undefined} data-captions={captions ? '' : undefined} data-intro-first={introFirst ? '' : undefined} data-version-d={versionD ? '' : undefined}>
   <div class="page">
     <div class="site">
       <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
-      <Hero heading={heroHeading} image={content.hero.image} nav={content.nav} labels={headerLabels} />
+      {!introFirst && <Hero heading={heroHeading} image={content.hero.image} nav={content.nav} labels={headerLabels} />}
     <main id="main">
-      <IntroBand variant={variant} heading={introHeading} text={content.intro.text} link={content.intro.link} />
+      {!(assembly && assemblyIntro) && (
+        <IntroBand variant={variant} heading={introHeading} text={content.intro.text} link={content.intro.link} />
+      )}
+      {assembly && (
+        <AssemblyScroll
+          base="/sequences/ty-gard-ibc/"
+          intro={assemblyIntro ? { heading: introFirst ? heroHeading : introHeading, text: content.intro.text, link: content.intro.link.label.replace(/\s*→\s*$/, '') } : undefined}
+          header={introFirst ? { nav: content.nav, labels: headerLabels } : undefined}
+        />
+      )}
       <ProductsPanel
         variant={variant}
-        heading={content.products.heading}
+        heading={sentence(content.products.heading)}
         items={productItems}
         model={content.products.model}
         link={content.products.link}
         placeholder={ui['accordion-placeholder']}
+        studio={versionD}
       />
       {variant === 'a' ? (
         <>
@@ -82,13 +123,13 @@ const introHeading = variant === 'c' ? 'Unmatched results in cargo securement' :
       ) : (
         <>
           <CategoryPanelCombined
-            heading={content.categoriesHeading}
+            heading={sentence(content.categoriesHeading)}
             categories={content.categories}
             selectLabel={ui['category-select']}
             assistant={content.assistant}
             messages={assistantMessages}
           />
-          <ContactBlock variant={variant} heading={content.contact.heading} links={content.contact.links} border={1} bottom={127} />
+          <ContactBlock heading={content.contact.heading} links={content.contact.links} border={1} bottom={127} variant={variant} />
         </>
       )}
       <CaseStudy
@@ -103,10 +144,12 @@ const introHeading = variant === 'c' ? 'Unmatched results in cargo securement' :
         link={content.info.link}
         placeholder={ui['accordion-placeholder']}
         theme={variant === 'a' ? 'light' : 'dark'}
+        hrefs={{ sustainability: versionD ? SUSTAINABILITY_HREF : undefined, compliance: COMPLIANCE_HREF }}
       />
     </main>
     <SiteFooter
       footer={content.footer}
+      routes={versionD ? VERSION_D_ROUTES : undefined}
       labels={{
         homeLink: ui['home-link'],
         footerNavigation: ui['footer-navigation'],
@@ -119,6 +162,7 @@ const introHeading = variant === 'c' ? 'Unmatched results in cargo securement' :
     tagline={content.footer.tagline}
     columns={content.footer.columns}
     assistant={content.assistant}
+    routes={versionD ? VERSION_D_ROUTES : undefined}
     labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
   />
   <PinnedMenu nav={content.nav} labels={headerLabels} />
@@ -132,4 +176,5 @@ const introHeading = variant === 'c' ? 'Unmatched results in cargo securement' :
   }}
 />
 
+<script type="application/json" id="asset-versions" set:html={JSON.stringify(assetVersions())} />
 <script src="../../scripts/homepage/index.ts"></script>

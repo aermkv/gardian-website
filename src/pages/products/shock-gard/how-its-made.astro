@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BrandPage from '../../../components/product/BrandPage.astro';
+import TopicGrid from '../../../components/product/TopicGrid.astro';
+import { getHomepage, getTexts } from '../../../lib/content';
+import { homepageUiKeys } from '../../../lib/homepage-ui';
+import { SHOCK_GARD } from '../../../lib/products/shock-gard';
+
+// How Shock-Gard Is Made (/products/shock-gard/how-its-made/; sitemap: intro + stage carousel). Stage names from
+// shock-gard.com/how-its-made, which has no text for them: descriptions are PLACEHOLDERS.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+---
+
+<BaseLayout title="How Shock-Gard® Is Made | Gardian" description={SHOCK_GARD.made.lead} locale={locale} noindex>
+  <BrandPage brand="shock-gard" tab="how-its-made" content={content} ui={ui}>
+    <TopicGrid
+      id="stages"
+      level={1}
+      caption="Manufacturing line"
+      heading="How Shock-Gard® Is Made"
+      lead={SHOCK_GARD.made.lead}
+      columns={3}
+      cards={SHOCK_GARD.made.stages.map((stage) => ({ title: stage, text: 'Draft: description of this stage to come.' }))}
+    />
+  </BrandPage>
+</BaseLayout>

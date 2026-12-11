@@ -18,16 +18,24 @@ export function initPinnedNav(root: HTMLElement): void {
 
   // 1. Show/hide off the static header's visibility (fall back to shown if there is no static header).
   if (staticHeader) {
+    // The static header can also leave without scrolling out of view: opening the page on the pinned assembly
+    // intro, it fades away with the intro copy and is marked data-away (assembly-scroll.ts).
+    let inView = true;
+    const update = (): void => {
+      const show = !inView || staticHeader.hasAttribute('data-away');
+      bar.toggleAttribute('data-shown', show);
+      if (show) bar.removeAttribute('inert');
+      else bar.setAttribute('inert', '');
+    };
     const showObserver = new IntersectionObserver(
       ([entry]) => {
-        const show = !entry.isIntersecting;
-        bar.toggleAttribute('data-shown', show);
-        if (show) bar.removeAttribute('inert');
-        else bar.setAttribute('inert', '');
+        inView = entry.isIntersecting;
+        update();
       },
       { threshold: 0 },
     );
     showObserver.observe(staticHeader);
+    new MutationObserver(update).observe(staticHeader, { attributes: true, attributeFilter: ['data-away'] });
   } else {
     bar.setAttribute('data-shown', '');
     bar.removeAttribute('inert');

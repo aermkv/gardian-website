@@ -1,0 +1,522 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+
+/**
+ * Sustainability page, Figma 1663:13 + 1663:53 and the photo "Economy step" cards 1694:550 / 1694:554 (Anton 2026-12-09).
+ *
+ * Both sections are pinned and step with the scroll (sustainability.ts; section stepping rests on data-scroll-stops,
+ * one gesture = one step):
+ * 1. Linear economy: the "Natural resources" photo card is there as the section arrives; each next stage slides in
+ *    from the right over it, while the card before steps back (85%, 112 to the left, as in Figma) and the one before
+ *    that fades away. After the last card, one more gesture rests on the finished stack, then the page moves on.
+ * 2. Circular economy: the stages sit on a squashed ring with depth (front/top stage largest, the back one smallest);
+ *    each gesture turns the loop a quarter, bringing the next stage to the top and lighting it; the gesture after
+ *    the last stage sets the loop revolving as it shrinks and fades, and carries on to the next section.
+ *
+ * Phones work the same way, with the cards / ring under the text. With reduced motion (or no JS) on phones the
+ * stages are simply shown in reading order.
+ */
+interface Props {
+  linear: { caption: string; heading: string; text: string; steps: { label: string; image: string; alt: string }[] };
+  circular: { caption: string; heading: string; text: string; note?: string; steps: string[] };
+}
+
+const { linear, circular } = Astro.props;
+const n = (i: number) => String(i + 1).padStart(2, '0');
+const linStops = linear.steps.slice(1).map((_, i) => ((i + 1) / linear.steps.length).toFixed(4)).concat('1').join(',');
+// no rest at the end of the loop: the gesture after the last stage is the exit, straight on to the next section
+const loopStops = circular.steps.slice(1).map((_, i) => ((i + 1) / circular.steps.length).toFixed(4)).join(',');
+---
+
+<section class="band lin" id="economy" aria-labelledby="lin-heading" data-lin data-scroll-stops={linStops} style={`--count:${linear.steps.length}`}>
+  <div class="lin__stage">
+    <div class="frame lin__frame">
+      <GridRules tone="light" />
+      <p class="sus-caption lin__caption">{linear.caption}</p>
+      <h2 class="lin__heading" id="lin-heading">{linear.heading}</h2>
+      <p class="lin__text">{linear.text}</p>
+      <ol class="lin__steps">
+        {linear.steps.map((step, i) => (
+          <li class="lin__step" style={`--i:${i}`} data-lin-step>
+            <img
+              class="lin__photo"
+              src={step.image.replace(/\.webp$/, '-678.webp')}
+              srcset={`${step.image.replace(/\.webp$/, '-678.webp')} 678w, ${step.image} 1356w`}
+              sizes="(min-width: 1024px) 678px, 100vw"
+              width="1356"
+              height="836"
+              alt={step.alt}
+              loading={i === 0 ? 'lazy' : 'eager'}
+              decoding="async"
+            />
+            <span class="lin__shade" aria-hidden="true"></span>
+            <span class="lin__n">{n(i)}</span>
+            <span class="lin__label">{step.label}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band loop" aria-labelledby="loop-heading" data-nav-theme="dark" data-loop data-scroll-stops={loopStops}>
+  <div class="loop__stage">
+    <div class="frame loop__frame">
+      <GridRules tone="dark" />
+      <p class="sus-caption loop__caption">{circular.caption}</p>
+      <h2 class="loop__heading" id="loop-heading">{circular.heading}</h2>
+      <p class="loop__text">{circular.text}</p>
+      {circular.note && <p class="loop__note">{circular.note}</p>}
+      <div class="loop__graphic" data-loop-graphic>
+        <svg class="loop__ring" aria-hidden="true"><path data-loop-ring pathLength="120" /></svg>
+        <ol class="loop__orbit" aria-label={circular.heading}>
+          {circular.steps.map((step, i) => (
+            <li class="loop__slot" data-loop-slot data-angle={i * (360 / circular.steps.length)}>
+              <span class="loop__card" data-loop-step data-active={i === 0 ? 'true' : 'false'}>
+                <span class="loop__n">{n(i)}</span>
+                <span class="loop__label">{step}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initEconomySequence } from '../../scripts/sustainability';
+  initEconomySequence();
+</script>
+
+<style>
+  .sus-caption {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .lin {
+    background: #e8e8e8;
+    color: var(--color-ink);
+  }
+  .lin__caption,
+  .lin__heading,
+  .lin__text,
+  .loop__caption,
+  .loop__heading,
+  .loop__text,
+  .loop__note {
+    margin: 0;
+  }
+  .lin__heading,
+  .loop__heading {
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .lin__text,
+  .loop__text {
+    font-weight: var(--weight-light);
+    line-height: 1.25;
+  }
+  .lin__steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Photo card (Figma "Economy step" 1694:550, rev. 2026-12-10): photo, no outline, a purple shade rising from the
+     bottom only, number + label in off-white at the bottom left */
+  .lin__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 8px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--color-ink);
+    color: var(--color-bg);
+    aspect-ratio: 678 / 418;
+  }
+  .lin__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .lin__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(57, 37, 100, 0.45) 3.23%, rgba(54, 36, 96, 0) 57.06%);
+  }
+  .lin__n,
+  .lin__label {
+    position: relative;
+  }
+  .lin__n {
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .lin__label {
+    font-weight: var(--weight-bold);
+    line-height: 1.25;
+  }
+
+  .loop {
+    background: var(--color-ink);
+    color: var(--color-lilac);
+  }
+  .loop__text {
+    color: var(--color-bg);
+  }
+  .loop__note {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .loop__ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .loop__ring path {
+    fill: none;
+    stroke: var(--color-lilac);
+    stroke-width: 2;
+    /* pathLength 120: ~100 dashes round the ring whatever its size */
+    stroke-dasharray: 0.45 0.75;
+    stroke-linecap: butt;
+  }
+  .loop__orbit {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .loop__card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+    border: 1px solid currentColor;
+    border-radius: var(--radius);
+    background: var(--color-ink);
+    color: var(--color-lilac);
+    transition: background-color 0.45s ease, color 0.45s ease, box-shadow 0.45s ease;
+  }
+  .loop__card[data-active="true"] {
+    background: var(--color-lilac);
+    color: var(--color-ink);
+    box-shadow: 0 0 0 6px rgba(210, 195, 228, 0.18), 0 0 40px rgba(210, 195, 228, 0.35);
+  }
+  .loop__n {
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .loop__label {
+    font-weight: var(--weight-bold);
+    line-height: 1.25;
+  }
+
+  /* ---- Desktop: the Figma 1440×900 frames, each section pinned while its steps play ---- */
+  @media (min-width: 1024px) {
+    /* one screen to rest on per step (the first card / first stage is there on arrival) */
+    .lin {
+      height: calc(100svh * (1 + var(--count)));
+      overflow: visible;
+    }
+    .loop {
+      height: 500svh;
+      overflow: visible;
+    }
+    .lin__stage,
+    .loop__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .lin__frame,
+    .loop__frame {
+      height: calc(900 * var(--u));
+    }
+    /* The frame is centred in a full-window stage: run the rules the whole stage height, not just the 900 frame. */
+    .lin__frame :global(.rules),
+    .loop__frame :global(.rules) {
+      top: min(0px, (900 * var(--u) - 100svh) / 2);
+      bottom: min(0px, (900 * var(--u) - 100svh) / 2);
+    }
+    .sus-caption {
+      font-size: calc(13 * var(--u));
+    }
+    .lin__caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(128 * var(--u));
+    }
+    .lin__heading {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(164 * var(--u));
+      width: calc(891 * var(--u));
+      font-size: calc(39 * var(--u));
+    }
+    .lin__text {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(228 * var(--u));
+      width: calc(600 * var(--u));
+      font-size: calc(20 * var(--u));
+    }
+    /* The stack: the front card ends where the hero photo card does, 32 past the rightmost rule (x642–1352, Anton
+       2026-12-11), same 678:418 shape, so 710×438; centred on the old y352–770 card (y342). */
+    .lin__step {
+      position: absolute;
+      left: calc(642 * var(--u));
+      top: calc(342 * var(--u));
+      width: calc(710 * var(--u));
+      height: calc(438 * var(--u));
+      padding: calc(20 * var(--u));
+      gap: calc(8 * var(--u));
+      z-index: calc(1 + var(--i));
+      transform-origin: left center;
+      /* sustainability.ts: --k = this card's way in (0 off to the right → 1 in front),
+         --s = how far back it has been pushed by the cards after it (0 front, 1 one step back, 2 gone) */
+      transform:
+        translateX(calc((1 - var(--k, 1)) * 820 * var(--u) - min(var(--s, 0), 2) * 112 * var(--u)))
+        scale(calc(1 - min(var(--s, 0), 2) * 0.15));
+      opacity: calc(min(1, var(--k, 1) * 3) * clamp(0, 2 - var(--s, 0), 1));
+      box-shadow: 0 calc(18 * var(--u)) calc(48 * var(--u)) rgba(32, 32, 32, 0.22);
+    }
+    .lin__step::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(32, 32, 32, calc(min(var(--s, 0), 1) * 0.25));
+      pointer-events: none;
+    }
+    .lin__n {
+      font-size: calc(13 * var(--u));
+    }
+    .lin__label {
+      font-size: calc(25 * var(--u));
+    }
+
+    .loop__caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(236 * var(--u));
+    }
+    .loop__heading {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(272 * var(--u));
+      width: calc(600 * var(--u));
+      font-size: calc(39 * var(--u));
+    }
+    .loop__text {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(384 * var(--u));
+      width: calc(520 * var(--u));
+      font-size: calc(20 * var(--u));
+    }
+    .loop__note {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(520 * var(--u));
+      width: calc(520 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    .loop__graphic {
+      position: absolute;
+      left: calc(800 * var(--u));
+      top: calc(230 * var(--u));
+      width: calc(440 * var(--u));
+      height: calc(440 * var(--u));
+    }
+    .loop__card {
+      width: calc(140 * var(--u));
+      height: calc(96 * var(--u));
+      padding: calc(20 * var(--u));
+      gap: calc(8 * var(--u));
+    }
+    .loop__n {
+      font-size: calc(13 * var(--u));
+    }
+    .loop__label {
+      font-size: calc(25 * var(--u));
+    }
+  }
+
+  /* ---- The ring (desktop, and phones with motion): sustainability.ts places each stage on a squashed ellipse,
+     scaled by depth (--x, --y, --d) ---- */
+  @media (min-width: 1024px), (prefers-reduced-motion: no-preference) {
+    .loop__orbit {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+    }
+    .loop__slot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      z-index: var(--z, 1);
+      transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--d, 1));
+      opacity: var(--o, 1);
+    }
+    .loop__card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      translate: -50% -50%;
+    }
+  }
+
+  /* ---- Phones / tablets with motion: same pinned steps, the cards / ring under the text ---- */
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .lin {
+      height: calc(100svh * (1 + var(--count)));
+      overflow: visible;
+    }
+    .loop {
+      height: 500svh;
+      overflow: visible;
+    }
+    .lin__stage,
+    .loop__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+    }
+    .lin__frame,
+    .loop__frame {
+      box-sizing: border-box;
+      height: 100%;
+      padding: 96px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sus-caption,
+    .loop__note {
+      font-size: 13px;
+    }
+    .lin__heading,
+    .loop__heading {
+      font-size: 28px;
+    }
+    .lin__text,
+    .loop__text {
+      font-size: 17px;
+    }
+    .loop__note {
+      display: none;
+    }
+    .lin__steps {
+      position: relative;
+      flex: 1;
+      margin-top: 16px;
+    }
+    /* the new card slides in from the right; the ones before it step back up and shrink, peeking above */
+    .lin__step {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 24px;
+      padding: 16px;
+      z-index: calc(1 + var(--i));
+      transform-origin: center top;
+      transform:
+        translateX(calc((1 - var(--k, 1)) * 115%))
+        translateY(calc(min(var(--s, 0), 2) * -14px))
+        scale(calc(1 - min(var(--s, 0), 2) * 0.07));
+      opacity: calc(min(1, var(--k, 1) * 3) * clamp(0, 2 - var(--s, 0), 1));
+      box-shadow: 0 12px 32px rgba(32, 32, 32, 0.22);
+    }
+    .lin__step::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(32, 32, 32, calc(min(var(--s, 0), 1) * 0.25));
+      pointer-events: none;
+    }
+    .lin__n,
+    .loop__n {
+      font-size: 12px;
+    }
+    .lin__label {
+      font-size: 22px;
+    }
+    .loop__graphic {
+      position: relative;
+      flex: 1;
+      min-height: 260px;
+    }
+    /* the ring is wider than the screen here: the side and back stages run off the edges */
+    .loop__card {
+      width: 124px;
+      height: 84px;
+      padding: 14px 16px;
+      gap: 4px;
+    }
+    .loop__label {
+      font-size: 20px;
+    }
+  }
+
+  /* ---- Phones / tablets with reduced motion: stacked, everything shown ---- */
+  @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+    .lin__frame,
+    .loop__frame {
+      padding: 56px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sus-caption,
+    .loop__note {
+      font-size: 13px;
+    }
+    .lin__heading,
+    .loop__heading {
+      font-size: 31px;
+    }
+    .lin__text,
+    .loop__text {
+      font-size: 18px;
+    }
+    .lin__steps,
+    .loop__orbit {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .lin__step {
+      padding: 16px;
+    }
+    .lin__n,
+    .loop__n {
+      font-size: 13px;
+    }
+    .lin__label,
+    .loop__label {
+      font-size: 22px;
+    }
+    .loop__card {
+      padding: 16px 20px;
+    }
+    .loop__ring {
+      display: none;
+    }
+  }
+</style>

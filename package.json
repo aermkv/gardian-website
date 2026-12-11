@@ -18,11 +18,14 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.11",
+    "@types/node": "^24.19.2",
     "@types/three": "0.160.0",
     "astro": "7.4.1",
     "typescript": "6.0.3"
   },
   "dependencies": {
+    "n8ao": "^1.9.4",
+    "postprocessing": "^6.36.4",
     "three": "0.160.0"
   }
 }

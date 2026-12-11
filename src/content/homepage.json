@@ -113,14 +113,14 @@
       {
         "id": "application",
         "title": "Application",
-        "tags": ["Drums", "IBC totes", "FIBC bags", "Pulp & paper", "Palletized"],
-        "items": ["Drums", "IBC totes", "FIBC bags", "Pulp & paper", "Palletized"],
+        "tags": ["Drums", "IBC Totes", "FIBC Bags", "Pulp & Paper", "Palletized"],
+        "items": ["Drums", "IBC Totes", "FIBC Bags", "Pulp & Paper", "Palletized"],
         "image": { "src": "/images/homepage/category-application.jpg", "alt": "Rows of palletised munitions staged in a warehouse" }
       },
       {
         "id": "industry",
         "title": "Industry",
-        "tags": ["Food & beverage", "Chemicals", "Automotive", "Defense", "+5"],
+        "tags": ["Food & Beverage", "Chemicals", "Automotive", "Defense", "+5"],
         "items": [
           "Food & Beverage",
           "Chemicals",
@@ -137,8 +137,8 @@
       {
         "id": "mode-of-transportation",
         "title": "Mode of Transportation",
-        "tags": ["Over the road", "Ocean", "Rail", "Road & ocean", "Intermodal"],
-        "items": ["Over the road", "Ocean", "Rail", "Road & Ocean", "Intermodal"],
+        "tags": ["Over the Road", "Ocean", "Rail", "Road & Ocean", "Intermodal"],
+        "items": ["Over the Road", "Ocean", "Rail", "Road & Ocean", "Intermodal"],
         "image": { "src": "/images/homepage/category-mode-of-transportation.jpg", "alt": "A Gardian truck with secured cargo driving on a highway" }
       }
     ],
@@ -165,7 +165,11 @@
           "title": "Sustainability",
           "text": "U.S. freight railroads, on average, move one ton of freight more than 480 miles per gallon of fuel."
         },
-        { "id": "compliance", "title": "Compliance" },
+        {
+          "id": "compliance",
+          "title": "Compliance",
+          "text": "Ty-Gard® is approved for general cargo and dangerous goods by the AAR, the U.S. Department of Transportation, the U.S. Coast Guard, the U.S. Department of War and the IMO."
+        },
         { "id": "gardian-tech-hub", "title": "Gardian Tech Hub" }
       ],
       "image": {

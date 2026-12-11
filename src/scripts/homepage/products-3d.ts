@@ -12,7 +12,7 @@
  * layer out or in.
  */
 import type { TyGardLayer } from './ty-gard-3d';
-import { PRODUCT_SCENES } from './ty-gard-3d.config';
+import { PRODUCT_APPLICATIONS, PRODUCT_SCENES } from './ty-gard-3d.config';
 
 const HINT_DELAY_MS = 500;
 const ZOOM_HOLD_DELAY_MS = 250;
@@ -169,7 +169,69 @@ export function initProducts3d(root: ParentNode): void {
 
 function initFigure(figure: HTMLElement): void {
   const stage = figure.querySelector<HTMLElement>('[data-ty-gard-stage]');
-  const product = PRODUCT_SCENES[figure.dataset.productScene ?? 'ty-gard'];
+  // Variant C: the card opens on its default application scene and its application buttons swap it.
+  // Variant C: each product card (Ty-Gard, Shock-Gard) has its own application buttons for this figure.
+  const productId = figure.dataset.productScene ?? 'ty-gard';
+  const applications = figure.dataset.application ? (PRODUCT_APPLICATIONS[productId]?.scenes ?? []) : [];
+  const appButtons = figure.dataset.application
+    ? Array.from(document.querySelectorAll<HTMLButtonElement>(`[data-ty-gard-app][data-app-product="${productId}"]`))
+    : [];
+  const applicationScene = (id: string | undefined) => applications.find((app) => app.id === id);
+  let chosen = figure.dataset.application;
+  const product = applicationScene(chosen) ?? PRODUCT_SCENES[productId];
+  let viewerReady: { setScene(scene: NonNullable<ReturnType<typeof applicationScene>>): Promise<void> } | null = null;
+  const controlsHint = 'Drag to rotate, right-drag to move, Ctrl + scroll or pinch to zoom.';
+  const stageLabel = (label: string) =>
+    productId === 'shock-gard'
+      ? `Interactive 3D model: railcar with ${label} protected by Shock-Gard® panels. ${controlsHint}`
+      : `Interactive 3D model: Ty-Gard® and Ty-Patch® securing ${label}. ${controlsHint}`;
+  if (figure.dataset.application && product) {
+    figure.querySelector('[data-ty-gard-stage]')?.setAttribute('aria-label', stageLabel(applicationScene(chosen)!.label));
+  }
+  /** The application whose models are on screen (the pressed button returns to it if a load fails). */
+  let shown = chosen;
+  const markChosen = (id: string | undefined) => {
+    appButtons.forEach((other) => other.setAttribute('aria-pressed', String(other.dataset.tyGardApp === id)));
+    const scene = applicationScene(id);
+    if (!scene) return;
+    figure.querySelector('[data-ty-gard-stage]')?.setAttribute('aria-label', stageLabel(scene.label));
+    // Trailer scenes (Tech Hub layer "Trailer Walls") name the walls toggle after the trailer.
+    const walls = figure.querySelector<HTMLButtonElement>('[data-ty-gard-layer="container"]');
+    if (walls) {
+      walls.dataset.containerLabel ??= walls.textContent?.trim() ?? 'Container walls';
+      const label = scene.models.some((model) => model.name === 'Trailer Walls') ? 'Trailer walls' : walls.dataset.containerLabel;
+      walls.textContent = label;
+      walls.setAttribute('aria-label', label);
+      walls.title = label;
+    }
+  };
+  const switchTo = (viewer: NonNullable<typeof viewerReady>, scene: NonNullable<ReturnType<typeof applicationScene>>) => {
+    figure.dataset.switching = 'true';
+    void viewer
+      .setScene(scene)
+      .then(() => {
+        if (chosen === scene.id) shown = scene.id;
+      })
+      .catch((error) => {
+        console.error(`${productId} application ${scene.id} could not be loaded`, error);
+        if (chosen === scene.id) {
+          chosen = shown;
+          markChosen(shown);
+        }
+      })
+      .finally(() => {
+        if (chosen === scene.id || chosen === shown) delete figure.dataset.switching;
+      });
+  };
+  appButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const scene = applicationScene(button.dataset.tyGardApp);
+      if (!scene || button.dataset.tyGardApp === chosen) return;
+      chosen = scene.id;
+      markChosen(chosen);
+      if (viewerReady) switchTo(viewerReady, scene); // Not mounted yet: the mount below picks up `chosen`.
+    });
+  });
   if (!stage || !product) return;
   const resetButton = figure.querySelector<HTMLButtonElement>('[data-ty-gard-reset]');
 
@@ -182,12 +244,21 @@ function initFigure(figure: HTMLElement): void {
     figure.dataset.state = 'loading';
     try {
       const { mountTyGardViewer } = await import('./ty-gard-3d');
+      const mountedScene = applicationScene(chosen) ?? product;
+      // /homepage-b-shadows/: softer sun shadows + ambient occlusion (data-render-quality on the page root).
+      const soft = figure.closest<HTMLElement>('[data-homepage]')?.dataset.renderQuality === 'soft';
       const viewer = await mountTyGardViewer(
         stage,
         (fraction) => figure.style.setProperty('--progress', String(fraction)),
-        product,
+        mountedScene,
+        { soft, studio: figure.closest<HTMLElement>('[data-homepage]')?.dataset.versionD !== undefined },
       );
       figure.dataset.state = 'ready';
+      viewerReady = viewer;
+      if (mountedScene !== product || figure.dataset.application) shown = (mountedScene as { id?: string }).id ?? shown;
+      // A button pressed while the first scene was loading.
+      const pending = applicationScene(chosen);
+      if (pending && pending !== mountedScene) switchTo(viewer, pending);
       const dismissHint = setupHint(figure, stage);
       resetButton?.addEventListener('click', () => {
         dismissHint();

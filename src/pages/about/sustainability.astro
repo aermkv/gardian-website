@@ -1,0 +1,100 @@
+---
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import '../../styles/screens.css';
+import '../../styles/type-scale.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AssistantChat from '../../components/homepage/AssistantChat.astro';
+import SolidHero from '../../components/SolidHero.astro';
+import MegaMenu from '../../components/homepage/MegaMenu.astro';
+import PinnedMenu from '../../components/homepage/PinnedMenu.astro';
+import SiteFooter from '../../components/homepage/SiteFooter.astro';
+import EconomySequence from '../../components/sustainability/EconomySequence.astro';
+import RailImpact from '../../components/sustainability/RailImpact.astro';
+import CarbonCalculator from '../../components/sustainability/CarbonCalculator.astro';
+import { CIRCULAR_ECONOMY, LINEAR_ECONOMY, RAIL } from '../../lib/sustainability';
+import { getHomepage, getTexts } from '../../lib/content';
+import { homepageUiKeys } from '../../lib/homepage-ui';
+import { assetVersions } from '../../lib/asset-versions';
+import { VERSION_D_HOME, VERSION_D_ROUTES } from '../../lib/routes';
+
+// Sustainability overview, /about/sustainability/ (sitemap URL; moved from /sustainability/, which forwards here,
+// Anton 2026-12-10). Figma page "Sustainability", frame 1662:212; Anton 2026-12-09. Linked from homepage version D
+// (footer and menu → About → Sustainability). Same shell and look as version D: 900 sections, 1.25 type scale,
+// sentence-case captions. No hero (Anton 2026-12-10): the page opens on the intro band, whose heading is the h1, with the
+// pinned bar shown from the start; the version with the hero is /sustainability-hero/.
+// The linear → circular economy sequence is animated (EconomySequence.astro).
+// Copy: the draft from the Figma page (facts from shock-gard.com/sustainability); the rail sections still wait
+// for their scroll visuals, and the carbon calculator is a layout only for now.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+const headerLabels = {
+  homeLink: ui['home-link'],
+  menuOpen: ui['menu-open'],
+  menuClose: ui['menu-close'],
+  mainNavigation: ui['main-navigation'],
+};
+
+// Sections after the intro: the same as the Shock-Gard Circular Economy tab for now (Anton 2026-12-10: "use the
+// exact same content"; to be rewritten later). The Ty-Gard® materials grid is parked until then.
+---
+
+<BaseLayout
+  title="Sustainability | Gardian"
+  description="One-way blocking and bracing is used once and thrown away. Gardian’s reusable securement keeps materials in use and helps more freight move by rail."
+  locale={locale}
+  noindex
+>
+  <div class="site-root sus" data-homepage data-variant="c" data-screens data-type-scale data-captions data-version-d data-scroll-steps data-preview-notice={ui['preview-link-notice']}>
+    <div class="page">
+      <div class="site">
+        <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
+        <SolidHero
+          heading="Less waste on every load"
+          text="One-way blocking and bracing is used once and thrown away. Gardian’s reusable securement keeps materials in use and helps more freight move by rail."
+          cta={{ label: 'See how it works', href: '#economy' }}
+          crumbs={[{ label: 'About', href: '/about/', preview: true }, { label: 'Sustainability' }]}
+          nav={content.nav}
+          labels={headerLabels}
+          homeHref={VERSION_D_HOME}
+        />
+        <main id="main">
+          <EconomySequence linear={LINEAR_ECONOMY} circular={CIRCULAR_ECONOMY} />
+          <RailImpact caption="Why rail" heading="Rail moves more with less" items={RAIL} />
+          <CarbonCalculator />
+        </main>
+        <SiteFooter
+          footer={content.footer}
+          homeHref={VERSION_D_HOME}
+          routes={VERSION_D_ROUTES}
+          labels={{ homeLink: ui['home-link'], footerNavigation: ui['footer-navigation'], legalNavigation: ui['legal-navigation'] }}
+        />
+      </div>
+    </div>
+    <MegaMenu
+      tagline={content.footer.tagline}
+      columns={content.footer.columns}
+      assistant={content.assistant}
+      homeHref={VERSION_D_HOME}
+      routes={VERSION_D_ROUTES}
+      labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
+    />
+    <PinnedMenu nav={content.nav} labels={headerLabels} homeHref={VERSION_D_HOME} />
+  </div>
+  <AssistantChat
+    content={content.chat}
+    messages={{
+      demoNotice: ui['assistant-demo-notice'],
+      selectedLabel: ui['assistant-selected-label'],
+      previewNotice: ui['preview-link-notice'],
+    }}
+  />
+  <script type="application/json" id="asset-versions" set:html={JSON.stringify(assetVersions())} />
+  <script src="../../scripts/homepage/index.ts"></script>
+</BaseLayout>
+
+<style>
+
+
+</style>

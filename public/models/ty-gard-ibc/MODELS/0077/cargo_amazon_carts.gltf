@@ -1,0 +1,2088 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "babylon.js glTF exporter for 3dsmax 2020 v20251022.3"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "mesh": 0,
+      "translation": [
+        1.06095219,
+        1.31309378,
+        5.20283747
+      ],
+      "rotation": [
+        0.5,
+        -0.5,
+        0.50000006,
+        0.49999994
+      ],
+      "name": "Cylinder006",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 1,
+      "translation": [
+        1.08411944,
+        2.64371014,
+        4.421239
+      ],
+      "rotation": [
+        -0.5,
+        -0.5,
+        0.50000006,
+        -0.49999994
+      ],
+      "scale": [
+        1.118736,
+        1,
+        0.7723812
+      ],
+      "name": "Shape005"
+    },
+    {
+      "mesh": 2,
+      "translation": [
+        0.701659,
+        2.30247188,
+        4.706082
+      ],
+      "rotation": [
+        8.55943363e-16,
+        1.509958e-7,
+        -3.22963737e-16,
+        1
+      ],
+      "scale": [
+        0.8917725,
+        1.09414375,
+        0.8917725
+      ],
+      "name": "crp_amazon_kart020_Acrylic Opaque Black Dirty0_ID_007"
+    },
+    {
+      "mesh": 3,
+      "translation": [
+        0.701659,
+        2.30247188,
+        4.706082
+      ],
+      "rotation": [
+        8.55943363e-16,
+        1.509958e-7,
+        -3.22963737e-16,
+        1
+      ],
+      "scale": [
+        0.8917725,
+        1.09414375,
+        0.8917725
+      ],
+      "name": "crp_amazon_kart020_Acrylic Opaque Dusk Blue_ID_008"
+    },
+    {
+      "mesh": 4,
+      "translation": [
+        0.701659,
+        2.30247188,
+        4.706082
+      ],
+      "rotation": [
+        8.55943363e-16,
+        1.509958e-7,
+        -3.22963737e-16,
+        1
+      ],
+      "scale": [
+        0.8917725,
+        1.09414375,
+        0.8917725
+      ],
+      "name": "crp_amazon_kart020_Acrylic Transparent Clear_ID_021"
+    },
+    {
+      "mesh": 5,
+      "translation": [
+        0.701659,
+        2.30247188,
+        4.706082
+      ],
+      "rotation": [
+        8.55943363e-16,
+        1.509958e-7,
+        -3.22963737e-16,
+        1
+      ],
+      "scale": [
+        0.8917725,
+        1.09414375,
+        0.8917725
+      ],
+      "name": "crp_amazon_kart020_Material #147_ID_012"
+    },
+    {
+      "mesh": 6,
+      "translation": [
+        0.701659,
+        2.30247188,
+        4.706082
+      ],
+      "rotation": [
+        8.55943363e-16,
+        1.509958e-7,
+        -3.22963737e-16,
+        1
+      ],
+      "scale": [
+        0.8917725,
+        1.09414375,
+        0.8917725
+      ],
+      "name": "crp_amazon_kart020_Material #149_ID_016"
+    },
+    {
+      "mesh": 7,
+      "translation": [
+        0.701659,
+        2.30247188,
+        4.706082
+      ],
+      "rotation": [
+        8.55943363e-16,
+        1.509958e-7,
+        -3.22963737e-16,
+        1
+      ],
+      "scale": [
+        0.8917725,
+        1.09414375,
+        0.8917725
+      ],
+      "name": "crp_amazon_kart020_Material #150_ID_011"
+    },
+    {
+      "mesh": 8,
+      "translation": [
+        0.701659,
+        2.30247188,
+        4.706082
+      ],
+      "rotation": [
+        8.55943363e-16,
+        1.509958e-7,
+        -3.22963737e-16,
+        1
+      ],
+      "scale": [
+        0.8917725,
+        1.09414375,
+        0.8917725
+      ],
+      "name": "crp_amazon_kart020_Material #2145487926_ID_025"
+    },
+    {
+      "mesh": 9,
+      "translation": [
+        0.701659,
+        2.30247188,
+        4.706082
+      ],
+      "rotation": [
+        8.55943363e-16,
+        1.509958e-7,
+        -3.22963737e-16,
+        1
+      ],
+      "scale": [
+        0.8917725,
+        1.09414375,
+        0.8917725
+      ],
+      "name": "crp_amazon_kart020_Material #26_ID_024"
+    },
+    {
+      "mesh": 10,
+      "translation": [
+        0.0467927866,
+        2.30247188,
+        4.54605
+      ],
+      "rotation": [
+        3.229636e-16,
+        -1,
+        8.559434e-16,
+        -1.19248806e-8
+      ],
+      "scale": [
+        0.8917725,
+        1.09414375,
+        0.8917725
+      ],
+      "name": "crp_amazon_kart020_Acrylic Opaque Black Dirty_ID_024"
+    },
+    {
+      "mesh": 11,
+      "translation": [
+        0.0467927866,
+        2.30247188,
+        4.54605
+      ],
+      "rotation": [
+        3.229636e-16,
+        -1,
+        8.559434e-16,
+        -1.19248806e-8
+      ],
+      "scale": [
+        0.8917725,
+        1.09414375,
+        0.8917725
+      ],
+      "name": "crp_amazon_kart020_Material #148_ID_014"
+    },
+    {
+      "mesh": 12,
+      "translation": [
+        0.0467927866,
+        2.30247188,
+        4.54605
+      ],
+      "rotation": [
+        3.229636e-16,
+        -1,
+        8.559434e-16,
+        -1.19248806e-8
+      ],
+      "scale": [
+        0.8917725,
+        1.09414375,
+        0.8917725
+      ],
+      "name": "crp_amazon_kart020_Material #62_ID_010"
+    },
+    {
+      "mesh": 13,
+      "translation": [
+        -0.757745564,
+        2.30247188,
+        4.706082
+      ],
+      "rotation": [
+        8.55943363e-16,
+        1.509958e-7,
+        -3.22963737e-16,
+        1
+      ],
+      "scale": [
+        0.8917725,
+        1.09414375,
+        0.8917725
+      ],
+      "name": "crp_amazon_kart020_Material #156_ID_020"
+    },
+    {
+      "mesh": 14,
+      "translation": [
+        -1.01557517,
+        1.31309378,
+        1.72063339
+      ],
+      "rotation": [
+        0.5,
+        -0.5,
+        0.50000006,
+        0.49999994
+      ],
+      "name": "Object198",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 15,
+      "translation": [
+        0.7764951,
+        2.30247188,
+        -2.6607852
+      ],
+      "rotation": [
+        3.229636e-16,
+        -1,
+        8.559434e-16,
+        -1.19248806e-8
+      ],
+      "scale": [
+        0.8917725,
+        1.09414375,
+        0.8917725
+      ],
+      "name": "crp_amazon_kart020_Material #157_ID_035"
+    },
+    {
+      "mesh": 16,
+      "translation": [
+        0.701659,
+        2.30247188,
+        -3.70189285
+      ],
+      "rotation": [
+        8.55943363e-16,
+        1.509958e-7,
+        -3.22963737e-16,
+        1
+      ],
+      "scale": [
+        0.8917725,
+        1.09414375,
+        0.8917725
+      ],
+      "name": "crp_amazon_kart020_Material #152_ID_035"
+    },
+    {
+      "mesh": 17,
+      "translation": [
+        -0.757745564,
+        2.30247188,
+        -4.903032
+      ],
+      "rotation": [
+        8.55943363e-16,
+        1.509958e-7,
+        -3.22963737e-16,
+        1
+      ],
+      "scale": [
+        0.8917725,
+        1.09414375,
+        0.8917725
+      ],
+      "name": "crp_amazon_kart020_Material #154_ID_036"
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TEXCOORD_0": 3
+          },
+          "indices": 0,
+          "material": 0,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 0,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "Cylinder006"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 5,
+            "NORMAL": 6
+          },
+          "indices": 4,
+          "material": 1,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 1,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1
+              }
+            }
+          }
+        }
+      ],
+      "name": "Shape005"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 8,
+            "NORMAL": 9,
+            "TEXCOORD_0": 10
+          },
+          "indices": 7,
+          "material": 2,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 2,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "crp_amazon_kart020_Acrylic Opaque Black Dirty0_ID_007"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 12,
+            "NORMAL": 13,
+            "TEXCOORD_0": 14
+          },
+          "indices": 11,
+          "material": 3,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 3,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "crp_amazon_kart020_Acrylic Opaque Dusk Blue_ID_008"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 16,
+            "NORMAL": 17,
+            "TEXCOORD_0": 18
+          },
+          "indices": 15,
+          "material": 4,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 4,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "crp_amazon_kart020_Acrylic Transparent Clear_ID_021"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 20,
+            "NORMAL": 21,
+            "TEXCOORD_0": 22
+          },
+          "indices": 19,
+          "material": 5,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 5,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "crp_amazon_kart020_Material #147_ID_012"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 24,
+            "NORMAL": 25,
+            "TEXCOORD_0": 26
+          },
+          "indices": 23,
+          "material": 6,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 6,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "crp_amazon_kart020_Material #149_ID_016"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 28,
+            "NORMAL": 29,
+            "TEXCOORD_0": 30
+          },
+          "indices": 27,
+          "material": 7,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 7,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "crp_amazon_kart020_Material #150_ID_011"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 32,
+            "NORMAL": 33,
+            "TEXCOORD_0": 34
+          },
+          "indices": 31,
+          "material": 8,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 8,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "crp_amazon_kart020_Material #2145487926_ID_025"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 36,
+            "NORMAL": 37,
+            "TEXCOORD_0": 38
+          },
+          "indices": 35,
+          "material": 9,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 9,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "crp_amazon_kart020_Material #26_ID_024"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 40,
+            "NORMAL": 41,
+            "TEXCOORD_0": 42
+          },
+          "indices": 39,
+          "material": 10,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 10,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "crp_amazon_kart020_Acrylic Opaque Black Dirty_ID_024"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 44,
+            "NORMAL": 45,
+            "TEXCOORD_0": 46
+          },
+          "indices": 43,
+          "material": 11,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 11,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "crp_amazon_kart020_Material #148_ID_014"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 48,
+            "NORMAL": 49,
+            "TEXCOORD_0": 50
+          },
+          "indices": 47,
+          "material": 12,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 12,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "crp_amazon_kart020_Material #62_ID_010"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 52,
+            "NORMAL": 53,
+            "TEXCOORD_0": 54
+          },
+          "indices": 51,
+          "material": 13,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 13,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "crp_amazon_kart020_Material #156_ID_020"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 56,
+            "NORMAL": 57,
+            "TEXCOORD_0": 58
+          },
+          "indices": 55,
+          "material": 14,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 14,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "Object198"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 60,
+            "NORMAL": 61,
+            "TEXCOORD_0": 62
+          },
+          "indices": 59,
+          "material": 15,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 15,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "crp_amazon_kart020_Material #157_ID_035"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 64,
+            "NORMAL": 65,
+            "TEXCOORD_0": 66
+          },
+          "indices": 63,
+          "material": 16,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 16,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "crp_amazon_kart020_Material #152_ID_035"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 68,
+            "NORMAL": 69,
+            "TEXCOORD_0": 70
+          },
+          "indices": 67,
+          "material": 17,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 17,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "crp_amazon_kart020_Material #154_ID_036"
+    }
+  ],
+  "accessors": [
+    {
+      "componentType": 5123,
+      "count": 104976,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 27648,
+      "max": [
+        0.2544547536248558,
+        2.104128387657935,
+        0.053579943027095164
+      ],
+      "min": [
+        -10.816883599624855,
+        -0.0006759437654920327,
+        -0.05385629732485503
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 27648,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 27648,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 15552,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 5256,
+      "max": [
+        8.767612040295244,
+        0.0006695920462669314,
+        0.5756358779033022
+      ],
+      "min": [
+        -0.26118319729524503,
+        -2.150040680295245,
+        -0.061917743695245074
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 5256,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5123,
+      "count": 43530,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 38325,
+      "max": [
+        0.4417472603021426,
+        0.9228483733626321,
+        0.7924810133797227
+      ],
+      "min": [
+        -1.994231703379723,
+        -0.8066140133797228,
+        -11.522704213379724
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 38325,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 38325,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5125,
+      "count": 482274,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 418530,
+      "max": [
+        0.4507172173905878,
+        0.9570872650979673,
+        0.8031328135811506
+      ],
+      "min": [
+        -2.003028143581151,
+        -0.8212946135811512,
+        -11.53335621358115
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 418530,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 418530,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 1260,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 1180,
+      "max": [
+        0.3664070349302324,
+        0.810634796445828,
+        0.7757906200449245
+      ],
+      "min": [
+        -1.9190503260449245,
+        0.6689649239550753,
+        -11.506012876044924
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 1180,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 1180,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 72,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 62,
+      "max": [
+        0.19734728928218281,
+        0.7520201648983091,
+        0.7723049505462978
+      ],
+      "min": [
+        -1.749694980546298,
+        0.680101712453702,
+        -11.502526750546298
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 62,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 62,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 18,
+      "max": [
+        0.1974308679361536,
+        0.8833165258403224,
+        0.7723048125378753
+      ],
+      "min": [
+        -1.7503605305378747,
+        0.7769371494621254,
+        -11.502526750537875
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 18,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 18,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 72,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 64,
+      "max": [
+        0.351172319451871,
+        0.8753060829457365,
+        0.7742125833974249
+      ],
+      "min": [
+        -1.903722323397424,
+        0.6842133166025759,
+        -11.504434383397426
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 64,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 64,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 18144,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 13842,
+      "max": [
+        0.4054602419031925,
+        0.9330462480070806,
+        0.743815143067815
+      ],
+      "min": [
+        -1.9583233830678142,
+        -0.8051176730678141,
+        -11.474038073067815
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 13842,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 13842,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 59211,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 51039,
+      "max": [
+        0.4093885069968868,
+        0.9269418315693096,
+        0.7718317928584497
+      ],
+      "min": [
+        -1.9622394828584508,
+        -0.7907280928584508,
+        -11.50205469285845
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 51039,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 51039,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 5832,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 5472,
+      "max": [
+        1.2280350174275774,
+        0.9268857568555209,
+        11.3197241417169
+      ],
+      "min": [
+        -1.1439787417169016,
+        -0.7907277417169016,
+        -0.9484088897169016
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 5472,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 5472,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 138,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 128,
+      "max": [
+        1.247801921563816,
+        0.8830618261673686,
+        11.323072950485258
+      ],
+      "min": [
+        -1.163713490485259,
+        0.6875335495147409,
+        -0.9517577504852591
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 128,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 128,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 9000,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 8614,
+      "max": [
+        1.2652843871641335,
+        0.5852361704388696,
+        11.172468467289264
+      ],
+      "min": [
+        -1.1813244972892634,
+        -0.35891516728926326,
+        -0.8011535672892632
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 8614,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 8614,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 54,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 54,
+      "max": [
+        2.074602357187328,
+        0.590682757777147,
+        0.3550337170664708
+      ],
+      "min": [
+        -0.35449481706647135,
+        0.5082931439335286,
+        -11.085252917066471
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 54,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 54,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5125,
+      "count": 300204,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 270654,
+      "max": [
+        3.7616997561496683,
+        0.062405237384484114,
+        0.03763931868827486
+      ],
+      "min": [
+        -7.3597197561496674,
+        -2.1123294661496677,
+        -1.9253234661496672
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 270654,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 270654,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 54,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 44,
+      "max": [
+        2.078390741353842,
+        0.5635159358234756,
+        2.9480397376109373
+      ],
+      "min": [
+        -0.35830221761093817,
+        0.5221435143890618,
+        -8.739669317610938
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 44,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 44,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 66,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 66,
+      "max": [
+        0.42916067774461353,
+        0.8548572151101752,
+        10.133704174078618
+      ],
+      "min": [
+        -1.9819689740786182,
+        0.8059529259213819,
+        -2.0071561040786183
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 66,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 66,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 40662,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 35267,
+      "max": [
+        2.063851377580419,
+        0.9447987697857534,
+        11.555419504699994
+      ],
+      "min": [
+        -0.3432346046999939,
+        -0.806695704699994,
+        -0.7350460046999939
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 35267,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 35267,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 105101
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 105104,
+      "byteLength": 8673
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 113784,
+      "byteLength": 85663
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 199448,
+      "byteLength": 888872
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1088320,
+      "byteLength": 2925
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1091248,
+      "byteLength": 376
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1091624,
+      "byteLength": 259
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1091888,
+      "byteLength": 428
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1092320,
+      "byteLength": 30477
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1122800,
+      "byteLength": 78600
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1201400,
+      "byteLength": 11790
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1213192,
+      "byteLength": 508
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1213704,
+      "byteLength": 19349
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1233056,
+      "byteLength": 351
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1233408,
+      "byteLength": 567555
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1800968,
+      "byteLength": 357
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1801328,
+      "byteLength": 383
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1801712,
+      "byteLength": 60412
+    }
+  ],
+  "buffers": [
+    {
+      "name": "cargo_amazon_carts",
+      "byteLength": 1862128,
+      "uri": "cargo_amazon_carts.bin"
+    }
+  ],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.0156862754,
+          0.0156862754,
+          0.0156862754,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      },
+      "doubleSided": true,
+      "name": "Material #2147471108",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "doubleSided": true,
+      "name": "Material #2145489084",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.02673797,
+          0.02673797,
+          0.02673797,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      },
+      "doubleSided": true,
+      "name": "Material #2145489076",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.0470588244,
+          0.2509804,
+          0.870588243,
+          1
+        ],
+        "roughnessFactor": 0.3,
+        "metallicFactor": 1
+      },
+      "doubleSided": true,
+      "name": "Material #2145489075",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.5,
+          0.5,
+          0.5,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.199999988
+      },
+      "doubleSided": true,
+      "name": "Material #2145489092",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0,
+          "texCoord": 0
+        },
+        "metallicFactor": 0,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1
+      },
+      "doubleSided": true,
+      "name": "Material #2145489087",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1,
+          "texCoord": 0
+        },
+        "metallicFactor": 0,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1
+      },
+      "doubleSided": true,
+      "name": "Material #2145489091",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 2,
+          "texCoord": 0
+        },
+        "metallicFactor": 0,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1
+      },
+      "doubleSided": true,
+      "name": "Material #2145489085",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 3,
+          "texCoord": 0
+        },
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "doubleSided": true,
+      "name": "Material #2145489074",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0,
+          0.258823544,
+          0.0627451,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.3
+      },
+      "doubleSided": true,
+      "name": "Material #2145489077",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.003921569,
+          0.007843138,
+          0.145098045,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.3
+      },
+      "doubleSided": true,
+      "name": "Material #2145489080",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 4,
+          "texCoord": 0
+        },
+        "metallicFactor": 0,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1
+      },
+      "doubleSided": true,
+      "name": "Material #2145489086",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.996078432,
+          0.5882353,
+          0.003921569,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.3
+      },
+      "doubleSided": true,
+      "name": "Material #2145489081",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 5,
+          "texCoord": 0
+        },
+        "metallicFactor": 0,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1
+      },
+      "doubleSided": true,
+      "name": "Material #2145489090",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.5,
+          0.5,
+          0.5,
+          1
+        ],
+        "roughnessFactor": 0.22,
+        "metallicFactor": 1
+      },
+      "doubleSided": true,
+      "name": "Material #2145489078",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 6,
+          "texCoord": 0
+        },
+        "metallicFactor": 0,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1
+      },
+      "doubleSided": true,
+      "name": "Material #2145489089",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 7,
+          "texCoord": 0
+        },
+        "metallicFactor": 0,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1
+      },
+      "doubleSided": true,
+      "name": "Material #2145489088",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.003921569,
+          0.007843138,
+          0.145098045,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      },
+      "doubleSided": true,
+      "name": "Material #2145489083",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0,
+      "name": "texture_0240.jpg"
+    },
+    {
+      "sampler": 0,
+      "source": 1,
+      "name": "texture_0239.jpg"
+    },
+    {
+      "sampler": 0,
+      "source": 2,
+      "name": "texture_0241.jpg"
+    },
+    {
+      "sampler": 0,
+      "source": 3,
+      "name": "boxes-01.jpg"
+    },
+    {
+      "sampler": 0,
+      "source": 4,
+      "name": "texture_0238.jpg"
+    },
+    {
+      "sampler": 0,
+      "source": 5,
+      "name": "texture_0244.jpg"
+    },
+    {
+      "sampler": 0,
+      "source": 6,
+      "name": "texture_0245.jpg"
+    },
+    {
+      "sampler": 0,
+      "source": 7,
+      "name": "texture_0242.jpg"
+    }
+  ],
+  "images": [
+    {
+      "name": "texture_0240",
+      "uri": "../MAPS/texture_0240.jpg"
+    },
+    {
+      "name": "texture_0239",
+      "uri": "../MAPS/texture_0239.jpg"
+    },
+    {
+      "name": "texture_0241",
+      "uri": "../MAPS/texture_0241.jpg"
+    },
+    {
+      "name": "boxes-01",
+      "uri": "../MAPS/boxes-01.jpg"
+    },
+    {
+      "name": "texture_0238",
+      "uri": "../MAPS/texture_0238.jpg"
+    },
+    {
+      "name": "texture_0244",
+      "uri": "../MAPS/texture_0244.jpg"
+    },
+    {
+      "name": "texture_0245",
+      "uri": "../MAPS/texture_0245.jpg"
+    },
+    {
+      "name": "texture_0242",
+      "uri": "../MAPS/texture_0242.jpg"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "extensionsRequired": [
+    "KHR_draco_mesh_compression"
+  ],
+  "extensionsUsed": [
+    "KHR_draco_mesh_compression"
+  ]
+}

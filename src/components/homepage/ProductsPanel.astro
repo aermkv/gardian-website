@@ -3,7 +3,7 @@ import GridRules from './GridRules.astro';
 import Icon from './Icon.astro';
 import ViewerGlyph from './ViewerGlyph.astro';
 
-type LayerId = 'container' | 'ty-patch' | 'ty-gard' | 'railcar' | 'cargo' | 'shock-gard';
+type LayerId = 'container' | 'ty-patch' | 'ty-gard' | 'railcar' | 'cargo' | 'shock-gard' | 'details';
 
 interface Props {
   variant?: 'a' | 'b' | 'c';
@@ -30,18 +30,26 @@ interface Props {
   placeholder: string;
   /** Variant C shows application buttons under Ty-Gard on the homepage; the Ty-Gard Portfolio page turns them off. */
   showApplications?: boolean;
+  /** White studio (version D): Shock-Gard opens on the Tech Hub's current scene (PRODUCT_APPLICATIONS studioDefault). */
+  studio?: boolean;
 }
 
-const { variant = 'b', heading, items, model, link, placeholder, showApplications = true } = Astro.props;
+const { variant = 'b', heading, items, model, link, placeholder, showApplications = true, studio = false } = Astro.props;
 const isC = variant === 'c';
 // The scene of the first product is shown first; opening another product with a scene swaps it (products-3d.ts).
 const firstScene = items.find((item) => item.scene)?.id;
 // Variant C (Desktop - 20) drops the upper horizontal from 93 to 118 so it sits on the "Our Products" baseline.
 const productsHlines = isC ? [118, 696] : [93, 696];
-// Variant C: application buttons under the Ty-Gard portfolio (Figma 1287:4515). IBCs is the active default
-// (it matches the scene shown); the rest get wired to their own scenes later.
-const applications = ['Boxes', 'Totes', 'IBCs', 'Mobile Carts', 'Loose Drums', 'Palletized Drums', 'Shuttles', 'See All Applications...'];
-const activeApplication = 'IBCs';
+// Variant C: application buttons under the Ty-Gard portfolio (Figma 1287:4515) + FIBCs after IBCs (Anton 04.11).
+// Each button loads its Tech Hub scene (ty-gard-3d.config.ts TY_GARD_APPLICATIONS); FIBCs is the default.
+// "See All Applications..." opens the Tech Hub applications page.
+// Shock-Gard (05.11, our addition): five railcar applications, Auto Parts first.
+const applicationsOf = (id: string) => {
+  const entry = isC ? PRODUCT_APPLICATIONS[id] : undefined;
+  return entry && studio ? { ...entry, default: entry.studioDefault ?? entry.default } : entry;
+};
+import { PRODUCT_APPLICATIONS } from '../../scripts/homepage/ty-gard-3d.config';
+import { versioned } from '../../lib/asset-versions';
 ---
 
 <section class:list={['band', 'products', { 'products--c': isC }]} id="explore-products" aria-labelledby="products-heading" data-glow-grow>
@@ -85,13 +93,24 @@ const activeApplication = 'IBCs';
                     <Icon name="arrow" class="products__more-arrow" />
                   </a>
                 )}
-                {isC && showApplications && item.id === 'ty-gard' && (
-                  <div class="products__apps" role="group" aria-label="Ty-Gard applications">
-                    {applications.map((app) => (
-                      <button class="products__app" type="button" aria-pressed={app === activeApplication ? 'true' : 'false'} data-app={app}>
-                        {app}
+                {showApplications && applicationsOf(item.id) && (
+                  <div class="products__apps" role="group" aria-label={`${item.title} applications`}>
+                    {applicationsOf(item.id)!.scenes.map((app) => (
+                      <button
+                        class="products__app"
+                        type="button"
+                        aria-pressed={app.id === applicationsOf(item.id)!.default ? 'true' : 'false'}
+                        data-ty-gard-app={app.id}
+                        data-app-product={item.id}
+                      >
+                        {app.label}
                       </button>
                     ))}
+                    {applicationsOf(item.id)!.allUrl && (
+                      <a class="products__app products__app--link" href={applicationsOf(item.id)!.allUrl} target="_blank" rel="noopener">
+                        See All Applications...
+                      </a>
+                    )}
                   </div>
                 )}
               </div>
@@ -106,13 +125,24 @@ const activeApplication = 'IBCs';
                 class="products__figure"
                 data-ty-gard-3d
                 data-product-scene={item.id}
+                data-application={applicationsOf(item.id)?.default}
                 data-active={String(item.id === firstScene)}
                 data-state="idle"
               >
-                <picture class="products__poster">
-                  <source srcset={item.scene.image.src} type="image/webp" />
-                  <img src={item.scene.image.src.replace(/\.webp$/, '.jpg')} alt={item.scene.image.alt} width="1247" height="1074" loading="lazy" decoding="async" />
-                </picture>
+                {/* Variant C opens on the FIBCs application, so its Ty-Gard poster is a render of that start view. */}
+                {(() => {
+                  const fibc = isC && item.id === 'ty-gard';
+                  const posterSrc = fibc ? '/images/homepage/ty-gard-fibc-poster.webp' : item.scene.image.src;
+                  const posterAlt = fibc
+                    ? 'Container truck with the side wall cut away, showing FIBC bags secured by Ty-Gard® and Ty-Patch®'
+                    : item.scene.image.alt;
+                  return (
+                    <picture class="products__poster">
+                      <source srcset={versioned(posterSrc)} type="image/webp" />
+                      <img src={versioned(posterSrc.replace(/\.webp$/, '.jpg'))} alt={posterAlt} width="1247" height="1074" loading="lazy" decoding="async" />
+                    </picture>
+                  );
+                })()}
                 <div class="products__stage" role="img" aria-label={item.scene.label} data-ty-gard-stage></div>
                 {/* Viewer controls and layer toggles from Anton's Figma (Interactive Area 1138:1514): Re-center,
                     Zoom in, Zoom out, then the scene's layers, e.g. Container / Ty-Patch / Ty-Gard (aria-pressed = layer shown). */}
@@ -263,7 +293,7 @@ const activeApplication = 'IBCs';
     margin-top: 14px;
     color: var(--color-ink);
     font-weight: var(--weight-medium);
-    font-size: 18px;
+    font-size: calc(var(--fs-18, 18) * 1px);
   }
   :global(.products__more-arrow) {
     flex: none;
@@ -274,7 +304,7 @@ const activeApplication = 'IBCs';
     .products__more {
       gap: calc(10 * var(--u));
       margin-top: calc(16 * var(--u));
-      font-size: calc(20 * var(--u));
+      font-size: calc(var(--fs-20, 20) * var(--u));
     }
     :global(.products__more-arrow) {
       width: calc(20 * var(--u));
@@ -470,7 +500,7 @@ const activeApplication = 'IBCs';
     filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
   }
   .products__hint-label {
-    font-size: 14px;
+    font-size: calc(var(--fs-14, 14) * 1px);
     font-weight: var(--weight-regular);
     white-space: nowrap;
     text-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 0 0 12px rgba(255, 255, 255, 0.8);
@@ -496,7 +526,7 @@ const activeApplication = 'IBCs';
       height: 38px;
     }
     .products__hint-label {
-      font-size: 12px;
+      font-size: calc(var(--fs-12, 12) * 1px);
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -579,7 +609,7 @@ const activeApplication = 'IBCs';
     }
     .products__toggle {
       min-height: calc(47 * var(--u));
-      font-size: calc(36 * var(--u));
+      font-size: calc(var(--fs-36, 36) * var(--u));
       line-height: 1.2;
       letter-spacing: 0.02em;
     }
@@ -598,7 +628,7 @@ const activeApplication = 'IBCs';
     .products__text {
       padding-top: calc(15 * var(--u));
       width: calc(337 * var(--u));
-      font-size: calc(20 * var(--u));
+      font-size: calc(var(--fs-20, 20) * var(--u));
       line-height: 1.3;
     }
     /* Figma: buttons 48×48 at x 1192 of the 1264 card (24 from the right edge), every 56; viewer controls from
@@ -635,7 +665,7 @@ const activeApplication = 'IBCs';
       top: calc(667.5 * var(--u));
       width: calc(544 * var(--u));
       justify-content: flex-end;
-      font-size: calc(24 * var(--u));
+      font-size: calc(var(--fs-24, 24) * var(--u));
       line-height: calc(28.8 * var(--u));
       text-align: right;
     }
@@ -669,7 +699,7 @@ const activeApplication = 'IBCs';
     }
     .products__toggle {
       min-height: 56px;
-      font-size: 26px;
+      font-size: calc(var(--fs-26, 26) * 1px);
     }
     .products__icon {
       width: 24px;
@@ -684,7 +714,7 @@ const activeApplication = 'IBCs';
       height: 16px;
     }
     .products__text {
-      font-size: 17px;
+      font-size: calc(var(--fs-17, 17) * 1px);
       line-height: 1.3;
     }
     .products__figure {
@@ -711,7 +741,7 @@ const activeApplication = 'IBCs';
     .products__link {
       min-height: 48px;
       padding: 0 20px 8px;
-      font-size: 17px;
+      font-size: calc(var(--fs-17, 17) * 1px);
       line-height: 1.25;
     }
     .products__link span {
@@ -754,7 +784,8 @@ const activeApplication = 'IBCs';
   }
   /* Inactive (layer off / application not selected): border + label at 35%, same as the icon toggles. */
   .products--c .products__layer--text[aria-pressed="false"],
-  .products--c .products__app[aria-pressed="false"] {
+  .products--c .products__app[aria-pressed="false"],
+  .products--c .products__app--link {
     border-color: rgba(32, 32, 32, 0.35);
     color: rgba(32, 32, 32, 0.35);
   }
@@ -775,7 +806,17 @@ const activeApplication = 'IBCs';
   }
   .products--c .products__app {
     padding: 6px 10px;
-    font-size: 14px;
+    font-size: calc(var(--fs-14, 14) * 1px);
+  }
+  .products--c .products__app--link {
+    text-decoration: none;
+  }
+  /* While another application scene loads, the current one dims a little (products-3d.ts sets data-switching). */
+  .products__figure .products__stage {
+    transition: opacity 0.3s ease;
+  }
+  .products__figure[data-switching] .products__stage {
+    opacity: 0.55;
   }
 
   @media (max-width: 1023px) {
@@ -783,11 +824,13 @@ const activeApplication = 'IBCs';
        the top-left row has to wrap since the labels are wider than the icons it was built for. */
     .products--c .products__layer--text {
       padding: 6px 10px;
-      font-size: 14px;
+      font-size: calc(var(--fs-14, 14) * 1px);
+      white-space: nowrap;
     }
     .products--c .products__layers {
       flex-wrap: wrap;
-      max-width: calc(100% - 20px);
+      /* Left 10 + the 40px viewer-control column on the right (right 10, gap 6): wrap before reaching it. */
+      max-width: calc(100% - 66px);
     }
   }
 
@@ -798,24 +841,29 @@ const activeApplication = 'IBCs';
     }
     /* Layer toggles → a vertical stack of text buttons on the lower-right (Figma y468), clear of the
        "Explore in the Gardian Tech Hub" link below them. */
+    /* Anchored by its bottom edge (Anton 2026-12-11): the last button always sits just above the Tech Hub link (80 above
+       the card's bottom, where Ty-Gard's four end), so a shorter stack grows up from there rather than hanging. */
     .products--c .products__layers {
-      top: calc(468 * var(--u));
-      bottom: auto;
+      top: auto;
+      bottom: calc(80 * var(--u));
       transform: none;
-      width: calc(144 * var(--u));
+      /* At least the Figma 144, wider when a label needs it ("Shock-Gard® panel"); all buttons share the width. */
+      width: max-content;
+      min-width: calc(144 * var(--u));
       align-items: stretch;
     }
     /* The Tech Hub link is smaller now (Figma 16px) and narrower so it sits clear of the layer stack. */
     .products--c .products__link {
       left: calc(891 * var(--u));
       width: calc(343 * var(--u));
-      font-size: calc(16 * var(--u));
+      font-size: calc(var(--fs-16, 16) * var(--u));
     }
     .products--c .products__layer--text {
       width: 100%;
+      white-space: nowrap;
       height: calc(36 * var(--u));
       padding: 0 calc(10 * var(--u));
-      font-size: calc(16 * var(--u));
+      font-size: calc(var(--fs-16, 16) * var(--u));
     }
     .products--c .products__apps {
       gap: calc(15 * var(--u));
@@ -823,7 +871,7 @@ const activeApplication = 'IBCs';
     }
     .products--c .products__app {
       padding: calc(6 * var(--u)) calc(10 * var(--u));
-      font-size: calc(14 * var(--u));
+      font-size: calc(var(--fs-14, 14) * var(--u));
     }
   }
 </style>

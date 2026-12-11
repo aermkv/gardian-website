@@ -1,0 +1,430 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/screens.css';
+import '../styles/type-scale.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AssistantChat from '../components/homepage/AssistantChat.astro';
+import GridRules from '../components/homepage/GridRules.astro';
+import Hero from '../components/homepage/Hero.astro';
+import IntroBand from '../components/homepage/IntroBand.astro';
+import MegaMenu from '../components/homepage/MegaMenu.astro';
+import PinnedMenu from '../components/homepage/PinnedMenu.astro';
+import SiteFooter from '../components/homepage/SiteFooter.astro';
+import EconomySequence from '../components/sustainability/EconomySequence.astro';
+import { getHomepage, getTexts } from '../lib/content';
+import { homepageUiKeys } from '../lib/homepage-ui';
+import { assetVersions } from '../lib/asset-versions';
+import { VERSION_D_HOME, VERSION_D_ROUTES } from '../lib/routes';
+
+// Sustainability, saved version WITH the hero (Anton 2026-12-10: the live /sustainability/ now opens on the intro band).
+// Sustainability (Figma page "Sustainability", frame 1662:212; Anton 2026-12-09). Linked from homepage version D
+// (footer and menu → About → Sustainability). Same shell and look as version D: 900 sections, 1.25 type scale,
+// sentence-case captions. The linear → circular economy sequence is animated (EconomySequence.astro).
+// Copy: the draft from the Figma page (facts from shock-gard.com/sustainability); the rail sections still wait
+// for their scroll visuals, and the carbon calculator is a layout only for now.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+const headerLabels = {
+  homeLink: ui['home-link'],
+  menuOpen: ui['menu-open'],
+  menuClose: ui['menu-close'],
+  mainNavigation: ui['main-navigation'],
+};
+
+const rail = [
+  {
+    id: 'fuel',
+    caption: 'Fuel efficiency',
+    stat: '480+ miles',
+    text: 'U.S. freight railroads move one ton of freight more than 480 miles on a gallon of fuel, on average: three to four times more fuel-efficient than trucks.',
+  },
+  {
+    id: 'congestion',
+    caption: 'Less congestion',
+    stat: 'Several hundred trucks',
+    text: 'One freight train can take several hundred trucks off the highway, which means less congestion, less wear on roads and less need to build new ones.',
+  },
+  {
+    id: 'emissions',
+    caption: 'Lower emissions',
+    stat: 'Up to 75%',
+    text: 'Moving freight by rail instead of truck lowers greenhouse gas emissions by up to 75% on average, because emissions follow fuel use.',
+  },
+];
+const fields = [
+  { id: 'origin', label: 'Origin', hint: 'City or ZIP code' },
+  { id: 'destination', label: 'Destination', hint: 'City or ZIP code' },
+  { id: 'shipment', label: 'Shipment', hint: 'Number of truckloads or tons' },
+  { id: 'commodity', label: 'Commodity (optional)', hint: 'What you ship' },
+];
+---
+
+<BaseLayout
+  title="Sustainability (with hero) | Gardian"
+  description="One-way blocking and bracing is used once and thrown away. Gardian’s reusable securement keeps materials in use and helps more freight move by rail."
+  locale={locale}
+  noindex
+>
+  <div class="site-root sus" data-homepage data-variant="c" data-screens data-type-scale data-captions data-version-d data-scroll-steps data-preview-notice={ui['preview-link-notice']}>
+    <div class="page">
+      <div class="site">
+        <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
+        <Hero heading="Securement built for a circular economy" image={content.hero.image} nav={content.nav} labels={headerLabels} homeHref={VERSION_D_HOME} />
+        <main id="main">
+          <IntroBand
+            variant="c"
+            heading="Less waste on every load"
+            text="One-way blocking and bracing is used once and thrown away. Gardian’s reusable securement keeps materials in use and helps more freight move by rail."
+            link={{ id: 'economy', label: 'see how it works →' }}
+          />
+          <EconomySequence
+            linear={{
+              caption: 'One-way securement',
+              heading: 'One-way securement is a linear economy',
+              text: 'Wood bracing, nails and other one-way materials follow a straight line: taken from nature, used once, then thrown away.',
+              steps: [
+                { label: 'Natural resources', image: '/images/sustainability/natural-resources.webp', alt: 'A forested mountain valley with a glacial lake' },
+                { label: 'Take', image: '/images/sustainability/take.webp', alt: 'An open-pit mine with haul trucks on its terraces' },
+                { label: 'Make', image: '/images/sustainability/make.webp', alt: 'A factory hall producing wooden pallets and bracing' },
+                { label: 'Consume', image: '/images/sustainability/consume.webp', alt: 'A loading dock where a trailer is unloaded, with used wooden blocking piled by the door' },
+                { label: 'Dump / waste', image: '/images/sustainability/dump.webp', alt: 'A landfill piled with discarded pallets, crates and plastic' },
+              ],
+            }}
+            circular={{
+              caption: 'Shock-Gard® circular economy',
+              heading: 'Shock-Gard® keeps securement in the loop',
+              text: 'Shock-Gard® is a safe, re-usable shock-absorbent damage prevention system. Instead of ending as waste after one trip, it goes back into service.',
+              note: 'Draft: confirm the stages of the loop and where Ty-Gard® fits.',
+              steps: ['Make', 'Use', 'Return', 'Reuse'],
+            }}
+          />
+          {rail.map((item) => (
+            <section class="band rail" id={item.id} aria-labelledby={`${item.id}-stat`} data-nav-theme="dark">
+              <div class="frame rail__frame">
+                <GridRules tone="dark" class="rail__rules" />
+                <p class="sus-cap rail__caption">{item.caption}</p>
+                <h2 class="rail__stat" id={`${item.id}-stat`}>{item.stat}</h2>
+                <p class="rail__text">{item.text}</p>
+              </div>
+            </section>
+          ))}
+          <section class="band calc" id="carbon-calculator" aria-labelledby="calc-heading">
+            <div class="frame calc__frame">
+              <GridRules tone="light" />
+              <p class="sus-cap calc__caption">Carbon calculator</p>
+              <h2 class="calc__heading" id="calc-heading">Estimate the emissions you save by rail</h2>
+              <form class="calc__card" onsubmit="return false">
+                <div class="calc__inputs">
+                  {fields.map((field) => (
+                    <label class="calc__field">
+                      <span class="calc__label">{field.label}</span>
+                      <input class="calc__input" name={field.id} type="text" placeholder={field.hint} />
+                    </label>
+                  ))}
+                  <button class="calc__button" type="button" data-preview-link>
+                    Calculate
+                    <svg viewBox="0 0 25 21" aria-hidden="true"><path d="M1 10.5H23M14 1.5L23 10.5L14 19.5" /></svg>
+                  </button>
+                </div>
+                <dl class="calc__results">
+                  <div><dt>By truck</dt><dd>— t CO₂</dd></div>
+                  <div><dt>By rail</dt><dd>— t CO₂</dd></div>
+                  <div class="calc__save"><dt>You save</dt><dd>— t CO₂ (—%)</dd></div>
+                </dl>
+              </form>
+              <p class="calc__note">Estimates use published EPA SmartWay and AAR emission factors (draft: methodology to confirm).</p>
+            </div>
+          </section>
+        </main>
+        <SiteFooter
+          footer={content.footer}
+          homeHref={VERSION_D_HOME}
+          routes={VERSION_D_ROUTES}
+          labels={{ homeLink: ui['home-link'], footerNavigation: ui['footer-navigation'], legalNavigation: ui['legal-navigation'] }}
+        />
+      </div>
+    </div>
+    <MegaMenu
+      tagline={content.footer.tagline}
+      columns={content.footer.columns}
+      assistant={content.assistant}
+      homeHref={VERSION_D_HOME}
+      routes={VERSION_D_ROUTES}
+      labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
+    />
+    <PinnedMenu nav={content.nav} labels={headerLabels} homeHref={VERSION_D_HOME} />
+  </div>
+  <AssistantChat
+    content={content.chat}
+    messages={{
+      demoNotice: ui['assistant-demo-notice'],
+      selectedLabel: ui['assistant-selected-label'],
+      previewNotice: ui['preview-link-notice'],
+    }}
+  />
+  <script type="application/json" id="asset-versions" set:html={JSON.stringify(assetVersions())} />
+  <script src="../scripts/homepage/index.ts"></script>
+</BaseLayout>
+
+<style>
+  .sus-cap {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .rail {
+    background: var(--color-indigo);
+    color: #88d3ff;
+  }
+  .rail :global(.rules) {
+    --rule: rgba(57, 156, 215, 0.3);
+    --rule-m: rgba(57, 156, 215, 0.2);
+  }
+  .rail__stat,
+  .rail__text,
+  .calc__heading,
+  .calc__note {
+    margin: 0;
+  }
+  .rail__stat {
+    font-weight: var(--weight-bold);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .rail__text {
+    color: var(--color-bg);
+    font-weight: var(--weight-light);
+    line-height: 1.25;
+  }
+  .calc {
+    background: #e8e8e8;
+    color: var(--color-ink);
+  }
+  .calc__heading {
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .calc__card {
+    display: flex;
+    margin: 0;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #e9e4f1;
+  }
+  .calc__inputs {
+    display: flex;
+    flex-direction: column;
+  }
+  .calc__field {
+    display: flex;
+    flex-direction: column;
+  }
+  .calc__label {
+    font-weight: 600;
+  }
+  .calc__input {
+    font: inherit;
+    font-weight: var(--weight-light);
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+  }
+  .calc__input::placeholder {
+    color: var(--color-ink-soft);
+  }
+  .calc__button {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    font: inherit;
+    font-weight: 600;
+    color: var(--color-bg);
+    background: var(--color-ink);
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .calc__button svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .calc__results {
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-bg);
+    display: flex;
+    flex-direction: column;
+  }
+  .calc__results dt {
+    color: var(--color-lilac);
+    font-weight: 600;
+  }
+  .calc__results dd {
+    margin: 0;
+  }
+  .calc__save dd {
+    color: #88d3ff;
+    font-weight: 600;
+  }
+  .calc__note {
+    line-height: 1.5;
+  }
+
+  /* The intro band as one 900 screen (screens.css values; .sus outranks IntroBand's own scoped height). */
+  @media (min-width: 1024px) {
+    :global(.sus[data-screens] .intro.intro--c .intro__frame) {
+      height: calc(900 * var(--u));
+    }
+    :global(.sus[data-screens] .intro.intro--c .intro__aside) {
+      top: calc(339 * var(--u));
+    }
+    :global(.sus[data-screens] .intro.intro--c .intro__heading) {
+      top: calc(501 * var(--u));
+    }
+    :global(.sus[data-screens] .intro .rules) {
+      --h-shift: 290;
+    }
+  }
+  @media (min-width: 1024px) {
+    .rail__frame,
+    .calc__frame {
+      height: calc(900 * var(--u));
+    }
+    .sus-cap {
+      font-size: calc(13 * var(--u));
+    }
+    .rail__caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(476 * var(--u));
+    }
+    .rail__stat {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(506 * var(--u));
+      font-size: calc(61 * var(--u));
+    }
+    .rail__text {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(600 * var(--u));
+      width: calc(520 * var(--u));
+      font-size: calc(20 * var(--u));
+    }
+    .calc__caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(140 * var(--u));
+    }
+    .calc__heading {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(176 * var(--u));
+      font-size: calc(39 * var(--u));
+    }
+    .calc__card {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(268 * var(--u));
+      width: calc(1202 * var(--u));
+      height: calc(482 * var(--u));
+    }
+    .calc__inputs {
+      width: calc(800 * var(--u));
+      padding: calc(32 * var(--u));
+      gap: calc(16 * var(--u));
+    }
+    .calc__field {
+      gap: calc(6 * var(--u));
+    }
+    .calc__label,
+    .calc__input,
+    .calc__button {
+      font-size: calc(16 * var(--u));
+    }
+    .calc__input {
+      padding: calc(10 * var(--u)) calc(14 * var(--u));
+    }
+    .calc__button {
+      gap: calc(10 * var(--u));
+      padding: calc(12 * var(--u)) calc(20 * var(--u));
+    }
+    .calc__button svg {
+      width: calc(25 * var(--u));
+      height: calc(21 * var(--u));
+    }
+    .calc__results {
+      flex: 1;
+      padding: calc(32 * var(--u));
+      gap: calc(20 * var(--u));
+    }
+    .calc__results dt {
+      font-size: calc(13 * var(--u));
+    }
+    .calc__results dd {
+      font-size: calc(25 * var(--u));
+    }
+    .calc__save dd {
+      font-size: calc(31 * var(--u));
+    }
+    .calc__note {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(820 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+  }
+  @media (max-width: 1023px) {
+    .rail__frame,
+    .calc__frame {
+      padding: 56px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sus-cap,
+    .calc__note,
+    .calc__results dt {
+      font-size: 13px;
+    }
+    .rail__stat {
+      font-size: 44px;
+    }
+    .rail__text {
+      font-size: 18px;
+    }
+    .calc__heading {
+      font-size: 31px;
+    }
+    .calc__card {
+      flex-direction: column;
+    }
+    .calc__inputs,
+    .calc__results {
+      padding: 20px;
+      gap: 14px;
+    }
+    .calc__input {
+      padding: 10px 14px;
+    }
+    .calc__button {
+      gap: 10px;
+      padding: 12px 20px;
+    }
+    .calc__button svg {
+      width: 22px;
+      height: 18px;
+    }
+    .calc__results dd {
+      font-size: 22px;
+    }
+  }
+</style>
