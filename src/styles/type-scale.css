@@ -16,7 +16,7 @@
  * (desktop px at 1440, or mobile px). Here each N is moved to the nearest step (a tie goes up), so the whole page
  * follows the scale without touching the layout rules. Desktop and mobile share the mapping.
  */
-[data-type-scale] {
+:root [data-type-scale] {
   /* → 13 caption */
   --fs-11: 13;
   --fs-12: 13;
@@ -55,25 +55,25 @@
  */
 @media (min-width: 1024px) {
   /* ---- intro: heading 49 at y467 (baseline on the y512 rule); copy 20/125% at y236, link 20 untracked at y329 */
-  [data-type-scale] .asm .asm__intro-heading {
+  :root [data-type-scale] .asm .asm__intro-heading {
     top: calc(467 * var(--u));
   }
-  [data-type-scale] .asm .asm__intro-copy {
+  :root [data-type-scale] .asm .asm__intro-copy {
     top: calc(236 * var(--u));
     gap: calc(18 * var(--u));
   }
-  [data-type-scale] .asm .asm__intro-text,
-  [data-type-scale] .asm .asm__intro-link {
+  :root [data-type-scale] .asm .asm__intro-text,
+  :root [data-type-scale] .asm .asm__intro-link {
     line-height: 1.25;
   }
-  [data-type-scale] .asm .asm__intro-link {
+  :root [data-type-scale] .asm .asm__intro-link {
     letter-spacing: 0;
   }
 
   /* ---- section headings: 31 Regular, 125%, -1% (Our Products, Cargo Protection by Category, Get in Touch) */
-  [data-type-scale] .products .products__heading,
-  [data-type-scale] .combined .section-heading,
-  [data-type-scale][data-screens] .contact .section-heading {
+  :root [data-type-scale] .products .products__heading,
+  :root [data-type-scale] .combined .section-heading,
+  :root [data-type-scale][data-screens] .contact .section-heading {
     font-size: calc(31 * var(--u));
     font-weight: var(--weight-regular);
     line-height: 1.25;
@@ -81,41 +81,41 @@
   }
 
   /* ---- our products: heading at y76 with its baseline on the y106 rule, card at y151 */
-  [data-type-scale][data-screens] .products .products__heading {
+  :root [data-type-scale][data-screens] .products .products__heading {
     top: calc(77 * var(--u));
   }
-  [data-type-scale][data-screens] .products__frame > .rules > .rules__h:nth-child(12) {
+  :root [data-type-scale][data-screens] .products__frame > .rules > .rules__h:nth-child(12) {
     --top: 106 !important;
   }
-  [data-type-scale][data-screens] .products .products__card {
+  :root [data-type-scale][data-screens] .products .products__card {
     top: calc(151 * var(--u));
   }
 
   /* ---- categories: heading at y172.5, panel at y247.5; the rule moves up to the row divider at y608.5 */
-  [data-type-scale][data-screens] .combined .combined__frame {
+  :root [data-type-scale][data-screens] .combined .combined__frame {
     padding-top: calc(172.5 * var(--u));
   }
-  [data-type-scale][data-screens] .combined .rules {
+  :root [data-type-scale][data-screens] .combined .rules {
     --h-shift: 37.5;
   }
 
   /* ---- get in touch: the column (heading, 440-high card, link) stays centred, so it lands at y155 */
-  [data-type-scale][data-screens] .contact .lp {
+  :root [data-type-scale][data-screens] .contact .lp {
     min-height: calc(440 * var(--u));
   }
-  [data-type-scale][data-screens] .contact .lp .lp__title {
+  :root [data-type-scale][data-screens] .contact .lp .lp__title {
     line-height: 1.2;
   }
-  [data-type-scale][data-screens] .contact .lp .lp__prompt,
-  [data-type-scale][data-screens] .contact .lp .lp__option {
+  :root [data-type-scale][data-screens] .contact .lp .lp__prompt,
+  :root [data-type-scale][data-screens] .contact .lp .lp__option {
     line-height: 1.25;
   }
-  [data-type-scale][data-screens] .contact .contact__gci {
+  :root [data-type-scale][data-screens] .contact .contact__gci {
     line-height: 1.25;
   }
 
   /* ---- case study quote: 49 at 115% */
-  [data-type-scale] .case .case__quote {
+  :root [data-type-scale] .case .case__quote {
     line-height: 1.15;
   }
 }
@@ -127,44 +127,44 @@
  * following the row divider to y599; the contact column stays centred (caption y164.5, card y220.5).
  */
 @media (min-width: 1024px) {
-  [data-type-scale][data-captions][data-screens] .products .products__heading,
-  [data-type-scale][data-captions][data-screens] .combined .section-heading,
-  [data-type-scale][data-captions][data-screens] .contact .section-heading,
-  [data-type-scale][data-captions][data-screens] .case .case__label {
+  :root [data-type-scale][data-captions][data-screens] .products .products__heading,
+  :root [data-type-scale][data-captions][data-screens] .combined .section-heading,
+  :root [data-type-scale][data-captions][data-screens] .contact .section-heading,
+  :root [data-type-scale][data-captions][data-screens] .case .case__label {
     font-size: calc(13 * var(--u));
     font-weight: 600;
     line-height: 1.5;
     letter-spacing: 0;
     text-transform: uppercase;
   }
-  [data-type-scale][data-captions][data-screens] .products .products__heading {
+  :root [data-type-scale][data-captions][data-screens] .products .products__heading {
     top: calc(92 * var(--u));
   }
-  [data-type-scale][data-captions][data-screens] .products .products__card {
+  :root [data-type-scale][data-captions][data-screens] .products .products__card {
     top: calc(147 * var(--u));
   }
-  [data-type-scale][data-captions][data-screens] .combined .combined__frame {
+  :root [data-type-scale][data-captions][data-screens] .combined .combined__frame {
     padding-top: calc(182 * var(--u));
   }
-  [data-type-scale][data-captions][data-screens] .combined .section-heading {
+  :root [data-type-scale][data-captions][data-screens] .combined .section-heading {
     margin-bottom: calc(36.5 * var(--u));
   }
-  [data-type-scale][data-captions][data-screens] .combined .rules {
+  :root [data-type-scale][data-captions][data-screens] .combined .rules {
     --h-shift: 28;
   }
 
   /* get in touch (Figma 1593:1425): prompt 25 Regular, package buttons 20 Regular, General Contact Information
      31 Light (-1%); the card shrinks to 412.5 and the centred column follows */
-  [data-type-scale][data-captions][data-screens] .contact .lp {
+  :root [data-type-scale][data-captions][data-screens] .contact .lp {
     min-height: calc(412.5 * var(--u));
   }
-  [data-type-scale][data-captions][data-screens] .contact .lp .lp__prompt {
+  :root [data-type-scale][data-captions][data-screens] .contact .lp .lp__prompt {
     font-size: calc(25 * var(--u));
   }
-  [data-type-scale][data-captions][data-screens] .contact .lp .lp__option {
+  :root [data-type-scale][data-captions][data-screens] .contact .lp .lp__option {
     font-size: calc(20 * var(--u));
   }
-  [data-type-scale][data-captions][data-screens] .contact .contact__gci {
+  :root [data-type-scale][data-captions][data-screens] .contact .contact__gci {
     font-size: calc(31 * var(--u));
     letter-spacing: -0.01em;
   }
@@ -176,10 +176,10 @@
  * rule), link at y370, heading baseline on the y553 rule. The rest is the captions version.
  */
 @media (min-width: 1024px) {
-  [data-type-scale][data-intro-first] .asm .asm__intro-copy {
+  :root [data-type-scale][data-intro-first] .asm .asm__intro-copy {
     top: calc(277 * var(--u));
   }
-  [data-type-scale][data-intro-first] .asm .asm__intro-heading {
+  :root [data-type-scale][data-intro-first] .asm .asm__intro-heading {
     top: calc(508 * var(--u));
   }
 }
@@ -193,63 +193,70 @@
  *    with a charcoal one under it (#202020 at 30%) that deepens the lower edge (Figma "Background Gradient" 1649:3257).
  */
 @media (min-width: 1024px) {
-  [data-version-d][data-screens] .products {
+  :root [data-version-d][data-screens] .products {
     background: #e8e8e8;
   }
-  [data-version-d][data-screens] .products .products__card::before {
+  /* Product pages (Ty-Gard, Shock-Gard tabs) keep the variant C light-blue glow behind the panel: that is how they
+     have looked on the dev server. Written out so the production build can't drop it (CSS order, 2026-12-11). */
+  :root [data-version-d][data-screens][data-brand-page] .products {
+    background:
+      radial-gradient(62% 46% at 50% 0%, rgba(136, 211, 255, 0.75), rgba(136, 211, 255, 0) 62%),
+      #e8e8e8;
+  }
+  :root [data-version-d][data-screens] .products .products__card::before {
     left: 0;
     width: calc(432 * var(--u));
     z-index: 0;
     background: var(--color-ink);
   }
-  [data-version-d][data-screens] .products .products__item,
-  [data-version-d][data-screens] .products .products__divider {
+  :root [data-version-d][data-screens] .products .products__item,
+  :root [data-version-d][data-screens] .products .products__divider {
     position: relative;
     z-index: 1;
   }
-  [data-version-d][data-screens] .products .products__divider {
+  :root [data-version-d][data-screens] .products .products__divider {
     background: var(--color-lilac);
   }
-  [data-version-d][data-screens] .products .products__toggle {
+  :root [data-version-d][data-screens] .products .products__toggle {
     color: var(--color-lilac);
     font-size: calc(31 * var(--u));
     line-height: 1.25;
     letter-spacing: -0.01em;
   }
-  [data-version-d][data-screens] .products .products__toggle[aria-expanded="true"] {
+  :root [data-version-d][data-screens] .products .products__toggle[aria-expanded="true"] {
     font-weight: 600;
   }
-  [data-version-d][data-screens] .products .products__toggle[aria-expanded="false"] {
+  :root [data-version-d][data-screens] .products .products__toggle[aria-expanded="false"] {
     font-weight: var(--weight-regular);
   }
-  [data-version-d][data-screens] .products .products__text,
-  [data-version-d][data-screens] .products .products__more {
+  :root [data-version-d][data-screens] .products .products__text,
+  :root [data-version-d][data-screens] .products .products__more {
     color: var(--color-bg);
   }
-  [data-version-d][data-screens] .products .products__text--placeholder {
+  :root [data-version-d][data-screens] .products .products__text--placeholder {
     color: rgba(250, 250, 250, 0.6);
   }
-  [data-version-d][data-screens] .products .products__app {
+  :root [data-version-d][data-screens] .products .products__app {
     background: rgba(161, 134, 194, 0.35);
     border-color: var(--color-lilac);
     color: var(--color-bg);
   }
   /* not selected: the same chip, dimmed (the light version used 35% ink) */
-  [data-version-d][data-screens] .products .products__app[aria-pressed="false"],
-  [data-version-d][data-screens] .products .products__app--link {
+  :root [data-version-d][data-screens] .products .products__app[aria-pressed="false"],
+  :root [data-version-d][data-screens] .products .products__app--link {
     background: rgba(161, 134, 194, 0.15);
     border-color: rgba(210, 195, 228, 0.5);
     color: rgba(250, 250, 250, 0.65);
   }
   @media (hover: hover) {
-    [data-version-d][data-screens] .products .products__app:hover {
+    :root [data-version-d][data-screens] .products .products__app:hover {
       background: var(--color-lilac);
       border-color: var(--color-lilac);
       color: var(--color-ink);
     }
   }
 
-  [data-version-d][data-screens] .combined {
+  :root [data-version-d][data-screens] .combined {
     background:
       /* the two blurred ellipses as radial gradients (centres 1032 / 1246 below the section top, radii
          1613x712 / 1455x510, blur 150 / 125): solid out to r - 2 blur, gone by r + 2 blur */
@@ -257,19 +264,19 @@
       radial-gradient(159% 112.4% at 50% 114.7%, rgba(210, 195, 228, 0.45) 41%, rgba(210, 195, 228, 0) 100%),
       #e8e8e8;
   }
-  [data-version-d][data-screens] .combined .cell,
-  [data-version-d][data-screens] .combined .combined__panel,
-  [data-version-d][data-screens] .combined .assistant[data-variant="combined"] .assistant__input-wrap {
+  :root [data-version-d][data-screens] .combined .cell,
+  :root [data-version-d][data-screens] .combined .combined__panel,
+  :root [data-version-d][data-screens] .combined .assistant[data-variant="combined"] .assistant__input-wrap {
     background-color: #e9e4f1;
   }
 }
 
 /* Version D: the captions in sentence case (Figma text style "Scale/13 Caption/Semibold · Sentence case"). */
 @media (min-width: 1024px) {
-  [data-type-scale][data-captions][data-version-d][data-screens] .products .products__heading,
-  [data-type-scale][data-captions][data-version-d][data-screens] .combined .section-heading,
-  [data-type-scale][data-captions][data-version-d][data-screens] .contact .section-heading,
-  [data-type-scale][data-captions][data-version-d][data-screens] .case .case__label {
+  :root [data-type-scale][data-captions][data-version-d][data-screens] .products .products__heading,
+  :root [data-type-scale][data-captions][data-version-d][data-screens] .combined .section-heading,
+  :root [data-type-scale][data-captions][data-version-d][data-screens] .contact .section-heading,
+  :root [data-type-scale][data-captions][data-version-d][data-screens] .case .case__label {
     text-transform: none;
   }
 }
@@ -281,13 +288,13 @@
  */
 @supports (text-box: trim-start cap alphabetic) {
   @media (min-width: 1024px) {
-    [data-type-scale] .asm .asm__intro-text {
+    :root [data-type-scale] .asm .asm__intro-text {
       text-box: trim-start cap alphabetic;
     }
-    [data-type-scale] .asm .asm__intro-copy {
+    :root [data-type-scale] .asm .asm__intro-copy {
       top: calc(256 * var(--u) - 1cap);
     }
-    [data-type-scale][data-intro-first] .asm .asm__intro-copy {
+    :root [data-type-scale][data-intro-first] .asm .asm__intro-copy {
       top: calc(296 * var(--u) - 1cap);
     }
   }

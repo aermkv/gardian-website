@@ -18,66 +18,66 @@
  */
 @media (min-width: 1024px) {
   /* ---- hero ---- */
-  [data-screens] .hero .hero__frame {
+  :root [data-screens] .hero .hero__frame {
     height: calc(900 * var(--u));
   }
-  [data-screens] .hero .hero__card {
+  :root [data-screens] .hero .hero__card {
     height: calc(776 * var(--u));
   }
-  [data-screens] .hero .hero__heading {
+  :root [data-screens] .hero .hero__heading {
     top: calc(657 * var(--u));
   }
   /* second horizontal rule of each rule set (children: 7 verticals, 4 mobile verticals, then the rules) */
-  [data-screens] .hero__frame > .rules > .rules__h:nth-child(13) {
+  :root [data-screens] .hero__frame > .rules > .rules__h:nth-child(13) {
     --top: 756 !important;
   }
-  [data-screens] .hero__rules > .rules__h:nth-child(13) {
+  :root [data-screens] .hero__rules > .rules__h:nth-child(13) {
     --top: 694 !important;
   }
 
   /* ---- intro band ---- */
-  [data-screens] .intro.intro--c .intro__frame {
+  :root [data-screens] .intro.intro--c .intro__frame {
     height: calc(900 * var(--u));
   }
-  [data-screens] .intro.intro--c .intro__aside {
+  :root [data-screens] .intro.intro--c .intro__aside {
     top: calc(339 * var(--u));
   }
-  [data-screens] .intro.intro--c .intro__heading {
+  :root [data-screens] .intro.intro--c .intro__heading {
     top: calc(501 * var(--u));
   }
-  [data-screens] .intro .rules {
+  :root [data-screens] .intro .rules {
     --h-shift: 290;
   }
 
   /* ---- our products ---- */
-  [data-screens] .products .products__frame {
+  :root [data-screens] .products .products__frame {
     height: calc(900 * var(--u));
   }
-  [data-screens] .products .products__heading {
+  :root [data-screens] .products .products__heading {
     top: calc(72 * var(--u));
   }
-  [data-screens] .products .products__card {
+  :root [data-screens] .products .products__card {
     top: calc(148 * var(--u));
     height: calc(680 * var(--u));
   }
   /* the Tech Hub link keeps its distance from the card's bottom edge (716 - 667.5), now that the card is 680 */
-  [data-screens] .products .products__link {
+  :root [data-screens] .products .products__link {
     top: calc(631.5 * var(--u));
   }
   /* the layer buttons sit above it, anchored by their bottom edge (ProductsPanel: 80 above the card's bottom) */
-  [data-screens] .products__frame > .rules > .rules__h:nth-child(12) {
+  :root [data-screens] .products__frame > .rules > .rules__h:nth-child(12) {
     --top: 110 !important;
   }
-  [data-screens] .products__frame > .rules > .rules__h:nth-child(13) {
+  :root [data-screens] .products__frame > .rules > .rules__h:nth-child(13) {
     --top: 644 !important;
   }
 
   /* ---- cargo protection by category ---- */
-  [data-screens] .combined .combined__frame {
+  :root [data-screens] .combined .combined__frame {
     height: calc(900 * var(--u));
     padding-top: calc(211 * var(--u));
   }
-  [data-screens] .combined .rules {
+  :root [data-screens] .combined .rules {
     --h-shift: 84;
   }
 
@@ -86,28 +86,28 @@
      Load Planner card and contact link are one column, 1264 wide (the Products card's width), centred in
      the 900. The card keeps the package step's height as its minimum, so the column doesn't jump as the
      planner moves between steps. */
-  [data-screens] .band.contact {
+  :root [data-screens] .band.contact {
     background: url("/images/homepage/glow-contact-dark.svg") 0 0 / 100% 100% no-repeat, #202020;
   }
-  [data-screens] .contact .rules {
+  :root [data-screens] .contact .rules {
     --rule: rgba(161, 134, 194, 0.35);
   }
-  [data-screens] .contact .rules__h {
+  :root [data-screens] .contact .rules__h {
     display: none;
   }
-  [data-screens] .contact .contact__frame {
+  :root [data-screens] .contact .contact__frame {
     height: calc(900 * var(--u));
     padding: 0 calc(88 * var(--u));
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
-  [data-screens] .contact .contact__inner {
+  :root [data-screens] .contact .contact__inner {
     display: flex;
     flex-direction: column;
     gap: calc(36 * var(--u));
   }
-  [data-screens] .contact .section-heading {
+  :root [data-screens] .contact .section-heading {
     margin: 0;
     padding: 0 calc(32 * var(--u));
     font-size: calc(var(--fs-40, 40) * var(--u));
@@ -116,10 +116,10 @@
     line-height: normal;
     color: #fafafa;
   }
-  [data-screens] .contact .contact__planner {
+  :root [data-screens] .contact .contact__planner {
     margin-inline: 0;
   }
-  [data-screens] .contact .lp {
+  :root [data-screens] .contact .lp {
     --lp-ink: #d2c3e4;
     --lp-ink-faint: rgba(210, 195, 228, 0.35);
     --lp-ink-dim: rgba(210, 195, 228, 0.5);
@@ -135,7 +135,7 @@
      with a lavender catch-light along the bottom-right, fading out along the other edges. (Refraction
      and dispersion bend the background only within ~10px of the edge, where the background here is flat,
      so they are left out; browsers other than Chrome couldn't show them anyway.) */
-  [data-screens] .contact .lp {
+  :root [data-screens] .contact .lp {
     position: relative;
     -webkit-backdrop-filter: blur(calc(11 * var(--u)));
     backdrop-filter: blur(calc(11 * var(--u)));
@@ -144,7 +144,7 @@
       inset 1px 1px 0 rgba(255, 255, 255, 0.10),
       inset -1px -1px 0 rgba(210, 195, 228, 0.08);
   }
-  [data-screens] .contact .lp::before {
+  :root [data-screens] .contact .lp::before {
     content: "";
     position: absolute;
     inset: -1px;
@@ -162,47 +162,47 @@
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
     pointer-events: none;
   }
-  [data-screens] .contact .lp .lp__title {
+  :root [data-screens] .contact .lp .lp__title {
     font-size: calc(var(--fs-36, 36) * var(--u));
   }
-  [data-screens] .contact .lp .lp__prompt {
+  :root [data-screens] .contact .lp .lp__prompt {
     max-width: calc(912 * var(--u));
     font-size: calc(var(--fs-32, 32) * var(--u));
   }
   /* options: rows centred on the card, two balanced rows */
-  [data-screens] .contact .lp .lp__options {
+  :root [data-screens] .contact .lp .lp__options {
     max-width: calc(740 * var(--u));
     justify-content: center;
     gap: calc(15 * var(--u));
   }
-  [data-screens] .contact .lp .lp__option {
+  :root [data-screens] .contact .lp .lp__option {
     padding: calc(8 * var(--u));
     font-size: calc(var(--fs-24, 24) * var(--u));
     letter-spacing: 0;
   }
-  [data-screens] .contact .lp .lp__qty {
+  :root [data-screens] .contact .lp .lp__qty {
     width: calc(140 * var(--u));
     padding: calc(8 * var(--u)) calc(12 * var(--u));
     font-size: calc(var(--fs-24, 24) * var(--u));
   }
-  [data-screens] .contact .lp .lp__nav {
+  :root [data-screens] .contact .lp .lp__nav {
     margin-top: calc(-36 * var(--u));
   }
-  [data-screens] .contact .lp .lp__btn {
+  :root [data-screens] .contact .lp .lp__btn {
     gap: calc(12 * var(--u));
     padding: calc(10 * var(--u)) calc(26 * var(--u));
     font-size: calc(var(--fs-24, 24) * var(--u));
   }
-  [data-screens] .contact .lp .lp__arrow {
+  :root [data-screens] .contact .lp .lp__arrow {
     width: calc(24 * var(--u));
     height: calc(20 * var(--u));
   }
-  [data-screens] .contact .contact__gci-row {
+  :root [data-screens] .contact .contact__gci-row {
     margin-top: 0;
     padding: 0 calc(32 * var(--u));
   }
   /* Light at rest (Figma), Semibold on hover / focus, eased in over 0.35s rather than switching */
-  [data-screens] .contact .contact__gci {
+  :root [data-screens] .contact .contact__gci {
     --hover-weight: 600;
     gap: calc(12 * var(--u));
     font-size: calc(var(--fs-32, 32) * var(--u));
@@ -210,54 +210,54 @@
     line-height: calc(25 * var(--u));
     color: #fafafa;
   }
-  [data-screens] .contact .contact__gci .hover-weight {
+  :root [data-screens] .contact .contact__gci .hover-weight {
     transition: font-weight 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
   }
-  [data-screens] .contact .contact__gci-arrow path {
+  :root [data-screens] .contact .contact__gci-arrow path {
     stroke: currentColor;
     stroke-width: 0;
     transition: stroke-width 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
   }
-  [data-screens] .contact .contact__gci:is(:hover, :focus-visible) .contact__gci-arrow path {
+  :root [data-screens] .contact .contact__gci:is(:hover, :focus-visible) .contact__gci-arrow path {
     stroke-width: 1.2px;
   }
-  [data-screens] .contact .contact__gci-arrow {
+  :root [data-screens] .contact .contact__gci-arrow {
     width: calc(32 * var(--u));
     height: calc(27 * var(--u));
   }
 
   /* ---- case study ---- */
-  [data-screens] .case .case__frame {
+  :root [data-screens] .case .case__frame {
     height: calc(900 * var(--u));
   }
-  [data-screens] .case .case__label {
+  :root [data-screens] .case .case__label {
     top: calc(290 * var(--u));
   }
-  [data-screens] .case .case__quote {
+  :root [data-screens] .case .case__quote {
     top: calc(334 * var(--u));
   }
-  [data-screens] .case .case__links {
+  :root [data-screens] .case .case__links {
     top: calc(574 * var(--u));
   }
-  [data-screens] .case .rules {
+  :root [data-screens] .case .rules {
     --h-shift: 170;
   }
   /* the glow image is drawn for 560; stretched to the full 900 (it is a soft blur, so it reads the same) */
-  [data-screens] .band.case {
+  :root [data-screens] .band.case {
     background-size: calc(2560 * var(--u)) calc(900 * var(--u)), auto;
   }
 
   /* ---- info ---- */
-  [data-screens] .info .info__frame {
+  :root [data-screens] .info .info__frame {
     height: calc(900 * var(--u));
   }
-  [data-screens] .info .info__content {
+  :root [data-screens] .info .info__content {
     top: calc(93.5 * var(--u));
   }
-  [data-screens] .info .rules {
+  :root [data-screens] .info .rules {
     --h-shift: -90;
   }
-  [data-screens] .band.info {
+  :root [data-screens] .band.info {
     background-position: center calc(-90 * var(--u)), 0 0;
   }
 }
