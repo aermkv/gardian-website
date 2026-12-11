@@ -1,0 +1,1344 @@
+{
+ "generated_at": "seed",
+ "tokens": {
+  "ai-disclosure": "AI can make mistakes — a specialist can confirm.",
+  "all-case-studies": "All case studies",
+  "assistant": "Gardian Assistant",
+  "auto-gard": "Auto-Gard",
+  "bulk-packaging-kits": "Bulk Packaging Kits",
+  "category-heading": "Cargo Protection by Category",
+  "coin-back": "SECURE THE MISSION",
+  "coin-front": "SECURE THE LOAD",
+  "gardian": "Gardian",
+  "inquire": "Inquire about your securement →",
+  "installation-cart": "Installation Cart",
+  "learn-more": "Learn more",
+  "load-planner": "Gardian Load Planner",
+  "mobile-dispenser": "Mobile Dispenser III™",
+  "mobile-tote-cart": "Mobile Tote Cart™",
+  "our-products": "Our Products",
+  "read-case-study": "Read the case study",
+  "securement-solutions": "Securement solutions",
+  "shock-gard": "Shock-Gard®",
+  "shock-gard-air": "Shock-Gard® Air",
+  "shock-gard-panel": "Shock-Gard® Panel",
+  "since": "1961",
+  "tagline": "Cargo protected by technology",
+  "tech-hub": "Gardian Tech Hub",
+  "tm-legend": "Ty-Gard®, Ty-Patch® and Shock-Gard® are registered trademarks of Gardian. Ty-Gard DS™, Ty-Gard LP™, Ty-Patch DS™ and Ty-Tool™ are trademarks of Gardian.",
+  "ty-gard": "Ty-Gard®",
+  "ty-gard-2000": "TY-Gard 2000®",
+  "ty-gard-ds": "Ty-Gard DS™",
+  "ty-gard-ds-reverse": "Ty-Gard DS™ Reverse",
+  "ty-gard-lp": "Ty-Gard LP™",
+  "ty-gard-rf": "Ty-Gard RF™",
+  "ty-gard-tensioning-tool": "Ty-Gard® Tensioning Tool",
+  "ty-patch": "Ty-Patch®",
+  "ty-patch-2000": "Ty-Patch 2000®",
+  "ty-patch-ds": "Ty-Patch DS™",
+  "ty-patch-ds-xl": "Ty-Patch DS™ XL",
+  "ty-patch-lp": "Ty-Patch LP™",
+  "ty-patch-lp-xl": "Ty-Patch LP™ XL",
+  "ty-patch-xl": "Ty-Patch™ XL",
+  "ty-tape": "Ty-Tape™",
+  "ty-tape-ds": "Ty-Tape DS™",
+  "ty-tool": "Ty-Tool™",
+  "ty-tool-ds": "Ty-Tool DS™",
+  "ty-tool-ds-kit": "Ty-Tool DS™ Kit 2.0",
+  "ty-tool-kit": "Ty-Tool™ Kit",
+  "ty-tool-lp-kit": "Ty-Tool LP™ Kit",
+  "void-gard": "Void-Gard®",
+  "z-gard": "Z-Gard"
+ },
+ "items": [
+  {
+   "doc": "homepage",
+   "section": "meta",
+   "item": "title",
+   "text": "{{gardian}} — {{tagline}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "meta",
+   "item": "description",
+   "text": "{{gardian}} cargo securement systems: {{ty-gard}} and {{shock-gard}}.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "hero",
+   "item": "heading",
+   "text": "Since {{since}}, {{gardian}}’s results in cargo securement are unmatched",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "hero",
+   "item": "alt",
+   "text": "A Gardian-branded truck carrying secured cargo on a desert highway",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "intro",
+   "item": "heading",
+   "text": "{{tagline}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "intro",
+   "item": "text",
+   "text": "{{gardian}}’s technologies bring new and innovative solutions to old-world transportation and logistics problems.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "intro",
+   "item": "link",
+   "text": "explore products →",
+   "href": "/products/",
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "products",
+   "item": "heading",
+   "text": "{{our-products}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "products",
+   "item": "ty-gard-desc",
+   "text": "{{gardian}}’s flagship cargo securement system, since {{since}}.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "products",
+   "item": "ty-gard-alt",
+   "text": "Container truck with the side wall cut away, showing IBC totes secured by {{ty-gard}} and {{ty-patch}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "products",
+   "item": "shock-gard-desc",
+   "text": "A safe, re-usable shock absorbent damage prevention system.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "products",
+   "item": "shock-gard-alt",
+   "text": "Railcar with the side wall cut away, showing transmissions secured by {{shock-gard}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "products",
+   "item": "layers",
+   "text": "Container walls · {{ty-patch}} · {{ty-gard}} · Cargo — Railcar walls · {{shock-gard}} panel · Cargo",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "products",
+   "item": "viewer",
+   "text": "Loading 3D model… · Click & hold to rotate · Swipe to rotate · Re-center · Zoom in · Zoom out · Show or hide layers",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "products",
+   "item": "explore",
+   "text": "Explore {{ty-gard}} →",
+   "href": "/products/ty-gard/",
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "products",
+   "item": "tech-hub-link",
+   "text": "Explore in the {{tech-hub}}",
+   "href": "/resources/tech-hub/",
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "assistant",
+   "item": "heading",
+   "text": "{{securement-solutions}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "assistant",
+   "item": "title",
+   "text": "{{assistant}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "assistant",
+   "item": "text",
+   "text": "Tell us what you ship — cargo, container size, industry, or problem — and we’ll point you to the right system.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "assistant",
+   "item": "placeholder",
+   "text": "Describe your cargo, industry, or container...",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "categories",
+   "item": "heading",
+   "text": "{{category-heading}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "categories",
+   "item": "application",
+   "text": "Drums · IBC Totes · FIBC Bags · Pulp & Paper · Palletized",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "categories",
+   "item": "industry",
+   "text": "Food & Beverage · Chemicals · Automotive · Defense · Pharmaceuticals · Consumer Goods · Construction Materials · Agriculture · Pulp & Paper",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "categories",
+   "item": "mode",
+   "text": "Over the Road · Ocean · Rail · Road & Ocean · Intermodal",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "contact",
+   "item": "heading",
+   "text": "Get in touch with us",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "contact",
+   "item": "lp-link",
+   "text": "Submit an inquiry through our load planner",
+   "href": "/resources/load-planner/",
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "contact",
+   "item": "info-link",
+   "text": "General contact information",
+   "href": "/contact/",
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "case",
+   "item": "label",
+   "text": "Case study — General Dynamics",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "case",
+   "item": "quote",
+   "text": "{{shock-gard}} completed its rail trials with perfect results.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "case",
+   "item": "accent",
+   "text": "General Dynamics has called the project a win-win.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "case",
+   "item": "links",
+   "text": "{{read-case-study}} · {{all-case-studies}}",
+   "href": "/resources/case-studies/general-dynamics/",
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "info",
+   "item": "sustainability",
+   "text": "U.S. freight railroads, on average, move one ton of freight more than 480 miles per gallon of fuel.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "info",
+   "item": "compliance",
+   "text": "{{ty-gard}} is approved for general cargo and dangerous goods by the AAR, the U.S. Department of Transportation, the U.S. Coast Guard, the U.S. Department of War and the IMO.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "info",
+   "item": "tech-hub",
+   "text": "{{tech-hub}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "homepage",
+   "section": "info",
+   "item": "link",
+   "text": "{{learn-more}}",
+   "href": "/resources/compliance/",
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "nav",
+   "item": "items",
+   "text": "Gardian Products · {{securement-solutions}} · Resources · About · Contact",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "nav",
+   "item": "handoff-nav",
+   "text": "Products · {{securement-solutions}} · Resources · About · Contact (the last links to Contact Us)",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "footer",
+   "item": "tagline",
+   "text": "{{tagline}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "footer",
+   "item": "products",
+   "text": "{{ty-gard}} · {{shock-gard}} · {{ty-gard}} Tools & Accessories · Custom Manufacturing",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "footer",
+   "item": "securement",
+   "text": "Applications · Industries · Modes of Transportation · {{assistant}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "footer",
+   "item": "resources",
+   "text": "Tech Hub · Load Planner · Compliance · Case Studies · Downloads",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "footer",
+   "item": "about",
+   "text": "Our Story · News · Team · Careers · Sustainability",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "footer",
+   "item": "contact",
+   "text": "Contact Us · Submit an Inquiry",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "footer",
+   "item": "copyright",
+   "text": "© 2026 {{gardian}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "footer",
+   "item": "legal",
+   "text": "Privacy policy · Terms of use",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "ui",
+   "item": "skip",
+   "text": "Skip to content",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "ui",
+   "item": "home",
+   "text": "{{gardian}} — home",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "ui",
+   "item": "menu",
+   "text": "Open menu · Close menu · Site menu · Main navigation · Footer navigation · Legal",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "ui",
+   "item": "preview",
+   "text": "Preview only — this link is not connected to a page yet.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "ui",
+   "item": "accordion",
+   "text": "Content for this item is not part of the prototype yet.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "chat",
+   "item": "title",
+   "text": "Gardian AI Assistant",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "chat",
+   "item": "status",
+   "text": "Answers instantly · can make mistakes",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "chat",
+   "item": "greeting",
+   "text": "Tell us what you ship — cargo, container size, industry, or problem — and we’ll point you to the right system.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "chat",
+   "item": "placeholder",
+   "text": "Type your response here…",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "chat",
+   "item": "controls",
+   "text": "Send your message · Minimize the assistant · Open the assistant · More options · New conversation · Send this conversation to a specialist",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "chat",
+   "item": "suggestions",
+   "text": "Which {{shock-gard}} panel? · Request a sample · Talk to a specialist",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "chat",
+   "item": "sample-user",
+   "text": "I ship automotive parts by rail and have experienced damage to my loads.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "chat",
+   "item": "sample-answer",
+   "text": "Our {{shock-gard}} panels have been used successfully in that exact scenario. The case study below shows how.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "chat",
+   "item": "demo",
+   "text": "Interface preview: nothing was sent. The assistant is not connected in this prototype, so there is no answer — your message stays on this page only.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "chat",
+   "item": "disclosure",
+   "text": "{{ai-disclosure}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "hero",
+   "item": "title",
+   "text": "{{ty-gard}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "hero",
+   "item": "alt",
+   "text": "IBC totes in a container, held by a {{ty-gard}} band sealed with {{ty-patch}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "intro",
+   "item": "heading",
+   "text": "Flexible Cargo Restraint Systems",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "intro",
+   "item": "text",
+   "text": "{{ty-gard}} is a flexible restraint system that prevents cargo damage across rail, ocean and trucking, without anchor points or nails.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "intro",
+   "item": "link",
+   "text": "{{inquire}}",
+   "href": "/contact/inquiry/",
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "portfolio",
+   "item": "ty-gard",
+   "text": "The original flexible band restraint for containers and trailers.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "portfolio",
+   "item": "ty-gard-lp",
+   "text": "A narrow, low-profile 12 in (30 cm) band for a quick, easy application.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "portfolio",
+   "item": "ty-gard-ds",
+   "text": "Double the strength in a 24 in (61 cm) band. One band of {{ty-gard-ds}} replaces two bands of the original.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "portfolio",
+   "item": "bulk-kits",
+   "text": "",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "specs",
+   "item": "heading",
+   "text": "{{ty-gard}} Technical Specifications",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "specs",
+   "item": "columns",
+   "text": "Product · Dimensions · Applications",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "specs",
+   "item": "row-1",
+   "text": "{{ty-gard}} · 16 in (40 cm) wide band · The original all-purpose securement band",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "specs",
+   "item": "row-2",
+   "text": "{{ty-gard-ds}} · 24 in (61 cm) wide band · Double the strength for extra heavy loads",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "specs",
+   "item": "row-3",
+   "text": "{{ty-gard-lp}} · 12 in (30 cm) wide band · A narrow low-profile band for a quick, easy application",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "case",
+   "item": "label",
+   "text": "Case study — Kellanova",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "case",
+   "item": "quote",
+   "text": "Placeholder headline: how Kellanova secures FIBC bulk bags for intermodal transit with {{ty-gard}}.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "more",
+   "item": "technology",
+   "text": "One band of {{ty-gard-ds}} replaces two bands of the original, halving installation time.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "more",
+   "item": "how-to-use",
+   "text": "Each band of {{ty-gard-ds}} installs in about 3 minutes in four steps: prepare, load, tension and seal.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "more",
+   "item": "tools",
+   "text": "The {{ty-tool}}, {{mobile-dispenser}} and {{installation-cart}} make every install quick and consistent.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard-how-to-use",
+   "section": "steps",
+   "item": "s1",
+   "text": "Cut two sections of {{ty-gard-ds}} and one section of {{ty-patch-ds}} for each band. Peel away the release liner, apply the adhesive side to the sidewall in the planned position and press it down with a bonding roller or squeegee.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard-how-to-use",
+   "section": "steps",
+   "item": "s2",
+   "text": "Finish loading the cargo, then pull the {{ty-gard-ds}} strips across the face of the load so the ends overlap by about 1 ft (30 cm).",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard-how-to-use",
+   "section": "steps",
+   "item": "s3",
+   "text": "Insert the {{ty-tool}} down through the overlapping bands and place the magnet. Cut any excess overlap, then tension with the small wrench.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard-how-to-use",
+   "section": "steps",
+   "item": "s4",
+   "text": "Remove the release liner from the 5 ft length of {{ty-patch}} and place it across the tensioned {{ty-gard-ds}} barrier. Press it down with a bonding roller or squeegee.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard-tools",
+   "section": "tools",
+   "item": "ty-tool",
+   "text": "Custom designed for safe, easy tensioning, from lightweight, durable materials with anti-pinch geometry for handling with or without gloves. Comes in three sizes, to match {{ty-gard}}, {{ty-gard-ds}} and {{ty-gard-lp}}.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard-tools",
+   "section": "tools",
+   "item": "ty-tool-spec",
+   "text": "{{ty-gard-tensioning-tool}} · Three sizes: {{ty-gard}}, {{ty-gard-ds}} (29 in / 0.7 m long), {{ty-gard-lp}} · Tensioning the band at the face of the load",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard-tools",
+   "section": "tools",
+   "item": "dispenser",
+   "text": "A mobile platform on casters for ergonomic dispensing and preparation of {{ty-gard}} and {{ty-patch}}, with a soft-grip surface to keep the {{ty-tool}} at hand.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard-tools",
+   "section": "tools",
+   "item": "dispenser-spec",
+   "text": "{{mobile-dispenser}} · 33.25 × 26.5 × 41 in (0.9 × 0.7 × 1.0 m) · Dispensing and preparing {{ty-gard}} and {{ty-patch}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard-tools",
+   "section": "tools",
+   "item": "cart",
+   "text": "A mobile platform for pre-cut kits of {{ty-gard}} and {{ty-patch}}, keeping the securement products at the installation site, with a soft-grip surface for the Ty-Tools needed for the application.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard-tools",
+   "section": "tools",
+   "item": "cart-spec",
+   "text": "{{installation-cart}} · 38 × 25 × 39 in (1.0 × 0.6 × 1.0 m) · Carrying pre-cut kits to the installation site",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "hero",
+   "item": "title",
+   "text": "{{shock-gard}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "hero",
+   "item": "alt",
+   "text": "A test locomotive and a boxcar with its door open, showing cargo held by {{shock-gard}} panels",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "intro",
+   "item": "heading",
+   "text": "Reusable Shock-Absorbent Damage Prevention",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "intro",
+   "item": "text",
+   "text": "{{shock-gard}} is a safe, re-usable shock-absorbent damage prevention system: impact-tested panels that protect cargo by rail, then go back into service.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "intro",
+   "item": "link",
+   "text": "{{inquire}}",
+   "href": "/contact/inquiry/",
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "portfolio",
+   "item": "panel",
+   "text": "A patented expandable polystyrene foam core between fiber-reinforced facings: high compression strength that absorbs shock and springs back. Tested and approved by the AAR and the US Army.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "portfolio",
+   "item": "air",
+   "text": "",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "portfolio",
+   "item": "void-gard",
+   "text": "",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "specs",
+   "item": "heading",
+   "text": "{{shock-gard}} Technical Specifications",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "specs",
+   "item": "row-1",
+   "text": "{{shock-gard-panel}} · 3 in × 36 in × 108 in · Fiber-reinforced facing, EPS foam core, RFID ready",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "specs",
+   "item": "row-2",
+   "text": "{{shock-gard-panel}} · 3 in × 48 in × 96 in · Fiber-reinforced facing, EPS foam core, RFID ready",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "specs",
+   "item": "row-3",
+   "text": "{{shock-gard-air}} · To be confirmed · To be confirmed",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "specs",
+   "item": "row-4",
+   "text": "{{void-gard}} · To be confirmed · To be confirmed",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "facts",
+   "item": "f1",
+   "text": "railcars safely secured with {{shock-gard}} in 2021",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "facts",
+   "item": "f2",
+   "text": "tested and approved, railroad impact tested",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "case",
+   "item": "label",
+   "text": "Case study — Automotive parts by rail",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "case",
+   "item": "quote",
+   "text": "Placeholder headline: how {{shock-gard}} panels stopped damage to transmissions shipped by rail.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "more",
+   "item": "how-it-works",
+   "text": "Shock-absorbent sidewall geometry and an EPS foam core take the impact and spring back, load after load.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "more",
+   "item": "how-its-made",
+   "text": "A purpose-built manufacturing line uses clean, automated lean processes to deliver consistent quality.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard",
+   "section": "more",
+   "item": "circular",
+   "text": "Panels stack efficiently for returns and carry RFID chips, so they go back into service instead of to landfill.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "steps",
+   "item": "s1",
+   "text": "PLACEHOLDER: choose panel sizes and positions from the load plan.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "steps",
+   "item": "s2",
+   "text": "PLACEHOLDER: slide the panels into the voids on their skates.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "steps",
+   "item": "s3",
+   "text": "PLACEHOLDER: set the panels against the load so the sidewalls can take the impact.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "steps",
+   "item": "s4",
+   "text": "PLACEHOLDER: stack the panels for the return trip; RFID scanning logs them back into the pool.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "components",
+   "item": "c1",
+   "text": "High tensile, rub and puncture resistance.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "components",
+   "item": "c2",
+   "text": "Shock-absorbent foam core with high compression strength.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "components",
+   "item": "c3",
+   "text": "Slide on a loading dock for easy handling.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "components",
+   "item": "c4",
+   "text": "Protects the panel edges.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "components",
+   "item": "c5",
+   "text": "Stand up to repeated handling.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "components",
+   "item": "c6",
+   "text": "Geometry designed to absorb shock and spring back.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "components",
+   "item": "c7",
+   "text": "Designed for elasticity, compression and snap back.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "components",
+   "item": "c8",
+   "text": "For easy handling.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "components",
+   "item": "c9",
+   "text": "Keeps the panel square.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "components",
+   "item": "c10",
+   "text": "Coated, high-tensile facing.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "components",
+   "item": "c11",
+   "text": "Embedded chips for inventory pool management.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "made",
+   "item": "lead",
+   "text": "{{shock-gard}}’s purpose-built manufacturing line uses clean, automated lean processes to deliver consistent quality.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shock-gard-tabs",
+   "section": "made",
+   "item": "stages",
+   "text": "Feeder · Flying Splice · Molding · Plasma · Accumulator · PUR Laminator",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "meta",
+   "item": "title",
+   "text": "Sustainability | {{gardian}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "meta",
+   "item": "description",
+   "text": "One-way blocking and bracing is used once and thrown away. {{gardian}}’s reusable securement keeps materials in use and helps more freight move by rail.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "intro",
+   "item": "heading",
+   "text": "Less waste on every load",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "intro",
+   "item": "text",
+   "text": "One-way blocking and bracing is used once and thrown away. {{gardian}}’s reusable securement keeps materials in use and helps more freight move by rail.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "intro",
+   "item": "cta",
+   "text": "See how it works",
+   "href": "#economy",
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "linear",
+   "item": "caption",
+   "text": "One-way securement",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "linear",
+   "item": "heading",
+   "text": "One-way securement is a linear economy",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "linear",
+   "item": "text",
+   "text": "Wood bracing, nails and other one-way materials follow a straight line: taken from nature, used once, then thrown away.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "linear",
+   "item": "steps",
+   "text": "Natural resources · Take · Make · Consume · Dump / waste",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "circular",
+   "item": "caption",
+   "text": "{{shock-gard}} circular economy",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "circular",
+   "item": "heading",
+   "text": "{{shock-gard}} keeps securement in the loop",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "circular",
+   "item": "text",
+   "text": "{{shock-gard}} is a safe, re-usable shock-absorbent damage prevention system. Instead of ending as waste after one trip, it goes back into service.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "circular",
+   "item": "steps",
+   "text": "Make · Use · Return · Reuse",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "rail",
+   "item": "heading",
+   "text": "Rail moves more with less",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "rail",
+   "item": "fuel",
+   "text": "U.S. freight railroads move one ton of freight more than 480 miles on a gallon of fuel, on average: three to four times more fuel-efficient than trucks.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "rail",
+   "item": "congestion",
+   "text": "One freight train can take several hundred trucks off the highway, which means less congestion, less wear on roads and less need to build new ones.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "rail",
+   "item": "emissions",
+   "text": "Moving freight by rail instead of truck lowers greenhouse gas emissions by up to 75% on average, because emissions follow fuel use.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "circular-tab",
+   "item": "c1",
+   "text": "Fiber-reinforced facings, reinforced corners and spring-back sidewalls are made to take load after load.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "circular-tab",
+   "item": "c2",
+   "text": "Panels stack efficiently for returns, and embedded RFID chips keep the pool tracked through reverse logistics.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "circular-tab",
+   "item": "c3",
+   "text": "PLACEHOLDER: what happens to a panel at the end of its service life.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "circular-tab",
+   "item": "c4",
+   "text": "One-way wood bracing and nails are used once and thrown away. A {{shock-gard}} panel goes back into service.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "calculator",
+   "item": "note",
+   "text": "Layout only; built into the page as the last section (not an external link). Copy to be written with the calculation.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "compliance",
+   "section": "approvals",
+   "item": "list",
+   "text": "U.S. Coast Guard · U.S. Department of War · Association of American Railroads · U.S. Department of Transportation · International Maritime Organization",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "compliance",
+   "section": "dg",
+   "item": "list",
+   "text": "IMDG §7.5.2.2 · IMO CTU Code (CCC1/9) · U.S. Army Defense Ammunition Center · 49 CFR §174.5 · AAR · AAR Intermodal Loading Guide · Bureau of Explosives Pamphlet 6C · ISPM 15 · European Best Practices Guidelines on Cargo Securing",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "compliance",
+   "section": "modes",
+   "item": "rail",
+   "text": "Rail transport subjects transport units and cargo to extremely demanding longitudinal impacts, and rail authorities require shippers to secure dangerous goods and general cargo. {{ty-gard-ds}} meets the guidelines for rail transport of dangerous goods set by the EU’s RID and, in the USA, by the Association of American Railroads (AAR).",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "compliance",
+   "section": "modes",
+   "item": "otr",
+   "text": "Motor carriage of dangerous goods is governed by ADR in the EU and, in the United States, by the Federal Motor Carrier Safety Administration (FMCSA). {{ty-gard}} meets all pertinent guidelines set forth in these documents.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "compliance",
+   "section": "modes",
+   "item": "ocean",
+   "text": "Securing dangerous goods in international ocean transport is subject to the performance-based standards of the International Maritime Dangerous Goods (IMDG) Code, section 7.5.2.2. The IMO CTU Code gives specific securing recommendations and references {{ty-gard}}.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "compliance",
+   "section": "tests",
+   "item": "ds",
+   "text": "Transportability and impact tests — Defense Ammunition Center transportability test, May 2018: rail impacts up to 8.3 mph with two ISO containers · Road hazard and washboard courses, including a container rigged at an extreme angle · AAR drum impact tests, December 2017 and March 2018 (4:43)",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "compliance",
+   "section": "tests",
+   "item": "sg",
+   "text": "Transportability impact testing — Transportation Technology Center, Pueblo, Colorado, operated by the AAR, May 2017 · 48 tote bins, 150,000 lbs, in a boxcar · Four impacts up to 6.4 mph, including a reverse impact (2:12)",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "load-planner",
+   "section": "key",
+   "item": "name",
+   "text": "{{load-planner}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "load-planner",
+   "section": "key",
+   "item": "hazard",
+   "text": "General Cargo · Dangerous Goods",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "load-planner",
+   "section": "key",
+   "item": "systems",
+   "text": "{{ty-gard}} · {{shock-gard}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "load-planner",
+   "section": "key",
+   "item": "cta",
+   "text": "Submit an inquiry through our load planner",
+   "href": "/resources/load-planner/",
+   "hidden": false
+  },
+  {
+   "doc": "assistant",
+   "section": "open",
+   "item": "placeholder",
+   "text": "Sketch: “Describe your cargo, industry, or container…” · Wireframe: “Describe your securement requirements”. Align.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "assistant",
+   "section": "open",
+   "item": "name",
+   "text": "{{assistant}} (nav, footer, handoff) vs “Gardian AI Assistant” (chat header). Align.",
+   "href": null,
+   "hidden": false
+  }
+ ],
+ "pages": []
+}
