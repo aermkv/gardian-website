@@ -1,0 +1,56 @@
+# Builds the preview site (aermkv.github.io/gardian-landing-page-preview) from the `dev` branch with the latest
+# CMS copy, and publishes it to the gardian-landing-page-preview repo.
+#
+# Runs when:
+#  - someone saves in the CMS (Supabase database webhook -> repository_dispatch "cms-updated")
+#  - code is pushed to `dev`
+#  - by hand (Actions tab -> Preview -> Run workflow)
+#
+# Needs one secret on this repo: PREVIEW_TOKEN, a fine-grained GitHub token with Contents: read & write on
+# aermkv/gardian-landing-page-preview.
+name: Preview
+
+on:
+  repository_dispatch:
+    types: [cms-updated]
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+# Several saves in a row: the newest run wins, older queued runs are dropped.
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pull copy from the CMS
+        run: node scripts/cms-pull.mjs
+      - run: npm run build
+      - name: Check out the preview repo
+        uses: actions/checkout@v4
+        with:
+          repository: aermkv/gardian-landing-page-preview
+          token: ${{ secrets.PREVIEW_TOKEN }}
+          path: preview
+      - name: Copy the build in under /gardian-landing-page-preview/
+        run: node scripts/gh-pages-prefix.mjs dist preview
+      - name: Publish
+        working-directory: preview
+        run: |
+          git config user.name "Gardian preview bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -m "Preview update: ${{ github.event_name == 'repository_dispatch' && 'CMS edit' || github.sha }}"
+          git push
