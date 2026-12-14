@@ -7,74 +7,80 @@
  * testing at the Transportation Technology Center, Pueblo, May 12 2017).
  */
 
+import { copy } from './cms';
+
+// Copy is edited in the Gardian CMS (doc compliance); the strings here are the fallbacks.
+const T = copy('compliance');
+const APPROVAL_NAMES = T.list('approvals.list', 'U.S. Coast Guard · U.S. Department of War · Association of American Railroads · U.S. Department of Transportation · International Maritime Organization', { label: 'Agencies' });
+
 export const APPROVALS = [
-  { id: 'uscg', name: 'U.S. Coast Guard', logo: '/images/compliance/uscg.svg' },
-  { id: 'dow', name: 'U.S. Department of War', logo: '/images/compliance/dow.svg' },
-  { id: 'aar', name: 'Association of American Railroads', logo: '/images/compliance/aar.svg' },
-  { id: 'dot', name: 'U.S. Department of Transportation', logo: '/images/compliance/dot.svg' },
-  { id: 'imo', name: 'International Maritime Organization', logo: '/images/compliance/imo.svg' },
+  { id: 'uscg', name: APPROVAL_NAMES[0] ?? 'U.S. Coast Guard', logo: '/images/compliance/uscg.svg' },
+  { id: 'dow', name: APPROVAL_NAMES[1] ?? 'U.S. Department of War', logo: '/images/compliance/dow.svg' },
+  { id: 'aar', name: APPROVAL_NAMES[2] ?? 'Association of American Railroads', logo: '/images/compliance/aar.svg' },
+  { id: 'dot', name: APPROVAL_NAMES[3] ?? 'U.S. Department of Transportation', logo: '/images/compliance/dot.svg' },
+  { id: 'imo', name: APPROVAL_NAMES[4] ?? 'International Maritime Organization', logo: '/images/compliance/imo.svg' },
 ];
 
 /** Regulations and guidelines Ty-Gard DS™ is tested and approved against (ty-gard.com). */
 export const DANGEROUS_GOODS = [
-  { name: 'International Maritime Dangerous Goods Code', ref: 'IMDG §7.5.2.2' },
-  { name: 'International Maritime Organization CTU Code', ref: 'IMO CCC1/9' },
-  { name: 'United States Army Defense Ammunition Center', ref: 'DAC' },
-  { name: 'United States Code of Federal Regulations', ref: '49 CFR §174.5' },
-  { name: 'Association of American Railroads', ref: 'AAR' },
-  { name: 'AAR Intermodal Loading Guide', ref: 'AAR' },
-  { name: 'Bureau of Explosives Pamphlet 6C', ref: 'BOE 6C' },
-  { name: 'ISPM 15', ref: 'Compliant' },
-  { name: 'European Best Practices Guidelines on Cargo Securing', ref: 'European Commission' },
+  { name: T('dg.r1', 'International Maritime Dangerous Goods Code', { label: 'Regulation 1' }), ref: T('dg.r1-ref', 'IMDG §7.5.2.2', { label: 'Regulation 1: reference' }) },
+  { name: T('dg.r2', 'International Maritime Organization CTU Code', { label: 'Regulation 2' }), ref: T('dg.r2-ref', 'IMO CCC1/9', { label: 'Regulation 2: reference' }) },
+  { name: T('dg.r3', 'United States Army Defense Ammunition Center', { label: 'Regulation 3' }), ref: T('dg.r3-ref', 'DAC', { label: 'Regulation 3: reference' }) },
+  { name: T('dg.r4', 'United States Code of Federal Regulations', { label: 'Regulation 4' }), ref: T('dg.r4-ref', '49 CFR §174.5', { label: 'Regulation 4: reference' }) },
+  { name: T('dg.r5', 'Association of American Railroads', { label: 'Regulation 5' }), ref: T('dg.r5-ref', 'AAR', { label: 'Regulation 5: reference' }) },
+  { name: T('dg.r6', 'AAR Intermodal Loading Guide', { label: 'Regulation 6' }), ref: T('dg.r6-ref', 'AAR', { label: 'Regulation 6: reference' }) },
+  { name: T('dg.r7', 'Bureau of Explosives Pamphlet 6C', { label: 'Regulation 7' }), ref: T('dg.r7-ref', 'BOE 6C', { label: 'Regulation 7: reference' }) },
+  { name: T('dg.r8', 'ISPM 15', { label: 'Regulation 8' }), ref: T('dg.r8-ref', 'Compliant', { label: 'Regulation 8: reference' }) },
+  { name: T('dg.r9', 'European Best Practices Guidelines on Cargo Securing', { label: 'Regulation 9' }), ref: T('dg.r9-ref', 'European Commission', { label: 'Regulation 9: reference' }) },
 ];
 
 export const MODES = [
   {
     id: 'rail',
-    title: 'Rail',
-    text: 'Rail transport subjects transport units and cargo to extremely demanding longitudinal impacts, and rail authorities require shippers to secure dangerous goods and general cargo. Ty-Gard DS™ meets the guidelines for rail transport of dangerous goods set by the EU’s RID and, in the USA, by the Association of American Railroads (AAR).',
+    title: T('modes.rail-title', 'Rail', { label: 'Rail: title' }),
+    text: T('modes.rail', 'Rail transport subjects transport units and cargo to extremely demanding longitudinal impacts, and rail authorities require shippers to secure dangerous goods and general cargo. Ty-Gard DS™ meets the guidelines for rail transport of dangerous goods set by the EU’s RID and, in the USA, by the Association of American Railroads (AAR).', { label: 'Rail' }),
   },
   {
     id: 'over-the-road',
-    title: 'Over the Road',
-    text: 'Motor carriage of dangerous goods is governed by ADR in the EU and, in the United States, by the Federal Motor Carrier Safety Administration (FMCSA). Ty-Gard® meets all pertinent guidelines set forth in these documents.',
+    title: T('modes.otr-title', 'Over the Road', { label: 'Over the Road: title' }),
+    text: T('modes.otr', 'Motor carriage of dangerous goods is governed by ADR in the EU and, in the United States, by the Federal Motor Carrier Safety Administration (FMCSA). Ty-Gard® meets all pertinent guidelines set forth in these documents.', { label: 'Over the Road' }),
   },
   {
     id: 'ocean',
-    title: 'Ocean',
-    text: 'Securing dangerous goods in international ocean transport is subject to the performance-based standards of the International Maritime Dangerous Goods (IMDG) Code, section 7.5.2.2. The IMO CTU Code gives specific securing recommendations and references Ty-Gard®.',
+    title: T('modes.ocean-title', 'Ocean', { label: 'Ocean: title' }),
+    text: T('modes.ocean', 'Securing dangerous goods in international ocean transport is subject to the performance-based standards of the International Maritime Dangerous Goods (IMDG) Code, section 7.5.2.2. The IMO CTU Code gives specific securing recommendations and references Ty-Gard®.', { label: 'Ocean' }),
   },
 ];
 
 export const TESTS = [
   {
     id: 'ty-gard-ds',
-    product: 'Ty-Gard DS™',
-    meta: 'U.S. Army Defense Ammunition Center · AAR',
-    title: 'Transportability and impact tests',
+    product: T('tests.ds-product', 'Ty-Gard DS™', { label: 'Ty-Gard DS: product' }),
+    meta: T('tests.ds-meta', 'U.S. Army Defense Ammunition Center · AAR', { label: 'Ty-Gard DS: where' }),
+    title: T('tests.ds-title', 'Transportability and impact tests', { label: 'Ty-Gard DS: title' }),
     facts: [
-      'Defense Ammunition Center transportability test, May 2018: rail impacts up to 8.3 mph with two ISO containers',
-      'Road hazard and washboard courses, including a container rigged at an extreme angle',
-      'AAR drum impact tests, December 2017 and March 2018',
+      T('tests.ds-fact-1', 'Defense Ammunition Center transportability test, May 2018: rail impacts up to 8.3 mph with two ISO containers', { label: 'Ty-Gard DS: fact 1' }),
+      T('tests.ds-fact-2', 'Road hazard and washboard courses, including a container rigged at an extreme angle', { label: 'Ty-Gard DS: fact 2' }),
+      T('tests.ds-fact-3', 'AAR drum impact tests, December 2017 and March 2018', { label: 'Ty-Gard DS: fact 3' }),
     ],
     loop: '/videos/compliance/ty-gard-ds-dac-loop.mp4',
     poster: '/videos/compliance/ty-gard-ds-dac-poster.jpg',
     full: '/videos/compliance/ty-gard-ds-army-aar-tests.mp4',
-    duration: '4:43',
+    duration: T('tests.ds-duration', '4:43', { label: 'Ty-Gard DS: running time' }),
   },
   {
     id: 'shock-gard',
-    product: 'Shock-Gard®',
-    meta: 'Association of American Railroads',
-    title: 'Transportability impact testing',
+    product: T('tests.sg-product', 'Shock-Gard®', { label: 'Shock-Gard: product' }),
+    meta: T('tests.sg-meta', 'Association of American Railroads', { label: 'Shock-Gard: where' }),
+    title: T('tests.sg-title', 'Transportability impact testing', { label: 'Shock-Gard: title' }),
     facts: [
-      'Transportation Technology Center, Pueblo, Colorado, operated by the AAR, May 2017',
-      '48 tote bins, 150,000 lbs, in a boxcar',
-      'Four impacts up to 6.4 mph, including a reverse impact',
+      T('tests.sg-fact-1', 'Transportation Technology Center, Pueblo, Colorado, operated by the AAR, May 2017', { label: 'Shock-Gard: fact 1' }),
+      T('tests.sg-fact-2', '48 tote bins, 150,000 lbs, in a boxcar', { label: 'Shock-Gard: fact 2' }),
+      T('tests.sg-fact-3', 'Four impacts up to 6.4 mph, including a reverse impact', { label: 'Shock-Gard: fact 3' }),
     ],
     loop: '/videos/compliance/shock-gard-aar-loop.mp4',
     poster: '/videos/compliance/shock-gard-aar-poster.jpg',
     full: '/videos/compliance/shock-gard-aar-test.mp4',
-    duration: '2:12',
+    duration: T('tests.sg-duration', '2:12', { label: 'Shock-Gard: running time' }),
   },
 ];

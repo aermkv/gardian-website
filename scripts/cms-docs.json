@@ -1,0 +1,307 @@
+{
+ "note": "Pages (docs) and section names shown in the CMS. Order = order in the CMS sidebar and of sections within a page.",
+ "tokenKinds": {
+  "ai-disclosure": "legal",
+  "all-case-studies": "link",
+  "assistant": "brand",
+  "auto-gard": "product",
+  "bulk-packaging-kits": "product",
+  "category-heading": "label",
+  "coin-back": "tagline",
+  "coin-front": "tagline",
+  "gardian": "brand",
+  "inquire": "link",
+  "installation-cart": "tool",
+  "learn-more": "link",
+  "load-planner": "brand",
+  "mobile-dispenser": "tool",
+  "mobile-tote-cart": "tool",
+  "our-products": "label",
+  "read-case-study": "link",
+  "securement-solutions": "label",
+  "shock-gard": "product",
+  "shock-gard-air": "product",
+  "shock-gard-panel": "product",
+  "since": "tagline",
+  "tagline": "tagline",
+  "tech-hub": "brand",
+  "tm-legend": "legal",
+  "ty-gard": "product",
+  "ty-gard-2000": "product",
+  "ty-gard-ds": "product",
+  "ty-gard-ds-reverse": "product",
+  "ty-gard-lp": "product",
+  "ty-gard-rf": "product",
+  "ty-gard-tensioning-tool": "tool",
+  "ty-patch": "product",
+  "ty-patch-2000": "product",
+  "ty-patch-ds": "product",
+  "ty-patch-ds-xl": "product",
+  "ty-patch-lp": "product",
+  "ty-patch-lp-xl": "product",
+  "ty-patch-xl": "product",
+  "ty-tape": "product",
+  "ty-tape-ds": "product",
+  "ty-tool": "tool",
+  "ty-tool-ds": "tool",
+  "ty-tool-ds-kit": "tool",
+  "ty-tool-kit": "tool",
+  "ty-tool-lp-kit": "tool",
+  "void-gard": "product",
+  "z-gard": "product"
+ },
+ "noAutoToken": [],
+ "docs": {
+  "homepage": {
+   "page": "home",
+   "sort": 1,
+   "title": "Homepage",
+   "note": "The live homepage (version D). Source: homepage.json, mapped in src/lib/content.ts, plus the hero/intro headings and the scroll animation. On the live homepage, section headings show in sentence case (“Our Products” appears as “Our products”).",
+   "sections": {
+    "meta": "Meta",
+    "hero": "Hero",
+    "intro": "Intro band",
+    "assembly": "Scroll animation",
+    "products": "Our Products",
+    "assistant": "Securement solutions / assistant bar",
+    "categories": "Cargo Protection by Category",
+    "contact": "Get in touch",
+    "case": "Case study band",
+    "info": "Info accordion"
+   }
+  },
+  "shared": {
+   "page": "home",
+   "sort": 2,
+   "title": "Shared: nav, menu, footer",
+   "note": "Header, mega menu, footer and assistant chat, shared by every page.",
+   "sections": {
+    "nav": "Top navigation",
+    "footer": "Footer",
+    "ui": "Interface text",
+    "chat": "Assistant chat panel"
+   }
+  },
+  "ty-gard": {
+   "page": "ty-gard",
+   "sort": 10,
+   "title": "Ty-Gard · Portfolio",
+   "note": "Portfolio tab, plus the parts every Ty-Gard tab shares: header, intro, specs, case study, More on Ty-Gard.",
+   "sections": {
+    "meta": "Meta",
+    "hero": "Header",
+    "intro": "Intro",
+    "portfolio": "Portfolio carousel",
+    "specs": "Technical specifications",
+    "case": "Case study band",
+    "more": "More on Ty-Gard"
+   }
+  },
+  "ty-gard-how-to-use": {
+   "page": "ty-gard-how-to-use",
+   "sort": 11,
+   "title": "Ty-Gard · How to Use",
+   "note": "Installation steps from ty-gard.com/how-to-use; each step switches the 3D scene layers.",
+   "sections": {
+    "meta": "Meta",
+    "section": "Section",
+    "steps": "Installation steps"
+   }
+  },
+  "ty-gard-tools": {
+   "page": "ty-gard-tools",
+   "sort": 12,
+   "title": "Ty-Gard · Tools & Accessories",
+   "note": "Copy from the Tech Hub product descriptions. Legal lists Mobile Tote Cart™; the site says Installation Cart.",
+   "sections": {
+    "meta": "Meta",
+    "section": "Section",
+    "tools": "Tools",
+    "specs": "Technical specifications"
+   }
+  },
+  "ty-gard-load-planner": {
+   "page": "ty-gard-load-planner",
+   "sort": 13,
+   "title": "Ty-Gard · Load Planner",
+   "note": "Tab view of the shared Load Planner with Ty-Gard® preselected.",
+   "sections": {
+    "meta": "Meta",
+    "section": "Section"
+   }
+  },
+  "shock-gard": {
+   "page": "shock-gard",
+   "sort": 20,
+   "title": "Shock-Gard · Portfolio",
+   "note": "Portfolio tab, plus the parts every Shock-Gard tab shares.",
+   "sections": {
+    "meta": "Meta",
+    "hero": "Header",
+    "intro": "Intro",
+    "portfolio": "Portfolio carousel",
+    "overview": "Overview",
+    "facts": "Facts",
+    "specs": "Technical specifications",
+    "case": "Case study band",
+    "more": "More on Shock-Gard"
+   }
+  },
+  "shock-gard-how-to-use": {
+   "page": "shock-gard-how-to-use",
+   "sort": 21,
+   "title": "Shock-Gard · How to Use",
+   "note": "Installation steps are placeholders until the installation guide is supplied.",
+   "sections": {
+    "meta": "Meta",
+    "installation": "Installation instructions",
+    "steps": "Installation steps",
+    "training": "Demonstration & training"
+   }
+  },
+  "shock-gard-how-it-works": {
+   "page": "shock-gard-how-it-works",
+   "sort": 22,
+   "title": "Shock-Gard · How It Works",
+   "note": "",
+   "sections": {
+    "meta": "Meta",
+    "film": "Film",
+    "register": "Anatomy of a panel",
+    "components": "Components"
+   }
+  },
+  "shock-gard-how-its-made": {
+   "page": "shock-gard-how-its-made",
+   "sort": 23,
+   "title": "Shock-Gard · How It’s Made",
+   "note": "Stage names from shock-gard.com; descriptions to come.",
+   "sections": {
+    "meta": "Meta",
+    "made": "Manufacturing line"
+   }
+  },
+  "shock-gard-circular": {
+   "page": "shock-gard-circular",
+   "sort": 24,
+   "title": "Shock-Gard · Circular Economy",
+   "note": "The economy sequence and Why rail are shared with Sustainability: edit them there.",
+   "sections": {
+    "meta": "Meta"
+   }
+  },
+  "sustainability": {
+   "page": "sustainability",
+   "sort": 30,
+   "title": "Sustainability",
+   "note": "The economy sequence and Why rail also appear on the Shock-Gard Circular Economy tab.",
+   "sections": {
+    "meta": "Meta",
+    "intro": "Intro band (h1)",
+    "linear": "Linear economy",
+    "circular": "Circular economy",
+    "rail": "Why rail",
+    "calculator": "Carbon calculator"
+   }
+  },
+  "compliance": {
+   "page": "compliance",
+   "sort": 40,
+   "title": "Compliance",
+   "note": "",
+   "sections": {
+    "meta": "Meta",
+    "hero": "Hero",
+    "approvals": "Approvals",
+    "dg": "Dangerous goods register",
+    "modes": "Modes",
+    "tests": "Test films"
+   }
+  },
+  "load-planner": {
+   "page": "load-planner",
+   "sort": 41,
+   "title": "Load Planner",
+   "note": "Page copy. The wizard's questions, options and messages are not in the CMS yet.",
+   "sections": {
+    "meta": "Meta",
+    "hero": "Hero",
+    "next": "What happens next",
+    "key": "Key labels"
+   }
+  },
+  "assistant": {
+   "page": "gardian-assistant",
+   "sort": 50,
+   "title": "Gardian Assistant page",
+   "note": "Standalone /gardian-assistant/ page is not built; its panel copy is under Shared → Assistant chat panel.",
+   "sections": {
+    "open": "Open questions"
+   }
+  }
+ },
+ "moves": [
+  {
+   "from": {
+    "doc": "shock-gard-tabs",
+    "section": "steps"
+   },
+   "to": {
+    "doc": "shock-gard-how-to-use",
+    "section": "steps",
+    "section_label": "Installation steps"
+   }
+  },
+  {
+   "from": {
+    "doc": "shock-gard-tabs",
+    "section": "components"
+   },
+   "to": {
+    "doc": "shock-gard-how-it-works",
+    "section": "components",
+    "section_label": "Components"
+   }
+  },
+  {
+   "from": {
+    "doc": "shock-gard-tabs",
+    "section": "made"
+   },
+   "to": {
+    "doc": "shock-gard-how-its-made",
+    "section": "made",
+    "section_label": "Manufacturing line"
+   }
+  }
+ ],
+ "retireDocs": [
+  "shock-gard-tabs"
+ ],
+ "fixes": [
+  {
+   "key": "homepage/hero/heading",
+   "from": "Since {{since}}, {{gardian}}’s results in cargo securement are unmatched",
+   "to": "{{tagline}}",
+   "why": "Live homepage (version D) hero heading"
+  },
+  {
+   "key": "homepage/intro/heading",
+   "from": "{{tagline}}",
+   "to": "Unmatched results in cargo securement",
+   "why": "Live homepage (version D) intro heading"
+  },
+  {
+   "key": "homepage/products/explore",
+   "from": "Explore {{ty-gard}} →",
+   "to": "Explore {{ty-gard}}",
+   "why": "The arrow is an icon on the site"
+  },
+  {
+   "key": "shared/nav/items",
+   "from": "Gardian Products · {{securement-solutions}} · Resources · About · Contact",
+   "to": "{{gardian}} Products · Securement Solutions · Resources · About · Contact",
+   "why": "Matches the site; the agreed spelling is “Securement solutions” (handoff §5): change it here to switch"
+  }
+ ]
+}

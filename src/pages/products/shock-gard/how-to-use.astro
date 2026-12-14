@@ -5,6 +5,8 @@ import TopicGrid from '../../../components/product/TopicGrid.astro';
 import { getHomepage, getTexts } from '../../../lib/content';
 import { homepageUiKeys } from '../../../lib/homepage-ui';
 import { SHOCK_GARD } from '../../../lib/products/shock-gard';
+import { copy } from '../../../lib/cms';
+const T = copy('shock-gard-how-to-use');
 
 // How to Use Shock-Gard (/products/shock-gard/how-to-use/; sitemap: Demonstration & Training → How It Works,
 // Installation Instructions 1–4). The steps are PLACEHOLDER copy until the installation guide is supplied.
@@ -13,27 +15,27 @@ const content = await getHomepage(locale);
 const ui = await getTexts(locale, homepageUiKeys);
 ---
 
-<BaseLayout title="How to Use Shock-Gard® | Gardian" description="How to install Shock-Gard® panels, step by step." locale={locale} noindex>
+<BaseLayout title={T('meta.title', 'How to Use Shock-Gard® | Gardian', { hidden: true, label: 'Page title' })} description={T('meta.description', 'How to install Shock-Gard® panels, step by step.', { hidden: true, label: 'Meta description' })} locale={locale} noindex>
   <BrandPage brand="shock-gard" tab="how-to-use" content={content} ui={ui}>
     <TopicGrid
       id="installation"
       level={1}
-      caption="Installation instructions"
-      heading="How to Use Shock-Gard®"
-      lead="Draft: the four installation steps are placeholders until the Shock-Gard® installation guide is supplied."
+      caption={T('installation.caption', 'Installation instructions', { label: 'Caption' })}
+      heading={T('installation.heading', 'How to Use Shock-Gard®', { label: 'Heading' })}
+      lead={T('installation.lead', 'Draft: the four installation steps are placeholders until the Shock-Gard® installation guide is supplied.', { label: 'Lead' })}
       columns={4}
       cards={SHOCK_GARD.steps.map((s) => ({ title: s.title, text: s.text }))}
     />
     <TopicGrid
       id="training"
       tone="dark"
-      caption="Demonstration & training"
-      heading="See the panels at work"
+      caption={T('training.caption', 'Demonstration & training', { label: 'Caption' })}
+      heading={T('training.heading', 'See the panels at work', { label: 'Heading' })}
       columns={2}
       numbered={false}
       cards={[
-        { meta: 'Video', title: 'How Shock-Gard® works', text: 'Watch how the panels absorb impact and spring back.', href: '/products/shock-gard/how-it-works/', cta: 'How It Works →' },
-        { meta: 'Training', title: 'Talk to a specialist', text: 'We train your crews on site. Tell us about your loads.', cta: 'Inquire about your securement solution →' },
+        { meta: T('training.card-1-meta', 'Video', { label: 'Card 1: label' }), title: T('training.card-1-title', 'How Shock-Gard® works', { label: 'Card 1: title' }), text: T('training.card-1', 'Watch how the panels absorb impact and spring back.', { label: 'Card 1' }), href: '/products/shock-gard/how-it-works/', cta: T('training.card-1-cta', 'How It Works →', { label: 'Card 1: link' }) },
+        { meta: T('training.card-2-meta', 'Training', { label: 'Card 2: label' }), title: T('training.card-2-title', 'Talk to a specialist', { label: 'Card 2: title' }), text: T('training.card-2', 'We train your crews on site. Tell us about your loads.', { label: 'Card 2' }), cta: T('training.card-2-cta', 'Inquire about your securement solution →', { label: 'Card 2: link' }) },
       ]}
     />
   </BrandPage>

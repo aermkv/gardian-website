@@ -50,6 +50,9 @@ const applicationsOf = (id: string) => {
 };
 import { PRODUCT_APPLICATIONS } from '../../scripts/homepage/ty-gard-3d.config';
 import { versioned } from '../../lib/asset-versions';
+import { copy } from '../../lib/cms';
+const HPC = copy('homepage');
+const fibcAlt = HPC('products.ty-gard-alt-d', 'Container truck with the side wall cut away, showing FIBC bags secured by Ty-Gard® and Ty-Patch®', { hidden: true, label: 'Ty-Gard scene alt (live homepage)' });
 ---
 
 <section class:list={['band', 'products', { 'products--c': isC }]} id="explore-products" aria-labelledby="products-heading" data-glow-grow>
@@ -134,7 +137,7 @@ import { versioned } from '../../lib/asset-versions';
                   const fibc = isC && item.id === 'ty-gard';
                   const posterSrc = fibc ? '/images/homepage/ty-gard-fibc-poster.webp' : item.scene.image.src;
                   const posterAlt = fibc
-                    ? 'Container truck with the side wall cut away, showing FIBC bags secured by Ty-Gard® and Ty-Patch®'
+                    ? fibcAlt
                     : item.scene.image.alt;
                   return (
                     <picture class="products__poster">

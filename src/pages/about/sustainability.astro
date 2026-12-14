@@ -12,11 +12,13 @@ import SiteFooter from '../../components/homepage/SiteFooter.astro';
 import EconomySequence from '../../components/sustainability/EconomySequence.astro';
 import RailImpact from '../../components/sustainability/RailImpact.astro';
 import CarbonCalculator from '../../components/sustainability/CarbonCalculator.astro';
-import { CIRCULAR_ECONOMY, LINEAR_ECONOMY, RAIL } from '../../lib/sustainability';
+import { CIRCULAR_ECONOMY, LINEAR_ECONOMY, RAIL, RAIL_COPY } from '../../lib/sustainability';
 import { getHomepage, getTexts } from '../../lib/content';
 import { homepageUiKeys } from '../../lib/homepage-ui';
 import { assetVersions } from '../../lib/asset-versions';
 import { VERSION_D_HOME, VERSION_D_ROUTES } from '../../lib/routes';
+import { copy } from '../../lib/cms';
+const T = copy('sustainability');
 
 // Sustainability overview, /about/sustainability/ (sitemap URL; moved from /sustainability/, which forwards here,
 // Anton 2026-12-10). Figma page "Sustainability", frame 1662:212; Anton 2026-12-09. Linked from homepage version D
@@ -41,8 +43,8 @@ const headerLabels = {
 ---
 
 <BaseLayout
-  title="Sustainability | Gardian"
-  description="One-way blocking and bracing is used once and thrown away. Gardian’s reusable securement keeps materials in use and helps more freight move by rail."
+  title={T('meta.title', 'Sustainability | Gardian', { hidden: true, label: 'Page title' })}
+  description={T('meta.description', 'One-way blocking and bracing is used once and thrown away. Gardian’s reusable securement keeps materials in use and helps more freight move by rail.', { hidden: true, label: 'Meta description' })}
   locale={locale}
   noindex
 >
@@ -51,9 +53,9 @@ const headerLabels = {
       <div class="site">
         <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
         <SolidHero
-          heading="Less waste on every load"
-          text="One-way blocking and bracing is used once and thrown away. Gardian’s reusable securement keeps materials in use and helps more freight move by rail."
-          cta={{ label: 'See how it works', href: '#economy' }}
+          heading={T('intro.heading', 'Less waste on every load', { label: 'Heading' })}
+          text={T('intro.text', 'One-way blocking and bracing is used once and thrown away. Gardian’s reusable securement keeps materials in use and helps more freight move by rail.', { label: 'Text' })}
+          cta={{ label: T('intro.cta', 'See how it works', { label: 'CTA' }), href: T.href('intro.cta', '#economy') }}
           crumbs={[{ label: 'About', href: '/about/', preview: true }, { label: 'Sustainability' }]}
           nav={content.nav}
           labels={headerLabels}
@@ -61,7 +63,7 @@ const headerLabels = {
         />
         <main id="main">
           <EconomySequence linear={LINEAR_ECONOMY} circular={CIRCULAR_ECONOMY} />
-          <RailImpact caption="Why rail" heading="Rail moves more with less" items={RAIL} />
+          <RailImpact caption={RAIL_COPY.caption} heading={RAIL_COPY.heading} items={RAIL} />
           <CarbonCalculator />
         </main>
         <SiteFooter

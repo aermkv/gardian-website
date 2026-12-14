@@ -2,6 +2,9 @@
 import GridRules from './GridRules.astro';
 import Icon from './Icon.astro';
 import LoadPlanner from './LoadPlanner.astro';
+import { copy } from '../../lib/cms';
+const HPC = copy('homepage');
+const gciLabel = HPC('contact.gci', 'General Contact Information', { label: 'General contact link (live homepage)' });
 
 /** "Get in touch with us" — two CTA halves. Variant A draws a 2px border, variant B a 1px border (as in Figma).
  *  Variant C (Figma 1290:4720) swaps the two-CTA bar for the Gardian Load Planner wizard. */
@@ -33,7 +36,7 @@ const sectionStart = 1080 - (42 + 180 + bottom);
           </div>
           <div class="contact__gci-row">
             <button class="contact__gci" type="button">
-              <span class="hover-weight" data-text="General Contact Information">General Contact Information</span>
+              <span class="hover-weight" data-text={gciLabel}>{gciLabel}</span>
               <Icon name="arrow" class="contact__gci-arrow" />
             </button>
           </div>

@@ -4,9 +4,11 @@ import BrandPage from '../../../components/product/BrandPage.astro';
 import EconomySequence from '../../../components/sustainability/EconomySequence.astro';
 import RailImpact from '../../../components/sustainability/RailImpact.astro';
 import CarbonCalculator from '../../../components/sustainability/CarbonCalculator.astro';
-import { CIRCULAR_ECONOMY, LINEAR_ECONOMY, RAIL } from '../../../lib/sustainability';
+import { CIRCULAR_ECONOMY, LINEAR_ECONOMY, RAIL, RAIL_COPY } from '../../../lib/sustainability';
 import { getHomepage, getTexts } from '../../../lib/content';
 import { homepageUiKeys } from '../../../lib/homepage-ui';
+import { copy } from '../../../lib/cms';
+const T = copy('shock-gard-circular');
 
 // Shock-Gard Circular Economy (/products/shock-gard/circular-economy/; sitemap). The detailed sustainability story
 // for Shock-Gard: the animated linear → circular economy sequence (moved here from the general page, which now
@@ -19,15 +21,15 @@ const ui = await getTexts(locale, homepageUiKeys);
 ---
 
 <BaseLayout
-  title="Shock-Gard® Circular Economy | Gardian"
-  description="One-way blocking and bracing is used once and thrown away. Shock-Gard® panels are built for reuse, stacked for returns and tracked by RFID, so they go back into service."
+  title={T('meta.title', 'Shock-Gard® Circular Economy | Gardian', { hidden: true, label: 'Page title' })}
+  description={T('meta.description', 'One-way blocking and bracing is used once and thrown away. Shock-Gard® panels are built for reuse, stacked for returns and tracked by RFID, so they go back into service.', { hidden: true, label: 'Meta description' })}
   locale={locale}
   noindex
 >
   <BrandPage brand="shock-gard" tab="circular-economy" brandSections={false} content={content} ui={ui}>
-    <h1 class="visually-hidden">Shock-Gard® Circular Economy</h1>
+    <h1 class="visually-hidden">{T('meta.h1', 'Shock-Gard® Circular Economy', { hidden: true, label: 'Page heading (screen readers)' })}</h1>
     <EconomySequence linear={LINEAR_ECONOMY} circular={CIRCULAR_ECONOMY} />
-    <RailImpact caption="Why rail" heading="Rail moves more with less" items={RAIL} />
+    <RailImpact caption={RAIL_COPY.caption} heading={RAIL_COPY.heading} items={RAIL} />
     <CarbonCalculator />
   </BrandPage>
 </BaseLayout>

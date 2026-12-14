@@ -5,6 +5,8 @@ import ProductsPanel from '../../../components/homepage/ProductsPanel.astro';
 import { getHomepage, getTexts } from '../../../lib/content';
 import { homepageUiKeys } from '../../../lib/homepage-ui';
 import { TY_GARD } from '../../../lib/products/ty-gard';
+import { copy } from '../../../lib/cms';
+const T = copy('ty-gard-tools');
 
 // Ty-Gard Tools & Accessories (/products/ty-gard/tools-accessories/, sitemap: carousel Ty-Tool, Mobile Dispenser,
 // Installation Cart; Anton 2026-12-11). The Portfolio page as the template: the products panel lists the three tools,
@@ -24,23 +26,23 @@ const items = TY_GARD.tools.map((tool) => ({
   },
 }));
 const specs = {
-  heading: 'Ty-Gard® Tools & Accessories',
-  columns: ['Product', 'Size', 'Use'],
+  heading: T('specs.heading', 'Ty-Gard® Tools & Accessories', { label: 'Table heading' }),
+  columns: T.list('specs.columns', 'Product · Size · Use', { label: 'Columns' }),
   rows: TY_GARD.tools.map((tool) => tool.spec),
 };
 ---
 
 <BaseLayout
-  title="Ty-Gard® Tools & Accessories | Gardian"
-  description="The Ty-Gard® Tensioning Tool (in three sizes, for Ty-Gard®, Ty-Gard DS™ and Ty-Gard LP™), the Mobile Dispenser III™ and the Installation Cart."
+  title={T('meta.title', 'Ty-Gard® Tools & Accessories | Gardian', { hidden: true, label: 'Page title' })}
+  description={T('meta.description', 'The Ty-Gard® Tensioning Tool (in three sizes, for Ty-Gard®, Ty-Gard DS™ and Ty-Gard LP™), the Mobile Dispenser III™ and the Installation Cart.', { hidden: true, label: 'Meta description' })}
   locale={locale}
   noindex
 >
   <BrandPage tab="tools-accessories" specs={specs} content={content} ui={ui}>
-    <h1 class="visually-hidden">Ty-Gard® Tools & Accessories</h1>
+    <h1 class="visually-hidden">{T('section.h1', 'Ty-Gard® Tools & Accessories', { hidden: true, label: 'Page heading (screen readers)' })}</h1>
     <ProductsPanel
       variant="c"
-      heading="Tools & Accessories"
+      heading={T('section.heading', 'Tools & Accessories', { label: 'Section heading' })}
       items={items}
       model={content.products.model}
       link={content.products.link}

@@ -1,5 +1,7 @@
 ---
 import GridRules from '../homepage/GridRules.astro';
+import { copy } from '../../lib/cms';
+const T = copy('sustainability');
 
 /**
  * Carbon calculator (Figma "08 Carbon calculator" 1663:121), built into the site rather than linking to the AAR
@@ -7,18 +9,18 @@ import GridRules from '../homepage/GridRules.astro';
  * Shared by /about/sustainability/ and /products/shock-gard/circular-economy/ (Anton 2026-12-10).
  */
 const fields = [
-  { id: 'origin', label: 'Origin', hint: 'City or ZIP code' },
-  { id: 'destination', label: 'Destination', hint: 'City or ZIP code' },
-  { id: 'shipment', label: 'Shipment', hint: 'Number of truckloads or tons' },
-  { id: 'commodity', label: 'Commodity (optional)', hint: 'What you ship' },
+  { id: 'origin', label: T('calculator.origin', 'Origin', { label: 'Field: origin' }), hint: T('calculator.origin-hint', 'City or ZIP code', { label: 'Field: origin, placeholder' }) },
+  { id: 'destination', label: T('calculator.destination', 'Destination', { label: 'Field: destination' }), hint: T('calculator.destination-hint', 'City or ZIP code', { label: 'Field: destination, placeholder' }) },
+  { id: 'shipment', label: T('calculator.shipment', 'Shipment', { label: 'Field: shipment' }), hint: T('calculator.shipment-hint', 'Number of truckloads or tons', { label: 'Field: shipment, placeholder' }) },
+  { id: 'commodity', label: T('calculator.commodity', 'Commodity (optional)', { label: 'Field: commodity' }), hint: T('calculator.commodity-hint', 'What you ship', { label: 'Field: commodity, placeholder' }) },
 ];
 ---
 
 <section class="band calc" id="carbon-calculator" aria-labelledby="calc-heading">
   <div class="frame calc__frame">
     <GridRules tone="light" />
-    <p class="calc__caption">Carbon calculator</p>
-    <h2 class="calc__heading" id="calc-heading">Estimate the emissions you save by rail</h2>
+    <p class="calc__caption">{T('calculator.caption', 'Carbon calculator', { label: 'Caption' })}</p>
+    <h2 class="calc__heading" id="calc-heading">{T('calculator.heading', 'Estimate the emissions you save by rail', { label: 'Heading' })}</h2>
     <form class="calc__card" onsubmit="return false">
       <div class="calc__inputs">
         {fields.map((field) => (
@@ -28,17 +30,17 @@ const fields = [
           </label>
         ))}
         <button class="calc__button" type="button" data-preview-link>
-          Calculate
+          {T('calculator.button', 'Calculate', { label: 'Button' })}
           <svg viewBox="0 0 25 21" aria-hidden="true"><path d="M1 10.5H23M14 1.5L23 10.5L14 19.5" /></svg>
         </button>
       </div>
       <dl class="calc__results">
-        <div><dt>By truck</dt><dd>— t CO₂</dd></div>
-        <div><dt>By rail</dt><dd>— t CO₂</dd></div>
-        <div class="calc__save"><dt>You save</dt><dd>— t CO₂ (—%)</dd></div>
+        <div><dt>{T('calculator.truck', 'By truck', { label: 'Result: truck' })}</dt><dd>— t CO₂</dd></div>
+        <div><dt>{T('calculator.rail', 'By rail', { label: 'Result: rail' })}</dt><dd>— t CO₂</dd></div>
+        <div class="calc__save"><dt>{T('calculator.save', 'You save', { label: 'Result: saving' })}</dt><dd>— t CO₂ (—%)</dd></div>
       </dl>
     </form>
-    <p class="calc__note">Estimates use published EPA SmartWay and AAR emission factors (draft: methodology to confirm).</p>
+    <p class="calc__note">{T('calculator.method', 'Estimates use published EPA SmartWay and AAR emission factors (draft: methodology to confirm).', { label: 'Method note' })}</p>
   </div>
 </section>
 

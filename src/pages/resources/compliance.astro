@@ -15,6 +15,8 @@ import { getHomepage, getTexts } from '../../lib/content';
 import { homepageUiKeys } from '../../lib/homepage-ui';
 import { assetVersions } from '../../lib/asset-versions';
 import { VERSION_D_HOME, VERSION_D_ROUTES } from '../../lib/routes';
+import { copy } from '../../lib/cms';
+const T = copy('compliance');
 
 // Compliance, /resources/compliance/ (sitemap URL and H1; Anton 2026-12-11). Same shell and scrolling as the
 // version D pages: a solid hero, then 900 screens that step one gesture at a time, their content rising in as it
@@ -34,8 +36,8 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
 <BaseLayout
-  title="Compliance | Gardian"
-  description="Ty-Gard® is tested and approved for general cargo and dangerous goods by the AAR, the U.S. Department of Transportation, the U.S. Coast Guard, the U.S. Department of War and the IMO."
+  title={T('meta.title', 'Compliance | Gardian', { hidden: true, label: 'Page title' })}
+  description={T('meta.description', 'Ty-Gard® is tested and approved for general cargo and dangerous goods by the AAR, the U.S. Department of Transportation, the U.S. Coast Guard, the U.S. Department of War and the IMO.', { hidden: true, label: 'Meta description' })}
   locale={locale}
   noindex
 >
@@ -44,9 +46,9 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
       <div class="site">
         <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
         <SolidHero
-          heading="Compliance"
-          text="Our experience across industries has made us leaders in compliance solutions: Gardian securement is tested and approved for general cargo and dangerous goods on road, rail and ocean."
-          cta={{ label: 'See our approvals', href: '#approvals' }}
+          heading={T('hero.heading', 'Compliance', { label: 'Heading' })}
+          text={T('hero.text', 'Our experience across industries has made us leaders in compliance solutions: Gardian securement is tested and approved for general cargo and dangerous goods on road, rail and ocean.', { label: 'Text' })}
+          cta={{ label: T('hero.cta', 'See our approvals', { label: 'CTA' }), href: T.href('hero.cta', '#approvals') }}
           crumbs={[{ label: 'Resources', href: '/resources/', preview: true }, { label: 'Compliance' }]}
           nav={content.nav}
           labels={headerLabels}
@@ -57,10 +59,10 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
           <section class="band cmp-sec cmp-approvals" id="approvals" aria-labelledby="approvals-heading" data-nav-theme="dark">
             <div class="frame cmp-sec__frame">
               <GridRules tone="dark" hlines={[106]} />
-              <p class="cmp-caption">Selected regulatory approvals</p>
+              <p class="cmp-caption">{T('approvals.caption', 'Selected regulatory approvals', { label: 'Caption' })}</p>
               <div class="cmp-head" data-reveal>
-                <h2 class="cmp-heading" id="approvals-heading">Approved by all pertinent regulatory bodies</h2>
-                <p class="cmp-lead">Ty-Gard® is approved for general cargo and dangerous goods.</p>
+                <h2 class="cmp-heading" id="approvals-heading">{T('approvals.heading', 'Approved by all pertinent regulatory bodies', { label: 'Heading' })}</h2>
+                <p class="cmp-lead">{T('approvals.lead', 'Ty-Gard® is approved for general cargo and dangerous goods.', { label: 'Lead' })}</p>
               </div>
               <ul class="cmp-logos">
                 {APPROVALS.map((a, i) => (
@@ -77,10 +79,10 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
           <section class="band cmp-sec cmp-dg" id="dangerous-goods" aria-labelledby="dg-heading">
             <div class="frame cmp-sec__frame">
               <GridRules tone="light" hlines={[106]} />
-              <p class="cmp-caption">Dangerous goods</p>
+              <p class="cmp-caption">{T('dg.caption', 'Dangerous goods', { label: 'Caption' })}</p>
               <div class="cmp-head" data-reveal>
-                <h2 class="cmp-heading" id="dg-heading">Ty-Gard DS™ is approved to secure dangerous goods</h2>
-                <p class="cmp-lead">Tested and approved for meeting the regulations and guidelines set forth below.</p>
+                <h2 class="cmp-heading" id="dg-heading">{T('dg.heading', 'Ty-Gard DS™ is approved to secure dangerous goods', { label: 'Heading' })}</h2>
+                <p class="cmp-lead">{T('dg.lead', 'Tested and approved for meeting the regulations and guidelines set forth below.', { label: 'Lead' })}</p>
               </div>
               <ul class="cmp-regs">
                 {DANGEROUS_GOODS.map((r, i) => (
@@ -98,10 +100,10 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
             <div class="cmp-modes__stage">
             <div class="frame cmp-sec__frame">
               <GridRules tone="dark" hlines={[106]} />
-              <p class="cmp-caption">By mode of transport</p>
+              <p class="cmp-caption">{T('modes.caption', 'By mode of transport', { label: 'Caption' })}</p>
               <div class="cmp-head" data-reveal>
-                <h2 class="cmp-heading" id="modes-heading">Compliant on rail, road and ocean</h2>
-                <p class="cmp-lead">Each mode has its own regulator and its own forces on the load.</p>
+                <h2 class="cmp-heading" id="modes-heading">{T('modes.heading', 'Compliant on rail, road and ocean', { label: 'Heading' })}</h2>
+                <p class="cmp-lead">{T('modes.lead', 'Each mode has its own regulator and its own forces on the load.', { label: 'Lead' })}</p>
               </div>
               <div class="cmp-cards__viewport">
               <ol class="cmp-cards" data-modes-track>
@@ -113,11 +115,11 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
                   </li>
                 ))}
                 <li class="cmp-card cmp-card--cta" data-reveal style={`--reveal-order:${MODES.length + 1}`}>
-                  <a class="cmp-card__link" href="/resources/load-planner/">
+                  <a class="cmp-card__link" href={T.href('modes.connect-cta', '/resources/load-planner/')}>
                     <span class="cmp-card__n">{n(MODES.length)}</span>
-                    <span class="cmp-card__title">Connect with us</span>
-                    <span class="cmp-card__text">Shipping dangerous goods or a load with special requirements? Tell us about it and a Gardian specialist will recommend a compliant securement plan.</span>
-                    <span class="cmp-card__cta">Plan your load <svg viewBox="0 0 25 21" aria-hidden="true"><path d="M1 10.5H23M14 1.5L23 10.5L14 19.5" /></svg></span>
+                    <span class="cmp-card__title">{T('modes.connect-title', 'Connect with us', { label: 'Last card: title' })}</span>
+                    <span class="cmp-card__text">{T('modes.connect', 'Shipping dangerous goods or a load with special requirements? Tell us about it and a Gardian specialist will recommend a compliant securement plan.', { label: 'Last card: text' })}</span>
+                    <span class="cmp-card__cta">{T('modes.connect-cta', 'Plan your load', { label: 'Last card: link' })} <svg viewBox="0 0 25 21" aria-hidden="true"><path d="M1 10.5H23M14 1.5L23 10.5L14 19.5" /></svg></span>
                   </a>
                 </li>
               </ol>
@@ -130,9 +132,9 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
           <section class="band cmp-sec cmp-tests" id="testing" aria-labelledby="tests-heading">
             <div class="frame cmp-sec__frame">
               <GridRules tone="light" hlines={[106]} />
-              <p class="cmp-caption">Independent testing</p>
+              <p class="cmp-caption">{T('tests.caption', 'Independent testing', { label: 'Caption' })}</p>
               <div class="cmp-head" data-reveal>
-                <h2 class="cmp-heading" id="tests-heading">Proven in impact and transportability testing</h2>
+                <h2 class="cmp-heading" id="tests-heading">{T('tests.heading', 'Proven in impact and transportability testing', { label: 'Heading' })}</h2>
               </div>
               <div class="cmp-tests__grid">
                 {TESTS.map((t, i) => (
@@ -152,7 +154,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
                       ></video>
                       <button class="cmp-test__play" type="button" data-test-play>
                         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5L16 10L5 16.5Z" /></svg>
-                        <span>Watch the full test · {t.duration}</span>
+                        <span>{T('tests.watch', 'Watch the full test', { label: 'Video button' })} · {t.duration}</span>
                       </button>
                     </div>
                     <div class="cmp-test__body">

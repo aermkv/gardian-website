@@ -15,6 +15,8 @@ import GridRules from './GridRules.astro';
 import Icon from './Icon.astro';
 import SiteHeader from './SiteHeader.astro';
 import { join } from 'node:path';
+import { copy } from '../../lib/cms';
+const T = copy('homepage');
 
 interface Props {
   /** Folder of the frames under /public, e.g. /sequences/ty-gard-fibc/ (files f001.webp, f002.webp, …). */
@@ -56,11 +58,12 @@ const poster = `${base}f${String(count).padStart(3, '0')}.webp`;
 // Progress ranges follow the animation in the Blender script (180 frames): walls 1–40, cargo 38–84,
 // Ty-Gard® 80–128, Ty-Patch® 130–162 (all inside Seal, none of it during Tension), then the camera settles. Each range ends where its step's animation
 // completes: with section stepping on, the page rests just inside that end.
+const asmHeading = T('assembly.heading', 'How Ty-Gard® secures a load, in four steps', { hidden: true, label: 'Heading (screen readers)' });
 const STEPS = [
-  { n: '01', title: 'Prepare', text: 'Start with the empty container. No anchor points, nails or wood bracing.', from: 0, to: 0.22 },
-  { n: '02', title: 'Load', text: 'Load the cargo as usual, here IBC totes, two high.', from: 0.22, to: 0.47 },
-  { n: '03', title: 'Tension', text: 'Ty-Gard® bands are pulled across the face of the load and tensioned.', from: 0.47, to: 0.71 },
-  { n: '04', title: 'Seal', text: 'Ty-Patch® seals each band to the container wall. The load is secured for the journey.', from: 0.71, to: 1.01 },
+  { n: '01', title: T('assembly.s1-title', 'Prepare', { label: 'Step 1: title' }), text: T('assembly.s1', 'Start with the empty container. No anchor points, nails or wood bracing.', { label: 'Step 1' }), from: 0, to: 0.22 },
+  { n: '02', title: T('assembly.s2-title', 'Load', { label: 'Step 2: title' }), text: T('assembly.s2', 'Load the cargo as usual, here IBC totes, two high.', { label: 'Step 2' }), from: 0.22, to: 0.47 },
+  { n: '03', title: T('assembly.s3-title', 'Tension', { label: 'Step 3: title' }), text: T('assembly.s3', 'Ty-Gard® bands are pulled across the face of the load and tensioned.', { label: 'Step 3' }), from: 0.47, to: 0.71 },
+  { n: '04', title: T('assembly.s4-title', 'Seal', { label: 'Step 4: title' }), text: T('assembly.s4', 'Ty-Patch® seals each band to the container wall. The load is secured for the journey.', { label: 'Step 4' }), from: 0.71, to: 1.01 },
 ];
 ---
 
@@ -94,7 +97,7 @@ const STEPS = [
     <img
       class="asm__poster"
       src={poster}
-      alt="A container truck carrying IBC totes secured by Ty-Gard® bands and Ty-Patch®"
+      alt={T('assembly.poster-alt', 'A container truck carrying IBC totes secured by Ty-Gard® bands and Ty-Patch®', { hidden: true, label: 'Poster image alt' })}
       width="1920"
       height="1080"
       decoding="async"
@@ -102,8 +105,8 @@ const STEPS = [
     <canvas class="asm__canvas" data-asm-canvas aria-hidden="true"></canvas>
 
     {intro
-      ? <h3 class="visually-hidden">How Ty-Gard® secures a load, in four steps</h3>
-      : <h2 class="visually-hidden" id="asm-heading">How Ty-Gard® secures a load, in four steps</h2>}
+      ? <h3 class="visually-hidden">{asmHeading}</h3>
+      : <h2 class="visually-hidden" id="asm-heading">{asmHeading}</h2>}
 
     <div class="asm__bar">
       <div class="asm__progress" aria-hidden="true"><span data-asm-progress></span></div>

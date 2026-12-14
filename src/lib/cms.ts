@@ -41,3 +41,25 @@ export function overlay<T>(base: T, map: Record<string, Setter<T>>): T {
 }
 
 export const CMS_VERSION = data.generated_at;
+
+/**
+ * Copy for one CMS page ("doc"). Usage, in a page or data file:
+ *
+ *   const T = copy('shock-gard-how-to-use');
+ *   T('installation.caption', 'Installation instructions')            // text
+ *   T('meta.description', '…', { hidden: true })                      // not seen on the page (meta, alt…)
+ *   T.list('made.stages', 'Feeder · Flying Splice · Molding')         // " · "-separated list -> string[]
+ *   T.href('training.cta', '/contact/inquiry/')                       // link target
+ *
+ * The second argument is the text as it stands in the code: it is used until the CMS has the item, and
+ * scripts/cms-extract.mjs collects every call to add missing items to the CMS. Keys are "section.item";
+ * keep the default a single-quoted one-line string so the script can read it.
+ */
+export type CopyOpts = { hidden?: boolean; label?: string };
+export function copy(doc: string) {
+  const key = (k: string) => `${doc}/${k.replace('.', '/')}`;
+  const T = (k: string, fallback: string, _opts?: CopyOpts): string => cmsText(key(k)) ?? fallback;
+  T.list = (k: string, fallback: string, _opts?: CopyOpts): string[] => T(k, fallback).split(/\s+·\s+/);
+  T.href = (k: string, fallback: string): string => cmsHref(key(k)) ?? fallback;
+  return T;
+}

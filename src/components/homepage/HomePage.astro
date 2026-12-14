@@ -77,9 +77,12 @@ const assistantMessages = {
 };
 
 // Variant C (Figma Desktop - 21) swaps the hero and intro headings.
-const heroHeading = variant === 'c' ? 'Cargo protected by technology' : content.hero.heading;
-const introHeading = variant === 'c' ? 'Unmatched results in cargo securement' : content.intro.heading;
+const HP = copy('homepage');
+// The live homepage (version D) reads both from the CMS; the older A/B prototypes keep homepage.json.
+const heroHeading = variant === 'c' ? HP('hero.heading', 'Cargo protected by technology', { label: 'Heading' }) : content.hero.heading;
+const introHeading = variant === 'c' ? HP('intro.heading', 'Unmatched results in cargo securement', { label: 'Heading' }) : content.intro.heading;
 import { assetVersions } from '../../lib/asset-versions';
+import { copy } from '../../lib/cms';
 import { VERSION_D_ROUTES, SUSTAINABILITY_HREF, COMPLIANCE_HREF } from '../../lib/routes';
 import '../../styles/screens.css';
 import '../../styles/type-scale.css';
