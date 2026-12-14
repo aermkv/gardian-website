@@ -51,10 +51,12 @@ const headerLabels = {
   mainNavigation: ui['main-navigation'],
 };
 const tabLabel = TABS.find((t) => t.id === tab)?.label ?? '';
+// the brand's landing tab (the one at /products/{brand}/): its hero heading is the page's H1 and it adds no crumb
+const landing = tab === TABS[0]?.id;
 const crumbs = [
   { label: 'Products', href: '#products', preview: true },
   { label: BRAND.title, href: brandHref },
-  ...(tab === 'portfolio' ? [] : [{ label: tabLabel }]),
+  ...(landing ? [] : [{ label: tabLabel }]),
 ];
 ---
 
@@ -65,7 +67,7 @@ const crumbs = [
       <PageHero
         title={BRAND.intro.heading}
         text={BRAND.intro.text}
-        headingLevel={tab === 'portfolio' ? 'h1' : 'p'}
+        headingLevel={landing ? 'h1' : 'p'}
         crumbs={crumbs}
         image={BRAND.heroImage ?? content.hero.image}
         nav={content.nav}

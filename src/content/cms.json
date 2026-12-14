@@ -1,5 +1,5 @@
 {
- "generated_at": "fallback: CMS content after supabase/sync.sql",
+ "generated_at": "fallback: CMS content after supabase/2026-12-14-sync.sql",
  "tokens": {
   "ai-disclosure": "AI can make mistakes — a specialist can confirm.",
   "all-case-studies": "All case studies",
@@ -2871,7 +2871,7 @@
    "doc": "ty-gard",
    "section": "portfolio",
    "item": "heading",
-   "text": "Portfolio",
+   "text": "Products",
    "href": null,
    "hidden": false
   },
@@ -3210,6 +3210,166 @@
    "text": "What happens next",
    "href": null,
    "hidden": false
+  },
+  {
+   "doc": "load-planner",
+   "section": "switch",
+   "item": "try",
+   "text": "Try the",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "load-planner",
+   "section": "switch",
+   "item": "pro",
+   "text": "Load Planner Pro",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "caption",
+   "text": "{{ty-gard}} technology",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "heading",
+   "text": "{{ty-gard}}, unrolled",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "s1-title",
+   "text": "A 7-layer composite",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "s1",
+   "text": "Engineered textile coated with UV-cured, high-strength pressure-sensitive acrylic adhesive (PSA).",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "s2-title",
+   "text": "Approved for road, rail and sea",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "s2",
+   "text": "Secures general and dangerous cargo packaged in drums, FIBCs, IBCs, pallets and loose cargo.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "s3-title",
+   "text": "Easy Peel (EZP™) technology",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "s3",
+   "text": "{{gardian}}’s Easy Peel technology allows for ergonomic removal once the load arrives.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "layer-1",
+   "text": "Perforated White Stitchbond PET Fabric",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "layer-2",
+   "text": "Acetate Dispersion Adhesive",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "layer-3",
+   "text": "1500 Denier PET Fiber",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "layer-4",
+   "text": "Blue Acrylic PSA",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "layer-5",
+   "text": "Perforated PET Carrier",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "layer-6",
+   "text": "Acrylic PSA – Wall Side",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "layer-7",
+   "text": "Printed PET Release Liner",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "unroll",
+   "item": "layer-ez",
+   "text": "EZ Peel Perforation",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "ty-gard",
+   "section": "products",
+   "item": "title",
+   "text": "{{ty-gard}} Products | {{gardian}}",
+   "href": null,
+   "hidden": true
+  },
+  {
+   "doc": "ty-gard",
+   "section": "products",
+   "item": "h1",
+   "text": "{{ty-gard}} Products",
+   "href": null,
+   "hidden": true
   }
  ],
  "pages": []

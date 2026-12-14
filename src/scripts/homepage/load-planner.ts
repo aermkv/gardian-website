@@ -81,7 +81,8 @@ function promptHTML(step: StepId, s: State): string {
     case 'quantity':
       return `How many ${strong(phrase(s))} are you shipping?`;
     case 'summary':
-      return `Let’s discuss shipping ${strong(`${s.quantity} ${phrase(s)}`)}.`;
+      // the quantity can be skipped
+      return `Let’s discuss shipping ${strong(Number(s.quantity) > 0 ? `${s.quantity} ${phrase(s)}` : phrase(s))}.`;
   }
 }
 
@@ -199,8 +200,11 @@ function setup(root: HTMLElement): void {
     navEl.hidden = isFirst; // package step auto-advances, so it shows no Back / Next
     backBtn.hidden = isFirst;
     nextLabel.textContent = isSummary ? 'Submit' : 'Next';
-    // Summary's Submit is intentionally inert for now, but reads as enabled.
-    nextBtn.disabled = !isSummary && !answered(step);
+    // Choosing an option moves on by itself (Anton 2026-12-14), so Next is only for skipping a question, for moving
+    // forward again after Back, and for the quantity: it stays available on every step. (Summary's Submit is
+    // inert for now.)
+    nextBtn.disabled = false;
+    void answered;
   }
 
   // Wrapped option rows: widest on top (re-run when the card's width or the web font changes).
@@ -258,7 +262,13 @@ function setup(root: HTMLElement): void {
     else if (step === 'substrate') state.substrate = value;
     else if (step === 'closure') state.closure = value;
     bodyEl.querySelectorAll<HTMLButtonElement>('.lp__option').forEach((o) => o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'));
-    nextBtn.disabled = false;
+    // as on the package step: the choice shows for a beat, then the next question comes in
+    window.setTimeout(() => {
+      if (currentStep() !== step) return;
+      transitionTo(() => {
+        state.index = Math.min(state.index + 1, stepsFor(state.type).length - 1);
+      });
+    }, 180);
   });
 
   // Quantity input.
@@ -266,7 +276,13 @@ function setup(root: HTMLElement): void {
     const input = (event.target as HTMLElement).closest<HTMLInputElement>('.lp__qty');
     if (!input) return;
     state.quantity = input.value.trim();
-    nextBtn.disabled = !(Number(state.quantity) > 0);
+  });
+  // Enter in the quantity field = Next
+  bodyEl.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && (event.target as HTMLElement).closest('.lp__qty')) {
+      event.preventDefault();
+      nextBtn.click();
+    }
   });
 
   nextBtn.addEventListener('click', () => {

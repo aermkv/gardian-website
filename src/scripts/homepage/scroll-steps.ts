@@ -65,7 +65,9 @@ export function initScrollSteps(root: HTMLElement): void {
       // (skipping a visually hidden H1 that some tabs put between the tab row and their first section)
       let tabs = el.previousElementSibling;
       while (tabs?.matches('.visually-hidden')) tabs = tabs.previousElementSibling;
-      if (tabs?.matches('.btabs')) list.push(pageTop(tabs) - (bar?.offsetHeight ?? 0));
+      // (measured from the section, not the tab row: a tab row that sticks under the bar, as on the Ty-Gard Overview,
+      // reports where it is stuck rather than where it sits in the page)
+      if (tabs?.matches('.btabs')) list.push(top - (tabs as HTMLElement).offsetHeight - (bar?.offsetHeight ?? 0));
       else list.push(top);
       if (el.hasAttribute('data-assembly')) {
         // Rest where each step's animation is complete (just inside the step, so its caption is the lit one).
@@ -85,8 +87,12 @@ export function initScrollSteps(root: HTMLElement): void {
       } else if (el.dataset.scrollStops) {
         // A pinned section that lists its own rests (data-scroll-stops: fractions 0–1 of its pinned scroll), e.g. the
         // Sustainability economy steps: one gesture plays one step.
-        const span = h - vh;
-        el.dataset.scrollStops.split(',').map(Number).filter((f) => f > 0 && f <= 1).forEach((f) => list.push(top + span * f));
+        // A stage that pins below the top of the screen ([data-scroll-stage] with a sticky top, e.g. under a brand page's
+        // tab row) starts pinning `stick` px earlier and runs the section's height less its own.
+        const stage = el.querySelector<HTMLElement>('[data-scroll-stage]');
+        const stick = stage ? parseFloat(getComputedStyle(stage).top) || 0 : 0;
+        const span = stage ? h - stage.offsetHeight : h - vh;
+        el.dataset.scrollStops.split(',').map(Number).filter((f) => f > 0 && f <= 1).forEach((f) => list.push(top - stick + span * f));
       } else if (h - vh > vh * 0.25) {
         for (let y = top + vh; y < top + h - vh; y += vh) list.push(y);
         list.push(top + h - vh);

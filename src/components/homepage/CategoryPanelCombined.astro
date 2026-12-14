@@ -60,6 +60,28 @@ const { heading, categories, selectLabel, assistant, messages } = Astro.props;
   </div>
 </section>
 
+<script>
+  // Phones: an open (tapped) category grows to the height of its option card. Measured rather than fixed, since the
+  // lists differ in length and wrap with the screen width.
+  const cells = Array.from(document.querySelectorAll<HTMLElement>('.combined .cell'));
+  const measure = () =>
+    cells.forEach((cell) => {
+      const card = cell.querySelector<HTMLElement>('.cell__hover');
+      if (card) cell.style.setProperty('--open-h', `${card.scrollHeight}px`);
+    });
+  measure();
+  addEventListener('resize', measure);
+  // one open at a time (Anton 2026-12-14): tapping a category closes the one that was open; tapping it again closes it
+  cells.forEach((cell) =>
+    cell.addEventListener('click', () => {
+      const open = cell.hasAttribute('data-open');
+      cells.forEach((c) => c.removeAttribute('data-open'));
+      if (!open) cell.setAttribute('data-open', '');
+    }),
+  );
+  document.fonts?.ready.then(measure);
+</script>
+
 <style>
   .combined {
     background: var(--color-bg);
@@ -262,6 +284,61 @@ const { heading, categories, selectLabel, assistant, messages } = Astro.props;
     .cell__tags {
       font-size: calc(var(--fs-15, 15) * 1px);
       line-height: 1.3;
+    }
+    /* Tapping a category opens it into the desktop hover card (Anton 2026-12-14): the dark card with the violet /
+       indigo glow and the full list of options, the cell growing to fit (--open-h, measured by the script below).
+       Tapping again closes it; one is open at a time. The desktop's blurred blobs are drawn here as radial gradients. */
+    .cell {
+      position: relative;
+      overflow: hidden;
+      transition: min-height 0.4s cubic-bezier(0.45, 0, 0.15, 1);
+    }
+    /* no lasting outline or tint on categories tapped earlier (Anton 2026-12-14): the open card is the only state */
+    .cell[aria-pressed="true"] {
+      background: var(--color-bg);
+      box-shadow: none;
+    }
+    .cell[data-open] {
+      min-height: var(--open-h, 112px);
+      box-shadow: none;
+    }
+    .cell__hover {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px;
+      overflow: hidden;
+      background:
+        radial-gradient(70% 45% at 50% 0%, rgba(135, 71, 255, 0.45), rgba(135, 71, 255, 0) 70%),
+        radial-gradient(90% 55% at 50% 0%, rgba(57, 37, 100, 0.9), rgba(57, 37, 100, 0) 75%),
+        radial-gradient(70% 45% at 50% 100%, rgba(135, 71, 255, 0.45), rgba(135, 71, 255, 0) 70%),
+        radial-gradient(90% 55% at 50% 100%, rgba(57, 37, 100, 0.9), rgba(57, 37, 100, 0) 75%),
+        var(--color-ink);
+      color: var(--color-bg);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .cell__hover :global(.glow) {
+      display: none;
+    }
+    .cell[data-open] .cell__hover {
+      opacity: 1;
+    }
+    .cell__hover-title {
+      font-size: calc(var(--fs-26, 26) * 1px);
+      line-height: 1.2;
+      font-weight: var(--weight-bold);
+    }
+    .cell__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 16px;
+      font-size: 16px;
+      line-height: 36px;
+      font-weight: var(--weight-regular);
     }
   }
   @media (min-width: 720px) and (max-width: 1023px) {

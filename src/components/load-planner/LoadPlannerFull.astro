@@ -1,5 +1,6 @@
 ---
 import Icon from '../homepage/Icon.astro';
+import { copy } from '../../lib/cms';
 
 /**
  * Gardian Load Planner — full page version (/resources/load-planner/).
@@ -68,8 +69,10 @@ const CURRENT = [
 interface Props {
   /** Preselects "Which Gardian system interests you?" (e.g. "Ty-Gard®" on the Ty-Gard Load Planner tab). */
   presetSecurement?: string;
+  /** Show the Load Planner Pro switch above the steps (inside LoadPlannerSwitch); off goes back to Load Planner. */
+  liteToggle?: boolean;
 }
-const { presetSecurement } = Astro.props;
+const { presetSecurement, liteToggle = false } = Astro.props;
 
 const SUMMARY_ROWS = [
   { key: 'package', label: 'Package' },
@@ -87,11 +90,21 @@ const SUMMARY_ROWS = [
   { key: 'files', label: 'Attachments' },
   { key: 'contact', label: 'Contact' },
 ];
+// the switch label: the Pro version's name from the CMS, its last word in bold
+const LP = copy('load-planner');
+const proName = LP('switch.pro', 'Load Planner Pro', { label: 'Pro version name' });
+const proLabel = { lead: proName.replace(/\S+$/, ''), last: proName.match(/\S+$/)?.[0] ?? '' };
 ---
 
 <div class="lpf" data-lpf data-preset-securement={presetSecurement}>
   <!-- Step rail (desktop) / progress bar (mobile) -->
   <nav class="lpf__rail" aria-label="Load Planner steps">
+    {liteToggle && (
+      <button class="lpf__mode" type="button" role="switch" aria-checked="true" data-lps-to="lite">
+        <span class="lpf__mode-label">{proLabel.lead}<strong>{proLabel.last}</strong></span>
+        <span class="lpf__switch" aria-hidden="true"><span class="lpf__knob"></span></span>
+      </button>
+    )}
     <ol class="lpf__steps">
       {STEPS.map((step, i) => (
         <li>
@@ -386,6 +399,40 @@ const SUMMARY_ROWS = [
   /* ---------- Rail ---------- */
   .lpf__rail {
     border-right: 1px solid var(--lb-30);
+  }
+  /* Load Planner Pro switch (Anton 2026-12-14): on = Pro; turning it off slides the knob back and swaps in the
+     Load Planner (LoadPlannerSwitch). */
+  .lpf__mode {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--lb);
+    font: inherit;
+    font-weight: var(--weight-light);
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  .lpf__mode strong {
+    font-weight: 600;
+  }
+  .lpf__switch {
+    position: relative;
+    flex: none;
+    border-radius: 999px;
+    background: var(--lb);
+    transition: background-color 0.3s ease;
+  }
+  .lpf__knob {
+    position: absolute;
+    top: 50%;
+    border-radius: 50%;
+    background: var(--color-indigo);
+    transition: left 0.3s cubic-bezier(0.45, 0, 0.15, 1);
+  }
+  .lpf__mode[aria-checked="false"] .lpf__switch {
+    background: var(--lb-30);
   }
   .lpf__steps {
     position: relative;
@@ -884,6 +931,24 @@ const SUMMARY_ROWS = [
     .lpf__rail {
       padding: calc(36 * var(--u)) calc(24 * var(--u)) calc(36 * var(--u)) calc(32 * var(--u));
     }
+    .lpf__mode {
+      gap: calc(10 * var(--u));
+      margin: 0 0 calc(28 * var(--u)) calc(20 * var(--u));
+      font-size: calc(14 * var(--u));
+    }
+    .lpf__switch {
+      width: calc(34 * var(--u));
+      height: calc(20 * var(--u));
+    }
+    .lpf__knob {
+      width: calc(14 * var(--u));
+      height: calc(14 * var(--u));
+      left: calc(17 * var(--u));
+      transform: translateY(-50%);
+    }
+    .lpf__mode[aria-checked="false"] .lpf__knob {
+      left: calc(3 * var(--u));
+    }
     .lpf__step {
       gap: calc(14 * var(--u));
       padding: calc(14 * var(--u)) 0 calc(14 * var(--u)) calc(20 * var(--u));
@@ -1095,6 +1160,24 @@ const SUMMARY_ROWS = [
       border-right: 0;
       border-bottom: 1px solid var(--lb-30);
       padding: 18px 20px 16px;
+    }
+    .lpf__mode {
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .lpf__switch {
+      width: 30px;
+      height: 18px;
+    }
+    .lpf__knob {
+      width: 12px;
+      height: 12px;
+      left: 15px;
+      transform: translateY(-50%);
+    }
+    .lpf__mode[aria-checked="false"] .lpf__knob {
+      left: 3px;
     }
     .lpf__steps {
       display: none;

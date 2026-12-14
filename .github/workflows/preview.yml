@@ -34,6 +34,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Code vs CMS, three ways against the last sync (src/content/cms.json as committed). CMS edits win; copy changed
+      # in code since the last sync must be synced into the CMS first; copy changed on both sides stops the publish
+      # here and lists both versions, so someone picks one.
+      - name: Compare the code's copy with the CMS
+        run: node scripts/cms-extract.mjs && node scripts/cms-diff.mjs
       - name: Pull copy from the CMS
         run: node scripts/cms-pull.mjs
       - run: npm run build

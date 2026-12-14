@@ -167,6 +167,17 @@
   :root [data-type-scale][data-captions][data-screens] .contact .contact__gci {
     font-size: calc(31 * var(--u));
     letter-spacing: -0.01em;
+    transition: font-size 0.48s cubic-bezier(0.45, 0, 0.15, 1);
+  }
+  /* under Load Planner Pro (Anton 2026-12-14): one step up from "Ask the Gardian Assistant →" (16), so 20 */
+  :root [data-type-scale][data-captions][data-screens] .contact:has([data-lps][data-mode="pro"]) .contact__gci {
+    gap: calc(8 * var(--u));
+    font-size: calc(20 * var(--u));
+    line-height: 1.25;
+  }
+  :root [data-type-scale][data-captions][data-screens] .contact:has([data-lps][data-mode="pro"]) .contact__gci-arrow {
+    width: calc(20 * var(--u));
+    height: calc(17 * var(--u));
   }
 }
 
@@ -297,5 +308,13 @@
     :root [data-type-scale][data-intro-first] .asm .asm__intro-copy {
       top: calc(296 * var(--u) - 1cap);
     }
+  }
+}
+
+/* Captions sit with their baseline on their grid rule (Anton 2026-12-14): homepage "Our products" on the y106 rule */
+@media (min-width: 1024px) {
+  :root [data-type-scale][data-captions][data-screens] .products .products__heading {
+    top: calc(106 * var(--u) - 1cap);
+    text-box: trim-start cap alphabetic;
   }
 }

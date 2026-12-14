@@ -37,7 +37,9 @@ export function routeFor(columnId: string, linkId: string, extra?: Record<string
 
 /** Ty-Gard brand pages (tab row). A tab without `href` is not built yet and renders as a preview link. */
 export const TY_GARD_TABS: { id: string; label: string; href?: string }[] = [
-  { id: 'portfolio', label: 'Portfolio', href: '/products/ty-gard/' },
+  // Anton 2026-12-14: an Overview tab opens the brand (the band unrolling with the scroll); Portfolio becomes Products
+  { id: 'overview', label: 'Overview', href: '/products/ty-gard/' },
+  { id: 'products', label: 'Products', href: '/products/ty-gard/products/' },
   { id: 'how-to-use', label: 'How to Use', href: '/products/ty-gard/how-to-use/' },
   { id: 'tools-accessories', label: 'Tools & Accessories', href: '/products/ty-gard/tools-accessories/' },
   { id: 'technology', label: 'Technology' },

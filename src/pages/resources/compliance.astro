@@ -307,9 +307,9 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
     line-height: 1.5;
   }
   .cmp-heading {
-    font-weight: var(--weight-bold);
+    font-weight: 600; /* section headings: 39 Semibold (Anton 2026-12-14) */
     line-height: 1.2;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
   .cmp-lead {
     font-weight: var(--weight-light);
@@ -543,7 +543,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
       gap: calc(18 * var(--u));
     }
     .cmp-heading {
-      font-size: calc(49 * var(--u));
+      font-size: calc(39 * var(--u));
     }
     .cmp-lead {
       width: calc(760 * var(--u));
@@ -603,7 +603,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
       align-items: center;
       overflow: hidden;
     }
-    .cmp-modes .cmp-sec__frame :global(.rules) {
+    .cmp-modes .cmp-sec__frame :global(.rules__v) {
       top: min(0px, (900 * var(--u) - 100svh) / 2);
       bottom: min(0px, (900 * var(--u) - 100svh) / 2);
     }
@@ -734,7 +734,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
       gap: 12px;
     }
     .cmp-heading {
-      font-size: 32px;
+      font-size: 28px;
     }
     .cmp-lead {
       font-size: 18px;

@@ -1,0 +1,269 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+import { copy } from '../../lib/cms';
+const T = copy('ty-gard');
+
+/**
+ * Ty-Gard® band unrolling with the scroll (Anton 2026-12-14; prototype at /ty-gard-band/): the Tech Hub's Ty-Gard model
+ * on the homepage assembly's purple ground, pinned while the scroll unrolls the band and splits its seven layers, then
+ * glides to the labelled view (Adelle Sans callouts with level leader lines). Three short steps of copy follow along.
+ * Script: scripts/ty-gard-band.ts ([data-band-scroll]).
+ */
+interface Props {
+  caption?: string;
+  heading?: string;
+  headingLevel?: 'h1' | 'h2';
+}
+const {
+  caption = T('unroll.caption', 'Ty-Gard® technology', { label: 'Caption' }),
+  heading = T('unroll.heading', 'Ty-Gard®, unrolled', { label: 'Heading' }),
+  headingLevel = 'h2',
+} = Astro.props;
+const Heading = headingLevel;
+const steps = [
+  {
+    title: T('unroll.s1-title', 'A 7-layer composite', { label: 'Step 1: title' }),
+    text: T('unroll.s1', 'Engineered textile coated with UV-cured, high-strength pressure-sensitive acrylic adhesive (PSA).', { label: 'Step 1' }),
+  },
+  {
+    title: T('unroll.s2-title', 'Approved for road, rail and sea', { label: 'Step 2: title' }),
+    text: T('unroll.s2', 'Secures general and dangerous cargo packaged in drums, FIBCs, IBCs, pallets and loose cargo.', { label: 'Step 2' }),
+  },
+  {
+    title: T('unroll.s3-title', 'Easy Peel (EZP™) technology', { label: 'Step 3: title' }),
+    text: T('unroll.s3', 'Gardian’s Easy Peel technology allows for ergonomic removal once the load arrives.', { label: 'Step 3' }),
+  },
+];
+// the labels on the 3D model (read by scripts/ty-gard-band.ts), in layer order from the face out
+const callouts = [
+  T('unroll.layer-1', 'Perforated White Stitchbond PET Fabric', { label: 'Model label: layer 1' }),
+  T('unroll.layer-2', 'Acetate Dispersion Adhesive', { label: 'Model label: layer 2' }),
+  T('unroll.layer-3', '1500 Denier PET Fiber', { label: 'Model label: layer 3' }),
+  T('unroll.layer-4', 'Blue Acrylic PSA', { label: 'Model label: layer 4' }),
+  T('unroll.layer-5', 'Perforated PET Carrier', { label: 'Model label: layer 5' }),
+  T('unroll.layer-6', 'Acrylic PSA – Wall Side', { label: 'Model label: layer 6' }),
+  T('unroll.layer-7', 'Printed PET Release Liner', { label: 'Model label: layer 7' }),
+  T('unroll.layer-ez', 'EZ Peel Perforation', { label: 'Model label: perforation' }),
+];
+---
+
+<section class="band bscroll" id="unroll" aria-labelledby="unroll-heading" data-band-scroll data-band-labels="#f3f1ed" data-band-callouts={JSON.stringify(callouts)} data-scroll-stops="0.5,1" data-nav-theme="dark">
+  <div class="bscroll__stage" data-scroll-stage>
+    <div class="frame bscroll__frame">
+      <GridRules tone="dark" hlines={[106]} />
+      <p class="bscroll__caption">{caption}</p>
+      <Heading class="bscroll__heading" id="unroll-heading">{heading}</Heading>
+      <ol class="bscroll__steps">
+        {steps.map((s, i) => (
+          <li class="bscroll__step" data-band-step data-active={i === 0 ? 'true' : 'false'}>
+            <span class="bscroll__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="bscroll__title">{s.title}</h3>
+            <p class="bscroll__text">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="bscroll__view" data-band-card>
+        <canvas class="bscroll__canvas" aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/ty-gard-band';
+</script>
+
+<style>
+  .bview__caption,
+  .bscroll__caption {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .bview__canvas,
+  .bscroll__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* ---- 2. scroll: light band, copy left, the model right ---- */
+  /* the homepage assembly scroll's purple ground (AssemblyScroll .asm), held on the pinned stage */
+  .bscroll {
+    background: #0e081c;
+    color: #f3f1ed;
+  }
+  .bscroll__stage {
+    background:
+      radial-gradient(60% 55% at 62% 46%, rgba(75, 49, 134, 0.85), rgba(75, 49, 134, 0) 70%),
+      linear-gradient(180deg, var(--color-indigo) 0%, #1c1236 35%, #0e081c 100%);
+  }
+  .bscroll :global(.rules) {
+    --rule: rgba(161, 134, 194, 0.3);
+    --rule-m: rgba(161, 134, 194, 0.2);
+  }
+  /* "Scale/39 H1" Semibold (Anton 2026-12-14) */
+  .bscroll__heading {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .bscroll__steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .bscroll__step {
+    border-top: 1px solid rgba(243, 241, 237, 0.3);
+    opacity: 0.35;
+    transition: opacity 0.45s ease;
+  }
+  .bscroll__step[data-active="true"] {
+    opacity: 1;
+  }
+  .bscroll__n {
+    font-weight: 600;
+    color: #88d3ff;
+  }
+  .bscroll__title {
+    margin: 0;
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+  }
+  .bscroll__text {
+    margin: 0;
+    font-weight: var(--weight-light);
+    line-height: 1.35;
+    color: rgba(243, 241, 237, 0.8);
+  }
+  @media (min-width: 1024px) {
+.bview__caption,
+    .bscroll__caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(92 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+  /* Pinned while the band unrolls. --stick is how far down the stage pins: 0 on its own, and under a brand
+     page's tab row (Anton 2026-12-14) the pinned bar + the tab row, which stay on screen above it throughout. */
+  .bscroll {
+      --stick: 0px;
+      height: calc(100svh * 3);
+      overflow: visible;
+    }
+  :global([data-brand-page]) .bscroll {
+      --stick: calc(134 * var(--u));
+    }
+  .bscroll__stage {
+      position: sticky;
+      top: var(--stick);
+      height: calc(100svh - var(--stick));
+      overflow: hidden;
+    }
+  .bscroll__frame {
+      height: 100%;
+    }
+  .bscroll__frame :global(.rules) {
+      top: 0;
+      bottom: 0;
+    }
+  /* its baseline on the y106 rule: the first line is trimmed to its cap height, then lifted by one cap */
+  .bscroll__heading {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(106 * var(--u) - 1cap);
+      font-size: calc(39 * var(--u));
+      text-box: trim-start cap alphabetic;
+    }
+  .bscroll__steps {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(176 * var(--u));
+      width: calc(380 * var(--u));
+    }
+  .bscroll__step {
+      display: flex;
+      flex-direction: column;
+      gap: calc(6 * var(--u));
+      padding: calc(16 * var(--u)) 0 calc(28 * var(--u));
+    }
+  .bscroll__n {
+      font-size: calc(13 * var(--u));
+    }
+  .bscroll__title {
+      font-size: calc(25 * var(--u));
+    }
+  .bscroll__text {
+      font-size: calc(16 * var(--u));
+    }
+  .bscroll__view {
+      position: absolute;
+      left: calc(520 * var(--u));
+      right: 0;
+      top: calc(120 * var(--u));
+      bottom: calc(40 * var(--u));
+    }
+  }
+  @media (max-width: 1023px) {
+.bview__caption,
+    .bscroll__caption {
+      padding: 0 16px 12px;
+      font-size: 13px;
+    }
+  /* .band clips its overflow, which would stop the stage from pinning: let it through (as on desktop) */
+  .bscroll {
+      height: calc(100svh * 3.6);
+      overflow: visible;
+    }
+  .bscroll__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+    }
+  .bscroll__frame {
+      box-sizing: border-box;
+      height: 100%;
+      padding: 64px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+  .bscroll__caption {
+      padding: 0;
+    }
+  .bscroll__heading {
+      font-size: 28px;
+    }
+  .bscroll__steps {
+      display: grid;
+    }
+  .bscroll__step {
+      grid-area: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 12px;
+      opacity: 0;
+    }
+  .bscroll__step[data-active="true"] {
+      opacity: 1;
+    }
+  .bscroll__n {
+      font-size: 13px;
+    }
+  .bscroll__title {
+      font-size: 20px;
+    }
+  .bscroll__text {
+      font-size: 15px;
+    }
+  .bscroll__view {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+    }
+  }
+</style>

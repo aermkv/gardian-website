@@ -164,7 +164,7 @@
  * heading for screen readers and search) and the content moves up into the room it left: cards 43 from the top.
  * The circular economy sequence (.lin) keeps its own pinned layout.
  */
-:root [data-brand-page][data-version-d] .btabs ~ section:not(.btabs ~ section ~ section):not(.lin) :is(.products__heading, .bsec__heading, .topics__caption, .pvideo__caption) {
+:root [data-brand-page][data-version-d] .btabs ~ section:not(.btabs ~ section ~ section):not(.lin) :is(.products__heading, .bsec__heading, .topics__caption, .pvideo__caption, .bscroll__caption) {
   position: absolute !important;
   width: 1px !important;
   height: 1px !important;
@@ -222,5 +222,14 @@
   }
   :root [data-brand-page][data-version-d] .btabs ~ :is(section.bsec, section.topics, section.pvideo):not(.btabs ~ section ~ section) .rules__h {
     display: none;
+  }
+}
+
+/* Overview (Ty-Gard): the tab row stays on screen, under the pinned bar, while the band unrolls below it (Anton 2026-12-14) */
+@media (min-width: 1024px) {
+  [data-brand-page] .btabs:has(~ .bscroll) {
+    position: sticky;
+    top: calc(64 * var(--u));
+    z-index: 5;
   }
 }

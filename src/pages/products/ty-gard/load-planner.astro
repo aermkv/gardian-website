@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BrandPage from '../../../components/product/BrandPage.astro';
 import BrandSection from '../../../components/product/BrandSection.astro';
-import LoadPlannerFull from '../../../components/load-planner/LoadPlannerFull.astro';
+import LoadPlannerSwitch from '../../../components/load-planner/LoadPlannerSwitch.astro';
 import { getHomepage, getTexts } from '../../../lib/content';
 import { homepageUiKeys } from '../../../lib/homepage-ui';
 import { copy } from '../../../lib/cms';
@@ -25,7 +25,7 @@ const ui = await getTexts(locale, homepageUiKeys);
   <link slot="head" rel="canonical" href="/resources/load-planner/" />
   <BrandPage tab="load-planner" content={content} ui={ui}>
     <BrandSection heading={T('section.heading', 'Load Planner', { label: 'Section heading' })} hiddenSuffix=" for Ty-Gard®">
-      <LoadPlannerFull presetSecurement="Ty-Gard®" />
+      <LoadPlannerSwitch mode="pro" presetSecurement="Ty-Gard®" />
     </BrandSection>
   </BrandPage>
 </BaseLayout>

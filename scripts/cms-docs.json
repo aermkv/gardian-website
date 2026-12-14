@@ -94,7 +94,9 @@
     "portfolio": "Portfolio carousel",
     "specs": "Technical specifications",
     "case": "Case study band",
-    "more": "More on Ty-Gard"
+    "more": "More on Ty-Gard",
+    "unroll": "Overview: band unrolling (scroll animation)",
+    "products": "Products tab"
    }
   },
   "ty-gard-how-to-use": {
@@ -227,7 +229,8 @@
     "meta": "Meta",
     "hero": "Hero",
     "next": "What happens next",
-    "key": "Key labels"
+    "key": "Key labels",
+    "switch": "Load Planner / Load Planner Pro switch"
    }
   },
   "assistant": {

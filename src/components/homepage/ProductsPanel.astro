@@ -741,18 +741,24 @@ const fibcAlt = HPC('products.ty-gard-alt-d', 'Container truck with the side wal
       width: 40px;
       height: 40px;
     }
+    /* The Tech Hub link sits over the canvas, bottom right, label and arrow together, as on desktop (Anton
+       2026-12-14): kept in the flow right after the stage and pulled up onto it. */
     .products__link {
-      min-height: 48px;
-      padding: 0 20px 8px;
-      font-size: calc(var(--fs-17, 17) * 1px);
+      position: relative;
+      z-index: 2;
+      justify-content: flex-end;
+      gap: 8px;
+      min-height: 40px;
+      margin-top: -44px;
+      margin-bottom: 4px;
+      padding: 0 14px;
+      font-size: 14px;
       line-height: 1.25;
-    }
-    .products__link span {
-      flex: 1;
+      text-align: right;
     }
     :global(.products__arrow) {
-      width: 20px;
-      height: 18px;
+      width: 17px;
+      height: 15px;
     }
     .products__divider {
       background: rgba(32, 32, 32, 0.5);

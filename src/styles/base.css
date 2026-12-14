@@ -161,7 +161,8 @@ a {
  */
 .hover-weight {
   display: inline-grid;
-  transition: font-weight 0.15s ease;
+  /* the site-wide link hover (Anton 2026-12-14): heavier weight, eased in and out the same way */
+  transition: font-weight 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 .hover-weight::after {
   content: attr(data-text);

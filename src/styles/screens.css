@@ -96,7 +96,8 @@
     display: none;
   }
   :root [data-screens] .contact .contact__frame {
-    height: calc(900 * var(--u));
+    box-sizing: border-box;
+    min-height: calc(900 * var(--u));
     padding: 0 calc(88 * var(--u));
     display: flex;
     flex-direction: column;

@@ -1,0 +1,121 @@
+---
+import LoadPlanner from '../homepage/LoadPlanner.astro';
+import LoadPlannerFull from './LoadPlannerFull.astro';
+
+/**
+ * Load Planner / Load Planner Pro (Anton 2026-12-14). Both planners in one place, one showing at a time:
+ * - Load Planner (homepage wizard, components/homepage/LoadPlanner.astro): one question at a time; default on the
+ *   homepage. "Try Load Planner Pro" top right switches.
+ * - Load Planner Pro (components/load-planner/LoadPlannerFull.astro): the five-step form; default on the Load Planner
+ *   page and the product Load Planner tabs. The "Load Planner Pro" switch above the steps goes back.
+ * The swap is animated both ways: the card's height eases between the two while the outgoing planner fades and
+ * settles back and the incoming one fades and rises in.
+ */
+interface Props {
+  mode?: 'lite' | 'pro';
+  /** Pro: preselects "Which Gardian system interests you?" */
+  presetSecurement?: string;
+}
+const { mode = 'lite', presetSecurement } = Astro.props;
+---
+
+<div class="lps" data-lps data-mode={mode}>
+  <div class="lps__view" data-lps-view="lite" hidden={mode !== 'lite'}>
+    <LoadPlanner proToggle />
+  </div>
+  <div class="lps__view" data-lps-view="pro" hidden={mode !== 'pro'}>
+    <LoadPlannerFull presetSecurement={presetSecurement} liteToggle />
+  </div>
+</div>
+
+<script>
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = 'cubic-bezier(0.45, 0, 0.15, 1)';
+
+  document.querySelectorAll<HTMLElement>('[data-lps]').forEach((root) => {
+    const views = {
+      lite: root.querySelector<HTMLElement>('[data-lps-view="lite"]')!,
+      pro: root.querySelector<HTMLElement>('[data-lps-view="pro"]')!,
+    };
+    let busy = false;
+
+    const focusIn = (view: HTMLElement) =>
+      view.querySelector<HTMLElement>('[data-lps-to]')?.focus?.({ preventScroll: true });
+
+    async function switchTo(mode: 'lite' | 'pro') {
+      if (busy || root.dataset.mode === mode) return;
+      const from = views[mode === 'pro' ? 'lite' : 'pro'];
+      const to = views[mode];
+      const toggle = from.querySelector<HTMLElement>('[role="switch"]');
+      toggle?.setAttribute('aria-checked', 'false');
+
+      if (reduced()) {
+        from.hidden = true;
+        to.hidden = false;
+        root.dataset.mode = mode;
+        to.querySelector('[role="switch"]')?.setAttribute('aria-checked', 'true');
+        return;
+      }
+      busy = true;
+      const h0 = root.offsetHeight;
+      root.style.height = `${h0}px`;
+      root.style.overflow = 'hidden';
+      // let a switch's knob finish its slide first
+      if (toggle) await new Promise((r) => setTimeout(r, 220));
+      await from.animate(
+        [
+          { opacity: 1, transform: 'none' },
+          { opacity: 0, transform: 'scale(0.985)' },
+        ],
+        { duration: 220, easing: 'ease-in', fill: 'forwards' },
+      ).finished;
+      from.hidden = true;
+      from.getAnimations().forEach((a) => a.cancel());
+      to.hidden = false;
+      to.querySelector('[role="switch"]')?.setAttribute('aria-checked', 'true');
+      root.dataset.mode = mode;
+      root.style.height = 'auto';
+      const h1 = root.offsetHeight;
+      root.style.height = `${h0}px`;
+      void root.offsetHeight;
+      const grow = root.animate([{ height: `${h0}px` }, { height: `${h1}px` }], { duration: 480, easing: ease });
+      const show = to.animate(
+        [
+          { opacity: 0, transform: 'translateY(14px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 420, delay: 160, easing: ease, fill: 'backwards' },
+      );
+      await Promise.all([grow.finished, show.finished]);
+      root.style.height = '';
+      root.style.overflow = '';
+      busy = false;
+      focusIn(to);
+    }
+
+    root.addEventListener('click', (event) => {
+      const btn = (event.target as HTMLElement).closest<HTMLElement>('[data-lps-to]');
+      if (!btn || !root.contains(btn)) return;
+      switchTo(btn.dataset.lpsTo as 'lite' | 'pro');
+    });
+  });
+</script>
+
+<style>
+  .lps {
+    position: relative;
+    width: 100%;
+  }
+  .lps__view[hidden] {
+    display: none;
+  }
+  /* away from the homepage's contact screen (which sizes it itself), the Load Planner keeps a fuller card so the
+     switch from Pro doesn't collapse the section */
+  @media (min-width: 1024px) {
+    .lps :global(.lp) {
+      box-sizing: border-box;
+      min-height: calc(425 * var(--u));
+      gap: calc(56 * var(--u));
+    }
+  }
+</style>

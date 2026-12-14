@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { copy } from '../../lib/cms';
 
 /**
  * Gardian Load Planner — a step-by-step securement wizard (Figma "Contact Bar" 1290:4720 / restyle
@@ -15,12 +16,22 @@ import Icon from './Icon.astro';
  */
 interface Props {
   title?: string;
+  /** Show "Try Load Planner Pro" top right (inside LoadPlannerSwitch). */
+  proToggle?: boolean;
 }
-const { title = 'Gardian Load Planner' } = Astro.props;
+const { title = 'Gardian Load Planner', proToggle = false } = Astro.props;
+const LP = copy('load-planner');
+const tryText = LP('switch.try', 'Try the', { label: 'Load Planner: link to Pro, light part' });
+const proName = LP('switch.pro', 'Load Planner Pro', { label: 'Pro version name' });
 ---
 
 <div class="lp" data-load-planner>
   <h2 class="lp__title">{title}</h2>
+  {proToggle && (
+    <button class="lp__try" type="button" data-lps-to="pro">
+      <span class="lp__try-light hover-weight" data-text={tryText}>{tryText}</span> <span class="lp__try-name hover-weight" data-text={proName}>{proName}</span>
+    </button>
+  )}
   <p class="lp__prompt" data-lp-prompt aria-live="polite"></p>
   <div class="lp__body" data-lp-body></div>
   <div class="lp__nav" data-lp-nav hidden>
@@ -53,6 +64,30 @@ const { title = 'Gardian Load Planner' } = Astro.props;
     color: var(--lp-ink);
     border: 1px solid var(--lp-ink);
     border-radius: var(--radius);
+  }
+  /* "Try the Load Planner Pro" (Anton 2026-12-14): small, no outline; "Try the" light, the name semibold */
+  .lp {
+    position: relative;
+  }
+  .lp__try {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--lp-ink);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    z-index: 1;
+  }
+  /* hover: each part a step heavier, as "Ask the Gardian Assistant →" (600 → 700) */
+  .lp__try-light {
+    --hover-weight: 500;
+    font-weight: var(--weight-light);
+  }
+  .lp__try-name {
+    --hover-weight: 700;
   }
   .lp__title {
     font-weight: var(--weight-bold);
@@ -189,6 +224,11 @@ const { title = 'Gardian Load Planner' } = Astro.props;
   /* Desktop. Scaled down from the Figma px: the title matches the category cell titles (26), the prompt
      sits a little under it (22), options 18, nav 20. --u keeps it proportional. */
   @media (min-width: 1024px) {
+    .lp__try {
+      top: calc(32 * var(--u));
+      right: calc(32 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
     .lp {
       gap: calc(28 * var(--u));
       padding: calc(29 * var(--u));
@@ -226,6 +266,11 @@ const { title = 'Gardian Load Planner' } = Astro.props;
 
   /* Mobile: smaller type, options wrap, nav stays a Back/Next row. */
   @media (max-width: 1023px) {
+    .lp__try {
+      top: 18px;
+      right: 18px;
+      font-size: 13px;
+    }
     .lp {
       gap: 24px;
       padding: 24px 20px;

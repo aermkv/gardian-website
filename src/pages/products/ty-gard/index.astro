@@ -1,20 +1,18 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BrandPage from '../../../components/product/BrandPage.astro';
-import ProductsPanel from '../../../components/homepage/ProductsPanel.astro';
+import BandUnroll from '../../../components/product/BandUnroll.astro';
 import { getHomepage, getTexts } from '../../../lib/content';
 import { homepageUiKeys } from '../../../lib/homepage-ui';
-import { TY_GARD } from '../../../lib/products/ty-gard';
 import { copy } from '../../../lib/cms';
 const T = copy('ty-gard');
 
-// Ty-Gard Portfolio (/products/ty-gard/, Figma 1504:27). The portfolio card is the homepage products panel
-// (variant C, without the application buttons) listing the Ty-Gard range, with the IBC 3D scene.
+// Ty-Gard Overview (/products/ty-gard/, Anton 2026-12-14): the brand's landing tab. Under the hero and the tab row,
+// the Tech Hub's Ty-Gard band unrolls with the scroll (BandUnroll; prototype /ty-gard-band/). The range itself is on
+// the Products tab (/products/ty-gard/products/, formerly Portfolio).
 const locale = 'en';
 const content = await getHomepage(locale);
 const ui = await getTexts(locale, homepageUiKeys);
-const tyGardScene = content.products.items.find((item) => item.id === 'ty-gard')?.scene;
-const items = TY_GARD.portfolio.map((item) => (item.id === 'ty-gard' ? { ...item, scene: tyGardScene } : item));
 ---
 
 <BaseLayout
@@ -23,16 +21,7 @@ const items = TY_GARD.portfolio.map((item) => (item.id === 'ty-gard' ? { ...item
   locale={locale}
   noindex
 >
-  <BrandPage tab="portfolio" content={content} ui={ui}>
-    <ProductsPanel
-      variant="c"
-      heading={T('portfolio.heading', 'Portfolio', { label: 'Section heading' })}
-      items={items}
-      model={content.products.model}
-      link={content.products.link}
-      placeholder={ui['accordion-placeholder']}
-      showApplications={false}
-      studio
-    />
+  <BrandPage tab="overview" brandSections={false} content={content} ui={ui}>
+    <BandUnroll />
   </BrandPage>
 </BaseLayout>
