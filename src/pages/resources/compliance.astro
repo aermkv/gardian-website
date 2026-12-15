@@ -638,13 +638,16 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
       position: absolute;
       left: calc(160 * var(--u));
       width: calc(1120 * var(--u));
-      top: calc(380 * var(--u));
+      top: calc(320 * var(--u));
       bottom: calc(64 * var(--u));
       column-gap: calc(80 * var(--u));
+      /* rows share the height, but never squeeze an item: a row is at least as tall as its content (Anton 2026-12-15) */
+      grid-auto-rows: minmax(min-content, 1fr);
     }
     .cmp-reg {
       gap: calc(24 * var(--u));
       padding-top: calc(18 * var(--u));
+      padding-bottom: calc(24 * var(--u));
     }
     .cmp-reg__name {
       font-size: calc(20 * var(--u));
