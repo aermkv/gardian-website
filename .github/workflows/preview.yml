@@ -39,6 +39,8 @@ jobs:
       # here and lists both versions, so someone picks one.
       - name: Compare the code's copy with the CMS
         run: node scripts/cms-extract.mjs && node scripts/cms-diff.mjs
+        env:
+          CMS_DIFF_JSON: ${{ runner.temp }}/cms-diff.json
       - name: Pull copy from the CMS
         run: node scripts/cms-pull.mjs
       - name: Redirects from the CMS SEO tab (public/_redirects)
@@ -53,11 +55,25 @@ jobs:
       - name: Copy the build in under /gardian-landing-page-preview/
         run: node scripts/gh-pages-prefix.mjs dist preview
       - name: Publish
+        id: publish
         working-directory: preview
         run: |
           git config user.name "Gardian preview bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          if git diff --cached --quiet; then echo "Nothing changed."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "Preview update: ${{ github.event_name == 'repository_dispatch' && 'CMS edit' || github.sha }}"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # Report this run to the CMS History tab, whatever happened above
+      - name: Log the build in the CMS History tab
+        if: always()
+        run: node scripts/cms-log-publish.mjs
+        env:
+          STATUS: ${{ job.status }}
+          CHANGED: ${{ steps.publish.outputs.changed }}
+          CMS_DIFF_JSON: ${{ runner.temp }}/cms-diff.json
+          PUBLISH_LOG_SECRET: ${{ secrets.PUBLISH_LOG_SECRET }}
+          TARGET: preview
+          BUILD_BRANCH: dev
+          SITE_URL: https://aermkv.github.io/gardian-landing-page-preview/homepage-d/

@@ -80,4 +80,8 @@ writeFileSync(
     '',
   ].join('\n'),
 );
+// for the History tab in the CMS (scripts/cms-log-publish.mjs)
+if (process.env.CMS_DIFF_JSON) {
+  writeFileSync(process.env.CMS_DIFF_JSON, JSON.stringify({ editorEdits: editorEdits.length + tokenEdits.length, codeChanges: codeChanges.length, newItems: newItems.length, conflicts: conflicts.length, conflictKeys: conflicts.map((c) => c.k) }));
+}
 if (conflicts.length) process.exit(2);
