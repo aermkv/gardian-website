@@ -2,37 +2,92 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BrandPage from '../../../components/product/BrandPage.astro';
 import VideoBand from '../../../components/product/VideoBand.astro';
-import Register from '../../../components/product/Register.astro';
+import ApplicationsGallery from '../../../components/product/ApplicationsGallery.astro';
 import { getHomepage, getTexts } from '../../../lib/content';
 import { homepageUiKeys } from '../../../lib/homepage-ui';
-import { SHOCK_GARD } from '../../../lib/products/shock-gard';
 import { copy } from '../../../lib/cms';
 const T = copy('shock-gard-how-it-works');
 
-// How Shock-Gard Works (/products/shock-gard/how-it-works/; sitemap: intro + autoplay video). Anton 2026-12-11: the
-// "How it works" film from shock-gard.com/product (hosted here, since the Vimeo link expires) in the screen under the
-// tabs, then the panel's components as a register like the Compliance page's dangerous goods list.
+// How Shock-Gard Works (/products/shock-gard/how-it-works/), from shock-gard.com/how-it-works (Anton 2026-12-15):
+// the film of a boxcar being loaded and secured (hosted here, since the Vimeo link expires), then the applications
+// behind that page's Auto / Cases / Kegs / Bags / Bins buttons as a gallery. The panel's own film and its anatomy moved
+// to the Overview tab. Alt text and the gallery heading and lead are Claude's wording (shock-gard.com has none).
 const locale = 'en';
 const content = await getHomepage(locale);
 const ui = await getTexts(locale, homepageUiKeys);
+const img = (name: string) => `/images/shock-gard/applications/${name}.jpg`;
+const groups = [
+  {
+    id: 'auto',
+    label: T('applications.auto', 'Auto', { label: 'Application 1' }),
+    images: [
+      { src: img('auto-1'), alt: T('applications.auto-1', 'Rendering: racks of transmissions held by Shock-Gard® panels in a boxcar', { hidden: true, label: 'Auto, picture 1: description' }) },
+      { src: img('auto-2'), alt: T('applications.auto-2', 'Rendering: a boxcar of transmission racks secured with Shock-Gard®', { hidden: true, label: 'Auto, picture 2: description' }) },
+      { src: img('auto-3'), alt: T('applications.auto-3', 'Racks of transmissions in a railcar with Shock-Gard® panels between them', { hidden: true, label: 'Auto, picture 3: description' }) },
+      { src: img('auto-4'), alt: T('applications.auto-4', 'Moving a stack of Shock-Gard® panels on a pallet jack', { hidden: true, label: 'Auto, picture 4: description' }) },
+    ],
+  },
+  {
+    id: 'cases',
+    label: T('applications.cases', 'Cases', { label: 'Application 2' }),
+    images: [
+      { src: img('cases-1'), alt: T('applications.cases-1', 'A crew installing Shock-Gard® panels against cased goods', { hidden: true, label: 'Cases, picture 1: description' }) },
+      { src: img('cases-2'), alt: T('applications.cases-2', 'Rendering: a boxcar of cased goods secured with Shock-Gard®', { hidden: true, label: 'Cases, picture 2: description' }) },
+      { src: img('cases-3'), alt: T('applications.cases-3', 'Rendering: palletized cases in a railcar with Shock-Gard® panels', { hidden: true, label: 'Cases, picture 3: description' }) },
+      { src: img('cases-4'), alt: T('applications.cases-4', 'Unloading Shock-Gard® panels from a trailer with a forklift', { hidden: true, label: 'Cases, picture 4: description' }) },
+      { src: img('cases-5'), alt: T('applications.cases-5', 'Shock-Gard® panels in a railcar loaded with cased goods', { hidden: true, label: 'Cases, picture 5: description' }) },
+      { src: img('cases-6'), alt: T('applications.cases-6', 'Shock-Gard® panels and an air bag between pallets of cased goods', { hidden: true, label: 'Cases, picture 6: description' }) },
+      { src: img('cases-7'), alt: T('applications.cases-7', 'Installing Shock-Gard® panels between pallets of canned goods', { hidden: true, label: 'Cases, picture 7: description' }) },
+    ],
+  },
+  {
+    id: 'kegs',
+    label: T('applications.kegs', 'Kegs', { label: 'Application 3' }),
+    images: [
+      { src: img('kegs-1'), alt: T('applications.kegs-1', 'Rendering: a railcar of beer kegs secured with Shock-Gard®', { hidden: true, label: 'Kegs, picture 1: description' }) },
+      { src: img('kegs-2'), alt: T('applications.kegs-2', 'Rendering: kegs on pallets held by Shock-Gard® panels', { hidden: true, label: 'Kegs, picture 2: description' }) },
+    ],
+  },
+  {
+    id: 'bags',
+    label: T('applications.bags', 'Bags', { label: 'Application 4' }),
+    images: [
+      { src: img('bags-1'), alt: T('applications.bags-1', 'Bulk bags in a railcar with Shock-Gard® panels and an air bag', { hidden: true, label: 'Bags, picture 1: description' }) },
+      { src: img('bags-2'), alt: T('applications.bags-2', 'Rendering: palletized bags held by Shock-Gard® panels', { hidden: true, label: 'Bags, picture 2: description' }) },
+      { src: img('bags-3'), alt: T('applications.bags-3', 'Rendering: a boxcar of bagged goods secured with Shock-Gard®', { hidden: true, label: 'Bags, picture 3: description' }) },
+    ],
+  },
+  {
+    id: 'bins',
+    label: T('applications.bins', 'Bins', { label: 'Application 5' }),
+    images: [
+      { src: img('bins-1'), alt: T('applications.bins-1', 'Bins in a railcar with Shock-Gard® panels and an air bag', { hidden: true, label: 'Bins, picture 1: description' }) },
+      { src: img('bins-2'), alt: T('applications.bins-2', 'A loaded boxcar behind an AAR locomotive at the test track', { hidden: true, label: 'Bins, picture 2: description' }) },
+      { src: img('bins-3'), alt: T('applications.bins-3', 'Rendering: wooden boxes in a boxcar secured with Shock-Gard®', { hidden: true, label: 'Bins, picture 3: description' }) },
+      { src: img('bins-4'), alt: T('applications.bins-4', 'Installing Shock-Gard® panels between stacked bins', { hidden: true, label: 'Bins, picture 4: description' }) },
+    ],
+  },
+];
 ---
 
-<BaseLayout title={T('meta.title', 'How Shock-Gard® Works | Gardian', { hidden: true, label: 'Page title' })} description={T('meta.description', 'How a Shock-Gard® panel absorbs impact and springs back: a shock-absorbent EPS foam core, spring-back sidewalls and fiber-reinforced facings.', { hidden: true, label: 'Meta description' })} locale={locale} noindex>
+<BaseLayout title={T('meta.title', 'How Shock-Gard® Works | Gardian', { hidden: true, label: 'Page title' })} description={T('meta.description', 'How Shock-Gard® secures a load: a boxcar loaded and secured with Shock-Gard® panels, and the panels at work with auto parts, cases, kegs, bags and bins.', { hidden: true, label: 'Meta description' })} locale={locale} noindex>
   <BrandPage brand="shock-gard" tab="how-it-works" content={content} ui={ui}>
     <h1 class="visually-hidden">{T('film.h1', 'How Shock-Gard® Works', { hidden: true, label: 'Page heading (screen readers)' })}</h1>
     <VideoBand
       id="film"
-      caption={T('film.caption', 'How it works', { label: 'Caption' })}
-      src="/videos/shock-gard/how-it-works.mp4"
-      poster="/videos/shock-gard/how-it-works-poster.jpg"
-      label={T('film.label', 'Animation: how a Shock-Gard® panel is built and how it absorbs impact', { hidden: true, label: 'Video description (screen readers)' })}
+      caption={T('film.caption', 'Loading a railcar', { label: 'Caption' })}
+      src="/videos/shock-gard/loading.mp4"
+      poster="/videos/shock-gard/loading-poster.jpg"
+      label={T('film.label', 'Animation: a boxcar loaded and secured with Shock-Gard® panels', { hidden: true, label: 'Video description (screen readers)' })}
     />
-    <Register
-      id="components"
-      caption={T('register.caption', 'Anatomy of a panel', { label: 'Caption' })}
-      heading={T('register.heading', 'Built to take the impact, again and again', { label: 'Heading' })}
-      lead={T('register.lead', 'A shock-absorbent foam core and spring-back sidewalls take the impact; fiber-reinforced facings take the wear.', { label: 'Lead' })}
-      items={SHOCK_GARD.components.map((c) => ({ name: c.title, text: c.text }))}
+    <ApplicationsGallery
+      id="applications"
+      caption={T('applications.caption', 'Applications', { label: 'Caption' })}
+      heading={T('applications.heading', 'One system for every kind of load', { label: 'Heading' })}
+      lead={T('applications.lead', 'Auto parts, cases, kegs, bags and bins: the same panels hold them in place from the loading dock to delivery.', { label: 'Lead' })}
+      groups={groups}
+      prevLabel={T('applications.prev', 'Previous picture', { hidden: true, label: 'Previous button (screen readers)' })}
+      nextLabel={T('applications.next', 'Next picture', { hidden: true, label: 'Next button (screen readers)' })}
     />
   </BrandPage>
 </BaseLayout>

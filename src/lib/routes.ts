@@ -48,7 +48,9 @@ export const TY_GARD_TABS: { id: string; label: string; href?: string }[] = [
 
 /** Shock-Gard brand pages (tab row, sitemap / handoff §6). Load Planner is the shared page, never duplicated. */
 export const SHOCK_GARD_TABS: { id: string; label: string; href?: string }[] = [
-  { id: 'portfolio', label: 'Portfolio', href: '/products/shock-gard/' },
+  // Anton 2026-12-15, as Ty-Gard: an Overview tab opens the brand (the film + anatomy of a panel); Portfolio becomes Products
+  { id: 'overview', label: 'Overview', href: '/products/shock-gard/' },
+  { id: 'products', label: 'Products', href: '/products/shock-gard/products/' },
   { id: 'how-to-use', label: 'How to Use', href: '/products/shock-gard/how-to-use/' },
   { id: 'how-it-works', label: 'How It Works', href: '/products/shock-gard/how-it-works/' },
   { id: 'how-its-made', label: 'How It’s Made', href: '/products/shock-gard/how-its-made/' },

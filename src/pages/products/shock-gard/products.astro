@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BrandPage from '../../../components/product/BrandPage.astro';
+import ProductsPanel from '../../../components/homepage/ProductsPanel.astro';
+import TopicGrid from '../../../components/product/TopicGrid.astro';
+import { getHomepage, getTexts } from '../../../lib/content';
+import { homepageUiKeys } from '../../../lib/homepage-ui';
+import { SHOCK_GARD } from '../../../lib/products/shock-gard';
+import { copy } from '../../../lib/cms';
+const T = copy('shock-gard');
+
+// Shock-Gard Products tab (/products/shock-gard/products/; the Portfolio tab at /products/shock-gard/ until 2026-12-15,
+// renamed by Anton when the Overview tab took the brand's URL, as on Ty-Gard). Sitemap: carousel → overview → link to
+// Circular Economy → specs. The carousel is the homepage products panel listing the range, with the railcar 3D scene.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+const scene = content.products.items.find((item) => item.id === 'shock-gard')?.scene;
+const items = SHOCK_GARD.portfolio.map((item) => (item.id === 'shock-gard' ? { ...item, scene } : item));
+---
+
+<BaseLayout
+  title={T('products.title', 'Shock-Gard® Products | Gardian', { hidden: true, label: 'Products tab: page title' })}
+  description={T('meta.description', 'Shock-Gard® is a safe, re-usable shock-absorbent damage prevention system: impact-tested panels that protect cargo by rail, then go back into service.', { hidden: true, label: 'Meta description' })}
+  locale={locale}
+  noindex
+>
+  <BrandPage brand="shock-gard" tab="products" content={content} ui={ui}>
+    <h1 class="visually-hidden">{T('products.h1', 'Shock-Gard® Products', { hidden: true, label: 'Products tab: heading (screen readers)' })}</h1>
+    <ProductsPanel
+      variant="c"
+      heading={T('portfolio.heading', 'Products', { label: 'Section heading' })}
+      items={items}
+      model={content.products.model}
+      link={content.products.link}
+      placeholder={ui['accordion-placeholder']}
+      showApplications={false}
+      studio
+    />
+    <TopicGrid
+      id="overview"
+      tone="dark"
+      caption={T('overview.caption', 'Overview', { label: 'Caption' })}
+      heading={T('overview.heading', 'Proven to prevent damage, built to go round again', { label: 'Heading' })}
+      lead={T('overview.lead', 'Lightweight panels with a shock-absorbent foam core, impact-tested on the railroad and stacked for the return trip.', { label: 'Lead' })}
+      columns={3}
+      numbered={false}
+      cards={[
+        { meta: SHOCK_GARD.facts[0].stat, title: T('overview.card-1-title', 'Railcars secured', { label: 'Card 1: title' }), text: SHOCK_GARD.facts[0].text },
+        { meta: SHOCK_GARD.facts[1].stat, title: T('overview.card-2-title', 'Tested and approved', { label: 'Card 2: title' }), text: SHOCK_GARD.facts[1].text },
+        { meta: T('overview.card-3-meta', 'Circular economy', { label: 'Card 3: label' }), title: T('overview.card-3-title', 'Back into service, not to landfill', { label: 'Card 3: title' }), text: T('overview.card-3', 'See how Shock-Gard® keeps securement in the loop.', { label: 'Card 3' }), href: '/products/shock-gard/circular-economy/', cta: T('overview.card-3-cta', 'Shock-Gard® circular economy →', { label: 'Card 3: link' }) },
+      ]}
+    />
+  </BrandPage>
+</BaseLayout>

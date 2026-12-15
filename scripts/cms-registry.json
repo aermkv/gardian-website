@@ -1923,14 +1923,14 @@
  {
   "doc": "shock-gard",
   "section": "portfolio",
-  "section_label": "Portfolio carousel",
+  "section_label": "Products carousel",
   "item": "panel-title",
   "label": "Shock-Gard Panel: name",
   "text": "{{shock-gard-panel}}",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 428,
+  "sort": 828,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -1938,14 +1938,14 @@
  {
   "doc": "shock-gard",
   "section": "portfolio",
-  "section_label": "Portfolio carousel",
+  "section_label": "Products carousel",
   "item": "panel",
   "label": "Shock-Gard Panel",
   "text": "A patented expandable polystyrene foam core between fiber-reinforced facings: high compression strength that absorbs shock and springs back. Tested and approved by the AAR and the US Army.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 429,
+  "sort": 829,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -1953,14 +1953,14 @@
  {
   "doc": "shock-gard",
   "section": "portfolio",
-  "section_label": "Portfolio carousel",
+  "section_label": "Products carousel",
   "item": "air-title",
   "label": "Shock-Gard Air: name",
   "text": "{{shock-gard-air}}",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 430,
+  "sort": 830,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -1968,14 +1968,14 @@
  {
   "doc": "shock-gard",
   "section": "portfolio",
-  "section_label": "Portfolio carousel",
+  "section_label": "Products carousel",
   "item": "air",
   "label": "Shock-Gard Air (placeholder)",
   "text": "",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 431,
+  "sort": 831,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -1983,14 +1983,14 @@
  {
   "doc": "shock-gard",
   "section": "portfolio",
-  "section_label": "Portfolio carousel",
+  "section_label": "Products carousel",
   "item": "void-gard-title",
   "label": "Void-Gard: name",
   "text": "{{void-gard}}",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 432,
+  "sort": 832,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -1998,14 +1998,14 @@
  {
   "doc": "shock-gard",
   "section": "portfolio",
-  "section_label": "Portfolio carousel",
+  "section_label": "Products carousel",
   "item": "void-gard",
   "label": "Void-Gard (placeholder)",
   "text": "",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 433,
+  "sort": 833,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2020,7 +2020,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 734,
+  "sort": 1134,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2035,7 +2035,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 735,
+  "sort": 1135,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2050,7 +2050,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 736,
+  "sort": 1136,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2065,7 +2065,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 737,
+  "sort": 1137,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2080,7 +2080,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 738,
+  "sort": 1138,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2095,7 +2095,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 739,
+  "sort": 1139,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2110,7 +2110,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 840,
+  "sort": 1240,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2125,7 +2125,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 841,
+  "sort": 1241,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2140,7 +2140,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 842,
+  "sort": 1242,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2155,7 +2155,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 843,
+  "sort": 1243,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2170,7 +2170,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 844,
+  "sort": 1244,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2185,7 +2185,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 945,
+  "sort": 1345,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2200,7 +2200,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 946,
+  "sort": 1346,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2215,7 +2215,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 947,
+  "sort": 1347,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2230,7 +2230,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 948,
+  "sort": 1348,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2245,7 +2245,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 949,
+  "sort": 1349,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2260,7 +2260,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 950,
+  "sort": 1350,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2275,7 +2275,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 651,
+  "sort": 1051,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2290,7 +2290,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 652,
+  "sort": 1052,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2305,7 +2305,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 653,
+  "sort": 1053,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2320,7 +2320,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 654,
+  "sort": 1054,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2446,331 +2446,331 @@
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c1-title",
   "label": "Fiber-reinforced facing: name",
   "text": "Fiber-reinforced facing",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 463,
+  "sort": 663,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c1",
   "label": "Fiber-reinforced facing",
   "text": "High tensile, rub and puncture resistance.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 464,
+  "sort": 664,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c2-title",
   "label": "Patented EPS foam core: name",
   "text": "Patented EPS foam core",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 465,
+  "sort": 665,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c2",
   "label": "Patented EPS foam core",
   "text": "Shock-absorbent foam core with high compression strength.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 466,
+  "sort": 666,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c3-title",
   "label": "Zero-gravity skates: name",
   "text": "Zero-gravity skates",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 467,
+  "sort": 667,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c3",
   "label": "Zero-gravity skates",
   "text": "Slide on a loading dock for easy handling.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 468,
+  "sort": 668,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c4-title",
   "label": "Internal locking mechanism: name",
   "text": "Internal locking mechanism",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 469,
+  "sort": 669,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c4",
   "label": "Internal locking mechanism",
   "text": "Protects the panel edges.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 470,
+  "sort": 670,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c5-title",
   "label": "Reinforced corners: name",
   "text": "Reinforced corners",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 471,
+  "sort": 671,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c5",
   "label": "Reinforced corners",
   "text": "Stand up to repeated handling.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 472,
+  "sort": 672,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c6-title",
   "label": "Shock-absorbent sidewalls: name",
   "text": "Shock-absorbent sidewalls",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 473,
+  "sort": 673,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c6",
   "label": "Shock-absorbent sidewalls",
   "text": "Geometry designed to absorb shock and spring back.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 474,
+  "sort": 674,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c7-title",
   "label": "Injection-molded sidewalls: name",
   "text": "Injection-molded sidewalls",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 475,
+  "sort": 675,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c7",
   "label": "Injection-molded sidewalls",
   "text": "Designed for elasticity, compression and snap back.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 476,
+  "sort": 676,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c8-title",
   "label": "Handles: name",
   "text": "Handles",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 477,
+  "sort": 677,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c8",
   "label": "Handles",
   "text": "For easy handling.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 478,
+  "sort": 678,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c9-title",
   "label": "Polycarbonate endcap: name",
   "text": "Polycarbonate endcap",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 479,
+  "sort": 679,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c9",
   "label": "Polycarbonate endcap",
   "text": "Keeps the panel square.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 480,
+  "sort": 680,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c10-title",
   "label": "Antimicrobial facing: name",
   "text": "Antimicrobial facing",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 481,
+  "sort": 681,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c10",
   "label": "Antimicrobial facing",
   "text": "Coated, high-tensile facing.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 482,
+  "sort": 682,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c11-title",
   "label": "RFID ready: name",
   "text": "RFID ready",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 483,
+  "sort": 683,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
  },
  {
-  "doc": "shock-gard-how-it-works",
+  "doc": "shock-gard",
   "section": "components",
-  "section_label": "Components",
+  "section_label": "Overview: components",
   "item": "c11",
   "label": "RFID ready",
   "text": "Embedded chips for inventory pool management.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 484,
+  "sort": 684,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -4067,86 +4067,86 @@
  },
  {
   "doc": "shock-gard-how-it-works",
-  "section": "meta",
-  "section_label": "Meta",
-  "item": "title",
-  "label": "Page title",
-  "text": "How {{shock-gard}} Works | {{gardian}}",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 171,
-  "files": [
-   "src/pages/products/shock-gard/how-it-works.astro"
-  ]
- },
- {
-  "doc": "shock-gard-how-it-works",
-  "section": "meta",
-  "section_label": "Meta",
-  "item": "description",
-  "label": "Meta description",
-  "text": "How a {{shock-gard}} panel absorbs impact and springs back: a shock-absorbent EPS foam core, spring-back sidewalls and fiber-reinforced facings.",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 172,
-  "files": [
-   "src/pages/products/shock-gard/how-it-works.astro"
-  ]
- },
- {
-  "doc": "shock-gard-how-it-works",
-  "section": "film",
-  "section_label": "Film",
-  "item": "h1",
-  "label": "Page heading (screen readers)",
-  "text": "How {{shock-gard}} Works",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 273,
-  "files": [
-   "src/pages/products/shock-gard/how-it-works.astro"
-  ]
- },
- {
-  "doc": "shock-gard-how-it-works",
-  "section": "film",
-  "section_label": "Film",
-  "item": "caption",
-  "label": "Caption",
-  "text": "How it works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "auto",
+  "label": "Application 1",
+  "text": "Auto",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 274,
+  "sort": 371,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
  },
  {
   "doc": "shock-gard-how-it-works",
-  "section": "film",
-  "section_label": "Film",
-  "item": "label",
-  "label": "Video description (screen readers)",
-  "text": "Animation: how a {{shock-gard}} panel is built and how it absorbs impact",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "auto-1",
+  "label": "Auto, picture 1: description",
+  "text": "Rendering: racks of transmissions held by {{shock-gard}} panels in a boxcar",
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 275,
+  "sort": 372,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
  },
  {
   "doc": "shock-gard-how-it-works",
-  "section": "register",
-  "section_label": "Anatomy of a panel",
-  "item": "caption",
-  "label": "Caption",
-  "text": "Anatomy of a panel",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "auto-2",
+  "label": "Auto, picture 2: description",
+  "text": "Rendering: a boxcar of transmission racks secured with {{shock-gard}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 373,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "auto-3",
+  "label": "Auto, picture 3: description",
+  "text": "Racks of transmissions in a railcar with {{shock-gard}} panels between them",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 374,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "auto-4",
+  "label": "Auto, picture 4: description",
+  "text": "Moving a stack of {{shock-gard}} panels on a pallet jack",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 375,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "cases",
+  "label": "Application 2",
+  "text": "Cases",
   "hidden": false,
   "is_link": false,
   "href": null,
@@ -4157,12 +4157,12 @@
  },
  {
   "doc": "shock-gard-how-it-works",
-  "section": "register",
-  "section_label": "Anatomy of a panel",
-  "item": "heading",
-  "label": "Heading",
-  "text": "Built to take the impact, again and again",
-  "hidden": false,
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "cases-1",
+  "label": "Cases, picture 1: description",
+  "text": "A crew installing {{shock-gard}} panels against cased goods",
+  "hidden": true,
   "is_link": false,
   "href": null,
   "sort": 377,
@@ -4172,15 +4172,420 @@
  },
  {
   "doc": "shock-gard-how-it-works",
-  "section": "register",
-  "section_label": "Anatomy of a panel",
-  "item": "lead",
-  "label": "Lead",
-  "text": "A shock-absorbent foam core and spring-back sidewalls take the impact; fiber-reinforced facings take the wear.",
-  "hidden": false,
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "cases-2",
+  "label": "Cases, picture 2: description",
+  "text": "Rendering: a boxcar of cased goods secured with {{shock-gard}}",
+  "hidden": true,
   "is_link": false,
   "href": null,
   "sort": 378,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "cases-3",
+  "label": "Cases, picture 3: description",
+  "text": "Rendering: palletized cases in a railcar with {{shock-gard}} panels",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 379,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "cases-4",
+  "label": "Cases, picture 4: description",
+  "text": "Unloading {{shock-gard}} panels from a trailer with a forklift",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 380,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "cases-5",
+  "label": "Cases, picture 5: description",
+  "text": "{{shock-gard}} panels in a railcar loaded with cased goods",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 381,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "cases-6",
+  "label": "Cases, picture 6: description",
+  "text": "{{shock-gard}} panels and an air bag between pallets of cased goods",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 382,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "cases-7",
+  "label": "Cases, picture 7: description",
+  "text": "Installing {{shock-gard}} panels between pallets of canned goods",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 383,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "kegs",
+  "label": "Application 3",
+  "text": "Kegs",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 384,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "kegs-1",
+  "label": "Kegs, picture 1: description",
+  "text": "Rendering: a railcar of beer kegs secured with {{shock-gard}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 385,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "kegs-2",
+  "label": "Kegs, picture 2: description",
+  "text": "Rendering: kegs on pallets held by {{shock-gard}} panels",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 386,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "bags",
+  "label": "Application 4",
+  "text": "Bags",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 387,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "bags-1",
+  "label": "Bags, picture 1: description",
+  "text": "Bulk bags in a railcar with {{shock-gard}} panels and an air bag",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 388,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "bags-2",
+  "label": "Bags, picture 2: description",
+  "text": "Rendering: palletized bags held by {{shock-gard}} panels",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 389,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "bags-3",
+  "label": "Bags, picture 3: description",
+  "text": "Rendering: a boxcar of bagged goods secured with {{shock-gard}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 390,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "bins",
+  "label": "Application 5",
+  "text": "Bins",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 391,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "bins-1",
+  "label": "Bins, picture 1: description",
+  "text": "Bins in a railcar with {{shock-gard}} panels and an air bag",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 392,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "bins-2",
+  "label": "Bins, picture 2: description",
+  "text": "A loaded boxcar behind an AAR locomotive at the test track",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 393,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "bins-3",
+  "label": "Bins, picture 3: description",
+  "text": "Rendering: wooden boxes in a boxcar secured with {{shock-gard}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 394,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "bins-4",
+  "label": "Bins, picture 4: description",
+  "text": "Installing {{shock-gard}} panels between stacked bins",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 395,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "meta",
+  "section_label": "Meta",
+  "item": "title",
+  "label": "Page title",
+  "text": "How {{shock-gard}} Works | {{gardian}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 196,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "meta",
+  "section_label": "Meta",
+  "item": "description",
+  "label": "Meta description",
+  "text": "How {{shock-gard}} secures a load: a boxcar loaded and secured with {{shock-gard}} panels, and the panels at work with auto parts, cases, kegs, bags and bins.",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 197,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "film",
+  "section_label": "Film: loading a railcar",
+  "item": "h1",
+  "label": "Page heading (screen readers)",
+  "text": "How {{shock-gard}} Works",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 298,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "film",
+  "section_label": "Film: loading a railcar",
+  "item": "caption",
+  "label": "Caption",
+  "text": "Loading a railcar",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 299,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "film",
+  "section_label": "Film: loading a railcar",
+  "item": "label",
+  "label": "Video description (screen readers)",
+  "text": "Animation: a boxcar loaded and secured with {{shock-gard}} panels",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 200,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "caption",
+  "label": "Caption",
+  "text": "Applications",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 301,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "heading",
+  "label": "Heading",
+  "text": "One system for every kind of load",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 302,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "lead",
+  "label": "Lead",
+  "text": "Auto parts, cases, kegs, bags and bins: the same panels hold them in place from the loading dock to delivery.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 303,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "prev",
+  "label": "Previous button (screen readers)",
+  "text": "Previous picture",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 304,
+  "files": [
+   "src/pages/products/shock-gard/how-it-works.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard-how-it-works",
+  "section": "applications",
+  "section_label": "Applications gallery",
+  "item": "next",
+  "label": "Next button (screen readers)",
+  "text": "Next picture",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 305,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4195,7 +4600,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 279,
+  "sort": 206,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -4210,7 +4615,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 280,
+  "sort": 207,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -4225,7 +4630,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 281,
+  "sort": 208,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -4240,7 +4645,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 282,
+  "sort": 209,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -4255,7 +4660,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 283,
+  "sort": 210,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -4270,7 +4675,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 284,
+  "sort": 211,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -4285,7 +4690,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 185,
+  "sort": 112,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -4300,7 +4705,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 286,
+  "sort": 213,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -4315,7 +4720,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 287,
+  "sort": 214,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -4330,7 +4735,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 188,
+  "sort": 115,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -4345,7 +4750,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 189,
+  "sort": 116,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -4360,7 +4765,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 290,
+  "sort": 217,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -4375,7 +4780,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 291,
+  "sort": 218,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -4390,7 +4795,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 292,
+  "sort": 219,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -4405,7 +4810,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 493,
+  "sort": 420,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -4420,7 +4825,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 494,
+  "sort": 421,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -4435,7 +4840,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 495,
+  "sort": 422,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -4450,7 +4855,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 496,
+  "sort": 423,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -4465,7 +4870,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 497,
+  "sort": 424,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -4480,7 +4885,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 498,
+  "sort": 425,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -4495,7 +4900,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 499,
+  "sort": 426,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -4510,7 +4915,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 400,
+  "sort": 427,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -4525,7 +4930,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 401,
+  "sort": 428,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -4540,7 +4945,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 402,
+  "sort": 429,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -4555,7 +4960,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 103,
+  "sort": 130,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -4570,159 +4975,265 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 104,
+  "sort": 131,
+  "files": [
+   "src/pages/products/shock-gard/index.astro",
+   "src/pages/products/shock-gard/products.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard",
+  "section": "film",
+  "section_label": "Overview: film",
+  "item": "caption",
+  "label": "Caption",
+  "text": "How it works",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 432,
   "files": [
    "src/pages/products/shock-gard/index.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard",
+  "section": "film",
+  "section_label": "Overview: film",
+  "item": "label",
+  "label": "Video description (screen readers)",
+  "text": "Animation: how a {{shock-gard}} panel is built and how it absorbs impact",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 433,
+  "files": [
+   "src/pages/products/shock-gard/index.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard",
+  "section": "register",
+  "section_label": "Overview: anatomy of a panel",
+  "item": "caption",
+  "label": "Caption",
+  "text": "Anatomy of a panel",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 534,
+  "files": [
+   "src/pages/products/shock-gard/index.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard",
+  "section": "register",
+  "section_label": "Overview: anatomy of a panel",
+  "item": "heading",
+  "label": "Heading",
+  "text": "Built to take the impact, again and again",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 535,
+  "files": [
+   "src/pages/products/shock-gard/index.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard",
+  "section": "register",
+  "section_label": "Overview: anatomy of a panel",
+  "item": "lead",
+  "label": "Lead",
+  "text": "A shock-absorbent foam core and spring-back sidewalls take the impact; fiber-reinforced facings take the wear.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 536,
+  "files": [
+   "src/pages/products/shock-gard/index.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard",
+  "section": "products",
+  "section_label": "Products tab",
+  "item": "title",
+  "label": "Products tab: page title",
+  "text": "{{shock-gard}} Products | {{gardian}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 737,
+  "files": [
+   "src/pages/products/shock-gard/products.astro"
+  ]
+ },
+ {
+  "doc": "shock-gard",
+  "section": "products",
+  "section_label": "Products tab",
+  "item": "h1",
+  "label": "Products tab: heading (screen readers)",
+  "text": "{{shock-gard}} Products",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 738,
+  "files": [
+   "src/pages/products/shock-gard/products.astro"
   ]
  },
  {
   "doc": "shock-gard",
   "section": "portfolio",
-  "section_label": "Portfolio carousel",
+  "section_label": "Products carousel",
   "item": "heading",
   "label": "Section heading",
-  "text": "Portfolio",
+  "text": "Products",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 405,
+  "sort": 839,
   "files": [
-   "src/pages/products/shock-gard/index.astro"
+   "src/pages/products/shock-gard/products.astro"
   ]
  },
  {
   "doc": "shock-gard",
   "section": "overview",
-  "section_label": "Overview",
+  "section_label": "Products: overview cards",
   "item": "caption",
   "label": "Caption",
   "text": "Overview",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 506,
+  "sort": 940,
   "files": [
-   "src/pages/products/shock-gard/index.astro"
+   "src/pages/products/shock-gard/products.astro"
   ]
  },
  {
   "doc": "shock-gard",
   "section": "overview",
-  "section_label": "Overview",
+  "section_label": "Products: overview cards",
   "item": "heading",
   "label": "Heading",
   "text": "Proven to prevent damage, built to go round again",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 507,
+  "sort": 941,
   "files": [
-   "src/pages/products/shock-gard/index.astro"
+   "src/pages/products/shock-gard/products.astro"
   ]
  },
  {
   "doc": "shock-gard",
   "section": "overview",
-  "section_label": "Overview",
+  "section_label": "Products: overview cards",
   "item": "lead",
   "label": "Lead",
   "text": "Lightweight panels with a shock-absorbent foam core, impact-tested on the railroad and stacked for the return trip.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 508,
+  "sort": 942,
   "files": [
-   "src/pages/products/shock-gard/index.astro"
+   "src/pages/products/shock-gard/products.astro"
   ]
  },
  {
   "doc": "shock-gard",
   "section": "overview",
-  "section_label": "Overview",
+  "section_label": "Products: overview cards",
   "item": "card-1-title",
   "label": "Card 1: title",
   "text": "Railcars secured",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 509,
+  "sort": 943,
   "files": [
-   "src/pages/products/shock-gard/index.astro"
+   "src/pages/products/shock-gard/products.astro"
   ]
  },
  {
   "doc": "shock-gard",
   "section": "overview",
-  "section_label": "Overview",
+  "section_label": "Products: overview cards",
   "item": "card-2-title",
   "label": "Card 2: title",
   "text": "Tested and approved",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 510,
+  "sort": 944,
   "files": [
-   "src/pages/products/shock-gard/index.astro"
+   "src/pages/products/shock-gard/products.astro"
   ]
  },
  {
   "doc": "shock-gard",
   "section": "overview",
-  "section_label": "Overview",
+  "section_label": "Products: overview cards",
   "item": "card-3-meta",
   "label": "Card 3: label",
   "text": "Circular economy",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 511,
+  "sort": 945,
   "files": [
-   "src/pages/products/shock-gard/index.astro"
+   "src/pages/products/shock-gard/products.astro"
   ]
  },
  {
   "doc": "shock-gard",
   "section": "overview",
-  "section_label": "Overview",
+  "section_label": "Products: overview cards",
   "item": "card-3-title",
   "label": "Card 3: title",
   "text": "Back into service, not to landfill",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 512,
+  "sort": 946,
   "files": [
-   "src/pages/products/shock-gard/index.astro"
+   "src/pages/products/shock-gard/products.astro"
   ]
  },
  {
   "doc": "shock-gard",
   "section": "overview",
-  "section_label": "Overview",
+  "section_label": "Products: overview cards",
   "item": "card-3",
   "label": "Card 3",
   "text": "See how {{shock-gard}} keeps securement in the loop.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 513,
+  "sort": 947,
   "files": [
-   "src/pages/products/shock-gard/index.astro"
+   "src/pages/products/shock-gard/products.astro"
   ]
  },
  {
   "doc": "shock-gard",
   "section": "overview",
-  "section_label": "Overview",
+  "section_label": "Products: overview cards",
   "item": "card-3-cta",
   "label": "Card 3: link",
   "text": "{{shock-gard}} circular economy →",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 514,
+  "sort": 948,
   "files": [
-   "src/pages/products/shock-gard/index.astro"
+   "src/pages/products/shock-gard/products.astro"
   ]
  },
  {
@@ -4735,7 +5246,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 115,
+  "sort": 149,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -4750,7 +5261,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 116,
+  "sort": 150,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -4765,7 +5276,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 217,
+  "sort": 251,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -4780,7 +5291,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 118,
+  "sort": 152,
   "files": [
    "src/pages/products/ty-gard/index.astro"
   ]
@@ -4795,7 +5306,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 119,
+  "sort": 153,
   "files": [
    "src/pages/products/ty-gard/index.astro",
    "src/pages/products/ty-gard/products.astro"
@@ -4811,7 +5322,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 120,
+  "sort": 154,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -4826,7 +5337,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 121,
+  "sort": 155,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -4841,7 +5352,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 222,
+  "sort": 256,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -4856,7 +5367,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 923,
+  "sort": 957,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -4871,7 +5382,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 924,
+  "sort": 958,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -4886,7 +5397,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 425,
+  "sort": 459,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -4901,7 +5412,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 426,
+  "sort": 460,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -4916,7 +5427,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 427,
+  "sort": 461,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -4931,7 +5442,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 128,
+  "sort": 162,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -4946,7 +5457,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 129,
+  "sort": 163,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -4961,7 +5472,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 230,
+  "sort": 264,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -4976,7 +5487,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 231,
+  "sort": 265,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -4991,7 +5502,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 132,
+  "sort": 166,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5006,7 +5517,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 133,
+  "sort": 167,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5021,7 +5532,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 234,
+  "sort": 268,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5036,7 +5547,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 235,
+  "sort": 269,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5051,7 +5562,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#approvals",
-  "sort": 236,
+  "sort": 270,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5066,7 +5577,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 337,
+  "sort": 371,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5081,7 +5592,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 338,
+  "sort": 372,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5096,7 +5607,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 339,
+  "sort": 373,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5111,7 +5622,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 440,
+  "sort": 474,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5126,7 +5637,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 441,
+  "sort": 475,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5141,7 +5652,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 442,
+  "sort": 476,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5156,7 +5667,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 543,
+  "sort": 577,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5171,7 +5682,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 544,
+  "sort": 578,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5186,7 +5697,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 545,
+  "sort": 579,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5201,7 +5712,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/resources/load-planner/",
-  "sort": 546,
+  "sort": 580,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5216,7 +5727,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 547,
+  "sort": 581,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5231,7 +5742,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 548,
+  "sort": 582,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5246,7 +5757,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 649,
+  "sort": 683,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5261,7 +5772,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 650,
+  "sort": 684,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5276,7 +5787,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 651,
+  "sort": 685,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5291,7 +5802,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/homepage-d/#contact",
-  "sort": 352,
+  "sort": 386,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -5306,7 +5817,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 353,
+  "sort": 387,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -5321,7 +5832,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 354,
+  "sort": 388,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -5336,7 +5847,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 355,
+  "sort": 389,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -5351,7 +5862,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 356,
+  "sort": 390,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -5366,7 +5877,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 357,
+  "sort": 391,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -5381,7 +5892,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 358,
+  "sort": 392,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -5396,7 +5907,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 159,
+  "sort": 193,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -5411,7 +5922,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 160,
+  "sort": 194,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -5426,7 +5937,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 261,
+  "sort": 295,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -5441,7 +5952,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 262,
+  "sort": 296,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -5456,7 +5967,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#planner",
-  "sort": 263,
+  "sort": 297,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -5471,7 +5982,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 364,
+  "sort": 398,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]

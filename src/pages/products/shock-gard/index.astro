@@ -1,21 +1,21 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BrandPage from '../../../components/product/BrandPage.astro';
-import ProductsPanel from '../../../components/homepage/ProductsPanel.astro';
-import TopicGrid from '../../../components/product/TopicGrid.astro';
+import VideoBand from '../../../components/product/VideoBand.astro';
+import Register from '../../../components/product/Register.astro';
 import { getHomepage, getTexts } from '../../../lib/content';
 import { homepageUiKeys } from '../../../lib/homepage-ui';
 import { SHOCK_GARD } from '../../../lib/products/shock-gard';
 import { copy } from '../../../lib/cms';
 const T = copy('shock-gard');
 
-// Shock-Gard Portfolio (/products/shock-gard/, sitemap: carousel → overview → link to Circular Economy → specs).
-// The carousel is the homepage products panel listing the range, with the railcar 3D scene on the panel.
+// Shock-Gard Overview (/products/shock-gard/, Anton 2026-12-15): the brand's landing tab, as on Ty-Gard. Under the hero
+// and the tab row, the "How it works" film from shock-gard.com/product (hosted here, since the Vimeo link expires), then
+// the panel's components as a register. These two were the How It Works tab until 2026-12-15; that tab now carries
+// shock-gard.com/how-it-works (the loading film and the applications). The range is on the Products tab.
 const locale = 'en';
 const content = await getHomepage(locale);
 const ui = await getTexts(locale, homepageUiKeys);
-const scene = content.products.items.find((item) => item.id === 'shock-gard')?.scene;
-const items = SHOCK_GARD.portfolio.map((item) => (item.id === 'shock-gard' ? { ...item, scene } : item));
 ---
 
 <BaseLayout
@@ -24,30 +24,20 @@ const items = SHOCK_GARD.portfolio.map((item) => (item.id === 'shock-gard' ? { .
   locale={locale}
   noindex
 >
-  <BrandPage brand="shock-gard" tab="portfolio" content={content} ui={ui}>
-    <ProductsPanel
-      variant="c"
-      heading={T('portfolio.heading', 'Portfolio', { label: 'Section heading' })}
-      items={items}
-      model={content.products.model}
-      link={content.products.link}
-      placeholder={ui['accordion-placeholder']}
-      showApplications={false}
-      studio
+  <BrandPage brand="shock-gard" tab="overview" brandSections={false} content={content} ui={ui}>
+    <VideoBand
+      id="film"
+      caption={T('film.caption', 'How it works', { label: 'Caption' })}
+      src="/videos/shock-gard/how-it-works.mp4"
+      poster="/videos/shock-gard/how-it-works-poster.jpg"
+      label={T('film.label', 'Animation: how a Shock-Gard® panel is built and how it absorbs impact', { hidden: true, label: 'Video description (screen readers)' })}
     />
-    <TopicGrid
-      id="overview"
-      tone="dark"
-      caption={T('overview.caption', 'Overview', { label: 'Caption' })}
-      heading={T('overview.heading', 'Proven to prevent damage, built to go round again', { label: 'Heading' })}
-      lead={T('overview.lead', 'Lightweight panels with a shock-absorbent foam core, impact-tested on the railroad and stacked for the return trip.', { label: 'Lead' })}
-      columns={3}
-      numbered={false}
-      cards={[
-        { meta: SHOCK_GARD.facts[0].stat, title: T('overview.card-1-title', 'Railcars secured', { label: 'Card 1: title' }), text: SHOCK_GARD.facts[0].text },
-        { meta: SHOCK_GARD.facts[1].stat, title: T('overview.card-2-title', 'Tested and approved', { label: 'Card 2: title' }), text: SHOCK_GARD.facts[1].text },
-        { meta: T('overview.card-3-meta', 'Circular economy', { label: 'Card 3: label' }), title: T('overview.card-3-title', 'Back into service, not to landfill', { label: 'Card 3: title' }), text: T('overview.card-3', 'See how Shock-Gard® keeps securement in the loop.', { label: 'Card 3' }), href: '/products/shock-gard/circular-economy/', cta: T('overview.card-3-cta', 'Shock-Gard® circular economy →', { label: 'Card 3: link' }) },
-      ]}
+    <Register
+      id="components"
+      caption={T('register.caption', 'Anatomy of a panel', { label: 'Caption' })}
+      heading={T('register.heading', 'Built to take the impact, again and again', { label: 'Heading' })}
+      lead={T('register.lead', 'A shock-absorbent foam core and spring-back sidewalls take the impact; fiber-reinforced facings take the wear.', { label: 'Lead' })}
+      items={SHOCK_GARD.components.map((c) => ({ name: c.title, text: c.text }))}
     />
   </BrandPage>
 </BaseLayout>

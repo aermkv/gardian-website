@@ -135,14 +135,18 @@
   "shock-gard": {
    "page": "shock-gard",
    "sort": 20,
-   "title": "Shock-Gard · Portfolio",
-   "note": "Portfolio tab, plus the parts every Shock-Gard tab shares.",
+   "title": "Shock-Gard · Overview & Products",
+   "note": "Overview tab (film, anatomy of a panel) and Products tab, plus the parts every Shock-Gard tab shares.",
    "sections": {
     "meta": "Meta",
     "hero": "Header",
     "intro": "Intro",
-    "portfolio": "Portfolio carousel",
-    "overview": "Overview",
+    "film": "Overview: film",
+    "register": "Overview: anatomy of a panel",
+    "components": "Overview: components",
+    "products": "Products tab",
+    "portfolio": "Products carousel",
+    "overview": "Products: overview cards",
     "facts": "Facts",
     "specs": "Technical specifications",
     "case": "Case study band",
@@ -165,12 +169,11 @@
    "page": "shock-gard-how-it-works",
    "sort": 22,
    "title": "Shock-Gard · How It Works",
-   "note": "",
+   "note": "From shock-gard.com/how-it-works: the loading film and the applications gallery (2026-12-15). The panel film and its anatomy are on the Overview tab.",
    "sections": {
     "meta": "Meta",
-    "film": "Film",
-    "register": "Anatomy of a panel",
-    "components": "Components"
+    "film": "Film: loading a railcar",
+    "applications": "Applications gallery"
    }
   },
   "shock-gard-how-its-made": {
@@ -275,6 +278,39 @@
     "doc": "shock-gard-how-its-made",
     "section": "made",
     "section_label": "Manufacturing line"
+   }
+  },
+  {
+   "from": {
+    "doc": "shock-gard-how-it-works",
+    "section": "film"
+   },
+   "to": {
+    "doc": "shock-gard",
+    "section": "film",
+    "section_label": "Overview: film"
+   }
+  },
+  {
+   "from": {
+    "doc": "shock-gard-how-it-works",
+    "section": "register"
+   },
+   "to": {
+    "doc": "shock-gard",
+    "section": "register",
+    "section_label": "Overview: anatomy of a panel"
+   }
+  },
+  {
+   "from": {
+    "doc": "shock-gard-how-it-works",
+    "section": "components"
+   },
+   "to": {
+    "doc": "shock-gard",
+    "section": "components",
+    "section_label": "Overview: components"
    }
   }
  ],

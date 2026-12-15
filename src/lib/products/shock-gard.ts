@@ -10,7 +10,8 @@ import { copy } from '../cms';
 // shock-gard-how-its-made); the strings here are the fallbacks.
 const T = copy('shock-gard');
 const USE = copy('shock-gard-how-to-use');
-const WORKS = copy('shock-gard-how-it-works');
+// the components register sits on the Overview tab (Anton 2026-12-15), so its copy is on the Shock-Gard page in the CMS
+const WORKS = copy('shock-gard');
 const MADE = copy('shock-gard-how-its-made');
 
 export const SHOCK_GARD = {
