@@ -41,6 +41,8 @@ jobs:
         run: node scripts/cms-extract.mjs && node scripts/cms-diff.mjs
       - name: Pull copy from the CMS
         run: node scripts/cms-pull.mjs
+      - name: Redirects from the CMS SEO tab (public/_redirects)
+        run: node scripts/cms-redirects.mjs
       - run: npm run build
       - name: Check out the preview repo
         uses: actions/checkout@v4
