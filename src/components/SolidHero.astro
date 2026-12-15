@@ -33,8 +33,8 @@ const trail = [{ label: 'Home', href: homeHref }, ...crumbs];
     <div class="solid__aside">
       <p class="solid__text">{text}</p>
       {cta && (
-        <a class="solid__cta hover-weight" href={cta.href} data-text={cta.label}>
-          <span>{cta.label}</span>
+        <a class="solid__cta" href={cta.href}>
+          <span class="solid__cta-label hover-weight" data-text={cta.label}>{cta.label}</span>
           <svg viewBox="0 0 25 21" aria-hidden="true"><path d="M1 10.5H23M14 1.5L23 10.5L14 19.5" /></svg>
         </a>
       )}
@@ -91,6 +91,39 @@ const trail = [{ label: 'Home', href: homeHref }, ...crumbs];
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
+    transition: stroke-width 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  /*
+   * Smooth hover (Anton 2026-12-15, "like a Tailwind transition-300"): Adelle's weights are separate fonts, so a
+   * font-weight transition jumps from Semibold to Extrabold. The Extrabold copy (::before, from data-text) fades in
+   * over the label instead, which fades out, over 300ms with Tailwind's ease (cubic-bezier(0.4, 0, 0.2, 1)); the
+   * arrow thickens with it.
+   */
+  .solid__cta-label {
+    position: relative;
+    transition: -webkit-text-fill-color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .solid__cta-label::before {
+    content: attr(data-text);
+    content: attr(data-text) / "";
+    position: absolute;
+    inset: 0;
+    font-weight: var(--hover-weight, 800);
+    -webkit-text-fill-color: currentColor;
+    opacity: 0;
+    transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    user-select: none;
+  }
+  .solid__cta:is(:hover, :focus-visible) > .solid__cta-label {
+    font-weight: 600;
+    -webkit-text-fill-color: transparent;
+  }
+  .solid__cta:is(:hover, :focus-visible) > .solid__cta-label::before {
+    opacity: 1;
+  }
+  .solid__cta:is(:hover, :focus-visible) svg {
+    stroke-width: 2.75;
   }
   .solid__heading {
     font-weight: var(--weight-bold);
