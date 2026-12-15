@@ -632,10 +632,12 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
       font-size: calc(20 * var(--u));
     }
 
+    /* each column centred on its three grid columns (120–720 / 720–1320), 40 in from the outer rule and from the
+       centre rule (Anton 2026-12-15) */
     .cmp-regs {
       position: absolute;
-      left: calc(120 * var(--u));
-      width: calc(1200 * var(--u));
+      left: calc(160 * var(--u));
+      width: calc(1120 * var(--u));
       top: calc(380 * var(--u));
       bottom: calc(64 * var(--u));
       column-gap: calc(80 * var(--u));
