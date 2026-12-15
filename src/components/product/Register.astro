@@ -21,7 +21,7 @@ const headingId = `${id}-heading`;
 const rows = Math.ceil(items.length / 2);
 ---
 
-<section class="band reg" data-reg id={id} aria-labelledby={headingId} style={`--rows:${rows}`}>
+<section class="band reg" data-reg data-dark-alt id={id} aria-labelledby={headingId} style={`--rows:${rows}`}>
   <div class="frame reg__frame">
     <GridRules tone="light" hlines={[106]} />
     <p class="reg__caption">{caption}</p>
@@ -45,7 +45,8 @@ const rows = Math.ceil(items.length / 2);
 <style>
   .reg {
     background:
-      radial-gradient(70% 55% at 85% 100%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
+      /* the lilac glow sits inside the section, fading out before its bottom edge: no cut against the next band (Anton 2026-12-15) */
+      radial-gradient(60% 45% at 82% 60%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
       radial-gradient(60% 50% at 10% 0%, rgba(32, 32, 32, 0.08), rgba(32, 32, 32, 0) 70%),
       #e8e8e8;
     color: var(--color-ink);

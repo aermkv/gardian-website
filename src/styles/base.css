@@ -303,3 +303,64 @@ a {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+
+/*
+ * Dark sections version (Anton 2026-12-15): ?sections=dark on any page (BaseLayout). The light content bands marked
+ * [data-dark-alt] (Shock-Gard anatomy register and applications gallery, the Compliance dangerous-goods list and test
+ * films) take the ground of the dark band above them. Where that band has the lilac glow low on its right, the glow
+ * is one ellipse of fixed size centred on the join: the band above shows its top half, the dark band its bottom half,
+ * so it carries on without a cut. Text #fafafa, secondary #d2c3e4.
+ */
+:root {
+  --join-glow-h: 440px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --join-glow-h: calc(495 * min(1px, 100vw / 1440));
+  }
+}
+:root[data-sections='dark'] [data-dark-alt] {
+  --dark-ground: #202020;
+  background:
+    radial-gradient(70% var(--join-glow-h) at 85% 0%, rgba(161, 134, 194, 0.3), rgba(161, 134, 194, 0) 70%),
+    var(--dark-ground);
+  color: #fafafa;
+}
+:root[data-sections='dark'] :is(.pvideo, .cmp-approvals):has(+ [data-dark-alt], + script + [data-dark-alt]) {
+  background:
+    radial-gradient(70% var(--join-glow-h) at 85% 100%, rgba(161, 134, 194, 0.3), rgba(161, 134, 194, 0) 70%),
+    var(--dark-ground, #202020);
+}
+/* Compliance: the ground of its approvals band */
+:root[data-sections='dark'] :is(.cmp-approvals, .cmp-dg, .cmp-tests) {
+  --dark-ground: #2a2530;
+}
+/* after the indigo modes band there is no glow to carry on: the tests band keeps its glow inside */
+:root[data-sections='dark'] .cmp-tests[data-dark-alt] {
+  background:
+    radial-gradient(60% 45% at 82% 60%, rgba(161, 134, 194, 0.3), rgba(161, 134, 194, 0) 70%),
+    var(--dark-ground);
+}
+:root[data-sections='dark'] [data-dark-alt] .rules {
+  --rule: var(--rule-on-dark);
+  --rule-m: var(--rule-on-dark-mobile);
+}
+:root[data-sections='dark'] [data-dark-alt] :is(.reg__caption, .reg__lead, .reg__text, .reg__ref, .agal__caption, .agal__lead, .cmp-caption, .cmp-lead, .cmp-reg__ref, .cmp-reg__doc) {
+  color: #d2c3e4;
+}
+:root[data-sections='dark'] [data-dark-alt] :is(.reg__item, .agal__tab, .cmp-reg) {
+  border-color: rgba(210, 195, 228, 0.35);
+}
+:root[data-sections='dark'] [data-dark-alt] .agal__tab {
+  color: #d2c3e4;
+}
+:root[data-sections='dark'] [data-dark-alt] .agal__tab[aria-selected='true'] {
+  color: #fafafa;
+}
+:root[data-sections='dark'] [data-dark-alt] :is(.agal__tab-n, .agal__arrow, .agal__count) {
+  color: #d2c3e4;
+}
+:root[data-sections='dark'] [data-dark-alt] .agal__set {
+  background: #2c2a31;
+}

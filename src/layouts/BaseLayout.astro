@@ -24,10 +24,24 @@ const { title, locale, description, noindex = false, bodyClass } = Astro.props;
         flash of visible-then-hidden. Without JS the .js gate is absent and [data-reveal] stays visible. */}
     <script is:inline>
       document.documentElement.classList.add('js');
+      // Light / dark sections (Anton 2026-12-15): ?sections=dark or ?sections=light picks the version and it sticks
+      // while browsing (localStorage). Dark turns the light content bands marked [data-dark-alt] dark (base.css).
+      try {
+        var v = new URLSearchParams(location.search).get('sections');
+        if (v === 'dark' || v === 'light') localStorage.setItem('gardian-sections', v);
+        document.documentElement.dataset.sections = localStorage.getItem('gardian-sections') || 'light';
+      } catch (e) {
+        document.documentElement.dataset.sections = 'light';
+      }
     </script>
     <slot name="head" />
   </head>
   <body class={bodyClass}>
     <slot />
+    <script is:inline>
+      // dark sections: the pinned menu bar reads [data-nav-theme] to turn light-on-dark over them
+      if (document.documentElement.dataset.sections === 'dark')
+        document.querySelectorAll('[data-dark-alt]').forEach(function (el) { el.setAttribute('data-nav-theme', 'dark'); });
+    </script>
   </body>
 </html>
