@@ -33,8 +33,8 @@ const trail = [{ label: 'Home', href: homeHref }, ...crumbs];
     <div class="solid__aside">
       <p class="solid__text">{text}</p>
       {cta && (
-        <a class="solid__cta hover-weight" href={cta.href} data-text={cta.label}>
-          <span>{cta.label}</span>
+        <a class="solid__cta" href={cta.href}>
+          <span class="hover-weight" data-text={cta.label}>{cta.label}</span>
           <svg viewBox="0 0 25 21" aria-hidden="true"><path d="M1 10.5H23M14 1.5L23 10.5L14 19.5" /></svg>
         </a>
       )}
