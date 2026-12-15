@@ -102,6 +102,10 @@ const { nav, labels, homeHref = '#top' } = Astro.props;
          (card y34) rather than the rule crossing the letters. */
       top: calc(20 * var(--u));
       width: calc(711 * var(--u));
+      /* the list's own line box scales with the links: at 16px it stayed 19.2px tall on narrower screens, pushing the
+         links down off the rule (seen at 1048 wide, Anton 2026-12-15) */
+      font-size: calc(var(--fs-16, 16) * var(--u));
+      line-height: 1.2;
     }
     .header__link {
       font-size: calc(var(--fs-16, 16) * var(--u));
