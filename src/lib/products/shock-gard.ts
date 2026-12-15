@@ -16,8 +16,10 @@ const MADE = copy('shock-gard-how-its-made');
 
 export const SHOCK_GARD = {
   title: T('hero.title', 'Shock-Gard®'),
-  /** 900 header photo: none of its own yet, so the homepage hero (trailer with Shock-Gard® panels) is used. */
-  heroImage: { src: '/images/products/shock-gard-hero.jpg', alt: T('hero.alt', 'A test locomotive and a boxcar with its door open, showing cargo held by Shock-Gard® panels', { hidden: true }) } as { src: string; alt: string } | undefined,
+  /** 900 header image: for now (Anton 2026-12-15) the close-up rendering from shock-gard.com (Auto application): racks of
+   * transmissions held by Shock-Gard® panels in a boxcar. To be replaced by a real-world image or a render of the
+   * Tech Hub models. */
+  heroImage: { src: '/images/products/shock-gard-hero.jpg', alt: T('hero.alt', 'Rendering: racks of transmissions held in place by Shock-Gard® panels in a boxcar', { hidden: true }) } as { src: string; alt: string } | undefined,
   intro: {
     heading: T('intro.heading', 'Reusable Shock-Absorbent Damage Prevention'),
     text: T('intro.text', 'Shock-Gard® is a safe, re-usable shock-absorbent damage prevention system: impact-tested panels that protect cargo by rail, then go back into service.'),

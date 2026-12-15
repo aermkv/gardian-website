@@ -775,7 +775,7 @@
    "doc": "shock-gard",
    "section": "hero",
    "item": "alt",
-   "text": "A test locomotive and a boxcar with its door open, showing cargo held by {{shock-gard}} panels",
+   "text": "Rendering: racks of transmissions held in place by {{shock-gard}} panels in a boxcar",
    "href": null,
    "hidden": false
   },
