@@ -4,8 +4,8 @@ import GridRules from '../homepage/GridRules.astro';
 /**
  * A 900 screen with a two-column register under a ruled line per item, in the style of the Compliance page's
  * "Dangerous goods" list (Anton 2026-12-11). Each item has a name and either a short reference (right-aligned,
- * like "IMDG §7.5.2.2") or a sentence under it. The items float in one after another with the scroll that brings
- * the section up (Anton 2026-12-11): all of them within that one gesture, in reverse when scrolling back.
+ * like "IMDG §7.5.2.2") or a sentence under it. The items fade and rise in as the list comes into view, two columns
+ * in reading order, as on the Compliance page (Anton 2026-12-15; [data-reveal] in base.css / scroll-fx.ts).
  * Used for the Shock-Gard® How It Works components.
  */
 interface Props {
@@ -31,7 +31,7 @@ const rows = Math.ceil(items.length / 2);
     </div>
     <ul class="reg__list">
       {items.map((item, i) => (
-        <li class:list={['reg__item', { 'reg__item--text': item.text }]} data-reg-item style={`--p:1`}>
+        <li class:list={['reg__item', { 'reg__item--text': item.text }]} data-reveal style={`--reveal-order:${(i % 2) + Math.floor(i / 2) + 1}`}>
           <span class="reg__name">{item.name}</span>
           {item.ref && <span class="reg__ref">{item.ref}</span>}
           {item.text && <span class="reg__text">{item.text}</span>}
@@ -41,46 +41,6 @@ const rows = Math.ceil(items.length / 2);
   </div>
 </section>
 
-<script>
-  // Scroll-linked entrance. Desktop: driven by the section's own approach (its top travelling from the bottom of the
-  // screen to the top, i.e. the one step that brings it in), each item taking a short slice of it in reading order.
-  // Phones: each item eases in over a short stretch as it comes up the screen.
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = matchMedia('(min-width: 1024px)');
-  const clamp = (v: number) => Math.min(Math.max(v, 0), 1);
-  const ease = (v: number) => 1 - Math.pow(1 - v, 3);
-  document.querySelectorAll<HTMLElement>('[data-reg]').forEach((section) => {
-    const items = Array.from(section.querySelectorAll<HTMLElement>('[data-reg-item]'));
-    const n = items.length;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const vh = innerHeight;
-      if (reduced.matches) {
-        items.forEach((item) => item.style.setProperty('--p', '1'));
-        return;
-      }
-      if (desktop.matches) {
-        const t = clamp(1 - section.getBoundingClientRect().top / vh);
-        items.forEach((item, i) => {
-          const start = 0.2 + (i * 0.5) / Math.max(n - 1, 1);
-          item.style.setProperty('--p', ease(clamp((t - start) / 0.3)).toFixed(3));
-        });
-      } else {
-        items.forEach((item) => {
-          const top = item.getBoundingClientRect().top;
-          item.style.setProperty('--p', ease(clamp((vh * 0.95 - top) / (vh * 0.22))).toFixed(3));
-        });
-      }
-    };
-    const request = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    addEventListener('scroll', request, { passive: true });
-    addEventListener('resize', request);
-    update();
-  });
-</script>
 
 <style>
   .reg {
@@ -117,9 +77,6 @@ const rows = Math.ceil(items.length / 2);
     grid-auto-rows: 1fr;
   }
   .reg__item {
-    opacity: var(--p);
-    transform: translateY(calc((1 - var(--p)) * 48px));
-    will-change: opacity, transform;
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -173,17 +130,21 @@ const rows = Math.ceil(items.length / 2);
       width: calc(760 * var(--u));
       font-size: calc(20 * var(--u));
     }
+    /* as the Compliance page's list (Anton 2026-12-15): each column centred on its three grid columns, 40 in from the
+       outer and centre rules; rows share the height but never squeeze an item */
     .reg__list {
       position: absolute;
-      left: calc(120 * var(--u));
-      width: calc(1200 * var(--u));
-      top: calc(340 * var(--u));
+      left: calc(160 * var(--u));
+      width: calc(1120 * var(--u));
+      top: calc(320 * var(--u));
       bottom: calc(64 * var(--u));
       column-gap: calc(80 * var(--u));
+      grid-auto-rows: minmax(min-content, 1fr);
     }
     .reg__item {
       gap: calc(24 * var(--u));
       padding-top: calc(16 * var(--u));
+      padding-bottom: calc(16 * var(--u));
     }
     .reg__item--text {
       gap: calc(4 * var(--u));
