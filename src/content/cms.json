@@ -3674,6 +3674,30 @@
    "text": "{{shock-gard}} Products",
    "href": null,
    "hidden": true
+  },
+  {
+   "doc": "shared",
+   "section": "footer",
+   "item": "sections-label",
+   "text": "Page colors",
+   "href": null,
+   "hidden": true
+  },
+  {
+   "doc": "shared",
+   "section": "footer",
+   "item": "sections-light",
+   "text": "Light",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "shared",
+   "section": "footer",
+   "item": "sections-dark",
+   "text": "Dark",
+   "href": null,
+   "hidden": false
   }
  ],
  "pages": []

@@ -17,9 +17,9 @@ interface Props {
 const { id = 'film', caption, src, poster, label } = Astro.props;
 ---
 
-<section class="band pvideo" id={id} aria-label={label} data-nav-theme="dark">
+<section class="band pvideo" id={id} aria-label={label} data-dark-alt>
   <div class="frame pvideo__frame">
-    <GridRules tone="dark" hlines={[106]} />
+    <GridRules tone="light" hlines={[106]} />
     <p class="pvideo__caption">{caption}</p>
     <div class="pvideo__card" data-reveal>
       <video class="pvideo__video" data-pvideo data-src={src} poster={poster} muted loop playsinline preload="none" aria-label={label}></video>
@@ -45,11 +45,14 @@ const { id = 'film', caption, src, poster, label } = Astro.props;
 </script>
 
 <style>
+  /* Light by default (Anton 2026-12-15): the light ground of the band under it, so the two read as one; in the dark
+     sections version (base.css) it is the dark film band again. */
   .pvideo {
     background:
-      radial-gradient(70% 55% at 85% 100%, rgba(161, 134, 194, 0.3), rgba(161, 134, 194, 0) 70%),
-      #202020;
-    color: var(--color-lilac);
+      radial-gradient(60% 45% at 82% 60%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
+      radial-gradient(60% 50% at 10% 0%, rgba(32, 32, 32, 0.08), rgba(32, 32, 32, 0) 70%),
+      #e8e8e8;
+    color: var(--color-ink);
   }
   .pvideo__caption {
     margin: 0;

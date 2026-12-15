@@ -364,3 +364,14 @@ a {
 :root[data-sections='dark'] [data-dark-alt] .agal__set {
   background: #2c2a31;
 }
+
+/* light version: the band after a (light) film band drops its top-left shade, so there is no seam at the join */
+:root:not([data-sections='dark']) :is(.pvideo + [data-dark-alt], .pvideo + script + [data-dark-alt]) {
+  background:
+    radial-gradient(60% 45% at 82% 60%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
+    #e8e8e8;
+}
+/* dark version: the film band is the dark band with the glow low on its right (carried into the band below) */
+:root[data-sections='dark'] .pvideo {
+  color: var(--color-lilac);
+}

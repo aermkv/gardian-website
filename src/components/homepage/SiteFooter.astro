@@ -1,6 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import { routeFor } from '../../lib/routes';
+import { copy } from '../../lib/cms';
+const SH = copy('shared');
 
 interface Props {
   footer: {
@@ -17,6 +19,10 @@ interface Props {
 }
 
 const { footer, labels, homeHref = '#top', routes } = Astro.props;
+// the light / dark sections switch (Anton 2026-12-15): small and faint, under the tagline
+const sectionsLabel = SH('footer.sections-label', 'Page colors', { hidden: true, label: 'Light / dark switch (screen readers)' });
+const sectionsLight = SH('footer.sections-light', 'Light', { label: 'Light / dark switch: light' });
+const sectionsDark = SH('footer.sections-dark', 'Dark', { label: 'Light / dark switch: dark' });
 ---
 
 <footer class="footer" data-nav-theme="dark">
@@ -32,6 +38,11 @@ const { footer, labels, homeHref = '#top', routes } = Astro.props;
         <Icon name="logo-wordmark" class="footer__wordmark" />
       </a>
       <p class="footer__tagline">{footer.tagline}</p>
+      <div class="footer__sections" role="group" aria-label={sectionsLabel}>
+        <button class="footer__sections-btn" type="button" data-sections-set="light" aria-pressed="true">{sectionsLight}</button>
+        <span class="footer__sections-sep" aria-hidden="true">/</span>
+        <button class="footer__sections-btn" type="button" data-sections-set="dark" aria-pressed="false">{sectionsDark}</button>
+      </div>
     </div>
     <nav class="footer__nav" aria-label={labels.footerNavigation}>
       {footer.columns.map((column) => (
@@ -76,6 +87,26 @@ const { footer, labels, homeHref = '#top', routes } = Astro.props;
   </div>
 </footer>
 
+<script is:inline>
+  // Light / dark sections switch (BaseLayout sets html[data-sections] before paint). Choosing reloads the page in place,
+  // so the menu bar and every band pick the version up; a ?sections= in the address would override it, so it goes.
+  (function () {
+    var current = document.documentElement.dataset.sections || 'light';
+    document.querySelectorAll('[data-sections-set]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-sections-set') === current));
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-sections-set');
+        if (v === current) return;
+        try { localStorage.setItem('gardian-sections', v); } catch (e) {}
+        var url = new URL(location.href);
+        url.searchParams.delete('sections');
+        history.replaceState(null, '', url);
+        location.reload();
+      });
+    });
+  })();
+</script>
+
 <style>
   .footer {
     position: relative;
@@ -104,6 +135,33 @@ const { footer, labels, homeHref = '#top', routes } = Astro.props;
   }
   .footer__tagline {
     font-weight: var(--weight-medium);
+  }
+  .footer__sections {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 24px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: rgba(250, 250, 250, 0.35);
+  }
+  .footer__sections-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .footer__sections-btn:is(:hover, :focus-visible) {
+    color: rgba(250, 250, 250, 0.7);
+  }
+  .footer__sections-btn[aria-pressed='true'] {
+    color: rgba(250, 250, 250, 0.6);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
   }
   .footer__heading {
     font-weight: var(--weight-medium);
