@@ -160,32 +160,10 @@ a {
  * ::after copy is laid out in the hover weight, so the box is already wide enough and nothing shifts.
  */
 .hover-weight {
-  position: relative;
   display: inline-grid;
-  /*
-   * The site-wide link hover (Anton 2026-12-14/15): heavier weight, eased in and out. Adelle Sans comes in static
-   * weights (Regular, Semibold, Bold …), so font-weight itself can only switch from one face to the next: a
-   * transition on it jumps halfway through. Instead the text is drawn twice: a copy in the hover weight (::before,
-   * laid over the text in the same box and padding) fades in while the resting text fades out.
-   */
-  transition: -webkit-text-fill-color 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+  /* the site-wide link hover (Anton 2026-12-14): heavier weight, eased in and out the same way */
+  transition: font-weight 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
-/* the heavier copy, over the text */
-.hover-weight::before {
-  content: attr(data-text);
-  content: attr(data-text) / "";
-  position: absolute;
-  inset: 0;
-  box-sizing: border-box;
-  padding: inherit;
-  font-weight: var(--hover-weight, 600);
-  -webkit-text-fill-color: currentColor;
-  opacity: 0;
-  transition: opacity 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
-  pointer-events: none;
-  user-select: none;
-}
-/* an invisible copy in the hover weight sizes the box, so nothing shifts */
 .hover-weight::after {
   content: attr(data-text);
   content: attr(data-text) / "";
@@ -199,11 +177,7 @@ a {
 }
 .hover-weight:is(a, button):is(:hover, :focus-visible),
 :is(a, button):is(:hover, :focus-visible) > .hover-weight {
-  -webkit-text-fill-color: transparent;
-}
-.hover-weight:is(a, button):is(:hover, :focus-visible)::before,
-:is(a, button):is(:hover, :focus-visible) > .hover-weight::before {
-  opacity: 1;
+  font-weight: var(--hover-weight, 600);
 }
 
 :focus-visible {

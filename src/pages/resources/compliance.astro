@@ -391,6 +391,38 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
     text-decoration: none;
   }
 
+  /*
+   * Smooth hover on the regulation links (Anton 2026-12-15): Adelle's weights are separate fonts, so a font-weight
+   * transition jumps. Here the Semibold copy (::before, from data-text) fades in over the Regular text, which fades
+   * out; same resting and hover weights as the site-wide hover, only eased.
+   */
+  .cmp-reg__name.hover-weight,
+  .cmp-reg__doc {
+    position: relative;
+    transition: -webkit-text-fill-color 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .cmp-reg__name.hover-weight::before,
+  .cmp-reg__doc::before {
+    content: attr(data-text);
+    content: attr(data-text) / "";
+    position: absolute;
+    inset: 0;
+    font-weight: var(--hover-weight, 600);
+    -webkit-text-fill-color: currentColor;
+    opacity: 0;
+    transition: opacity 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+    pointer-events: none;
+    user-select: none;
+  }
+  .cmp-reg__link:is(:hover, :focus-visible) > .cmp-reg__name.hover-weight,
+  .cmp-reg__doc.hover-weight:is(:hover, :focus-visible) {
+    font-weight: var(--weight-regular);
+    -webkit-text-fill-color: transparent;
+  }
+  .cmp-reg__link:is(:hover, :focus-visible) > .cmp-reg__name.hover-weight::before,
+  .cmp-reg__doc:is(:hover, :focus-visible)::before {
+    opacity: 1;
+  }
   .cmp-reg__doc {
     width: fit-content;
     font-size: 0.8em;
