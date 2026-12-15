@@ -87,7 +87,16 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
               <ul class="cmp-regs">
                 {DANGEROUS_GOODS.map((r, i) => (
                   <li class="cmp-reg" data-reveal style={`--reveal-order:${(i % 2) + Math.floor(i / 2) + 1}`}>
-                    <span class="cmp-reg__name">{r.name}</span>
+                    <span class="cmp-reg__what">
+                      {r.href ? (
+                        <a class="cmp-reg__link" href={r.href} target="_blank" rel="noopener"><span class="cmp-reg__name hover-weight" data-text={`${r.name}\u00a0↗`}>{`${r.name}\u00a0↗`}</span></a>
+                      ) : (
+                        <span class="cmp-reg__name">{r.name}</span>
+                      )}
+                      {r.doc && (
+                        <a class="cmp-reg__doc hover-weight" href={r.doc.href} target="_blank" rel="noopener" data-text={`${r.doc.label}\u00a0↗`}>{`${r.doc.label}\u00a0↗`}</a>
+                      )}
+                    </span>
                     <span class="cmp-reg__ref">{r.ref}</span>
                   </li>
                 ))}
@@ -368,6 +377,26 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
   .cmp-reg__name {
     font-weight: var(--weight-regular);
     line-height: 1.3;
+  }
+  /* each regulation links to its source (Anton 2026-12-15); a second document sits small under the name */
+  .cmp-reg__what {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--u, 1px));
+    min-width: 0;
+  }
+  /* no underlines on the site: the arrow says it opens a document, hover is the heavier weight */
+  .cmp-reg__link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cmp-reg__doc {
+    width: fit-content;
+    font-size: 0.8em;
+    line-height: 1.3;
+    color: var(--color-indigo);
+    text-decoration: none;
   }
   .cmp-reg__ref {
     flex: none;

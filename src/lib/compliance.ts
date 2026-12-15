@@ -21,17 +21,60 @@ export const APPROVALS = [
   { id: 'imo', name: APPROVAL_NAMES[4] ?? 'International Maritime Organization', logo: '/images/compliance/imo.svg' },
 ];
 
-/** Regulations and guidelines Ty-Gard DS™ is tested and approved against (ty-gard.com). */
-export const DANGEROUS_GOODS = [
-  { name: T('dg.r1', 'International Maritime Dangerous Goods Code', { label: 'Regulation 1' }), ref: T('dg.r1-ref', 'IMDG §7.5.2.2', { label: 'Regulation 1: reference' }) },
-  { name: T('dg.r2', 'International Maritime Organization CTU Code', { label: 'Regulation 2' }), ref: T('dg.r2-ref', 'IMO CCC1/9', { label: 'Regulation 2: reference' }) },
-  { name: T('dg.r3', 'United States Army Defense Ammunition Center', { label: 'Regulation 3' }), ref: T('dg.r3-ref', 'DAC', { label: 'Regulation 3: reference' }) },
-  { name: T('dg.r4', 'United States Code of Federal Regulations', { label: 'Regulation 4' }), ref: T('dg.r4-ref', '49 CFR §174.5', { label: 'Regulation 4: reference' }) },
-  { name: T('dg.r5', 'Association of American Railroads', { label: 'Regulation 5' }), ref: T('dg.r5-ref', 'AAR', { label: 'Regulation 5: reference' }) },
-  { name: T('dg.r6', 'AAR Intermodal Loading Guide', { label: 'Regulation 6' }), ref: T('dg.r6-ref', 'AAR', { label: 'Regulation 6: reference' }) },
-  { name: T('dg.r7', 'Bureau of Explosives Pamphlet 6C', { label: 'Regulation 7' }), ref: T('dg.r7-ref', 'BOE 6C', { label: 'Regulation 7: reference' }) },
-  { name: T('dg.r8', 'ISPM 15', { label: 'Regulation 8' }), ref: T('dg.r8-ref', 'Compliant', { label: 'Regulation 8: reference' }) },
-  { name: T('dg.r9', 'European Best Practices Guidelines on Cargo Securing', { label: 'Regulation 9' }), ref: T('dg.r9-ref', 'European Commission', { label: 'Regulation 9: reference' }) },
+/**
+ * Regulations and guidelines Ty-Gard DS™ is tested and approved against (ty-gard.com; links and the AAR Circular 43-I
+ * replacing BOE Pamphlet 6C from Anton, 2026-12-15). Each name links to its source; `doc` is a second document where
+ * there is one. Every link is a CMS link (right-click the item in the Copy tab to change it).
+ */
+export const DANGEROUS_GOODS: { name: string; ref: string; href?: string; doc?: { label: string; href: string } }[] = [
+  {
+    name: T('dg.r1', 'International Maritime Dangerous Goods Code', { label: 'Regulation 1' }),
+    ref: T('dg.r1-ref', 'IMDG §7.5.2.2', { label: 'Regulation 1: reference' }),
+    href: T.href('dg.r1', 'https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MSCResolutions/MSC.556%28108%29.pdf#page=3'),
+  },
+  {
+    name: T('dg.r2', 'International Maritime Organization CTU Code', { label: 'Regulation 2' }),
+    ref: T('dg.r2-ref', 'IMO CCC1/9', { label: 'Regulation 2: reference' }),
+    href: T.href('dg.r2', 'https://www.imo.org/en/ourwork/safety/pages/ctu-code.aspx'),
+    doc: { label: T('dg.r2-doc', 'MSC.1/Circ.1497', { label: 'Regulation 2: document' }), href: T.href('dg.r2-doc', 'https://wwwcdn.imo.org/localresources/en/OurWork/Safety/Documents/1497.pdf') },
+  },
+  {
+    name: T('dg.r3', 'United States Army Defense Ammunition Center', { label: 'Regulation 3' }),
+    ref: T('dg.r3-ref', 'DAC', { label: 'Regulation 3: reference' }),
+    href: T.href('dg.r3', 'https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=36253'),
+  },
+  {
+    name: T('dg.r4', 'United States Code of Federal Regulations', { label: 'Regulation 4' }),
+    ref: T('dg.r4-ref', '49 CFR §174.5', { label: 'Regulation 4: reference' }),
+    href: T.href('dg.r4', 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-174/subpart-A/section-174.5'),
+  },
+  {
+    name: T('dg.r5', 'AAR Closed Car Loading Guides', { label: 'Regulation 5' }),
+    ref: T('dg.r5-ref', 'AAR', { label: 'Regulation 5: reference' }),
+    href: T.href('dg.r5', 'https://aar.com/standards/damage-publications.php'),
+  },
+  {
+    name: T('dg.r6', 'AAR Intermodal Loading Guide', { label: 'Regulation 6' }),
+    ref: T('dg.r6-ref', 'AAR', { label: 'Regulation 6: reference' }),
+    href: T.href('dg.r6', 'https://aar.com/standards/DPLS-content-locked/2024%20Intermodal%20Loading%20Guide.pdf'),
+    doc: { label: T('dg.r6-doc', 'For products in closed containers and trailers (2/2024)', { label: 'Regulation 6: document' }), href: T.href('dg.r6-doc', 'https://aar.com/standards/DPLS-content-locked/2024%20Intermodal%20Loading%20Guide.pdf') },
+  },
+  {
+    name: T('dg.r7', 'AAR Circular No. 43-I', { label: 'Regulation 7' }),
+    ref: T('dg.r7-ref', 'Section H: Explosives', { label: 'Regulation 7: reference' }),
+    href: T.href('dg.r7', 'https://aar.com/standards/documentServer.php?document=DPLS-content-locked%2FCircular_43.20250331.pdf'),
+  },
+  {
+    name: T('dg.r8', 'ISPM 15', { label: 'Regulation 8' }),
+    ref: T('dg.r8-ref', 'Compliant', { label: 'Regulation 8: reference' }),
+    href: T.href('dg.r8', 'https://www.ippc.int/en/publications/regulation-wood-packaging-material-international-trade-0/'),
+    doc: { label: T('dg.r8-doc', 'ISPM 15 (2018), PDF', { label: 'Regulation 8: document' }), href: T.href('dg.r8-doc', 'https://www.ippc.int/static/media/files/publication/en/2019/02/ISPM_15_2018_En_WoodPackaging_Post-CPM13_Rev_Annex1and2_Fixed_2019-02-01.pdf') },
+  },
+  {
+    name: T('dg.r9', 'European Best Practices Guidelines on Cargo Securing', { label: 'Regulation 9' }),
+    ref: T('dg.r9-ref', 'European Commission', { label: 'Regulation 9: reference' }),
+    href: T.href('dg.r9', 'https://op.europa.eu/en/publication-detail/-/publication/30c7c1dc-f26e-44af-bd4c-2434b43edd7e/language-en'),
+  },
 ];
 
 export const MODES = [
