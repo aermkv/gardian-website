@@ -14,9 +14,10 @@ import ScrollAccordion from '../../components/editorial/ScrollAccordion.astro';
 import SlideCounter from '../../components/editorial/SlideCounter.astro';
 import RingChart from '../../components/editorial/RingChart.astro';
 import IsoLoad from '../../components/editorial/IsoLoad.astro';
+import TripMap from '../../components/editorial/TripMap.astro';
 import RailImpact from '../../components/sustainability/RailImpact.astro';
 import CarbonCalculator from '../../components/sustainability/CarbonCalculator.astro';
-import { RAIL, RAIL_COPY, MILLS } from '../../lib/sustainability';
+import { RAIL, RAIL_COPY, MILLS, TRIP_CITIES, TRIP_CYCLES } from '../../lib/sustainability';
 import { getHomepage, getTexts } from '../../lib/content';
 import { homepageUiKeys } from '../../lib/homepage-ui';
 import { assetVersions } from '../../lib/asset-versions';
@@ -183,21 +184,29 @@ const S = (id: string) => SLIDES.find((x) => x.id === id)!.short;
             ]}
           />
 
-          <Slide
+          <TripMap
             id="reuse"
             short={S('reuse')}
             n={5}
             total={TOTAL}
-            side="left"
-            media="image"
-            image={{ src: '/images/products/shock-gard-hero.jpg', alt: T('reuse.alt', 'Rendering: racks of transmissions held in place by Shock-Gard® panels in a boxcar', { hidden: true, label: 'Image alt' }) }}
             caption={T('reuse.caption', 'Reuse · Shock-Gard®', { label: 'Caption' })}
             heading={T('reuse.heading', 'Used again, not thrown away', { label: 'Heading' })}
-            text={[
-              T('reuse.text-1', 'Single-use dunnage is made, used once and discarded. Shock-Gard® void fill and risers are reusable: rented, used, returned and used again. Shock-Gard® void fill is AAR approved.', { label: 'Text 1' }),
-              T('reuse.text-2', 'We help sites and receivers with load diagrams, training and a reverse logistics program, often with free or discounted return cars from the railroads, at no charge.', { label: 'Text 2' }),
+            title={T('reuse.map-title', 'Shock-Gard® panel RFID 0336108 · trip history', { label: 'Map: title' })}
+            mapLabel={T('reuse.map', 'Map of the lower 48 states and northern Mexico with the routes of one Shock-Gard® panel: 14 cycles from Dallas through Nava, Coahuila to customer sites in Denver, Hutchins, Tucson, Carlisle, Marion, Atlanta and Chino and back, 39,635 miles in all', { hidden: true, label: 'Map description (screen readers)' })}
+            labels={{
+              miles: T('reuse.map-miles', 'Miles', { label: 'Map: miles counter' }),
+              cycle: T('reuse.map-cycle', 'Cycle', { label: 'Map: cycle counter' }),
+              of: T('reuse.map-of', 'of', { label: 'Map: cycle counter, “of”' }),
+              leg: T('reuse.map-leg', 'Now', { label: 'Map: current leg' }),
+            }}
+            country={T('reuse.map-country', 'Mexico', { label: 'Map: country label' })}
+            cities={TRIP_CITIES}
+            cycles={TRIP_CYCLES}
+            blocks={[
+              { at: 0.06, text: T('reuse.text-1', 'Single-use dunnage is made, used once and discarded. Shock-Gard® void fill and risers are reusable: rented, used, returned and used again. Shock-Gard® void fill is AAR approved.', { label: 'Text 1' }) },
+              { at: 0.45, text: T('reuse.text-2', 'We help sites and receivers with load diagrams, training and a reverse logistics program, often with free or discounted return cars from the railroads, at no charge.', { label: 'Text 2' }) },
+              { at: 0.85, link: { label: T('reuse.link', 'Shock-Gard® circular economy', { label: 'Link' }), href: T.href('reuse.link', '/products/shock-gard/circular-economy/') } },
             ]}
-            link={{ label: T('reuse.link', 'Shock-Gard® circular economy', { label: 'Link' }), href: T.href('reuse.link', '/products/shock-gard/circular-economy/') }}
           />
 
           <Slide

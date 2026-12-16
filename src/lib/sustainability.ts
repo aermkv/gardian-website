@@ -71,3 +71,41 @@ export const CIRCULAR_ECONOMY = {
  * /about/sustainability/.
  */
 export const MILLS = [192.0, 190.2, 188.2, 186.6, 159.0, 152.4, 131.4, 96.6, 75.1, 62.7, 54.1, 48.9, 46.5, 42.0, 36.2, 9.6, 9.4, 9.4];
+
+/**
+ * One Shock-Gard® panel's travels (RFID 0336108, from its trip history: 14 cycles, 39,635 miles), for the trip map on
+ * /about/sustainability/. Each cycle: Dallas → Nava → the customer site → back to Dallas. Cycle 5's return leg reads
+ * "Lakeland, FL → Dallas, TX, 11 mi" in the source chart; with 11 miles it's taken as Hutchins, TX (to confirm).
+ */
+export const TRIP_CITIES = [
+  { id: 'dallas', label: 'Dallas, TX', lat: 32.7767, lon: -96.797, dx: -10, dy: -8, anchor: 'end' as const },
+  { id: 'hutchins', label: 'Hutchins, TX', lat: 32.6493, lon: -96.7111, dx: 10, dy: 14 },
+  { id: 'nava', label: 'Nava, Coahuila', lat: 28.4214, lon: -100.7656, dx: -10, dy: 16, anchor: 'end' as const },
+  { id: 'denver', label: 'Denver, CO', lat: 39.7392, lon: -104.9903 },
+  { id: 'tucson', label: 'Tucson, AZ', lat: 32.2226, lon: -110.9747, dx: -10, anchor: 'end' as const },
+  { id: 'chino', label: 'Chino, CA', lat: 34.0122, lon: -117.6889, dx: -10, anchor: 'end' as const },
+  { id: 'marion', label: 'Marion, OH', lat: 40.5887, lon: -83.1285, dx: -10, dy: -8, anchor: 'end' as const },
+  { id: 'carlisle', label: 'Carlisle, PA', lat: 40.2015, lon: -77.1889 },
+  { id: 'atlanta', label: 'Atlanta, GA', lat: 33.749, lon: -84.388 },
+];
+const cycle = (to: string, out: number, back: number): [string, string, number][] => [
+  ['dallas', 'nava', 444],
+  ['nava', to, out],
+  [to, 'dallas', back],
+];
+export const TRIP_CYCLES: [string, string, number][][] = [
+  cycle('denver', 4556, 779),
+  cycle('hutchins', 441, 11),
+  cycle('tucson', 1313, 941),
+  cycle('carlisle', 2921, 1371),
+  cycle('hutchins', 441, 11),
+  cycle('marion', 1519, 1076),
+  cycle('hutchins', 441, 11),
+  cycle('tucson', 1313, 941),
+  cycle('atlanta', 1156, 781),
+  cycle('marion', 1519, 1076),
+  cycle('carlisle', 2921, 1371),
+  cycle('hutchins', 441, 11),
+  cycle('chino', 2056, 1406),
+  cycle('marion', 1519, 1076),
+];

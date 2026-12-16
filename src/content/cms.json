@@ -5106,6 +5106,62 @@
    "text": "Top",
    "href": null,
    "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "reuse",
+   "item": "map-title",
+   "text": "{{shock-gard}} panel RFID 0336108 · trip history",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "reuse",
+   "item": "map",
+   "text": "Map of the lower 48 states and northern Mexico with the routes of one {{shock-gard}} panel: 14 cycles from Dallas through Nava, Coahuila to customer sites in Denver, Hutchins, Tucson, Carlisle, Marion, Atlanta and Chino and back, 39,635 miles in all",
+   "href": null,
+   "hidden": true
+  },
+  {
+   "doc": "sustainability",
+   "section": "reuse",
+   "item": "map-miles",
+   "text": "Miles",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "reuse",
+   "item": "map-cycle",
+   "text": "Cycle",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "reuse",
+   "item": "map-of",
+   "text": "of",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "reuse",
+   "item": "map-leg",
+   "text": "Now",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "reuse",
+   "item": "map-country",
+   "text": "Mexico",
+   "href": null,
+   "hidden": false
   }
  ],
  "pages": []

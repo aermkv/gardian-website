@@ -206,6 +206,88 @@ function initPeople(root: HTMLElement): void {
   }
 }
 
+function initTrips(root: HTMLElement): void {
+  root.querySelectorAll<HTMLElement>('[data-trip]').forEach((section) => {
+    if (!wide() || reduced()) return; // the finished map, all copy shown
+    section.dataset.live = '';
+    const legs = Array.from(section.querySelectorAll<SVGPathElement>('[data-leg]'));
+    const names = JSON.parse(section.querySelector('[data-trip-names]')?.textContent ?? '{}') as Record<string, string>;
+    const ends = JSON.parse(section.querySelector('[data-trip-legs]')?.textContent ?? '[]') as [string, string][];
+    const miles = legs.map((l) => Number(l.dataset.miles));
+    const cycles = legs.map((l) => Number(l.dataset.cycle));
+    // scroll share per leg: by distance, with a floor so the 11-mile hops still register
+    const weights = miles.map((m) => Math.max(m, 320));
+    const W = weights.reduce((a, b) => a + b, 0);
+    const lengths = legs.map((l) => l.getTotalLength());
+    const panel = section.querySelector<SVGGElement>('[data-trip-panel]');
+    const milesEl = section.querySelector<HTMLElement>('[data-trip-miles]');
+    const cycleEl = section.querySelector<HTMLElement>('[data-trip-cycle]');
+    const legEl = section.querySelector<HTMLElement>('[data-trip-leg]');
+    const cities = new Map(Array.from(section.querySelectorAll<SVGGElement>('[data-city]')).map((c) => [c.dataset.city ?? '', c]));
+    const blocks = Array.from(section.querySelectorAll<HTMLElement>('.trip__block'));
+    const fmt = new Intl.NumberFormat('en-US');
+    let last = '';
+    const update = () => {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      const span = section.offsetHeight - window.innerHeight;
+      const p = span > 0 ? (window.scrollY - top) / span : 1;
+      // a short rest at both ends: the empty map, then the finished one
+      const pp = Math.min(1, Math.max(0, (p - 0.05) / 0.88));
+      let target = pp * W;
+      let i = 0;
+      while (i < legs.length - 1 && target > weights[i]) {
+        target -= weights[i];
+        i++;
+      }
+      const frac = Math.min(1, target / weights[i]);
+      const key = `${i}:${frac.toFixed(3)}`;
+      if (key === last) return;
+      last = key;
+      let done = 0;
+      const visited = new Set<string>([ends[0][0]]);
+      legs.forEach((l, k) => {
+        const off = k < i ? 0 : k === i ? 1 - frac : 1;
+        l.style.strokeDashoffset = String(off);
+        l.classList.toggle('is-now', k === i && pp > 0 && pp < 1);
+        if (k < i) {
+          done += miles[k];
+          visited.add(ends[k][0]).add(ends[k][1]);
+        }
+      });
+      if (frac > 0.97) visited.add(ends[i][1]);
+      const traveled = pp <= 0 ? 0 : done + miles[i] * frac;
+      if (milesEl) milesEl.textContent = fmt.format(Math.round(traveled));
+      if (cycleEl) cycleEl.textContent = String(pp <= 0 ? 1 : cycles[i]);
+      if (legEl) legEl.textContent = `${names[ends[i][0]] ?? ''} → ${names[ends[i][1]] ?? ''}`;
+      if (panel) {
+        const pt = legs[i].getPointAtLength(lengths[i] * frac);
+        panel.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+      }
+      const here = frac > 0.95 ? ends[i][1] : frac < 0.05 ? ends[i][0] : '';
+      cities.forEach((c, id) => {
+        c.classList.toggle('is-visited', visited.has(id));
+        c.classList.toggle('is-here', id === here);
+      });
+      blocks.forEach((b) => {
+        if (pp >= Number(b.dataset.at ?? 0)) b.dataset.shown = '';
+        else delete b.dataset.shown;
+      });
+    };
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          update();
+        });
+      }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+}
+
 export function initEditorial(): void {
   const root = document.querySelector<HTMLElement>('.site-root');
   if (!root) return;
@@ -215,4 +297,5 @@ export function initEditorial(): void {
   initScrollAccordions(root);
   initCounter(root);
   initPeople(root);
+  initTrips(root);
 }

@@ -1,0 +1,476 @@
+---
+import { geoAlbers, geoPath } from 'd3-geo';
+import { mesh } from 'topojson-client';
+import states from 'us-atlas/states-albers-10m.json';
+
+/**
+ * Trip map (Anton 2026-12-16): a timelapse of one Shock-Gard® panel's travels, from its RFID trip history. A schematic
+ * map (state outlines from us-atlas, cities as dots) pins while you scroll; the panel's routes draw leg by leg, a dot
+ * travels along the current leg and the miles and cycle counters run up to the total. The slide's copy appears in
+ * steps as the map develops (`at`: the share of the scroll at which each block shows).
+ *
+ * Built at build time: the states come pre-projected (Albers, 975 × 610); the cities use the same projection, which
+ * also places Nava, Coahuila south of the border. Phones and reduced motion: the finished map, all copy shown.
+ */
+interface City { id: string; label: string; lat: number; lon: number; dx?: number; dy?: number; anchor?: 'start' | 'end' | 'middle' }
+interface Props {
+  id: string;
+  short: string;
+  n: number;
+  total: number;
+  caption: string;
+  heading: string;
+  title: string;
+  /** copy blocks, shown in turn as the map develops */
+  blocks: { text?: string; link?: { label: string; href: string }; at: number }[];
+  labels: { miles: string; cycle: string; of: string; leg: string };
+  cities: City[];
+  /** cycles: each a list of legs [from, to, miles] */
+  cycles: [string, string, number][][];
+  mapLabel: string;
+  /** label for the country south of the border */
+  country: string;
+}
+
+const { id, short, n, total, caption, heading, title, blocks, labels, cities, cycles, mapLabel, country } = Astro.props;
+const pad = (v: number) => String(v).padStart(2, '0');
+const headingId = `${id}-heading`;
+
+// same projection as us-atlas's pre-projected lower 48 (geoAlbersUsa's lower-48 part)
+const projection = geoAlbers().scale(1300).translate([487.5, 305]);
+const path = geoPath();
+// drop Alaska (02) and Hawaii (15): the panel never goes there and their insets would clutter the map
+const topo = states as unknown as { objects: { states: { geometries: { id: string }[] } } };
+const lower = { ...topo.objects.states, geometries: topo.objects.states.geometries.filter((g) => g.id !== '02' && g.id !== '15') };
+const statePaths = path(mesh(states as never, lower as never, (a: unknown, b: unknown) => a !== b) as never) ?? '';
+const outline = path(mesh(states as never, lower as never, (a: unknown, b: unknown) => a === b) as never) ?? '';
+
+const at: Record<string, [number, number]> = {};
+for (const c of cities) at[c.id] = projection([c.lon, c.lat]) as [number, number];
+
+// legs: gentle arcs, bent a little more on each cycle so repeated routes run as parallel strands (like the original)
+const legs: { d: string; miles: number; cycle: number; from: string; to: string }[] = [];
+cycles.forEach((cycle, k) => {
+  cycle.forEach(([from, to, miles], j) => {
+    const [x1, y1] = at[from];
+    const [x2, y2] = at[to];
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const bend = (0.1 + (k % 5) * 0.035) * (j % 2 === 0 ? 1 : -1);
+    const cx = (x1 + x2) / 2 - (dy / len) * len * bend;
+    const cy = (y1 + y2) / 2 + (dx / len) * len * bend;
+    const d = len < 4
+      ? `M${x1.toFixed(1)} ${y1.toFixed(1)} q 6 -10 ${(dx).toFixed(1)} ${(dy).toFixed(1)}`
+      : `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    legs.push({ d, miles, cycle: k + 1, from, to });
+  });
+});
+const mexico = projection([-108.6, 28.2]) as [number, number];
+const totalMiles = legs.reduce((s, l) => s + l.miles, 0);
+const name = (cid: string) => cities.find((c) => c.id === cid)?.label ?? cid;
+const fmt = (v: number) => v.toLocaleString('en-US');
+// viewBox: the lower 48 plus room south of Texas for Nava
+const VB = '20 20 935 600';
+---
+
+<section class="band trip" id={id} aria-labelledby={headingId} data-slide={short} data-trip style={`--legs:${legs.length}`}>
+  <div class="trip__stage">
+    <div class="frame trip__frame">
+      <div class="trip__text">
+        <p class="trip__count"><span>{pad(n)}</span><span aria-hidden="true">—</span><span>{pad(total)}</span></p>
+        <p class="trip__caption">{caption}</p>
+        <h2 class="trip__heading" id={headingId}>{heading}</h2>
+        <div class="trip__blocks">
+          {blocks.map((b) => (
+            <div class="trip__block" data-at={b.at}>
+              {b.text && <p>{b.text}</p>}
+              {b.link && (
+                <a class="trip__link" href={b.link.href}>
+                  <span class="hover-weight" data-text={b.link.label}>{b.link.label}</span>
+                  <svg viewBox="0 0 25 21" aria-hidden="true"><path d="M1 10.5H23M14 1.5L23 10.5L14 19.5" /></svg>
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="trip__map">
+        <p class="trip__title">{title}</p>
+        <svg class="trip__svg" viewBox={VB} role="img" aria-label={mapLabel}>
+          <path class="trip__nation" d={outline} />
+          <path class="trip__states" d={statePaths} />
+          <text class="trip__country" text-anchor="middle" x={mexico[0].toFixed(1)} y={mexico[1].toFixed(1)} aria-hidden="true">{country}</text>
+          <g class="trip__legs">
+            {legs.map((l, i) => (
+              <path class="trip__leg" d={l.d} pathLength="1" data-leg={i} data-miles={l.miles} data-cycle={l.cycle} />
+            ))}
+          </g>
+          <g class="trip__cities">
+            {cities.map((c) => (
+              <g class="trip__city" data-city={c.id} transform={`translate(${at[c.id][0].toFixed(1)} ${at[c.id][1].toFixed(1)})`}>
+                <circle class="trip__ring" r="7" />
+                <circle class="trip__pin" r="3.2" />
+                <text x={c.dx ?? 10} y={c.dy ?? 4} text-anchor={c.anchor ?? 'start'}>{c.label}</text>
+              </g>
+            ))}
+          </g>
+          <g class="trip__panel" data-trip-panel>
+            <circle class="trip__halo" r="12" />
+            <circle class="trip__dot" r="5.5" />
+          </g>
+        </svg>
+        <dl class="trip__counters" aria-live="off">
+          <div class="trip__counter trip__counter--miles">
+            <dt>{labels.miles}</dt>
+            <dd><span data-trip-miles>{fmt(totalMiles)}</span></dd>
+          </div>
+          <div class="trip__counter">
+            <dt>{labels.cycle}</dt>
+            <dd><span data-trip-cycle>{cycles.length}</span><span class="trip__of">{labels.of} {cycles.length}</span></dd>
+          </div>
+          <div class="trip__counter trip__counter--leg">
+            <dt>{labels.leg}</dt>
+            <dd data-trip-leg>{name(legs[legs.length - 1].from)} → {name(legs[legs.length - 1].to)}</dd>
+          </div>
+        </dl>
+        <script type="application/json" data-trip-names set:html={JSON.stringify(Object.fromEntries(cities.map((c) => [c.id, c.label])))} />
+        <script type="application/json" data-trip-legs set:html={JSON.stringify(legs.map((l) => [l.from, l.to]))} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trip {
+    --t-bg: #e8e8e8;
+    --t-ink: var(--color-ink);
+    --t-soft: rgba(32, 32, 32, 0.62);
+    --t-line: rgba(32, 32, 32, 0.28);
+    --t-map: rgba(57, 37, 100, 0.32);
+    --t-map-fill: rgba(250, 250, 250, 0.55);
+    --t-route: rgba(57, 37, 100, 0.28);
+    --t-route-now: #392564;
+    --t-dot: #8747ff;
+    background:
+      radial-gradient(50% 45% at 75% 55%, rgba(210, 195, 228, 0.5), rgba(210, 195, 228, 0) 70%),
+      var(--t-bg);
+    color: var(--t-ink);
+  }
+  :global(:root[data-sections='dark']) .trip {
+    --t-bg: #202020;
+    --t-ink: #fafafa;
+    --t-soft: #d2c3e4;
+    --t-line: rgba(210, 195, 228, 0.35);
+    --t-map: rgba(210, 195, 228, 0.35);
+    --t-map-fill: rgba(210, 195, 228, 0.04);
+    --t-route: rgba(136, 211, 255, 0.3);
+    --t-route-now: #88d3ff;
+    --t-dot: #88d3ff;
+    background:
+      radial-gradient(50% 45% at 75% 55%, rgba(161, 134, 194, 0.22), rgba(161, 134, 194, 0) 70%),
+      var(--t-bg);
+  }
+  .trip__count {
+    display: inline-flex;
+    align-self: flex-start;
+    gap: 0.5em;
+    margin: 0;
+    padding: 0.35em 0.9em;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+  }
+  .trip__caption,
+  .trip__title {
+    margin: 0;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--t-soft);
+  }
+  .trip__heading {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .trip__block p {
+    margin: 0;
+    font-weight: var(--weight-light);
+    line-height: 1.45;
+  }
+  .trip__link {
+    display: inline-flex;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+    font-weight: var(--weight-medium);
+  }
+  .trip__link svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+  /* copy appears in steps as the map develops (editorial.ts sets data-shown) */
+  .trip__block {
+    transition: opacity 0.7s ease, translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  :global(.js) .trip[data-live] .trip__block:not([data-shown]) {
+    opacity: 0;
+    translate: 0 18px;
+  }
+
+  .trip__map {
+    position: relative;
+  }
+  .trip__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .trip__nation {
+    fill: var(--t-map-fill);
+    stroke: var(--t-map);
+    stroke-width: 1.1;
+  }
+  .trip__states {
+    fill: none;
+    stroke: var(--t-map);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+  }
+  .trip__country {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    fill: var(--t-soft);
+    opacity: 0.6;
+  }
+  .trip__leg {
+    fill: none;
+    stroke: var(--t-route);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+  .trip__leg.is-now {
+    stroke: var(--t-route-now);
+    stroke-width: 2.2;
+  }
+  .trip__pin {
+    fill: var(--t-ink);
+  }
+  .trip__ring {
+    fill: none;
+    stroke: var(--t-ink);
+    stroke-width: 1;
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .trip__city.is-visited .trip__ring {
+    opacity: 0.6;
+    transform: none;
+  }
+  .trip__city.is-here .trip__ring {
+    opacity: 1;
+    stroke: var(--t-dot);
+    stroke-width: 1.6;
+    transform: scale(1.25);
+  }
+  .trip__city text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--t-ink);
+    opacity: 0.45;
+    transition: opacity 0.4s ease;
+  }
+  .trip__city.is-visited text {
+    opacity: 0.9;
+  }
+  .trip__dot {
+    fill: var(--t-dot);
+  }
+  .trip__halo {
+    fill: var(--t-dot);
+    opacity: 0.2;
+  }
+  .trip:not([data-live]) .trip__panel {
+    display: none;
+  }
+  .trip__counters {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    border-top: 1px solid var(--t-line);
+  }
+  .trip__counter {
+    padding-top: 0.7em;
+  }
+  .trip__counter dt {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--t-soft);
+  }
+  .trip__counter dd {
+    margin: 0.2em 0 0;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .trip__of {
+    margin-left: 0.4em;
+    font-size: 0.45em;
+    letter-spacing: 0;
+    color: var(--t-soft);
+  }
+  .trip__counter--leg dd {
+    letter-spacing: 0;
+    font-weight: 400;
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .trip {
+      height: calc(100svh * 6);
+      overflow: visible;
+    }
+    .trip__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+  }
+  @media (min-width: 1024px) {
+    .trip__frame {
+      height: calc(900 * var(--u));
+    }
+    .trip__text {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(112 * var(--u));
+      bottom: calc(96 * var(--u));
+      width: calc(400 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(18 * var(--u));
+    }
+    .trip__count,
+    .trip__caption,
+    .trip__title {
+      font-size: calc(13 * var(--u));
+    }
+    .trip__count {
+      margin-bottom: auto;
+    }
+    .trip__heading {
+      font-size: calc(var(--fs-40, 39) * var(--u));
+    }
+    .trip__blocks {
+      display: flex;
+      flex-direction: column;
+      gap: calc(16 * var(--u));
+      min-height: calc(330 * var(--u));
+    }
+    .trip__block p {
+      font-size: calc(var(--fs-18, 18) * var(--u));
+    }
+    .trip__link {
+      gap: calc(12 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .trip__link svg {
+      width: calc(20 * var(--u));
+      height: calc(17 * var(--u));
+    }
+    .trip__map {
+      position: absolute;
+      left: calc(580 * var(--u));
+      top: calc(112 * var(--u));
+      width: calc(760 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(14 * var(--u));
+    }
+    .trip__counters {
+      column-gap: calc(48 * var(--u));
+    }
+    .trip__counter dt {
+      font-size: calc(12 * var(--u));
+    }
+    .trip__counter dd {
+      font-size: calc(39 * var(--u));
+    }
+    .trip__counter--leg dd {
+      padding-top: calc(10 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .trip__frame {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding: 56px 24px 64px;
+    }
+    .trip__text {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .trip__count,
+    .trip__caption,
+    .trip__title {
+      font-size: 12px;
+    }
+    .trip__heading {
+      font-size: 28px;
+    }
+    .trip__blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .trip__block p {
+      font-size: 16px;
+    }
+    .trip__link {
+      gap: 10px;
+      font-size: 16px;
+    }
+    .trip__link svg {
+      width: 18px;
+      height: 15px;
+    }
+    .trip__map {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .trip__counters {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 20px;
+    }
+    .trip__counter--leg {
+      grid-column: 1 / -1;
+    }
+    .trip__counter dt {
+      font-size: 11px;
+    }
+    .trip__counter dd {
+      font-size: 26px;
+    }
+    .trip__counter--leg dd {
+      font-size: 14px;
+    }
+  }
+</style>
