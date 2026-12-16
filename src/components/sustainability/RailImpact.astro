@@ -264,7 +264,7 @@ const stops = items.slice(1).map((_, i) => ((i + 1) / (items.length - 1)).toFixe
   }
 
   /* ---- Phones / tablets with motion: same pinned steps; the columns become rows ---- */
-  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  @media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
     .why {
       height: calc(100svh * var(--count));
       overflow: visible;
@@ -280,7 +280,7 @@ const stops = items.slice(1).map((_, i) => ((i + 1) / (items.length - 1)).toFixe
       height: 100%;
     }
   }
-  @media (max-width: 1023px) {
+  @media (max-width: 1023.98px) {
     .why__frame {
       padding: 96px 24px 32px;
       display: flex;
@@ -341,7 +341,7 @@ const stops = items.slice(1).map((_, i) => ((i + 1) / (items.length - 1)).toFixe
     }
   }
   /* short phones: only the active row keeps its sentence, so all three bars stay on screen */
-  @media (max-width: 1023px) and (max-height: 760px) {
+  @media (max-width: 1023.98px) and (max-height: 760px) {
     .why__col:not([data-active="true"]) .why__text {
       display: none;
     }

@@ -757,7 +757,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
   }
 
   /* ---- Phones and tablets: the same blocks in flow ---- */
-  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  @media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
     .cmp-modes {
       height: calc(100svh * var(--count));
       overflow: visible;
@@ -775,7 +775,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
     }
   }
   /* phones with reduced motion: a plain sideways swipe */
-  @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  @media (max-width: 1023.98px) and (prefers-reduced-motion: reduce) {
     .cmp-cards__viewport {
       overflow-x: auto;
       scroll-snap-type: x mandatory;
@@ -785,7 +785,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
       scroll-snap-align: start;
     }
   }
-  @media (max-width: 1023px) {
+  @media (max-width: 1023.98px) {
     .cmp-sec__frame {
       padding: 72px 24px 64px;
       display: flex;

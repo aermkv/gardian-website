@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gardian preview · browser check</title>
+<style>
+  body { font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; margin: 32px; color: #202020; background: #fafafa; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { margin: 0 0 20px; color: #555; }
+  table { border-collapse: collapse; width: 100%; max-width: 760px; }
+  td { padding: 6px 10px; border-top: 1px solid #ddd; vertical-align: top; }
+  td:first-child { width: 280px; color: #555; }
+  .no { color: #b3261e; font-weight: 600; }
+  .yes { color: #1e7b34; }
+  code { font-size: 12px; word-break: break-all; }
+</style>
+</head>
+<body>
+<h1>Browser check for the Gardian preview</h1>
+<p>Please take a screenshot of this whole page and send it back. Nothing is sent anywhere.</p>
+<table id="t"></table>
+<script>
+  var rows = [];
+  function add(k, v, ok) { rows.push('<tr><td>' + k + '</td><td class="' + (ok === undefined ? '' : ok ? 'yes' : 'no') + '">' + v + '</td></tr>'); }
+  var mq = function (q) { return window.matchMedia(q).matches; };
+  var sup = function (p, v) { try { return CSS.supports(p, v); } catch (e) { return false; } };
+  add('Browser (user agent)', '<code>' + navigator.userAgent + '</code>');
+  add('Window width (CSS px)', window.innerWidth + ' &nbsp;(document: ' + document.documentElement.clientWidth + ', exact: ' + document.documentElement.getBoundingClientRect().width + ')');
+  add('Window height', window.innerHeight);
+  add('Pixel ratio (zoom × screen)', window.devicePixelRatio);
+  add('Desktop layout query (min-width: 1024px)', mq('(min-width: 1024px)') ? 'matches' : 'no', undefined);
+  add('Mobile layout query (max-width: 1023.98px)', mq('(max-width: 1023.98px)') ? 'matches' : 'no', undefined);
+  add('One of the two layouts applies', (mq('(min-width: 1024px)') || mq('(max-width: 1023.98px)')) ? 'yes' : 'NO', mq('(min-width: 1024px)') || mq('(max-width: 1023.98px)'));
+  add('New media syntax (width >= 1024px)', mq('(width >= 0px)') ? 'supported' : 'not supported', mq('(width >= 0px)'));
+  add('min() in CSS', sup('width', 'min(1px, 2px)') ? 'supported' : 'not supported', sup('width', 'min(1px, 2px)'));
+  add('Custom properties', sup('--a', '0') ? 'supported' : 'not supported', sup('--a', '0'));
+  add('Container units (cqw)', sup('width', '1cqw') ? 'supported' : 'not supported', true);
+  add(':has()', sup('selector(:has(a))', '') || (function () { try { document.querySelector(':has(a)'); return true; } catch (e) { return false; } })() ? 'supported' : 'not supported', true);
+  add('aspect-ratio', sup('aspect-ratio', '1') ? 'supported' : 'not supported', true);
+  add('inset', sup('inset', '0') ? 'supported' : 'not supported', true);
+  var probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;visibility:hidden;--u:min(1px, calc(100vw / 1440));width:calc(1440 * var(--u))';
+  document.body.appendChild(probe);
+  add('Site scale unit check (should ≈ window width, max 1440)', Math.round(probe.getBoundingClientRect().width) + ' px', probe.getBoundingClientRect().width > 100);
+  probe.remove();
+  add('Time', new Date().toString());
+  document.getElementById('t').innerHTML = rows.join('');
+</script>
+</body>
+</html>

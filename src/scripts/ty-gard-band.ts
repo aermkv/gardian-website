@@ -537,7 +537,7 @@ function initScroll(section: HTMLElement) {
     const span = Math.max(rect.height - (pin?.offsetHeight ?? innerHeight), 1);
     // phones scroll freely (no stepping): the sequence completes at 80% of the run, so the callouts hold for a
     // while before the footer comes up
-    const hold = matchMedia('(max-width: 1023px)').matches ? 0.8 : 1;
+    const hold = matchMedia('(max-width: 1023.98px)').matches ? 0.8 : 1;
     const p = reduced() ? 1 : clamp((stick - rect.top) / span / hold);
     // 0–0.7 unrolls the band, 0.62–0.9 glides to the callout view, 0.85–1 brings the callouts in
     stage.setTime(easeInOut(clamp(p / 0.7)) * 5);

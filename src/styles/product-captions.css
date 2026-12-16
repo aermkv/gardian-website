@@ -49,7 +49,7 @@
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023.98px) {
   :root [data-brand-page][data-captions] .products .products__heading,
   :root [data-brand-page][data-captions] .bsec .bsec__heading,
   :root [data-brand-page][data-captions] .specs .specs__heading,
@@ -114,7 +114,7 @@
   :root [data-captions] .lpf .lpf__help { font-size: calc(16 * var(--u)); }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023.98px) {
   :root [data-captions] .lpf .lpf__eyebrow,
   :root [data-captions] .lpf .lpf__step-n,
   :root [data-captions] .lpf .lpf__status { font-size: 13px; }

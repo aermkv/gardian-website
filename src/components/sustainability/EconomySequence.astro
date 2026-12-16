@@ -381,7 +381,7 @@ const loopStops = circular.steps.slice(1).map((_, i) => ((i + 1) / circular.step
   }
 
   /* ---- Phones / tablets with motion: same pinned steps, the cards / ring under the text ---- */
-  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  @media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
     .lin {
       height: calc(100svh * (1 + var(--count)));
       overflow: visible;
@@ -474,7 +474,7 @@ const loopStops = circular.steps.slice(1).map((_, i) => ((i + 1) / circular.step
   }
 
   /* ---- Phones / tablets with reduced motion: stacked, everything shown ---- */
-  @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  @media (max-width: 1023.98px) and (prefers-reduced-motion: reduce) {
     .lin__frame,
     .loop__frame {
       padding: 56px 24px;
