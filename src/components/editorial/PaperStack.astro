@@ -17,32 +17,24 @@ interface Props {
   text: { text: string; at: number }[];
   stats: { value: string; label: string; at: number }[];
   figure: { caption: string; value: number; unit: string };
-  /** ruler labels: the figure at a quarter, half, three quarters and full stack */
+  /** description of the drawing for screen readers */
   label: string;
   sheets?: number;
 }
 
 const { id, short, caption, heading, text, stats, figure, label, sheets = 32 } = Astro.props;
 const headingId = `${id}-heading`;
-const W = 210;
-const D = 150;
+const W = 190; // square sheets, so the stack sits centred under the figure
+const D = 190;
 const T = 3; // sheet thickness
 const STEP = 8.5; // sheet pitch: an open stack, each sheet reads on its own
 const list = Array.from({ length: sheets }, (_, i) => ({ i, b: box(0, 0, i * STEP, W, D, T) }));
 const H = sheets * STEP;
-// ruler up the front-left edge, a little in front of the stack
-const rx = -18;
-const ry = D + 18;
-const ruler = pts([iso(rx, ry, 0), iso(rx, ry, H)]);
-const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => {
-  const z = f * H;
-  const [x, y] = iso(rx, ry, z);
-  const [x2, y2] = iso(rx - 10, ry + 10, z);
-  return { f, line: pts([[x, y], [x2, y2]]), tx: x2 - 6, ty: y2 + 4, value: Math.round(figure.value * f).toLocaleString('en-US') };
-});
+// the purple top: one plate that rides up on the stack (so the top stays purple while sheets are added)
+const cap = box(0, 0, 0, W, D, T);
 const floor = pts([iso(-12, -12, 0), iso(W + 12, -12, 0), iso(W + 12, D + 12, 0), iso(-12, D + 12, 0)]);
-const minX = iso(rx - 10, ry + 10, 0)[0] - 70;
-const maxX = iso(W, 0, 0)[0] + 20;
+const minX = iso(0, D + 12, 0)[0] - 20;
+const maxX = iso(W + 12, 0, 0)[0] + 20;
 const minY = iso(0, 0, H + T)[1] - 20;
 const maxY = iso(W + 12, D + 12, 0)[1] + 20;
 ---
@@ -59,20 +51,18 @@ const maxY = iso(W + 12, D + 12, 0)[1] + 20;
         </div>
         <svg class="pstack__svg" viewBox={`${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${(maxY - minY).toFixed(0)}`} role="img" aria-label={label}>
           <polygon class="pstack__floor" points={floor} />
-          <polyline class="pstack__ruler" points={ruler} />
-          {ticks.map((t) => (
-            <g class="pstack__tick">
-              <polyline points={t.line} />
-              <text x={t.tx.toFixed(1)} y={t.ty.toFixed(1)} text-anchor="end">{t.value}</text>
-            </g>
-          ))}
           {list.map(({ i, b }) => (
-            <g class:list={['pstack__sheet', { 'is-top': i === sheets - 1 }]} data-sheet={i} data-on="true" style={`--i:${i}`}>
+            <g class="pstack__sheet" data-sheet={i} data-on="true" style={`--i:${i}`}>
               <polygon class="pstack__face pstack__face--left" points={b.left} />
               <polygon class="pstack__face pstack__face--right" points={b.right} />
               <polygon class="pstack__face pstack__face--top" points={b.top} />
             </g>
           ))}
+          <g class="pstack__cap" data-pstack-cap data-step={STEP} style={`--lift:${((sheets - 1) * STEP).toFixed(1)}`}>
+            <polygon class="pstack__face pstack__face--left" points={cap.left} />
+            <polygon class="pstack__face pstack__face--right" points={cap.right} />
+            <polygon class="pstack__face pstack__face--top" points={cap.top} />
+          </g>
         </svg>
       </div>
       <div class="pstack__text">
@@ -142,17 +132,6 @@ const maxY = iso(W + 12, D + 12, 0)[1] + 20;
     stroke-dasharray: 2 4;
     opacity: 0.5;
   }
-  .pstack__ruler,
-  .pstack__tick polyline {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 0.9;
-  }
-  .pstack__tick text {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    fill: currentColor;
-  }
   .pstack__face {
     stroke: currentColor;
     stroke-width: 0.6;
@@ -167,14 +146,18 @@ const maxY = iso(W + 12, D + 12, 0)[1] + 20;
   .pstack__face--right {
     fill: var(--iso-side-2);
   }
-  /* the newest sheet on top fills in, like the open layer of the roadmap stack */
-  .pstack__sheet.is-top .pstack__face--top {
+  /* the top of the stack stays purple: one filled plate that rides up as sheets are added */
+  .pstack__cap {
+    transform: translateY(calc(var(--lift) * -1px));
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .pstack__cap .pstack__face--top {
     fill: var(--iso-on);
   }
-  .pstack__sheet.is-top .pstack__face--left {
+  .pstack__cap .pstack__face--left {
     fill: var(--iso-on-side);
   }
-  .pstack__sheet.is-top .pstack__face--right {
+  .pstack__cap .pstack__face--right {
     fill: var(--iso-on-side-2);
   }
   /* sheets drop into place as they're added */
@@ -285,8 +268,8 @@ const maxY = iso(W + 12, D + 12, 0)[1] + 20;
     /* centred on the three left grid columns: x 120–720 */
     .pstack__visual {
       position: absolute;
-      left: calc(170 * var(--u));
-      width: calc(500 * var(--u));
+      left: calc(230 * var(--u));
+      width: calc(380 * var(--u));
       top: 50%;
       translate: 0 -50%;
       gap: calc(28 * var(--u));

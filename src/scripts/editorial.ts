@@ -460,6 +460,8 @@ function initPaperStacks(root: HTMLElement): void {
     section.dataset.live = '';
     const sheets = Array.from(section.querySelectorAll<SVGGElement>('[data-sheet]'));
     const valueEl = section.querySelector<HTMLElement>('[data-pstack-value]');
+    const cap = section.querySelector<SVGGElement>('[data-pstack-cap]');
+    const step = Number(cap?.dataset.step ?? 0);
     const value = Number(section.dataset.value);
     const shows = Array.from(section.querySelectorAll<HTMLElement>('[data-at]'));
     const fmt = new Intl.NumberFormat('en-US');
@@ -478,8 +480,9 @@ function initPaperStacks(root: HTMLElement): void {
       last = n;
       sheets.forEach((g, i) => {
         g.dataset.on = i < n ? 'true' : 'false';
-        g.classList.toggle('is-top', i === n - 1);
       });
+      // the purple top rides on the highest sheet (or rests on the floor before the first)
+      if (cap) cap.style.setProperty('--lift', String(Math.max(0, n - 1) * step));
       if (valueEl) valueEl.textContent = fmt.format(Math.round((value * n) / sheets.length));
     };
     let queued = false;
