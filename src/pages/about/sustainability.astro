@@ -15,6 +15,7 @@ import SlideCounter from '../../components/editorial/SlideCounter.astro';
 import RingChart from '../../components/editorial/RingChart.astro';
 import IsoLoad from '../../components/editorial/IsoLoad.astro';
 import TripMap from '../../components/editorial/TripMap.astro';
+import CalendarSlide from '../../components/editorial/CalendarSlide.astro';
 import RailImpact from '../../components/sustainability/RailImpact.astro';
 import CarbonCalculator from '../../components/sustainability/CarbonCalculator.astro';
 import { RAIL, RAIL_COPY, MILLS, TRIP_CITIES, TRIP_CYCLES } from '../../lib/sustainability';
@@ -84,39 +85,31 @@ const S = (id: string) => SLIDES.find((x) => x.id === id)!.short;
           homeHref={VERSION_D_HOME}
         />
         <main id="main">
-          <Slide
+          <CalendarSlide
             id="regulation"
             short={S('regulation')}
-            n={1}
-            total={TOTAL}
-            side="left"
-            media="plain"
+            from={2026}
+            to={2030}
             caption={T('regulation.caption', 'Regulation · EU PPWR', { label: 'Caption' })}
             heading={T('regulation.heading', 'Packaging rules are tightening by 2030', { label: 'Heading' })}
-            text={[
-              T('regulation.text-1', 'The EU’s Packaging and Packaging Waste Regulation (PPWR) replaces the packaging directive with stricter rules across the whole life of a package: design for recycling, less empty space, reuse targets and limits on single-use formats.', { label: 'Text 1' }),
-              T('regulation.text-2', 'Securement and dunnage aren’t technically packaging, but certain dunnage types are in scope. Many details are still being defined through implementing acts.', { label: 'Text 2' }),
+            title={T('regulation.calendar-title', 'EU PPWR timeline', { label: 'Calendar: title' })}
+            months={T.list('regulation.months', 'Jan · Feb · Mar · Apr · May · Jun · Jul · Aug · Sep · Oct · Nov · Dec', { label: 'Calendar: months' })}
+            marks={[
+              { year: 2026, label: T('regulation.mark-2026', 'Delegated act', { label: 'Calendar: 2026 milestone' }) },
+              { year: 2030, label: T('regulation.mark-2030', 'Targets apply', { label: 'Calendar: 2030 milestone' }) },
             ]}
-          >
-            <RingChart
-              mode="scale"
-              animate={false}
-              label={T('regulation.chart', 'Ring chart of PPWR thresholds on a 0 to 100% scale', { hidden: true, label: 'Chart description (screen readers)' })}
-              center={{ caption: T('regulation.center-caption', 'EU PPWR', { label: 'Chart: centre caption' }), figure: '2030', unit: T('regulation.center-unit', 'targets for packaging and dunnage', { label: 'Chart: centre text' }) }}
-              dots={[
-                { id: 'recycle', value: 25, label: T('regulation.key-1', 'Recyclability likely required of securement materials by 2030', { label: 'Key 1' }) },
-                { id: 'reuse', value: 40, label: T('regulation.key-2', 'Reuse target for transport packaging by 2030; a 2026 delegated act seeks to ease it for securement straps', { label: 'Key 2' }) },
-                { id: 'space', value: 50, label: T('regulation.key-3', 'Most empty space allowed in a package, from 2030', { label: 'Key 3' }) },
-                { id: 'aim', value: 99.9, label: T('regulation.key-4', 'Gardian’s aim: best in class, beyond the minimum', { label: 'Key 4' }) },
-              ]}
-            />
-            <dl class="keys" slot="after">
-              <div class="keys__row" data-ring-key="recycle" tabindex="0"><dt>{T('regulation.key-1-value', '20–25%', { label: 'Key 1: value' })}</dt><dd>{T('regulation.key-1', 'Recyclability likely required of securement materials by 2030', { label: 'Key 1' })}</dd></div>
-              <div class="keys__row" data-ring-key="reuse" tabindex="0"><dt>{T('regulation.key-2-value', '40%', { label: 'Key 2: value' })}</dt><dd>{T('regulation.key-2', 'Reuse target for transport packaging by 2030; a 2026 delegated act seeks to ease it for securement straps', { label: 'Key 2' })}</dd></div>
-              <div class="keys__row" data-ring-key="space" tabindex="0"><dt>{T('regulation.key-3-value', '≤ 50%', { label: 'Key 3: value' })}</dt><dd>{T('regulation.key-3', 'Most empty space allowed in a package, from 2030', { label: 'Key 3' })}</dd></div>
-              <div class="keys__row" data-ring-key="aim" tabindex="0"><dt>{T('regulation.key-4-value', '100%', { label: 'Key 4: value' })}</dt><dd>{T('regulation.key-4', 'Gardian’s aim: best in class, beyond the minimum', { label: 'Key 4' })}</dd></div>
-            </dl>
-          </Slide>
+            label={T('regulation.chart', 'Calendar running from 2026 to 2030, when the PPWR targets for packaging and dunnage apply', { hidden: true, label: 'Calendar description (screen readers)' })}
+            text={[
+              { at: 0, text: T('regulation.text-1', 'The EU’s Packaging and Packaging Waste Regulation (PPWR) replaces the packaging directive with stricter rules across the whole life of a package: design for recycling, less empty space, reuse targets and limits on single-use formats.', { label: 'Text 1' }) },
+              { at: 0.3, text: T('regulation.text-2', 'Securement and dunnage aren’t technically packaging, but certain dunnage types are in scope. Many details are still being defined through implementing acts.', { label: 'Text 2' }) },
+            ]}
+            keys={[
+              { at: 0.12, value: T('regulation.key-2-value', '40%', { label: 'Key 2: value' }), label: T('regulation.key-2', 'Reuse target for transport packaging by 2030; a 2026 delegated act seeks to ease it for securement straps', { label: 'Key 2' }) },
+              { at: 0.8, value: T('regulation.key-3-value', '≤ 50%', { label: 'Key 3: value' }), label: T('regulation.key-3', 'Most empty space allowed in a package, from 2030', { label: 'Key 3' }) },
+              { at: 0.9, value: T('regulation.key-1-value', '20–25%', { label: 'Key 1: value' }), label: T('regulation.key-1', 'Recyclability likely required of securement materials by 2030', { label: 'Key 1' }) },
+              { at: 1, value: T('regulation.key-4-value', '100%', { label: 'Key 4: value' }), label: T('regulation.key-4', 'Gardian’s aim: best in class, beyond the minimum', { label: 'Key 4' }) },
+            ]}
+          />
 
           <Slide
             id="load-factor"

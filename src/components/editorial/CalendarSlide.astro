@@ -1,0 +1,413 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+
+/**
+ * Calendar slide (Anton 2026-12-16): the section pins while a calendar runs from January of `from` to `to` as you
+ * scroll — the year rolls over, the months fill — and the copy and the key figures appear in step with it (`at`: the
+ * share of the sequence at which each shows). When the calendar reaches `to`, the smooth scroll carries on to the next
+ * section (editorial.ts). Desktop: text on the three left grid columns, the calendar centred on the three right ones
+ * (x 720–1320), no panel. Phones and reduced motion: the finished state, all copy shown.
+ */
+interface Props {
+  id: string;
+  short: string;
+  caption: string;
+  heading: string;
+  text: { text: string; at: number }[];
+  keys: { value: string; label: string; at: number }[];
+  from: number;
+  to: number;
+  months: string[];
+  /** the label over the calendar */
+  title: string;
+  /** milestones on the year ruler */
+  marks: { year: number; label: string }[];
+  label: string;
+}
+
+const { id, short, caption, heading, text, keys, from, to, months, title, marks, label } = Astro.props;
+const headingId = `${id}-heading`;
+const years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
+---
+
+<section class="band cal" id={id} aria-labelledby={headingId} data-slide={short} data-calendar data-from={from} data-to={to}>
+  <div class="cal__stage">
+    <div class="frame cal__frame">
+      <GridRules tone="light" class="cal__rules" />
+      <div class="cal__text">
+        <p class="cal__caption">{caption}</p>
+        <h2 class="cal__heading" id={headingId}>{heading}</h2>
+        {text.map((t) => <p class="cal__p" data-at={t.at}>{t.text}</p>)}
+        <dl class="cal__keys">
+          {keys.map((k) => (
+            <div class="cal__key" data-at={k.at}>
+              <dt>{k.value}</dt>
+              <dd>{k.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="cal__visual" role="img" aria-label={label}>
+        <p class="cal__title" aria-hidden="true">{title}</p>
+        <p class="cal__year" aria-hidden="true" data-cal-year>
+          {String(to).split('').map((d) => <span class="cal__digit"><span>{d}</span></span>)}
+        </p>
+        <ol class="cal__months" aria-hidden="true">
+          {months.map((m, i) => <li class="cal__month" data-month={i} data-state="past">{m}</li>)}
+        </ol>
+        <div class="cal__ruler" aria-hidden="true" style={`--n:${years.length}`}>
+          <span class="cal__track"><span class="cal__fill" data-cal-fill></span></span>
+          <ol class="cal__years">
+            {years.map((y) => (
+              <li class="cal__ryear" data-year={y} data-state="past">
+                <span class="cal__tick"></span>
+                <span class="cal__ylabel">{y}</span>
+                {marks.filter((m) => m.year === y).map((m) => <span class="cal__mark">{m.label}</span>)}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cal {
+    --c-ink: var(--color-ink);
+    --c-soft: rgba(32, 32, 32, 0.62);
+    --c-line: rgba(32, 32, 32, 0.25);
+    --c-faint: rgba(32, 32, 32, 0.12);
+    --c-on: #392564;
+    --c-on-ink: #fafafa;
+    background:
+      radial-gradient(50% 45% at 72% 50%, rgba(210, 195, 228, 0.5), rgba(210, 195, 228, 0) 70%),
+      #e8e8e8;
+    color: var(--c-ink);
+  }
+  :global(:root[data-sections='dark']) .cal {
+    --c-ink: #fafafa;
+    --c-soft: #d2c3e4;
+    --c-line: rgba(210, 195, 228, 0.35);
+    --c-faint: rgba(210, 195, 228, 0.14);
+    --c-on: #d2c3e4;
+    --c-on-ink: #202020;
+    background:
+      radial-gradient(50% 45% at 72% 50%, rgba(161, 134, 194, 0.22), rgba(161, 134, 194, 0) 70%),
+      #202020;
+  }
+  :global(:root[data-sections='dark']) .cal :global(.rules) {
+    --rule: var(--rule-on-dark);
+    --rule-m: var(--rule-on-dark-mobile);
+  }
+  .cal__caption,
+  .cal__title {
+    margin: 0;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--c-soft);
+  }
+  .cal__heading {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .cal__p {
+    margin: 0;
+    font-weight: var(--weight-light);
+    line-height: 1.45;
+  }
+  .cal__keys {
+    margin: 0;
+  }
+  .cal__key {
+    display: grid;
+    grid-template-columns: 5.5em 1fr;
+    gap: 1em;
+    padding: 0.55em 0;
+    border-top: 1px solid var(--c-line);
+  }
+  .cal__key:last-child {
+    border-bottom: 1px solid var(--c-line);
+  }
+  .cal__key dt {
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+  .cal__key dd {
+    margin: 0;
+    font-weight: var(--weight-light);
+    line-height: 1.35;
+    color: var(--c-soft);
+  }
+  /* copy and keys appear with the calendar (data-shown from editorial.ts) */
+  .cal__p,
+  .cal__key {
+    transition: opacity 0.6s ease, translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  :global(.js) .cal[data-live] :is(.cal__p, .cal__key):not([data-shown]) {
+    opacity: 0;
+    translate: 0 14px;
+  }
+
+  .cal__visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .cal__year {
+    margin: 0;
+    display: flex;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  /* a digit rolls in from above when it changes */
+  .cal__digit {
+    display: inline-block;
+    overflow: hidden;
+  }
+  .cal__digit > span {
+    display: inline-block;
+  }
+  .cal__digit.is-rolling > span {
+    animation: cal-roll 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @keyframes cal-roll {
+    from {
+      translate: 0 -0.7em;
+      opacity: 0;
+    }
+  }
+  .cal__months {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+  }
+  .cal__month {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+    color: var(--c-soft);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .cal__month[data-state='past'] {
+    background: var(--c-faint);
+    color: var(--c-ink);
+  }
+  .cal__month[data-state='now'] {
+    background: var(--c-on);
+    border-color: var(--c-on);
+    color: var(--c-on-ink);
+  }
+  .cal__ruler {
+    position: relative;
+    width: 100%;
+  }
+  .cal__track {
+    position: absolute;
+    left: calc(50% / var(--n));
+    right: calc(50% / var(--n));
+    height: 2px;
+    background: var(--c-line);
+  }
+  .cal__fill {
+    position: absolute;
+    inset: 0;
+    transform-origin: left;
+    transform: scaleX(var(--f, 1));
+    background: var(--c-on);
+  }
+  .cal__years {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(var(--n), 1fr);
+  }
+  .cal__ryear {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--font-mono);
+    color: var(--c-soft);
+  }
+  .cal__tick {
+    border: 1.5px solid var(--c-line);
+    border-radius: 50%;
+    background: var(--cal-bg, #e8e8e8);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  :global(:root[data-sections='dark']) .cal__tick {
+    --cal-bg: #202020;
+  }
+  .cal__ryear[data-state='past'] .cal__tick,
+  .cal__ryear[data-state='now'] .cal__tick {
+    background: var(--c-on);
+    border-color: var(--c-on);
+  }
+  .cal__ryear[data-state='now'] {
+    color: var(--c-ink);
+  }
+  .cal__mark {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    color: var(--c-soft);
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .cal {
+      height: calc(100svh * 5);
+      overflow: visible;
+    }
+    .cal__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+  }
+  @media (min-width: 1024px) {
+    .cal__frame {
+      height: calc(900 * var(--u));
+    }
+    .cal__text {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(112 * var(--u));
+      bottom: calc(96 * var(--u));
+      width: calc(480 * var(--u));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: calc(18 * var(--u));
+    }
+    .cal__caption,
+    .cal__title {
+      font-size: calc(13 * var(--u));
+    }
+    .cal__heading {
+      font-size: calc(var(--fs-40, 39) * var(--u));
+    }
+    .cal__p {
+      font-size: calc(var(--fs-18, 18) * var(--u));
+    }
+    .cal__keys {
+      margin-top: calc(12 * var(--u));
+    }
+    .cal__key {
+      font-size: calc(14 * var(--u));
+    }
+    /* centred on the three right grid columns: x 720–1320 */
+    .cal__visual {
+      position: absolute;
+      left: calc(760 * var(--u));
+      width: calc(520 * var(--u));
+      top: 50%;
+      translate: 0 -50%;
+      gap: calc(28 * var(--u));
+    }
+    .cal__year {
+      font-size: calc(168 * var(--u));
+    }
+    .cal__months {
+      gap: calc(8 * var(--u));
+    }
+    .cal__month {
+      height: calc(52 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    .cal__ruler {
+      margin-top: calc(16 * var(--u));
+    }
+    .cal__track {
+      top: calc(7 * var(--u));
+    }
+    .cal__years {
+      row-gap: calc(8 * var(--u));
+    }
+    .cal__ryear {
+      gap: calc(10 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    .cal__tick {
+      width: calc(16 * var(--u));
+      height: calc(16 * var(--u));
+      box-sizing: border-box;
+    }
+    .cal__mark {
+      max-width: calc(110 * var(--u));
+      font-size: calc(10 * var(--u));
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .cal__frame {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 32px;
+      padding: 48px 24px 64px;
+    }
+    .cal__text {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cal__caption,
+    .cal__title {
+      font-size: 12px;
+    }
+    .cal__heading {
+      font-size: 28px;
+    }
+    .cal__p {
+      font-size: 16px;
+    }
+    .cal__key {
+      font-size: 13px;
+    }
+    .cal__visual {
+      gap: 18px;
+    }
+    .cal__year {
+      font-size: 96px;
+    }
+    .cal__months {
+      gap: 6px;
+    }
+    .cal__month {
+      height: 36px;
+      font-size: 11px;
+    }
+    .cal__track {
+      top: 6px;
+    }
+    .cal__ryear {
+      gap: 8px;
+      font-size: 11px;
+    }
+    .cal__tick {
+      width: 14px;
+      height: 14px;
+      box-sizing: border-box;
+    }
+    .cal__mark {
+      max-width: 70px;
+      font-size: 9px;
+    }
+  }
+</style>

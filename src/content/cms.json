@@ -4311,7 +4311,7 @@
    "doc": "sustainability",
    "section": "regulation",
    "item": "chart",
-   "text": "Ring chart of PPWR thresholds on a 0 to 100% scale",
+   "text": "Calendar running from 2026 to 2030, when the PPWR targets for packaging and dunnage apply",
    "href": null,
    "hidden": true
   },
@@ -5160,6 +5160,38 @@
    "section": "reuse",
    "item": "map-country",
    "text": "Mexico",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "calendar-title",
+   "text": "EU PPWR timeline",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "months",
+   "text": "Jan · Feb · Mar · Apr · May · Jun · Jul · Aug · Sep · Oct · Nov · Dec",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "mark-2026",
+   "text": "Delegated act",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "mark-2030",
+   "text": "Targets apply",
    "href": null,
    "hidden": false
   }

@@ -23,9 +23,122 @@ function scrollToY(y: number): void {
   else window.scrollTo({ top: y, behavior: reduced() ? 'instant' : 'smooth' });
 }
 
+/*
+ * Section stops with Lenis (Anton 2026-12-16): the page glides, but a gesture never carries it past a section. One
+ * wheel / trackpad gesture moves to the next stop (the top of the next section, up or down), with the page locked
+ * while it glides there. Pinned sequences (the calendar, the roadmap, the trip map, Why rail) scroll freely inside;
+ * once a sequence reaches its end, the next gesture glides on to the next section; coming back up lands on the
+ * sequence's last frame. A gesture is the run of wheel events without a pause; its tail (trackpad momentum) is spent
+ * once it has moved the page a stop.
+ */
+interface Block { top: number; h: number; pinned: boolean; end: number }
+function blocks(root: HTMLElement): Block[] {
+  const vh = window.innerHeight;
+  const max = document.documentElement.scrollHeight - vh;
+  const els = [
+    root.querySelector<HTMLElement>('.solid, .hero, .phero'),
+    ...Array.from(root.querySelectorAll<HTMLElement>('main > section')),
+    root.querySelector<HTMLElement>('footer'),
+  ].filter((el): el is HTMLElement => !!el && el.offsetHeight > 0);
+  return els.map((el) => {
+    const top = Math.min(max, Math.round(el.getBoundingClientRect().top + window.scrollY));
+    const h = el.offsetHeight;
+    const pinned = h > vh * 1.3;
+    return { top, h, pinned, end: pinned ? Math.min(max, top + h - vh) : top };
+  });
+}
+
 function initSmooth(root: HTMLElement): void {
   if (!root.hasAttribute('data-smooth') || reduced() || !wide()) return;
-  const l = new Lenis({ lerp: 0.1, autoRaf: true, anchors: true });
+  let gliding = false;
+  let spent = false; // the current gesture has already moved the page a stop
+  let lastWheel = 0;
+  let onward = 0; // timer: from the last frame of a sequence on to the next section
+  const glide = (target: number, then?: () => void) => {
+    gliding = true;
+    spent = true;
+    l.scrollTo(target, {
+      duration: 1.15,
+      easing: (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+      lock: true,
+      onComplete: () => {
+        gliding = false;
+        then?.();
+      },
+    });
+  };
+  // a sequence has played to its end: rest on the last frame a moment, then glide on to the next section
+  const finish = (seq: Block, list: Block[]) => {
+    const next = list.find((b) => b.top > seq.end + 2);
+    l.scrollTo(seq.end, { duration: 0.5 });
+    spent = true;
+    window.clearTimeout(onward);
+    if (next) onward = window.setTimeout(() => {
+      if (Math.abs(l.targetScroll - seq.end) < 4) glide(next.top);
+    }, 900);
+  };
+  const decide = (dy: number): boolean => {
+    // true: let Lenis scroll this event itself
+    const y = l.targetScroll;
+    const list = blocks(root);
+    const vh = window.innerHeight;
+    const max = document.documentElement.scrollHeight - vh;
+    // inside a pinned sequence: free, until it would run past an end
+    const seq = list.find((b) => b.pinned && y >= b.top - 2 && y <= b.end + 2);
+    if (seq) {
+      const atEnd = y >= seq.end - 2;
+      const atStart = y <= seq.top + 2;
+      if (dy > 0 && !atEnd) {
+        if (y + dy > seq.end) {
+          finish(seq, list);
+          return false;
+        }
+        return true;
+      }
+      if (dy < 0 && !atStart) {
+        if (y + dy < seq.top) {
+          l.scrollTo(seq.top, { duration: 0.4 });
+          return false;
+        }
+        return true;
+      }
+    }
+    // a step to the next stop: tops of sections, and the last frame of a sequence when coming back up into it
+    const stops: number[] = [];
+    list.forEach((b) => {
+      stops.push(b.top);
+      if (b.pinned) stops.push(b.end);
+    });
+    const sorted = [...new Set(stops.map((v) => Math.max(0, Math.min(max, v))))].sort((a, b) => a - b);
+    let target: number | undefined;
+    if (dy > 0) {
+      // from the end of a sequence (or anywhere), the next section top below
+      target = sorted.find((v) => v > y + 2 && list.some((b) => b.top === v));
+      if (target === undefined && y < max - 2) target = max;
+    } else {
+      target = [...sorted].reverse().find((v) => v < y - 2);
+    }
+    if (target !== undefined) glide(target);
+    return false;
+  };
+  const l = new Lenis({
+    lerp: 0.1,
+    autoRaf: true,
+    anchors: true,
+    virtualScroll: (data) => {
+      const e = data.event as WheelEvent | TouchEvent | KeyboardEvent;
+      if (e.type !== 'wheel') return true; // touch stays free (touch devices don't get Lenis anyway)
+      const now = performance.now();
+      if (now - lastWheel > 180) spent = false; // a pause: a new gesture
+      lastWheel = now;
+      if (gliding || spent) return false;
+      const dy = data.deltaY;
+      if (Math.abs(dy) < 1) return false;
+      if (dy < 0) window.clearTimeout(onward);
+      // scrolling something inside the page that scrolls by itself (a form, the chat): leave it
+      return decide(dy);
+    },
+  });
   lenis = l as unknown as LenisLike;
   (window as unknown as { lenis?: unknown }).lenis = l;
   document.documentElement.classList.add('lenis');
@@ -288,6 +401,64 @@ function initTrips(root: HTMLElement): void {
   });
 }
 
+function initCalendars(root: HTMLElement): void {
+  root.querySelectorAll<HTMLElement>('[data-calendar]').forEach((section) => {
+    if (!wide() || reduced()) return; // the finished calendar, all copy shown
+    section.dataset.live = '';
+    const from = Number(section.dataset.from);
+    const to = Number(section.dataset.to);
+    const total = (to - from) * 12; // months from January of `from` to January of `to`
+    const digits = Array.from(section.querySelectorAll<HTMLElement>('.cal__digit'));
+    const months = Array.from(section.querySelectorAll<HTMLElement>('[data-month]'));
+    const years = Array.from(section.querySelectorAll<HTMLElement>('[data-year]'));
+    const fill = section.querySelector<HTMLElement>('[data-cal-fill]');
+    const shows = Array.from(section.querySelectorAll<HTMLElement>('[data-at]'));
+    let last = -1;
+    const update = () => {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      const span = section.offsetHeight - window.innerHeight;
+      const p = span > 0 ? (window.scrollY - top) / span : 1;
+      const pp = Math.min(1, Math.max(0, (p - 0.04) / 0.9));
+      shows.forEach((el) => {
+        if (pp >= Number(el.dataset.at ?? 0)) el.dataset.shown = '';
+        else delete el.dataset.shown;
+      });
+      const m = Math.round(pp * total);
+      if (m === last) return;
+      last = m;
+      const year = from + Math.floor(m / 12);
+      const month = m % 12;
+      String(year).split('').forEach((d, i) => {
+        const el = digits[i];
+        const inner = el?.firstElementChild as HTMLElement | null;
+        if (inner && inner.textContent !== d) {
+          inner.textContent = d;
+          el.classList.remove('is-rolling');
+          void el.offsetWidth;
+          el.classList.add('is-rolling');
+        }
+      });
+      months.forEach((el, i) => (el.dataset.state = i < month ? 'past' : i === month ? 'now' : 'next'));
+      years.forEach((el) => {
+        const y = Number(el.dataset.year);
+        el.dataset.state = y < year ? 'past' : y === year ? 'now' : 'next';
+      });
+      if (fill) fill.style.setProperty('--f', String(m / total));
+    };
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          update();
+        });
+      }
+    }, { passive: true });
+    update();
+  });
+}
+
 export function initEditorial(): void {
   const root = document.querySelector<HTMLElement>('.site-root');
   if (!root) return;
@@ -298,4 +469,5 @@ export function initEditorial(): void {
   initCounter(root);
   initPeople(root);
   initTrips(root);
+  initCalendars(root);
 }
