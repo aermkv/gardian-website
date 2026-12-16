@@ -1,0 +1,116 @@
+---
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import '../../styles/screens.css';
+import '../../styles/type-scale.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AssistantChat from '../../components/homepage/AssistantChat.astro';
+import SolidHero from '../../components/SolidHero.astro';
+import MegaMenu from '../../components/homepage/MegaMenu.astro';
+import PinnedMenu from '../../components/homepage/PinnedMenu.astro';
+import SiteFooter from '../../components/homepage/SiteFooter.astro';
+import PeopleList from '../../components/editorial/PeopleList.astro';
+import SlideCounter from '../../components/editorial/SlideCounter.astro';
+import { BOARD, LEADERSHIP } from '../../lib/team';
+import { getHomepage, getTexts } from '../../lib/content';
+import { homepageUiKeys } from '../../lib/homepage-ui';
+import { assetVersions } from '../../lib/asset-versions';
+import { VERSION_D_HOME, VERSION_D_ROUTES } from '../../lib/routes';
+import { copy } from '../../lib/cms';
+const T = copy('team');
+
+// Leadership (/about/team/, sitemap "Team"; Anton 2026-12-16, from gardian.com/team): the leadership team and the
+// board as twks-style collapsible lists (PeopleList), with the slide counter and smooth scrolling of the editorial
+// pages. Same shell as /about/sustainability/.
+const SLIDES = [
+  { id: 'leadership', short: T('counter.leadership', 'Leadership', { label: 'Counter: leadership' }) },
+  { id: 'board', short: T('counter.board', 'Board', { label: 'Counter: board' }) },
+];
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+const headerLabels = {
+  homeLink: ui['home-link'],
+  menuOpen: ui['menu-open'],
+  menuClose: ui['menu-close'],
+  mainNavigation: ui['main-navigation'],
+};
+
+---
+
+<BaseLayout
+  title={T('meta.title', 'Leadership | Gardian', { hidden: true, label: 'Page title' })}
+  description={T('meta.description', 'Meet the Gardian leadership team and board of directors.', { hidden: true, label: 'Meta description' })}
+  locale={locale}
+  noindex
+>
+  <div class="site-root team" data-homepage data-variant="c" data-screens data-type-scale data-captions data-version-d data-smooth data-preview-notice={ui['preview-link-notice']}>
+    <div class="page">
+      <div class="site">
+        <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
+        <SolidHero
+          heading={T('intro.heading', 'Leadership', { label: 'Heading' })}
+          text={T('intro.text', 'Gardian has protected cargo since 1961. Meet the leadership team and the board guiding the company today.', { label: 'Text' })}
+          cta={{ label: T('intro.cta', 'Meet the board', { label: 'CTA' }), href: T.href('intro.cta', '#board') }}
+          crumbs={[{ label: 'About', href: '/about/', preview: true }, { label: T('intro.crumb', 'Leadership', { label: 'Breadcrumb' }) }]}
+          nav={content.nav}
+          labels={headerLabels}
+          homeHref={VERSION_D_HOME}
+        />
+        <main id="main">
+          <PeopleList
+            id="leadership"
+            short={SLIDES[0].short}
+            n={1}
+            total={2}
+            caption={T('leadership.caption', 'Our team', { label: 'Caption' })}
+            heading={T('leadership.heading', 'Leadership team', { label: 'Heading' })}
+            lead={T('leadership.lead', 'Decades in securement, logistics and finance, led by the inventor of Ty-Gard® and Shock-Gard®.', { label: 'Lead' })}
+            people={LEADERSHIP}
+          />
+          <PeopleList
+            id="board"
+            short={SLIDES[1].short}
+            n={2}
+            total={2}
+            tone="accent"
+            caption={T('board.caption', 'Governance', { label: 'Caption' })}
+            heading={T('board.heading', 'Board of directors', { label: 'Heading' })}
+            lead={T('board.lead', 'Directors and observers from private equity, transportation, banking and the U.S. Navy.', { label: 'Lead' })}
+            people={BOARD}
+          />
+        </main>
+        <SiteFooter
+          footer={content.footer}
+          homeHref={VERSION_D_HOME}
+          routes={VERSION_D_ROUTES}
+          labels={{ homeLink: ui['home-link'], footerNavigation: ui['footer-navigation'], legalNavigation: ui['legal-navigation'] }}
+        />
+      </div>
+    </div>
+    <MegaMenu
+      tagline={content.footer.tagline}
+      columns={content.footer.columns}
+      assistant={content.assistant}
+      homeHref={VERSION_D_HOME}
+      routes={VERSION_D_ROUTES}
+      labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
+    />
+    <PinnedMenu nav={content.nav} labels={headerLabels} homeHref={VERSION_D_HOME} />
+    <SlideCounter items={SLIDES} label={T('counter.label', 'Sections on this page', { hidden: true, label: 'Counter: name (screen readers)' })} topLabel={T('counter.top', 'Top', { label: 'Counter: back to top' })} />
+  </div>
+  <AssistantChat
+    content={content.chat}
+    messages={{
+      demoNotice: ui['assistant-demo-notice'],
+      selectedLabel: ui['assistant-selected-label'],
+      previewNotice: ui['preview-link-notice'],
+    }}
+  />
+  <script type="application/json" id="asset-versions" set:html={JSON.stringify(assetVersions())} />
+  <script src="../../scripts/homepage/index.ts"></script>
+  <script>
+    import { initEditorial } from '../../scripts/editorial';
+    initEditorial();
+  </script>
+</BaseLayout>

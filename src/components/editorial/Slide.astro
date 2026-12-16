@@ -1,0 +1,329 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+
+/**
+ * Editorial slide (Anton 2026-12-16, after Vestiaire Collective's report): one 900 screen split in two halves, text on
+ * one side and a picture or a drawing on the other; consecutive slides alternate sides. Each slide is a stop of the
+ * slide counter (SlideCounter, data-slide). On arrival the media half wipes in and the text rises line by line.
+ *
+ * tone 'neutral' follows the light / dark version (light grey or charcoal); 'accent' is indigo in both.
+ * media 'image' fills the half with `image`; 'dots' is the DeepBook-style dotted panel for drawings; 'plain' is a
+ * quiet panel for charts. The default slot is the drawing; slot "after" adds content under the text (a legend, stats).
+ */
+interface Props {
+  id: string;
+  /** short name for the slide counter */
+  short: string;
+  n: number;
+  total: number;
+  side?: 'left' | 'right';
+  tone?: 'neutral' | 'accent';
+  media?: 'image' | 'dots' | 'plain';
+  image?: { src: string; alt: string; position?: string };
+  caption: string;
+  heading: string;
+  text?: string[];
+  link?: { label: string; href: string };
+}
+
+const { id, short, n, total, side = 'left', tone = 'neutral', media = 'image', image, caption, heading, text = [], link } = Astro.props;
+const pad = (v: number) => String(v).padStart(2, '0');
+const headingId = `${id}-heading`;
+---
+
+<section
+  class:list={['band', 'slide', `slide--${tone}`, `slide--text-${side}`, `slide--${media}`]}
+  id={id}
+  aria-labelledby={headingId}
+  data-slide={short}
+  data-nav-theme={tone === 'accent' ? 'dark' : undefined}
+>
+  <div class="frame slide__frame">
+    <GridRules tone={tone === 'accent' ? 'dark' : 'light'} class="slide__rules" />
+    <div class="slide__media">
+      {media === 'image' && image ? (
+        <img class="slide__img" src={image.src} alt={image.alt} loading="lazy" decoding="async" style={image.position ? `object-position:${image.position}` : undefined} />
+      ) : (
+        <div class="slide__visual"><slot /></div>
+      )}
+    </div>
+    <div class="slide__text">
+      <p class="slide__count" style="--d:0"><span>{pad(n)}</span><span aria-hidden="true">—</span><span>{pad(total)}</span></p>
+      <p class="slide__caption" style="--d:1">{caption}</p>
+      <h2 class="slide__heading" id={headingId} style="--d:2">{heading}</h2>
+      {text.map((p, i) => <p class="slide__p" style={`--d:${3 + i}`}>{p}</p>)}
+      <div class="slide__after" style={`--d:${3 + text.length}`}><slot name="after" /></div>
+      {link && (
+        <a class="slide__link" href={link.href} style={`--d:${4 + text.length}`}>
+          <span class="hover-weight" data-text={link.label}>{link.label}</span>
+          <svg viewBox="0 0 25 21" aria-hidden="true"><path d="M1 10.5H23M14 1.5L23 10.5L14 19.5" /></svg>
+        </a>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .slide {
+    --slide-bg: #e8e8e8;
+    --slide-ink: var(--color-ink);
+    --slide-soft: rgba(32, 32, 32, 0.72);
+    --slide-line: rgba(32, 32, 32, 0.25);
+    background:
+      radial-gradient(55% 45% at var(--glow-x, 80%) 55%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
+      var(--slide-bg);
+    color: var(--slide-ink);
+  }
+  .slide--text-right {
+    --glow-x: 20%;
+  }
+  .slide--accent {
+    --slide-bg: var(--color-indigo);
+    --slide-ink: #fafafa;
+    --slide-soft: #d2c3e4;
+    --slide-line: rgba(210, 195, 228, 0.4);
+    background: var(--slide-bg);
+  }
+  :global(:root[data-sections='dark']) .slide--neutral {
+    --slide-bg: #202020;
+    --slide-ink: #fafafa;
+    --slide-soft: #d2c3e4;
+    --slide-line: rgba(210, 195, 228, 0.35);
+    background:
+      radial-gradient(55% 45% at var(--glow-x, 80%) 55%, rgba(161, 134, 194, 0.22), rgba(161, 134, 194, 0) 70%),
+      var(--slide-bg);
+  }
+  :global(:root[data-sections='dark']) .slide--neutral :global(.rules) {
+    --rule: var(--rule-on-dark);
+    --rule-m: var(--rule-on-dark-mobile);
+  }
+
+  .slide__media {
+    position: relative;
+    overflow: hidden;
+    background: var(--media-bg, #d9d4e2);
+  }
+  .slide--dots .slide__media {
+    --media-bg: #202020;
+    color: #d2c3e4;
+    background-image: radial-gradient(circle, rgba(210, 195, 228, 0.45) 1.2px, transparent 1.6px);
+    background-size: calc(48 * var(--u, 1px)) calc(48 * var(--u, 1px));
+    background-position: center;
+    background-color: var(--media-bg);
+  }
+  :global(:root[data-sections='dark']) .slide--dots .slide__media {
+    --media-bg: #161616;
+  }
+  .slide--plain .slide__media {
+    --media-bg: rgba(32, 32, 32, 0.06);
+    background: var(--media-bg);
+  }
+  :global(:root[data-sections='dark']) .slide--plain .slide__media {
+    --media-bg: rgba(210, 195, 228, 0.06);
+    --ring-disc: #2a2530;
+    --ring-ink: #fafafa;
+    --ring-track: rgba(210, 195, 228, 0.25);
+    --ring-dot: #d2c3e4;
+    --ring-hot: #88d3ff;
+    --ring-arc: rgba(210, 195, 228, 0.18);
+    --ring-hot-arc: rgba(136, 211, 255, 0.5);
+  }
+  .slide__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    scale: 1.08;
+    transition: scale 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .slide__visual {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  /* arrival: the media wipes in from the text side, the text rises line by line */
+  .slide__media {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1.1s cubic-bezier(0.45, 0, 0.15, 1);
+  }
+  :global(.js) .slide:not(.is-in) .slide__media {
+    clip-path: inset(0 0 0 100%);
+  }
+  :global(.js) .slide--text-right:not(.is-in) .slide__media {
+    clip-path: inset(0 100% 0 0);
+  }
+  .slide.is-in .slide__img {
+    scale: 1;
+  }
+  .slide__text > * {
+    transition: opacity 0.7s ease, translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(0.25s + var(--d, 0) * 0.08s);
+  }
+  :global(.js) .slide:not(.is-in) .slide__text > * {
+    opacity: 0;
+    translate: 0 24px;
+  }
+
+  .slide__count {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0;
+    padding: 0.35em 0.9em;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .slide__caption {
+    margin: 0;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--slide-soft);
+  }
+  .slide__heading {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .slide__p {
+    margin: 0;
+    font-weight: var(--weight-light);
+    line-height: 1.45;
+    color: var(--slide-ink);
+  }
+  .slide__after:empty {
+    display: none;
+  }
+  .slide__link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    color: inherit;
+    text-decoration: none;
+    font-weight: var(--weight-medium);
+  }
+  .slide__link svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  /* ---- desktop: 1440 × 900, halves at 720 ---- */
+  @media (min-width: 1024px) {
+    .slide__frame {
+      height: calc(900 * var(--u));
+    }
+    .slide__media {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: calc(720 * var(--u));
+    }
+    .slide--text-left .slide__media {
+      right: 0;
+    }
+    .slide--text-right .slide__media {
+      left: 0;
+    }
+    .slide__visual {
+      padding: calc(96 * var(--u));
+    }
+    .slide__text {
+      position: absolute;
+      top: calc(112 * var(--u));
+      bottom: calc(96 * var(--u));
+      width: calc(480 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(20 * var(--u));
+    }
+    .slide--text-left .slide__text {
+      left: calc(120 * var(--u));
+    }
+    .slide--text-right .slide__text {
+      left: calc(840 * var(--u));
+    }
+    .slide__count {
+      margin-bottom: auto;
+      font-size: calc(13 * var(--u));
+    }
+    .slide__caption {
+      font-size: calc(13 * var(--u));
+    }
+    .slide__heading {
+      font-size: calc(var(--fs-40, 39) * var(--u));
+    }
+    .slide__p {
+      font-size: calc(var(--fs-18, 18) * var(--u));
+    }
+    .slide__after {
+      margin-top: calc(12 * var(--u));
+    }
+    .slide__link {
+      margin-top: calc(12 * var(--u));
+      gap: calc(12 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .slide__link svg {
+      width: calc(20 * var(--u));
+      height: calc(17 * var(--u));
+    }
+    .slide__count + .slide__caption {
+      margin-top: 0;
+    }
+  }
+  /* ---- phones / tablets: media on top, text below ---- */
+  @media (max-width: 1023.98px) {
+    .slide__frame {
+      display: flex;
+      flex-direction: column;
+    }
+    .slide__media {
+      aspect-ratio: 4 / 3;
+    }
+    .slide--plain .slide__media,
+    .slide--dots .slide__media {
+      aspect-ratio: 1;
+    }
+    .slide__visual {
+      padding: 24px;
+    }
+    .slide__text {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 32px 24px 56px;
+    }
+    .slide__count,
+    .slide__caption {
+      font-size: 12px;
+    }
+    .slide__heading {
+      font-size: 28px;
+    }
+    .slide__p {
+      font-size: 16px;
+    }
+    .slide__link {
+      gap: 10px;
+      font-size: 16px;
+    }
+    .slide__link svg {
+      width: 18px;
+      height: 15px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide__media,
+    .slide__img,
+    .slide__text > * {
+      transition: none;
+    }
+  }
+</style>

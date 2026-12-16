@@ -12,6 +12,8 @@ interface Props {
 }
 
 const { title, locale, description, noindex = false, bodyClass, sectionsSwitch = true } = Astro.props;
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 ---
 
 <!doctype html>
@@ -46,7 +48,7 @@ const { title, locale, description, noindex = false, bodyClass, sectionsSwitch =
       // bands that change tone (base.css, "Light / dark versions") change theirs to match
       (function () {
         var v = document.documentElement.dataset.sections;
-        if (v === 'dark') document.querySelectorAll('.btabs, .specs, .topics--light, .products, .bsec, .lin, .calc, .lp-main, .lp-after, [data-dark-alt]').forEach(function (el) { el.setAttribute('data-nav-theme', 'dark'); });
+        if (v === 'dark') document.querySelectorAll('.btabs, .specs, .topics--light, .products, .bsec, .lin, .calc, .lp-main, .lp-after, .slide--neutral, .sacc, [data-dark-alt]').forEach(function (el) { el.setAttribute('data-nav-theme', 'dark'); });
         if (v === 'light') document.querySelectorAll('.topics--dark, .loop, .cmp-approvals').forEach(function (el) { el.removeAttribute('data-nav-theme'); });
       })();
     </script>

@@ -1,0 +1,160 @@
+---
+import { box, iso, pts, rect } from '../../lib/iso';
+
+/**
+ * Isometric load (Anton 2026-12-16): a container drawn as an outline, filled with cargo stacked two high and held by a
+ * Ty-Gard® band across the face of the load: "fill the cube". On arrival the top tier drops into place and the band
+ * draws across. Schematic, not to scale.
+ */
+interface Props {
+  label: string;
+  /** small labels drawn in the picture (mono): container, top tier, band */
+  tags?: { container: string; tier: string; band: string };
+  class?: string;
+}
+
+const { label, tags, class: className } = Astro.props;
+// container (outline)
+const CW = 440;
+const CD = 210;
+const CH = 200;
+// cargo: 3 along x, 2 deep, 2 high
+const bw = 138;
+const bd = 98;
+const bh = 92;
+const gap = 4;
+const cargo: { b: ReturnType<typeof box>; tier: number }[] = [];
+for (let tier = 0; tier < 2; tier++)
+  for (let i = 0; i < 3; i++)
+    for (let j = 0; j < 2; j++)
+      cargo.push({ b: box(6 + i * (bw + gap), 6 + j * (bd + gap), tier * (bh + gap), bw, bd, bh), tier });
+cargo.sort((a, b) => a.b.depth - b.b.depth);
+// the band: across the front face of the load (y = front), at mid height of each tier, a strip 14 high
+const frontY = 6 + 2 * bd + gap;
+const band = (z: number) =>
+  pts([iso(2, frontY + 1, z), iso(6 + 3 * bw + 2 * gap + 4, frontY + 1, z), iso(6 + 3 * bw + 2 * gap + 4, frontY + 1, z + 14), iso(2, frontY + 1, z + 14)]);
+const bands = [bh / 2 - 7, bh + gap + bh / 2 - 7];
+// container: floor and the two back walls as outlines, the front edges dashed
+const floor = rect(0, 0, 0, CW, CD);
+const backWalls = [
+  pts([iso(0, CD, 0), iso(0, 0, 0), iso(CW, 0, 0), iso(CW, 0, CH), iso(0, 0, CH), iso(0, CD, CH), iso(0, CD, 0)]),
+  pts([iso(0, 0, 0), iso(0, 0, CH)]),
+];
+const frontEdges = [
+  pts([iso(0, CD, CH), iso(CW, CD, CH), iso(CW, 0, CH)]),
+  pts([iso(CW, CD, 0), iso(CW, CD, CH)]),
+];
+const minX = iso(0, CD, 0)[0] - 30;
+const maxX = iso(CW, 0, 0)[0] + 30;
+const minY = iso(0, 0, CH)[1] - 30;
+const maxY = iso(CW, CD, 0)[1] + 30;
+const tagAt = {
+  container: iso(CW, 0, CH + 18),
+  tier: iso(CW + 12, CD, bh * 1.6),
+  band: iso(-8, frontY, bands[0] + 4),
+};
+---
+
+<div class:list={['iload', className]} data-iso-load>
+  <svg class="iload__svg" viewBox={`${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${(maxY - minY).toFixed(0)}`} role="img" aria-label={label}>
+    <polygon class="iload__floor" points={floor} />
+    {backWalls.map((p) => <polyline class="iload__wall" points={p} />)}
+    {cargo.map(({ b, tier }) => (
+      <g class:list={['iload__box', { 'iload__box--top': tier === 1 }]}>
+        <polygon class="iload__face iload__face--left" points={b.left} />
+        <polygon class="iload__face iload__face--right" points={b.right} />
+        <polygon class="iload__face iload__face--top" points={b.top} />
+      </g>
+    ))}
+    {bands.map((z) => <polygon class="iload__band" points={band(z)} pathLength="100" />)}
+    {frontEdges.map((p) => <polyline class="iload__edge" points={p} />)}
+    {tags && (
+      <g class="iload__tags" aria-hidden="true">
+        <text x={tagAt.container[0].toFixed(1)} y={tagAt.container[1].toFixed(1)} text-anchor="end">{tags.container}</text>
+        <text x={tagAt.tier[0].toFixed(1)} y={tagAt.tier[1].toFixed(1)}>{tags.tier}</text>
+        <text x={tagAt.band[0].toFixed(1)} y={tagAt.band[1].toFixed(1)} text-anchor="end">{tags.band}</text>
+      </g>
+    )}
+  </svg>
+</div>
+
+<style>
+  .iload {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+  }
+  .iload__svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .iload__floor {
+    fill: var(--iso-floor, rgba(210, 195, 228, 0.16));
+    stroke: currentColor;
+    stroke-width: 1;
+  }
+  .iload__wall,
+  .iload__edge {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+  }
+  .iload__edge {
+    stroke-dasharray: 3 4;
+    opacity: 0.6;
+  }
+  .iload__face {
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+  .iload__face--top {
+    fill: var(--iso-box-top, #eee8f4);
+  }
+  .iload__face--left {
+    fill: var(--iso-box-left, #d2c3e4);
+  }
+  .iload__face--right {
+    fill: var(--iso-box-right, #b9a6d3);
+  }
+  .iload__band {
+    fill: var(--iso-band, #392564);
+    stroke: currentColor;
+    stroke-width: 1;
+  }
+  .iload__tags text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    fill: currentColor;
+  }
+  /* arrival: the top tier drops in, then the bands slide across */
+  .iload__box--top {
+    transform: translateY(-70px);
+    opacity: 0;
+    transition: transform 0.9s cubic-bezier(0.45, 0, 0.15, 1), opacity 0.5s ease;
+  }
+  .iload__band {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.8s cubic-bezier(0.45, 0, 0.15, 1) 0.7s;
+  }
+  :global(.is-in) .iload__box--top {
+    transform: none;
+    opacity: 1;
+  }
+  :global(.is-in) .iload__band {
+    clip-path: inset(0 0 0 0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .iload__box--top,
+    .iload__band {
+      transition: none;
+      transform: none;
+      opacity: 1;
+      clip-path: none;
+    }
+  }
+</style>

@@ -64,3 +64,10 @@ export const CIRCULAR_ECONOMY = {
         note: T('circular.note', 'Draft: confirm the stages of the loop.', { label: 'Note' }),
         steps: T.list('circular.steps', 'Make · Use · Return · Reuse', { label: 'Loop stages' }),
       };
+
+/**
+ * Paper dunnage each mill would no longer use, short tons a year (2026 Shock-Gard® RFP estimate for a paper and
+ * packaging producer; anonymized, largest first; 18 mills, 1,690 t in all). Drawn as the dots of the ring chart on
+ * /about/sustainability/.
+ */
+export const MILLS = [192.0, 190.2, 188.2, 186.6, 159.0, 152.4, 131.4, 96.6, 75.1, 62.7, 54.1, 48.9, 46.5, 42.0, 36.2, 9.6, 9.4, 9.4];

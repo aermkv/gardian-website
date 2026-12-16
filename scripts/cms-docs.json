@@ -203,8 +203,16 @@
    "sections": {
     "meta": "Meta",
     "intro": "Intro band (h1)",
-    "approach": "Responsible technology",
-    "products": "Across our products",
+    "counter": "Slide counter",
+    "regulation": "1 · Regulation (PPWR)",
+    "load": "2 · Load factor (Ty-Gard)",
+    "pfas": "3 · PFAS free",
+    "roadmap": "4 · Roadmap",
+    "reuse": "5 · Reuse (Shock-Gard)",
+    "customer": "6 · One customer",
+    "rnd": "7 · R&D",
+    "approach": "Responsible technology (retired)",
+    "products": "Across our products (retired)",
     "linear": "Linear economy (Shock-Gard tab)",
     "circular": "Circular economy (Shock-Gard tab)",
     "rail": "Why rail",
@@ -245,6 +253,19 @@
    "note": "Standalone /gardian-assistant/ page is not built; its panel copy is under Shared → Assistant chat panel.",
    "sections": {
     "open": "Open questions"
+   }
+  },
+  "team": {
+   "page": "about-team",
+   "sort": 31,
+   "title": "Leadership",
+   "note": "/about/team/: leadership team and board (bios open from the list).",
+   "sections": {
+    "meta": "Meta",
+    "intro": "Intro band (h1)",
+    "counter": "Slide counter",
+    "leadership": "Leadership team",
+    "board": "Board of directors"
    }
   }
  },

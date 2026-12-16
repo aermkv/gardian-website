@@ -26,6 +26,7 @@ export const VERSION_D_HOME = '/homepage-d/';
 export const VERSION_D_ROUTES: Record<string, string> = {
   // the general page sits at the sitemap URL (Anton 2026-12-10); /sustainability/ forwards there
   'about/sustainability': '/about/sustainability/',
+  'about/team': '/about/team/',
 };
 
 /** Sitemap URL of the general sustainability page. */

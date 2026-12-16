@@ -42,6 +42,8 @@
   /* Typography. Adelle Sans is the designed typeface (commercial, not licensed for this prototype);
      Figtree (OFL) is the self-hosted fallback with the closest measured metrics. */
   --font-sans: "Adelle Sans", "Figtree", "Helvetica Neue", Arial, sans-serif;
+  /* Technical labels (counters, data, status tags): IBM Plex Mono, self-hosted (@fontsource), Anton 2026-12-16 */
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --weight-light: 350;
   --weight-regular: 400;
   --weight-medium: 500;

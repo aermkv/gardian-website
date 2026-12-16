@@ -1,0 +1,324 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+import IsoStack from './IsoStack.astro';
+
+/**
+ * Scroll accordion (Anton 2026-12-16, after twks.ch/en/agency): the section pins while you scroll and opens its list
+ * one item at a time; the drawing on the other half (an exploded IsoStack) lights the layer the open item is about.
+ * Items can also be opened by click, which scrolls to that item's place. Phones and reduced motion: a plain
+ * accordion (tap to open), first item open.
+ */
+interface Props {
+  id: string;
+  short: string;
+  n: number;
+  total: number;
+  caption: string;
+  heading: string;
+  lead?: string;
+  items: { title: string; tag: string; text: string; layer: string }[];
+  layers: { id: string; label: string; texture?: 'fiber' | 'dots' | 'plain' }[];
+  drawingLabel: string;
+}
+
+const { id, short, n, total, caption, heading, lead, items, layers, drawingLabel } = Astro.props;
+const pad = (v: number) => String(v).padStart(2, '0');
+const headingId = `${id}-heading`;
+---
+
+<section class="band sacc" id={id} aria-labelledby={headingId} data-slide={short} data-scroll-accordion style={`--count:${items.length}`}>
+  <div class="sacc__stage">
+    <div class="frame sacc__frame">
+      <GridRules tone="light" class="sacc__rules" />
+      <div class="sacc__media">
+        <IsoStack layers={layers} label={drawingLabel} />
+      </div>
+      <div class="sacc__text">
+        <p class="sacc__count"><span>{pad(n)}</span><span aria-hidden="true">—</span><span>{pad(total)}</span></p>
+        <p class="sacc__caption">{caption}</p>
+        <h2 class="sacc__heading" id={headingId}>{heading}</h2>
+        {lead && <p class="sacc__lead">{lead}</p>}
+        <ol class="sacc__list">
+          {items.map((item, i) => (
+            <li class="sacc__item" data-sacc-item data-layer={item.layer} data-open={i === 0 ? 'true' : 'false'}>
+              <h3 class="sacc__title">
+                <button class="sacc__toggle" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`${id}-item-${i}`} data-sacc-toggle>
+                  <span class="sacc__n" aria-hidden="true">{i + 1}</span>
+                  <span class="sacc__name">{item.title}</span>
+                  <span class="sacc__tag">{item.tag}</span>
+                </button>
+              </h3>
+              <div class="sacc__body" id={`${id}-item-${i}`}>
+                <div class="sacc__inner"><p>{item.text}</p></div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sacc {
+    background:
+      radial-gradient(55% 45% at 80% 50%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
+      #e8e8e8;
+    color: var(--color-ink);
+    --sacc-line: rgba(32, 32, 32, 0.3);
+    --sacc-soft: rgba(32, 32, 32, 0.6);
+    --sacc-ink: #202020;
+    --sacc-on: #fafafa;
+  }
+  :global(:root[data-sections='dark']) .sacc {
+    background:
+      radial-gradient(55% 45% at 80% 50%, rgba(161, 134, 194, 0.22), rgba(161, 134, 194, 0) 70%),
+      #202020;
+    color: #fafafa;
+    --sacc-line: rgba(210, 195, 228, 0.35);
+    --sacc-soft: #d2c3e4;
+    --sacc-ink: #fafafa;
+    --sacc-on: #202020;
+  }
+  :global(:root[data-sections='dark']) .sacc :global(.rules) {
+    --rule: var(--rule-on-dark);
+    --rule-m: var(--rule-on-dark-mobile);
+  }
+  .sacc__media {
+    position: relative;
+    overflow: hidden;
+    color: #d2c3e4;
+    background-color: #202020;
+    background-image: radial-gradient(circle, rgba(210, 195, 228, 0.45) 1.2px, transparent 1.6px);
+    background-size: calc(48 * var(--u, 1px)) calc(48 * var(--u, 1px));
+    background-position: center;
+  }
+  :global(:root[data-sections='dark']) .sacc__media {
+    background-color: #161616;
+  }
+  .sacc__count {
+    display: inline-flex;
+    align-self: flex-start;
+    gap: 0.5em;
+    margin: 0;
+    padding: 0.35em 0.9em;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+  }
+  .sacc__caption {
+    margin: 0;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sacc-soft);
+  }
+  .sacc__heading,
+  .sacc__lead {
+    margin: 0;
+  }
+  .sacc__heading {
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .sacc__lead {
+    font-weight: var(--weight-light);
+    line-height: 1.45;
+  }
+  .sacc__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sacc__item {
+    border-top: 1px solid var(--sacc-line);
+  }
+  .sacc__item:last-child {
+    border-bottom: 1px solid var(--sacc-line);
+  }
+  .sacc__title {
+    margin: 0;
+    font: inherit;
+  }
+  .sacc__toggle {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  /* number in a circle: outlined, filled when open (the twks list) */
+  .sacc__n {
+    display: grid;
+    place-items: center;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    line-height: 1;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  .sacc__item[data-open='true'] .sacc__n {
+    border-color: var(--sacc-ink);
+    background: var(--sacc-ink);
+    color: var(--sacc-on);
+  }
+  .sacc__name {
+    font-weight: var(--weight-medium);
+    line-height: 1.25;
+  }
+  .sacc__tag {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sacc-soft);
+    white-space: nowrap;
+  }
+  .sacc__body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.6s cubic-bezier(0.45, 0, 0.15, 1);
+  }
+  .sacc__item[data-open='true'] .sacc__body {
+    grid-template-rows: 1fr;
+  }
+  .sacc__inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .sacc__inner p {
+    margin: 0;
+    font-weight: var(--weight-light);
+    line-height: 1.45;
+    opacity: 0;
+    translate: 0 8px;
+    transition: opacity 0.4s ease, translate 0.6s ease;
+  }
+  .sacc__item[data-open='true'] .sacc__inner p {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0.15s;
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .sacc {
+      height: calc(100svh * (1 + var(--count) * 0.6));
+      overflow: visible;
+    }
+    .sacc__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+  }
+  @media (min-width: 1024px) {
+    .sacc__frame {
+      height: calc(900 * var(--u));
+    }
+    .sacc__media {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: calc(720 * var(--u));
+      padding: calc(120 * var(--u));
+      box-sizing: border-box;
+    }
+    .sacc__text {
+      position: absolute;
+      left: calc(800 * var(--u));
+      top: calc(112 * var(--u));
+      bottom: calc(80 * var(--u));
+      width: calc(520 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(16 * var(--u));
+    }
+    .sacc__count,
+    .sacc__caption {
+      font-size: calc(13 * var(--u));
+    }
+    .sacc__count {
+      margin-bottom: calc(28 * var(--u));
+    }
+    .sacc__heading {
+      font-size: calc(var(--fs-40, 39) * var(--u));
+    }
+    .sacc__lead {
+      font-size: calc(16 * var(--u));
+    }
+    .sacc__list {
+      margin-top: auto;
+    }
+    .sacc__toggle {
+      gap: calc(14 * var(--u));
+      padding: calc(14 * var(--u)) 0;
+    }
+    .sacc__n {
+      width: calc(24 * var(--u));
+      height: calc(24 * var(--u));
+      font-size: calc(12 * var(--u));
+    }
+    .sacc__name {
+      font-size: calc(20 * var(--u));
+    }
+    .sacc__tag {
+      font-size: calc(12 * var(--u));
+    }
+    .sacc__inner p {
+      padding: 0 calc(40 * var(--u)) calc(18 * var(--u)) calc(38 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .sacc__media {
+      aspect-ratio: 1;
+      padding: 32px;
+    }
+    .sacc__text {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 32px 24px 56px;
+    }
+    .sacc__count,
+    .sacc__caption {
+      font-size: 12px;
+    }
+    .sacc__heading {
+      font-size: 28px;
+    }
+    .sacc__lead {
+      font-size: 16px;
+    }
+    .sacc__toggle {
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .sacc__n {
+      width: 24px;
+      height: 24px;
+      font-size: 12px;
+    }
+    .sacc__name {
+      font-size: 18px;
+    }
+    .sacc__tag {
+      font-size: 11px;
+    }
+    .sacc__inner p {
+      padding: 0 0 16px 36px;
+      font-size: 15px;
+    }
+  }
+</style>

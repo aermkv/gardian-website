@@ -1,0 +1,167 @@
+---
+/**
+ * Ring chart (Anton 2026-12-16, after format.obys.agency): a large disc with a scale written around its edge and a
+ * thin inner ring that dots travel along to their place when the chart comes into view.
+ *
+ * - mode 'scale': each dot sits at its value on a 0–100 scale (12 o'clock = 0 / 100), e.g. regulatory thresholds.
+ *   Dots with an `id` pair with legend rows elsewhere (data-ring-key) that highlight them on hover.
+ * - mode 'spread': the dots are spaced evenly round the ring, sized by value (area ∝ value), e.g. one customer's mills.
+ * - mode 'count': `count` equal dots appear one after another round the ring, e.g. patents.
+ * The centre shows a figure and its caption (the figure counts up on arrival when it's a number).
+ */
+interface Props {
+  mode: 'scale' | 'spread' | 'count';
+  dots?: { id?: string; value: number; label?: string }[];
+  count?: number;
+  /** labels round the edge (12 of them, clockwise from 12 o'clock) */
+  ticks?: string[];
+  center: { caption?: string; figure: string; unit?: string };
+  /** count the centre figure up on arrival (numbers only; default true) */
+  animate?: boolean;
+  label: string;
+  class?: string;
+}
+
+const { mode, dots = [], count = 0, ticks, center, animate = true, label, class: className } = Astro.props;
+const R = 300; // disc
+const r = 205; // ring the dots travel on
+const T = 262; // tick labels
+const tickList = mode === 'scale'
+  ? Array.from({ length: 10 }, (_, i) => ({ a: i * 36, t: i === 0 ? '0 / 100%' : `${i * 10}` }))
+  : (ticks ?? []).map((t, i, all) => ({ a: (360 / all.length) * i, t }));
+
+const max = Math.max(1, ...dots.map((d) => d.value));
+const placed =
+  mode === 'scale'
+    ? dots.map((d, i) => ({ ...d, a: (d.value / 100) * 360, size: 16, i }))
+    : mode === 'spread'
+      ? dots.map((d, i) => ({ ...d, a: (360 / dots.length) * i, size: 6 + 26 * Math.sqrt(d.value / max), i }))
+      : Array.from({ length: count }, (_, i) => ({ id: undefined, value: 1, label: undefined, a: (360 / count) * i, size: 5, i }));
+const numeric = animate && /^[\d,.]+$/.test(center.figure);
+---
+
+<div class:list={['ring', `ring--${mode}`, className]} data-ring style={`--n:${placed.length}`}>
+  <svg class="ring__svg" viewBox={`${-R - 4} ${-R - 4} ${2 * R + 8} ${2 * R + 8}`} role="img" aria-label={label}>
+    <circle class="ring__disc" r={R} />
+    <circle class="ring__track" r={r} />
+    {tickList.map(({ a, t }) => (
+      <text class="ring__tick" transform={`rotate(${a}) translate(0 ${-T}) rotate(${a > 90 && a < 270 ? 180 : 0})`} text-anchor="middle" dominant-baseline="middle">{t}</text>
+    ))}
+    {mode === 'scale' && placed.map((d) => (
+      <path class="ring__arc" d={`M 0 ${-r} A ${r} ${r} 0 ${d.a > 180 ? 1 : 0} 1 ${(r * Math.sin((d.a * Math.PI) / 180)).toFixed(2)} ${(-r * Math.cos((d.a * Math.PI) / 180)).toFixed(2)}`} pathLength="100" data-ring-dot={d.id} style={`--i:${d.i}`} />
+    ))}
+    {placed.map((d) => (
+      <g class="ring__dot" data-ring-dot={d.id} style={`--a:${d.a.toFixed(2)}deg;--i:${d.i}`}>
+        <circle cy={-r} r={(d.size / 2).toFixed(2)} />
+        {d.label && <title>{d.label}</title>}
+      </g>
+    ))}
+  </svg>
+  <div class="ring__center">
+    {center.caption && <span class="ring__caption">{center.caption}</span>}
+    <span class="ring__figure" data-ring-figure={numeric ? center.figure : undefined}>{center.figure}</span>
+    {center.unit && <span class="ring__unit">{center.unit}</span>}
+  </div>
+</div>
+
+<style>
+  .ring {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    container-type: inline-size;
+  }
+  .ring__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .ring__disc {
+    fill: var(--ring-disc, #fafafa);
+  }
+  .ring__track {
+    fill: none;
+    stroke: var(--ring-track, rgba(32, 32, 32, 0.1));
+    stroke-width: 1.5;
+  }
+  .ring__tick {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    fill: var(--ring-ink, #202020);
+  }
+  .ring__arc {
+    fill: none;
+    stroke: var(--ring-arc, rgba(57, 37, 100, 0.18));
+    stroke-width: 10;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.45, 0, 0.15, 1), stroke 0.3s ease;
+    transition-delay: calc(var(--i) * 0.12s);
+  }
+  /* dots start at 12 o'clock and travel round to their place */
+  .ring__dot {
+    transform: rotate(0deg);
+    transition: transform 1.6s cubic-bezier(0.45, 0, 0.15, 1), opacity 0.4s ease;
+    transition-delay: calc(var(--i) * 0.12s);
+    fill: var(--ring-dot, #202020);
+    opacity: 0;
+  }
+  .ring--count .ring__dot {
+    transform: rotate(var(--a));
+    transition: opacity 0.25s ease;
+    transition-delay: calc(var(--i) * 0.025s);
+  }
+  .ring--spread .ring__dot {
+    transition-delay: calc(var(--i) * 0.05s);
+  }
+  :global(.is-in) .ring__dot,
+  .ring.is-in .ring__dot {
+    transform: rotate(var(--a));
+    opacity: 1;
+  }
+  :global(.is-in) .ring__arc,
+  .ring.is-in .ring__arc {
+    stroke-dashoffset: 0;
+  }
+  .ring__dot.is-hot {
+    fill: var(--ring-hot, #392564);
+  }
+  .ring__arc.is-hot {
+    stroke: var(--ring-hot-arc, rgba(57, 37, 100, 0.45));
+  }
+  .ring__center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--ring-ink, #202020);
+    pointer-events: none;
+  }
+  .ring__caption {
+    font-family: var(--font-mono);
+    font-size: 2.4cqw;
+    opacity: 0.55;
+  }
+  .ring__figure {
+    font-size: 11cqw;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .ring__unit {
+    max-width: 44cqw;
+    font-size: 2.9cqw;
+    line-height: 1.3;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ring__dot,
+    .ring__arc {
+      transition: none;
+    }
+  }
+</style>

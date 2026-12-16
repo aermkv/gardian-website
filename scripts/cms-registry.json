@@ -550,7 +550,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 836,
+  "sort": 1636,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -565,7 +565,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 837,
+  "sort": 1637,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -580,7 +580,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 838,
+  "sort": 1638,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -595,7 +595,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 839,
+  "sort": 1639,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -610,7 +610,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 840,
+  "sort": 1640,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -625,7 +625,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 841,
+  "sort": 1641,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -640,7 +640,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 842,
+  "sort": 1642,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -655,7 +655,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 843,
+  "sort": 1643,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -670,7 +670,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 844,
+  "sort": 1644,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -685,7 +685,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 845,
+  "sort": 1645,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -700,7 +700,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 846,
+  "sort": 1646,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -715,7 +715,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 847,
+  "sort": 1647,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -730,7 +730,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 848,
+  "sort": 1648,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -745,7 +745,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 849,
+  "sort": 1649,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -760,7 +760,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 850,
+  "sort": 1650,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -3535,7 +3535,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 735,
+  "sort": 1535,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3550,7 +3550,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 736,
+  "sort": 1536,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3565,7 +3565,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 737,
+  "sort": 1537,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3580,7 +3580,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 738,
+  "sort": 1538,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3595,7 +3595,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 739,
+  "sort": 1539,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3610,7 +3610,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 740,
+  "sort": 1540,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3625,7 +3625,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 741,
+  "sort": 1541,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3640,7 +3640,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 742,
+  "sort": 1542,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3655,7 +3655,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 743,
+  "sort": 1543,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3670,7 +3670,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 744,
+  "sort": 1544,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3685,7 +3685,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 745,
+  "sort": 1545,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3700,7 +3700,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 746,
+  "sort": 1546,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3715,7 +3715,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 747,
+  "sort": 1547,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3730,7 +3730,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 748,
+  "sort": 1548,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3745,7 +3745,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 749,
+  "sort": 1549,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3760,7 +3760,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 750,
+  "sort": 1550,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3775,7 +3775,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 751,
+  "sort": 1551,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3790,7 +3790,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 552,
+  "sort": 1352,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3805,7 +3805,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 553,
+  "sort": 1353,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3820,7 +3820,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 554,
+  "sort": 1354,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3835,7 +3835,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 555,
+  "sort": 1355,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3850,7 +3850,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 556,
+  "sort": 1356,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3865,7 +3865,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 557,
+  "sort": 1357,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3880,7 +3880,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 558,
+  "sort": 1358,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3895,7 +3895,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 559,
+  "sort": 1359,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3910,7 +3910,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 560,
+  "sort": 1360,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3925,7 +3925,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 661,
+  "sort": 1461,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3940,7 +3940,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 662,
+  "sort": 1462,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3955,7 +3955,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 663,
+  "sort": 1463,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3970,7 +3970,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 664,
+  "sort": 1464,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3985,9 +3985,759 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 665,
+  "sort": 1465,
   "files": [
    "src/lib/sustainability.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "matthew-bullock-name",
+  "label": "Matthew Bullock: name",
+  "text": "Matthew Bullock",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 466,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "matthew-bullock-role",
+  "label": "Matthew Bullock: role",
+  "text": "Chief Executive Officer",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 467,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "matthew-bullock-bio-1",
+  "label": "Matthew Bullock: bio 1",
+  "text": "Matthew became CEO of {{gardian}} Holdings in 1997 and is the inventor of the {{ty-gard}} and {{shock-gard}} products. He is widely known as a logistics and securement leader with deep relationships with rail, ocean and trucking regulatory bodies.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 468,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "matthew-bullock-bio-2",
+  "label": "Matthew Bullock: bio 2",
+  "text": "Matthew earned a Bachelor of Science in Mechanical Engineering from George Washington University. In his spare time, he enjoys sailing, tennis and traveling with his wife and three sons.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 469,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "david-joyce-name",
+  "label": "David Joyce: name",
+  "text": "David Joyce",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 470,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "david-joyce-role",
+  "label": "David Joyce: role",
+  "text": "Chief Financial Officer",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 471,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "david-joyce-bio-1",
+  "label": "David Joyce: bio 1",
+  "text": "David joined {{gardian}} Holdings as Chief Financial Officer following Somera’s acquisition of the business in April 2024. Previously, he was a Partner and Chief Financial Officer at Paladin Private Equity and was the Chief Financial Officer of two successful private-equity-backed companies, Wineshipping and Resource Environmental Solutions.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 472,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "david-joyce-bio-2",
+  "label": "David Joyce: bio 2",
+  "text": "David earned a Bachelor of Business Administration from Texas A&M and is a Texas licensed CPA. In his spare time, he enjoys fishing, collecting wine and making his famous 12-hour BBQ.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 473,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "steve-mote-name",
+  "label": "Steve Mote: name",
+  "text": "Steve Mote",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 474,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "steve-mote-role",
+  "label": "Steve Mote: role",
+  "text": "Chief Operating Officer",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 475,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "steve-mote-bio-1",
+  "label": "Steve Mote: bio 1",
+  "text": "Steve became COO of {{gardian}} Holdings following Somera’s acquisition of the business in April 2024. Previously, Steve was GM of {{shock-gard}} and also provided operational and commercial support for {{ty-gard}}, and spent 16 years at Greif, serving as Vice President & General Manager for 7 years.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 476,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "steve-mote-bio-2",
+  "label": "Steve Mote: bio 2",
+  "text": "Steve earned a Bachelor of Science in Biochemistry from Baylor University and a Master of Business Administration (M.B.A.) from the University of Houston-Clear Lake. In his spare time, he enjoys all things outdoors, traveling and spending time with family.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 477,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "david-fox-name",
+  "label": "David Fox: name",
+  "text": "David Fox",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 478,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "david-fox-role",
+  "label": "David Fox: role",
+  "text": "Chief Commercial Officer",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 479,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "david-fox-bio-1",
+  "label": "David Fox: bio 1",
+  "text": "David serves as the Chief Commercial Officer (CCO) of {{gardian}} Holdings, where he leads the company’s commercial strategy, market expansion and client engagement efforts. With a focus on driving growth through innovation, partnerships and operational excellence, David plays a key role in shaping the future direction of the organization.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 480,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "david-fox-bio-2",
+  "label": "David Fox: bio 2",
+  "text": "Prior to joining {{gardian}} Holdings, David spent 38 years with DHL, holding senior executive leadership roles across global markets. During this time, he built a track record of scaling businesses, leading high-performing teams and delivering sustainable growth in a highly competitive logistics industry.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 481,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "david-fox-bio-3",
+  "label": "David Fox: bio 3",
+  "text": "Known for a collaborative and strategic leadership style, David is passionate about building strong customer relationships, unlocking new market opportunities and empowering teams to deliver exceptional results.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 482,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "eric-hauser-name",
+  "label": "Eric Hauser: name",
+  "text": "Eric Hauser",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 583,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "eric-hauser-role",
+  "label": "Eric Hauser: role",
+  "text": "Chairman of the Board",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 584,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "eric-hauser-bio-1",
+  "label": "Eric Hauser: bio 1",
+  "text": "Eric is the Founder and Managing Partner of Somera Private Equity. Previously, Eric was a Partner at Paladin Private Equity and held multiple roles in the Global Industrials Group at Goldman Sachs and in the Aerospace, Defense, and Government M&A Group at Houlihan Lokey. Eric also co-founded and currently serves on the Board of Directors for Mbody.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 585,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "eric-hauser-bio-2",
+  "label": "Eric Hauser: bio 2",
+  "text": "Eric earned a Bachelor of Science in Business Administration from Georgetown University.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 586,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "board-matthew-bullock-name",
+  "label": "Matthew Bullock: name",
+  "text": "Matthew Bullock",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 587,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "board-matthew-bullock-role",
+  "label": "Matthew Bullock: role",
+  "text": "Chief Executive Officer",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 588,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "reid-dove-name",
+  "label": "Reid Dove: name",
+  "text": "Reid Dove",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 589,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "reid-dove-role",
+  "label": "Reid Dove: role",
+  "text": "Director",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 590,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "reid-dove-bio-1",
+  "label": "Reid Dove: bio 1",
+  "text": "Reid is the Chairman of AAA Cooper Transportation, a subsidiary of Knight-Swift Transportation Holdings, the largest truckload carrier in the U.S. He joined AAA Cooper Transportation in 1994 and previously served in multiple roles within the company, including CEO for 24 years. Reid currently serves on the Board of Directors of Knight-Swift Transportation Holdings in connection with their acquisition of AAA Cooper Transportation.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 591,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "reid-dove-bio-2",
+  "label": "Reid Dove: bio 2",
+  "text": "Reid earned a Bachelor of Science in Supply Chain from Auburn University.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 592,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "howard-hammond-name",
+  "label": "Howard Hammond: name",
+  "text": "Howard Hammond",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 593,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "howard-hammond-role",
+  "label": "Howard Hammond: role",
+  "text": "Director",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 594,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "howard-hammond-bio-1",
+  "label": "Howard Hammond: bio 1",
+  "text": "Howard is the President & CEO of City National Bank, a subsidiary of the Royal Bank of Canada. Previously, Howard held numerous roles at Fifth Third Bancorp, including Head of Consumer Banking and Head of Retail Banking. Howard currently serves on the Board of Directors of City National Bank and the Executive Committee of RBC’s U.S. intermediate holding company.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 595,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "howard-hammond-bio-2",
+  "label": "Howard Hammond: bio 2",
+  "text": "Howard earned a Bachelor’s degree from the State University of New York at Albany and a Master of Business Administration (M.B.A.) from Wagner College.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 596,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "don-traubert-name",
+  "label": "Don Traubert: name",
+  "text": "Don Traubert",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 597,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "don-traubert-role",
+  "label": "Don Traubert: role",
+  "text": "Observer",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 598,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "don-traubert-bio-1",
+  "label": "Don Traubert: bio 1",
+  "text": "Don is a Director with PSP Capital Partners, where he focuses on the Advanced Industrials sector. In addition to transaction sourcing and execution, Don serves on the boards of PSP portfolio companies StormTrap and E.B. Bradley Company. Previously, Don was an Associate at BDT Capital Partners and an Analyst in the Consumer / Retail Group at Goldman Sachs.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 599,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "don-traubert-bio-2",
+  "label": "Don Traubert: bio 2",
+  "text": "Don earned a Bachelor of Arts from Yale University and a Master of Business Administration (M.B.A.) from Harvard Business School.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 500,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "john-meier-name",
+  "label": "Rear Admiral John Meier: name",
+  "text": "Rear Admiral John Meier",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 501,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "john-meier-role",
+  "label": "Rear Admiral John Meier: role",
+  "text": "Observer",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 502,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "john-meier-bio-1",
+  "label": "Rear Admiral John Meier: bio 1",
+  "text": "Rear Adm. John F. Meier, a native of Export, Pennsylvania, graduated from the United States Naval Academy in 1986 with a Bachelor of Science in General Engineering. He completed flight training in Beeville, Texas, and was “winged” as a Naval Aviator in August 1988.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 503,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "john-meier-bio-2",
+  "label": "Rear Admiral John Meier: bio 2",
+  "text": "Meier’s operational assignments include Electronic Attack Squadron-141 (VAQ-141), Carrier Air Wing Two (CVW-2), VAQ-128, and executive officer onboard USS Harry S. Truman (CVN-75). Command tours include VAQ-136, USS Gunston Hall (LSD-44), Precommissioning Unit Gerald R. Ford (CVN-78) and, most recently, Carrier Strike Group Ten (CSG-10), which earned the Humanitarian Service award.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 504,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "john-meier-bio-3",
+  "label": "Rear Admiral John Meier: bio 3",
+  "text": "Meier’s shore assignments include senior operations officer and emergency actions officer for the Chairman of the Joint Chiefs of Staff in the National Military Command Center, assistant commander, Navy Personnel Command for Career Management (PERS-4), and commander, Navy Warfare Development Command.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 505,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "john-meier-bio-4",
+  "label": "Rear Admiral John Meier: bio 4",
+  "text": "Meier has participated in operations around the world since Desert Storm, led Southern Partnership Station and built the crew and culture of USS Gerald R. Ford (CVN-78) as her first commanding officer. He has accumulated over 4,000 flight hours and 675 carrier landings, and assumed command of Naval Air Force Atlantic on May 1, 2020. His decorations include the Legion of Merit and various other personal and unit-level awards.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 506,
+  "files": [
+   "src/lib/team.ts"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "counter",
+  "section_label": "Slide counter",
+  "item": "regulation",
+  "label": "Counter: slide 1",
+  "text": "Regulation",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 307,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "counter",
+  "section_label": "Slide counter",
+  "item": "load",
+  "label": "Counter: slide 2",
+  "text": "Load factor",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 308,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "counter",
+  "section_label": "Slide counter",
+  "item": "pfas",
+  "label": "Counter: slide 3",
+  "text": "PFAS free",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 309,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "counter",
+  "section_label": "Slide counter",
+  "item": "roadmap",
+  "label": "Counter: slide 4",
+  "text": "Roadmap",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 310,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "counter",
+  "section_label": "Slide counter",
+  "item": "reuse",
+  "label": "Counter: slide 5",
+  "text": "Reuse",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 311,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "counter",
+  "section_label": "Slide counter",
+  "item": "customer",
+  "label": "Counter: slide 6",
+  "text": "One customer",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 312,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "counter",
+  "section_label": "Slide counter",
+  "item": "rnd",
+  "label": "Counter: slide 7",
+  "text": "R&D",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 313,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "counter",
+  "section_label": "Slide counter",
+  "item": "rail",
+  "label": "Counter: Why rail",
+  "text": "Why rail",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 314,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "counter",
+  "section_label": "Slide counter",
+  "item": "calculator",
+  "label": "Counter: calculator",
+  "text": "Calculator",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 315,
+  "files": [
+   "src/pages/about/sustainability.astro"
   ]
  },
  {
@@ -4000,7 +4750,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 166,
+  "sort": 116,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4011,11 +4761,11 @@
   "section_label": "Meta",
   "item": "description",
   "label": "Meta description",
-  "text": "{{gardian}} makes cargo securement with cleaner chemistry, reusable systems and more freight moved by rail: less waste and lower emissions on every load.",
+  "text": "How {{gardian}} is preparing cargo securement for the EU PPWR and a circular economy: PFAS-free today, solventless adhesives, reusable {{shock-gard}} and biodegradable {{ty-gard}} by 2030.",
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 167,
+  "sort": 117,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4030,7 +4780,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 268,
+  "sort": 218,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4041,11 +4791,11 @@
   "section_label": "Intro band (h1)",
   "item": "text",
   "label": "Text",
-  "text": "{{gardian}} protects cargo with less waste: PFAS-free products made with solventless adhesives, securement built for reuse, and systems that help more freight move by rail.",
+  "text": "We protect your brand responsibly: PFAS-free products today, solventless adhesives on the line, reusable {{shock-gard}} and biodegradable {{ty-gard}} and {{ty-patch}} on track for 2030.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 269,
+  "sort": 219,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4056,343 +4806,1573 @@
   "section_label": "Intro band (h1)",
   "item": "cta",
   "label": "CTA",
-  "text": "See our approach",
+  "text": "See the roadmap",
   "hidden": false,
   "is_link": true,
-  "href": "#approach",
-  "sort": 270,
+  "href": "#roadmap",
+  "sort": 220,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "approach",
-  "section_label": "Responsible technology",
+  "section": "regulation",
+  "section_label": "1 · Regulation (PPWR)",
   "item": "caption",
   "label": "Caption",
-  "text": "Responsible technology",
+  "text": "Regulation · EU PPWR",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 371,
+  "sort": 421,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "approach",
-  "section_label": "Responsible technology",
+  "section": "regulation",
+  "section_label": "1 · Regulation (PPWR)",
   "item": "heading",
   "label": "Heading",
-  "text": "Cleaner materials, made to protect",
+  "text": "Packaging rules are tightening by 2030",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 372,
+  "sort": 422,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "approach",
-  "section_label": "Responsible technology",
-  "item": "lead",
-  "label": "Lead",
-  "text": "{{gardian}} continues to invest in R&D to make its products more sustainable without compromising the quality and standards the industry expects.",
+  "section": "regulation",
+  "section_label": "1 · Regulation (PPWR)",
+  "item": "text-1",
+  "label": "Text 1",
+  "text": "The EU’s Packaging and Packaging Waste Regulation (PPWR) replaces the packaging directive with stricter rules across the whole life of a package: design for recycling, less empty space, reuse targets and limits on single-use formats.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 373,
+  "sort": 423,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "approach",
-  "section_label": "Responsible technology",
-  "item": "card-1-title",
-  "label": "Card 1: title",
+  "section": "regulation",
+  "section_label": "1 · Regulation (PPWR)",
+  "item": "text-2",
+  "label": "Text 2",
+  "text": "Securement and dunnage aren’t technically packaging, but certain dunnage types are in scope. Many details are still being defined through implementing acts.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 424,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "regulation",
+  "section_label": "1 · Regulation (PPWR)",
+  "item": "chart",
+  "label": "Chart description (screen readers)",
+  "text": "Ring chart of PPWR thresholds on a 0 to 100% scale",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 425,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "regulation",
+  "section_label": "1 · Regulation (PPWR)",
+  "item": "center-caption",
+  "label": "Chart: centre caption",
+  "text": "EU PPWR",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 426,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "regulation",
+  "section_label": "1 · Regulation (PPWR)",
+  "item": "center-unit",
+  "label": "Chart: centre text",
+  "text": "targets for packaging and dunnage",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 427,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "regulation",
+  "section_label": "1 · Regulation (PPWR)",
+  "item": "key-1",
+  "label": "Key 1",
+  "text": "Recyclability likely required of securement materials by 2030",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 428,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "regulation",
+  "section_label": "1 · Regulation (PPWR)",
+  "item": "key-2",
+  "label": "Key 2",
+  "text": "Reuse target for transport packaging by 2030; a 2026 delegated act seeks to ease it for securement straps",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 429,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "regulation",
+  "section_label": "1 · Regulation (PPWR)",
+  "item": "key-3",
+  "label": "Key 3",
+  "text": "Most empty space allowed in a package, from 2030",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 430,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "regulation",
+  "section_label": "1 · Regulation (PPWR)",
+  "item": "key-4",
+  "label": "Key 4",
+  "text": "{{gardian}}’s aim: best in class, beyond the minimum",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 431,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "regulation",
+  "section_label": "1 · Regulation (PPWR)",
+  "item": "key-1-value",
+  "label": "Key 1: value",
+  "text": "20–25%",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 432,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "regulation",
+  "section_label": "1 · Regulation (PPWR)",
+  "item": "key-2-value",
+  "label": "Key 2: value",
+  "text": "40%",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 433,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "regulation",
+  "section_label": "1 · Regulation (PPWR)",
+  "item": "key-3-value",
+  "label": "Key 3: value",
+  "text": "≤ 50%",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 434,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "regulation",
+  "section_label": "1 · Regulation (PPWR)",
+  "item": "key-4-value",
+  "label": "Key 4: value",
+  "text": "100%",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 435,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "load",
+  "section_label": "2 · Load factor (Ty-Gard)",
+  "item": "caption",
+  "label": "Caption",
+  "text": "Load factor · {{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 536,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "load",
+  "section_label": "2 · Load factor (Ty-Gard)",
+  "item": "heading",
+  "label": "Heading",
+  "text": "Fill the cube, protect lighter loads",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 537,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "load",
+  "section_label": "2 · Load factor (Ty-Gard)",
+  "item": "text-1",
+  "label": "Text 1",
+  "text": "From 2030, a package may be no more than half empty, and getting the most out of every transport unit will ultimately be required.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 538,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "load",
+  "section_label": "2 · Load factor (Ty-Gard)",
+  "item": "text-2",
+  "label": "Text 2",
+  "text": "{{ty-gard}} securement makes double stacking and fluid loose loading possible, eliminating void space. And as the PPWR pushes packaging lighter, flexible load securement keeps lighter packaging from turning into damage.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 539,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "load",
+  "section_label": "2 · Load factor (Ty-Gard)",
+  "item": "link",
+  "label": "Link",
+  "text": "Explore {{ty-gard}}",
+  "hidden": false,
+  "is_link": true,
+  "href": "/products/ty-gard/",
+  "sort": 540,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "load",
+  "section_label": "2 · Load factor (Ty-Gard)",
+  "item": "drawing",
+  "label": "Drawing description (screen readers)",
+  "text": "Isometric drawing: a container filled two tiers high, held by {{ty-gard}} bands across the face of the load",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 541,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "load",
+  "section_label": "2 · Load factor (Ty-Gard)",
+  "item": "tag-container",
+  "label": "Drawing: container label",
+  "text": "Container",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 542,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "load",
+  "section_label": "2 · Load factor (Ty-Gard)",
+  "item": "tag-tier",
+  "label": "Drawing: tier label",
+  "text": "Second tier",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 543,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "load",
+  "section_label": "2 · Load factor (Ty-Gard)",
+  "item": "tag-band",
+  "label": "Drawing: band label",
+  "text": "{{ty-gard}} band",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 544,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "pfas",
+  "section_label": "3 · PFAS free",
+  "item": "alt",
+  "label": "Image alt",
+  "text": "{{ty-gard}} and {{ty-patch}} securing a load inside a container",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 645,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "pfas",
+  "section_label": "3 · PFAS free",
+  "item": "caption",
+  "label": "Caption",
+  "text": "Chemistry · PFAS",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 646,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "pfas",
+  "section_label": "3 · PFAS free",
+  "item": "heading",
+  "label": "Heading",
   "text": "100% PFAS free",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 374,
+  "sort": 647,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "approach",
-  "section_label": "Responsible technology",
-  "item": "card-1",
-  "label": "Card 1",
-  "text": "{{gardian}} products are manufactured without added PFAS and comply with, meet or exceed applicable PFAS regulations.",
+  "section": "pfas",
+  "section_label": "3 · PFAS free",
+  "item": "text-1",
+  "label": "Text 1",
+  "text": "PFAS are more than 14,000 synthetic “forever chemicals” used since the 1940s for water, stain and grease resistance. They persist in the environment and the human body, and limits on them now apply to packaging materials and dunnage.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 375,
+  "sort": 648,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "approach",
-  "section_label": "Responsible technology",
-  "item": "card-2-title",
-  "label": "Card 2: title",
-  "text": "Solventless, low-VOC adhesive",
+  "section": "pfas",
+  "section_label": "3 · PFAS free",
+  "item": "text-2",
+  "label": "Text 2",
+  "text": "{{gardian}} products are manufactured without added PFAS and comply with, meet or exceed applicable PFAS regulations where they’re sold.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 376,
+  "sort": 649,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "approach",
-  "section_label": "Responsible technology",
-  "item": "card-2",
-  "label": "Card 2",
-  "text": "{{ty-gard}} and {{ty-patch}} use a solventless, low-VOC adhesive cured with ultraviolet light instead of gas-fired ovens.",
+  "section": "pfas",
+  "section_label": "3 · PFAS free",
+  "item": "stat-1",
+  "label": "Figure 1",
+  "text": "14,000+",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 377,
+  "sort": 650,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "approach",
-  "section_label": "Responsible technology",
-  "item": "card-3-title",
-  "label": "Card 3: title",
-  "text": "Toward 100% biodegradable",
+  "section": "pfas",
+  "section_label": "3 · PFAS free",
+  "item": "stat-1-label",
+  "label": "Figure 1: label",
+  "text": "PFAS “forever chemicals”",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 378,
+  "sort": 651,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "approach",
-  "section_label": "Responsible technology",
-  "item": "card-3",
-  "label": "Card 3",
-  "text": "We are trialing soybean-based adhesives and soybean- and sugarcane-based polyester to replace petroleum-based materials.",
+  "section": "pfas",
+  "section_label": "3 · PFAS free",
+  "item": "stat-2",
+  "label": "Figure 2",
+  "text": "0",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 379,
+  "sort": 652,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "approach",
-  "section_label": "Responsible technology",
-  "item": "card-4-title",
-  "label": "Card 4: title",
-  "text": "Lighter packaging, protected",
+  "section": "pfas",
+  "section_label": "3 · PFAS free",
+  "item": "stat-2-label",
+  "label": "Figure 2: label",
+  "text": "added in {{gardian}} products",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 380,
+  "sort": 653,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "approach",
-  "section_label": "Responsible technology",
-  "item": "card-4",
-  "label": "Card 4",
-  "text": "The EU PPWR limits packaging to what a product needs. Flexible load securement keeps lighter packaging from turning into damage.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 381,
-  "files": [
-   "src/pages/about/sustainability.astro"
-  ]
- },
- {
-  "doc": "sustainability",
-  "section": "products",
-  "section_label": "Across our products",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
   "item": "caption",
   "label": "Caption",
-  "text": "Across our products",
+  "text": "Roadmap · {{ty-gard}} and {{ty-patch}}",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 482,
+  "sort": 754,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "products",
-  "section_label": "Across our products",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
   "item": "heading",
   "label": "Heading",
-  "text": "Less waste on every load",
+  "text": "From solventless to biodegradable",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 483,
+  "sort": 755,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "products",
-  "section_label": "Across our products",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
   "item": "lead",
   "label": "Lead",
-  "text": "One-way blocking and bracing is used once and thrown away. {{gardian}} securement replaces it and keeps more freight moving by rail.",
+  "text": "We’re on track to fully comply with the PPWR and working beyond it: each development replaces one part of the product.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 484,
+  "sort": 756,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "products",
-  "section_label": "Across our products",
-  "item": "card-1-meta",
-  "label": "Card 1: label",
-  "text": "{{ty-gard}}",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "drawing",
+  "label": "Drawing description (screen readers)",
+  "text": "Isometric drawing of the layers of {{ty-gard}}: carrier, fiber and adhesive",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 757,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "layer-1",
+  "label": "Drawing: layer 1",
+  "text": "Carrier",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 485,
+  "sort": 758,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "products",
-  "section_label": "Across our products",
-  "item": "card-1-title",
-  "label": "Card 1: title",
-  "text": "Light, flexible securement",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "layer-2",
+  "label": "Drawing: layer 2",
+  "text": "Fiber",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 486,
+  "sort": 759,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "products",
-  "section_label": "Across our products",
-  "item": "card-1",
-  "label": "Card 1",
-  "text": "{{ty-gard}} restrains cargo across rail, ocean and trucking without wood bracing, anchor points or nails.",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "layer-3",
+  "label": "Drawing: layer 3",
+  "text": "Adhesive",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 487,
+  "sort": 760,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "products",
-  "section_label": "Across our products",
-  "item": "card-1-cta",
-  "label": "Card 1: link",
-  "text": "Explore {{ty-gard}} →",
-  "hidden": false,
-  "is_link": true,
-  "href": "/products/ty-gard/",
-  "sort": 488,
-  "files": [
-   "src/pages/about/sustainability.astro"
-  ]
- },
- {
-  "doc": "sustainability",
-  "section": "products",
-  "section_label": "Across our products",
-  "item": "card-2-meta",
-  "label": "Card 2: label",
-  "text": "{{shock-gard}}",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-1-title",
+  "label": "Item 1: title",
+  "text": "Solventless UV-curable adhesive",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 489,
+  "sort": 761,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "products",
-  "section_label": "Across our products",
-  "item": "card-2-title",
-  "label": "Card 2: title",
-  "text": "Built to go back into service",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-1-tag",
+  "label": "Item 1: status",
+  "text": "On track · TF27",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 490,
+  "sort": 762,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "products",
-  "section_label": "Across our products",
-  "item": "card-2",
-  "label": "Card 2",
-  "text": "{{shock-gard}} panels are reusable: instead of ending as waste after one trip, they return for the next load.",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-1",
+  "label": "Item 1",
+  "text": "{{ty-gard}} and {{ty-patch}} made with a solventless, low-VOC adhesive, cured by ultraviolet light instead of gas-fired ovens. Functional prototype achieved; the UV line was delivered to our plant in Q3 2026.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 491,
+  "sort": 763,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
  },
  {
   "doc": "sustainability",
-  "section": "products",
-  "section_label": "Across our products",
-  "item": "card-2-cta",
-  "label": "Card 2: link",
-  "text": "{{shock-gard}} circular economy →",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-2-title",
+  "label": "Item 2: title",
+  "text": "Recyclable systems",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 764,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-2-tag",
+  "label": "Item 2: status",
+  "text": "For 2030",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 765,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-2",
+  "label": "Item 2",
+  "text": "We’ve identified a recyclable adhesive chemistry with the performance our portfolio needs, and we’re working with third-party recyclers to recycle {{ty-gard}} through pyrolysis, turning discarded plastic into useful materials instead of landfill.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 766,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-3-title",
+  "label": "Item 3: title",
+  "text": "Sugar-cane carrier",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 767,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-3-tag",
+  "label": "Item 3: status",
+  "text": "Final validation",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 768,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-3",
+  "label": "Item 3",
+  "text": "A sugar-cane-based PVA carrier: non-toxic and sturdier than traditional plastic, it dissolves in water within minutes above a temperature we set, leaving no microplastics.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 769,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-4-title",
+  "label": "Item 4: title",
+  "text": "Biodegradable fiber",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 770,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-4-tag",
+  "label": "Item 4: status",
+  "text": "In development",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 771,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-4",
+  "label": "Item 4",
+  "text": "An 1,800-denier biodegradable fiber to match {{ty-gard}} fiber: dissolvable, recyclable and compostable, and usable with other materials to improve end-of-life options.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 772,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-5-title",
+  "label": "Item 5: title",
+  "text": "Soy-based adhesive",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 773,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-5-tag",
+  "label": "Item 5: status",
+  "text": "By 2030",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 774,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-5",
+  "label": "Item 5",
+  "text": "A new Ty-Bond adhesive made from soybean oil: water soluble, USDA 97% bio-based and compostable, on track to be commercialized economically by 2030.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 775,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-6-title",
+  "label": "Item 6: title",
+  "text": "Biodegradable {{ty-gard}} and {{ty-patch}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 776,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-6-tag",
+  "label": "Item 6: status",
+  "text": "By 2030",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 777,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "roadmap",
+  "section_label": "4 · Roadmap",
+  "item": "item-6",
+  "label": "Item 6",
+  "text": "Proprietary bio-based polymers from sugarcane, soy and microbe-digestible sources, on track for a biodegradable {{ty-gard}} and {{ty-patch}} by 2030.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 778,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "reuse",
+  "section_label": "5 · Reuse (Shock-Gard)",
+  "item": "alt",
+  "label": "Image alt",
+  "text": "Rendering: racks of transmissions held in place by {{shock-gard}} panels in a boxcar",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 879,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "reuse",
+  "section_label": "5 · Reuse (Shock-Gard)",
+  "item": "caption",
+  "label": "Caption",
+  "text": "Reuse · {{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 880,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "reuse",
+  "section_label": "5 · Reuse (Shock-Gard)",
+  "item": "heading",
+  "label": "Heading",
+  "text": "Used again, not thrown away",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 881,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "reuse",
+  "section_label": "5 · Reuse (Shock-Gard)",
+  "item": "text-1",
+  "label": "Text 1",
+  "text": "Single-use dunnage is made, used once and discarded. {{shock-gard}} void fill and risers are reusable: rented, used, returned and used again. {{shock-gard}} void fill is AAR approved.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 882,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "reuse",
+  "section_label": "5 · Reuse (Shock-Gard)",
+  "item": "text-2",
+  "label": "Text 2",
+  "text": "We help sites and receivers with load diagrams, training and a reverse logistics program, often with free or discounted return cars from the railroads, at no charge.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 883,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "reuse",
+  "section_label": "5 · Reuse (Shock-Gard)",
+  "item": "link",
+  "label": "Link",
+  "text": "{{shock-gard}} circular economy",
   "hidden": false,
   "is_link": true,
   "href": "/products/shock-gard/circular-economy/",
-  "sort": 492,
+  "sort": 884,
   "files": [
    "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "customer",
+  "section_label": "6 · One customer",
+  "item": "caption",
+  "label": "Caption",
+  "text": "Applied · one customer",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 985,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "customer",
+  "section_label": "6 · One customer",
+  "item": "heading",
+  "label": "Heading",
+  "text": "What reuse adds up to",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 986,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "customer",
+  "section_label": "6 · One customer",
+  "item": "text-1",
+  "label": "Text",
+  "text": "An estimate for a paper and packaging producer replacing single-use paper honeycomb with {{shock-gard}} fillers and risers across 18 mills. Each dot is one mill, sized by the paper it would no longer use.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 987,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "customer",
+  "section_label": "6 · One customer",
+  "item": "chart",
+  "label": "Chart description (screen readers)",
+  "text": "Ring chart: 18 mills, each dot sized by the paper dunnage it would no longer use; 1,690 short tons a year in all",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 988,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "customer",
+  "section_label": "6 · One customer",
+  "item": "center-caption",
+  "label": "Chart: centre caption",
+  "text": "Paper not used",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 989,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "customer",
+  "section_label": "6 · One customer",
+  "item": "center-figure",
+  "label": "Chart: centre figure",
+  "text": "1,690",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 990,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "customer",
+  "section_label": "6 · One customer",
+  "item": "center-unit",
+  "label": "Chart: centre text",
+  "text": "short tons a year",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 991,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "customer",
+  "section_label": "6 · One customer",
+  "item": "stat-1",
+  "label": "Figure 1",
+  "text": "793,375",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 992,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "customer",
+  "section_label": "6 · One customer",
+  "item": "stat-1-label",
+  "label": "Figure 1: label",
+  "text": "single-use pieces replaced a year",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 993,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "customer",
+  "section_label": "6 · One customer",
+  "item": "stat-2",
+  "label": "Figure 2",
+  "text": "1,437 t",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 994,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "customer",
+  "section_label": "6 · One customer",
+  "item": "stat-2-label",
+  "label": "Figure 2: label",
+  "text": "CO₂e avoided a year (EPA, making the paper)",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 995,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "customer",
+  "section_label": "6 · One customer",
+  "item": "stat-3",
+  "label": "Figure 3",
+  "text": "28,730",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 996,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "customer",
+  "section_label": "6 · One customer",
+  "item": "stat-3-label",
+  "label": "Figure 3: label",
+  "text": "trees a year",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 997,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "customer",
+  "section_label": "6 · One customer",
+  "item": "stat-4",
+  "label": "Figure 4",
+  "text": "5,070 t",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 998,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "customer",
+  "section_label": "6 · One customer",
+  "item": "stat-4-label",
+  "label": "Figure 4: label",
+  "text": "paper saved over three years",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 999,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "rnd",
+  "section_label": "7 · R&D",
+  "item": "caption",
+  "label": "Caption",
+  "text": "Research & development",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 1000,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "rnd",
+  "section_label": "7 · R&D",
+  "item": "heading",
+  "label": "Heading",
+  "text": "Continuous improvement is our passion",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 1001,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "rnd",
+  "section_label": "7 · R&D",
+  "item": "text-1",
+  "label": "Text",
+  "text": "Our intellectual property portfolio includes 72 international patents, and our engineers validate new technology in-house with ASTM and PSTC tests.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 1002,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "rnd",
+  "section_label": "7 · R&D",
+  "item": "link",
+  "label": "Link",
+  "text": "Compliance and testing",
+  "hidden": false,
+  "is_link": true,
+  "href": "/resources/compliance/",
+  "sort": 1003,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "rnd",
+  "section_label": "7 · R&D",
+  "item": "chart",
+  "label": "Chart description (screen readers)",
+  "text": "Ring of 72 dots, one per international patent",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 1004,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "rnd",
+  "section_label": "7 · R&D",
+  "item": "center-caption",
+  "label": "Chart: centre caption",
+  "text": "Patents",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 1005,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "rnd",
+  "section_label": "7 · R&D",
+  "item": "center-unit",
+  "label": "Chart: centre text",
+  "text": "international patents",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 1006,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "counter",
+  "section_label": "Slide counter",
+  "item": "label",
+  "label": "Counter: name (screen readers)",
+  "text": "Slides on this page",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 307,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "counter",
+  "section_label": "Slide counter",
+  "item": "top",
+  "label": "Counter: back to top",
+  "text": "Top",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 308,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "counter",
+  "section_label": "Slide counter",
+  "item": "leadership",
+  "label": "Counter: leadership",
+  "text": "Leadership",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 309,
+  "files": [
+   "src/pages/about/team.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "counter",
+  "section_label": "Slide counter",
+  "item": "board",
+  "label": "Counter: board",
+  "text": "Board",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 310,
+  "files": [
+   "src/pages/about/team.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "meta",
+  "section_label": "Meta",
+  "item": "title",
+  "label": "Page title",
+  "text": "Leadership | {{gardian}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 111,
+  "files": [
+   "src/pages/about/team.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "meta",
+  "section_label": "Meta",
+  "item": "description",
+  "label": "Meta description",
+  "text": "Meet the {{gardian}} leadership team and board of directors.",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 112,
+  "files": [
+   "src/pages/about/team.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "intro",
+  "section_label": "Intro band (h1)",
+  "item": "heading",
+  "label": "Heading",
+  "text": "Leadership",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 213,
+  "files": [
+   "src/pages/about/team.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "intro",
+  "section_label": "Intro band (h1)",
+  "item": "text",
+  "label": "Text",
+  "text": "{{gardian}} has protected cargo since 1961. Meet the leadership team and the board guiding the company today.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 214,
+  "files": [
+   "src/pages/about/team.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "intro",
+  "section_label": "Intro band (h1)",
+  "item": "cta",
+  "label": "CTA",
+  "text": "Meet the board",
+  "hidden": false,
+  "is_link": true,
+  "href": "#board",
+  "sort": 215,
+  "files": [
+   "src/pages/about/team.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "intro",
+  "section_label": "Intro band (h1)",
+  "item": "crumb",
+  "label": "Breadcrumb",
+  "text": "Leadership",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 216,
+  "files": [
+   "src/pages/about/team.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "caption",
+  "label": "Caption",
+  "text": "Our team",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 417,
+  "files": [
+   "src/pages/about/team.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "heading",
+  "label": "Heading",
+  "text": "Leadership team",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 418,
+  "files": [
+   "src/pages/about/team.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "leadership",
+  "section_label": "Leadership team",
+  "item": "lead",
+  "label": "Lead",
+  "text": "Decades in securement, logistics and finance, led by the inventor of {{ty-gard}} and {{shock-gard}}.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 419,
+  "files": [
+   "src/pages/about/team.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "caption",
+  "label": "Caption",
+  "text": "Governance",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 520,
+  "files": [
+   "src/pages/about/team.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "heading",
+  "label": "Heading",
+  "text": "Board of directors",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 521,
+  "files": [
+   "src/pages/about/team.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "board",
+  "section_label": "Board of directors",
+  "item": "lead",
+  "label": "Lead",
+  "text": "Directors and observers from private equity, transportation, banking and the U.S. Navy.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 522,
+  "files": [
+   "src/pages/about/team.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "counter",
+  "section_label": "Slide counter",
+  "item": "label",
+  "label": "Counter: name (screen readers)",
+  "text": "Sections on this page",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 323,
+  "files": [
+   "src/pages/about/team.astro"
+  ]
+ },
+ {
+  "doc": "team",
+  "section": "counter",
+  "section_label": "Slide counter",
+  "item": "top",
+  "label": "Counter: back to top",
+  "text": "Top",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 324,
+  "files": [
+   "src/pages/about/team.astro"
   ]
  },
  {
@@ -4405,7 +6385,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 193,
+  "sort": 125,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -4420,7 +6400,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 194,
+  "sort": 126,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -4435,7 +6415,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 195,
+  "sort": 127,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -4450,7 +6430,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 396,
+  "sort": 328,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4465,7 +6445,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 397,
+  "sort": 329,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4480,7 +6460,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 398,
+  "sort": 330,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4495,7 +6475,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 399,
+  "sort": 331,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4510,7 +6490,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 300,
+  "sort": 332,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4525,7 +6505,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 301,
+  "sort": 333,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4540,7 +6520,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 302,
+  "sort": 334,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4555,7 +6535,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 303,
+  "sort": 335,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4570,7 +6550,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 304,
+  "sort": 336,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4585,7 +6565,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 305,
+  "sort": 337,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4600,7 +6580,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 306,
+  "sort": 338,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4615,7 +6595,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 307,
+  "sort": 339,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4630,7 +6610,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 308,
+  "sort": 340,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4645,7 +6625,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 309,
+  "sort": 341,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4660,7 +6640,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 310,
+  "sort": 342,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4675,7 +6655,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 311,
+  "sort": 343,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4690,7 +6670,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 312,
+  "sort": 344,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4705,7 +6685,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 313,
+  "sort": 345,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4720,7 +6700,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 314,
+  "sort": 346,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4735,7 +6715,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 315,
+  "sort": 347,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4750,7 +6730,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 316,
+  "sort": 348,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4765,7 +6745,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 317,
+  "sort": 349,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4780,7 +6760,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 318,
+  "sort": 350,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4795,7 +6775,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 319,
+  "sort": 351,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4810,7 +6790,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 320,
+  "sort": 352,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4825,7 +6805,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 121,
+  "sort": 153,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4840,7 +6820,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 122,
+  "sort": 154,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4855,7 +6835,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 223,
+  "sort": 255,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4870,7 +6850,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 224,
+  "sort": 256,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4885,7 +6865,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 225,
+  "sort": 257,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4900,7 +6880,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 326,
+  "sort": 358,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4915,7 +6895,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 327,
+  "sort": 359,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4930,7 +6910,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 328,
+  "sort": 360,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4945,7 +6925,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 329,
+  "sort": 361,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4960,7 +6940,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 330,
+  "sort": 362,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -4975,7 +6955,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 231,
+  "sort": 263,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -4990,7 +6970,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 232,
+  "sort": 264,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -5005,7 +6985,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 233,
+  "sort": 265,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -5020,7 +7000,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 234,
+  "sort": 266,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -5035,7 +7015,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 235,
+  "sort": 267,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -5050,7 +7030,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 236,
+  "sort": 268,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -5065,7 +7045,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 137,
+  "sort": 169,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -5080,7 +7060,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 238,
+  "sort": 270,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -5095,7 +7075,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 239,
+  "sort": 271,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -5110,7 +7090,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 140,
+  "sort": 172,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -5125,7 +7105,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 141,
+  "sort": 173,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -5140,7 +7120,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 242,
+  "sort": 274,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -5155,7 +7135,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 243,
+  "sort": 275,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -5170,7 +7150,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 244,
+  "sort": 276,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -5185,7 +7165,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 445,
+  "sort": 477,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -5200,7 +7180,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 446,
+  "sort": 478,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -5215,7 +7195,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 447,
+  "sort": 479,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -5230,7 +7210,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 448,
+  "sort": 480,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -5245,7 +7225,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 449,
+  "sort": 481,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -5260,7 +7240,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 450,
+  "sort": 482,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -5275,7 +7255,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 451,
+  "sort": 483,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -5290,7 +7270,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 452,
+  "sort": 484,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -5305,7 +7285,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 453,
+  "sort": 485,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -5320,7 +7300,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 454,
+  "sort": 486,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -5335,7 +7315,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 155,
+  "sort": 187,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -5350,7 +7330,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 156,
+  "sort": 188,
   "files": [
    "src/pages/products/shock-gard/index.astro",
    "src/pages/products/shock-gard/products.astro"
@@ -5366,7 +7346,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 457,
+  "sort": 489,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -5381,7 +7361,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 458,
+  "sort": 490,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -5396,7 +7376,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 559,
+  "sort": 591,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -5411,7 +7391,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 560,
+  "sort": 592,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -5426,7 +7406,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 561,
+  "sort": 593,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -5441,7 +7421,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 762,
+  "sort": 794,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -5456,7 +7436,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 763,
+  "sort": 795,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -5471,7 +7451,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 864,
+  "sort": 896,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -5486,7 +7466,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 965,
+  "sort": 997,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -5501,7 +7481,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 966,
+  "sort": 998,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -5516,7 +7496,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 967,
+  "sort": 999,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -5531,7 +7511,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 968,
+  "sort": 900,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -5546,7 +7526,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 969,
+  "sort": 901,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -5561,7 +7541,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 970,
+  "sort": 902,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -5576,7 +7556,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 971,
+  "sort": 903,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -5591,7 +7571,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 972,
+  "sort": 904,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -5606,7 +7586,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 973,
+  "sort": 905,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -5621,7 +7601,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 174,
+  "sort": 106,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -5636,7 +7616,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 175,
+  "sort": 107,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -5651,7 +7631,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 276,
+  "sort": 208,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -5666,7 +7646,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 177,
+  "sort": 109,
   "files": [
    "src/pages/products/ty-gard/index.astro"
   ]
@@ -5681,7 +7661,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 178,
+  "sort": 110,
   "files": [
    "src/pages/products/ty-gard/index.astro",
    "src/pages/products/ty-gard/products.astro"
@@ -5697,7 +7677,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 179,
+  "sort": 111,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -5712,7 +7692,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 180,
+  "sort": 112,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -5727,7 +7707,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 281,
+  "sort": 213,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -5742,7 +7722,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 982,
+  "sort": 914,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -5757,7 +7737,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 983,
+  "sort": 915,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -5772,7 +7752,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 484,
+  "sort": 416,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -5787,7 +7767,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 485,
+  "sort": 417,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -5802,7 +7782,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 486,
+  "sort": 418,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -5817,7 +7797,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 187,
+  "sort": 119,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -5832,7 +7812,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 188,
+  "sort": 120,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -5847,7 +7827,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 289,
+  "sort": 221,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -5862,7 +7842,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 290,
+  "sort": 222,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -5877,7 +7857,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 191,
+  "sort": 123,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5892,7 +7872,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 192,
+  "sort": 124,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5907,7 +7887,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 293,
+  "sort": 225,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5922,7 +7902,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 294,
+  "sort": 226,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5937,7 +7917,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#approvals",
-  "sort": 295,
+  "sort": 227,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5952,7 +7932,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 396,
+  "sort": 328,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5967,7 +7947,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 397,
+  "sort": 329,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5982,7 +7962,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 398,
+  "sort": 330,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -5997,7 +7977,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 499,
+  "sort": 431,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -6012,7 +7992,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 400,
+  "sort": 432,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -6027,7 +8007,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 401,
+  "sort": 433,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -6042,7 +8022,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 502,
+  "sort": 534,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -6057,7 +8037,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 503,
+  "sort": 535,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -6072,7 +8052,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 504,
+  "sort": 536,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -6087,7 +8067,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/resources/load-planner/",
-  "sort": 505,
+  "sort": 537,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -6102,7 +8082,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 506,
+  "sort": 538,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -6117,7 +8097,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 507,
+  "sort": 539,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -6132,7 +8112,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 608,
+  "sort": 640,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -6147,7 +8127,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 609,
+  "sort": 641,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -6162,7 +8142,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 610,
+  "sort": 642,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -6177,7 +8157,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/homepage-d/#contact",
-  "sort": 311,
+  "sort": 343,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -6192,7 +8172,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 312,
+  "sort": 344,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -6207,7 +8187,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 313,
+  "sort": 345,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -6222,7 +8202,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 314,
+  "sort": 346,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -6237,7 +8217,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 315,
+  "sort": 347,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -6252,7 +8232,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 316,
+  "sort": 348,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -6267,7 +8247,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 317,
+  "sort": 349,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -6282,7 +8262,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 118,
+  "sort": 150,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -6297,7 +8277,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 119,
+  "sort": 151,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -6312,7 +8292,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 220,
+  "sort": 252,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -6327,7 +8307,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 221,
+  "sort": 253,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -6342,7 +8322,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#planner",
-  "sort": 222,
+  "sort": 254,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -6357,7 +8337,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 323,
+  "sort": 355,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]

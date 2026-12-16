@@ -1071,7 +1071,7 @@
    "doc": "sustainability",
    "section": "meta",
    "item": "description",
-   "text": "{{gardian}} makes cargo securement with cleaner chemistry, reusable systems and more freight moved by rail: less waste and lower emissions on every load.",
+   "text": "How {{gardian}} is preparing cargo securement for the EU PPWR and a circular economy: PFAS-free today, solventless adhesives, reusable {{shock-gard}} and biodegradable {{ty-gard}} by 2030.",
    "href": null,
    "hidden": false
   },
@@ -1087,7 +1087,7 @@
    "doc": "sustainability",
    "section": "intro",
    "item": "text",
-   "text": "{{gardian}} protects cargo with less waste: PFAS-free products made with solventless adhesives, securement built for reuse, and systems that help more freight move by rail.",
+   "text": "We protect your brand responsibly: PFAS-free products today, solventless adhesives on the line, reusable {{shock-gard}} and biodegradable {{ty-gard}} and {{ty-patch}} on track for 2030.",
    "href": null,
    "hidden": false
   },
@@ -1095,8 +1095,8 @@
    "doc": "sustainability",
    "section": "intro",
    "item": "cta",
-   "text": "See our approach",
-   "href": "#approach",
+   "text": "See the roadmap",
+   "href": "#roadmap",
    "hidden": false
   },
   {
@@ -3873,6 +3873,1238 @@
    "item": "card-2-cta",
    "text": "{{shock-gard}} circular economy →",
    "href": "/products/shock-gard/circular-economy/",
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "matthew-bullock-name",
+   "text": "Matthew Bullock",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "matthew-bullock-role",
+   "text": "Chief Executive Officer",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "matthew-bullock-bio-1",
+   "text": "Matthew became CEO of {{gardian}} Holdings in 1997 and is the inventor of the {{ty-gard}} and {{shock-gard}} products. He is widely known as a logistics and securement leader with deep relationships with rail, ocean and trucking regulatory bodies.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "matthew-bullock-bio-2",
+   "text": "Matthew earned a Bachelor of Science in Mechanical Engineering from George Washington University. In his spare time, he enjoys sailing, tennis and traveling with his wife and three sons.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "david-joyce-name",
+   "text": "David Joyce",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "david-joyce-role",
+   "text": "Chief Financial Officer",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "david-joyce-bio-1",
+   "text": "David joined {{gardian}} Holdings as Chief Financial Officer following Somera’s acquisition of the business in April 2024. Previously, he was a Partner and Chief Financial Officer at Paladin Private Equity and was the Chief Financial Officer of two successful private-equity-backed companies, Wineshipping and Resource Environmental Solutions.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "david-joyce-bio-2",
+   "text": "David earned a Bachelor of Business Administration from Texas A&M and is a Texas licensed CPA. In his spare time, he enjoys fishing, collecting wine and making his famous 12-hour BBQ.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "steve-mote-name",
+   "text": "Steve Mote",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "steve-mote-role",
+   "text": "Chief Operating Officer",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "steve-mote-bio-1",
+   "text": "Steve became COO of {{gardian}} Holdings following Somera’s acquisition of the business in April 2024. Previously, Steve was GM of {{shock-gard}} and also provided operational and commercial support for {{ty-gard}}, and spent 16 years at Greif, serving as Vice President & General Manager for 7 years.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "steve-mote-bio-2",
+   "text": "Steve earned a Bachelor of Science in Biochemistry from Baylor University and a Master of Business Administration (M.B.A.) from the University of Houston-Clear Lake. In his spare time, he enjoys all things outdoors, traveling and spending time with family.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "david-fox-name",
+   "text": "David Fox",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "david-fox-role",
+   "text": "Chief Commercial Officer",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "david-fox-bio-1",
+   "text": "David serves as the Chief Commercial Officer (CCO) of {{gardian}} Holdings, where he leads the company’s commercial strategy, market expansion and client engagement efforts. With a focus on driving growth through innovation, partnerships and operational excellence, David plays a key role in shaping the future direction of the organization.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "david-fox-bio-2",
+   "text": "Prior to joining {{gardian}} Holdings, David spent 38 years with DHL, holding senior executive leadership roles across global markets. During this time, he built a track record of scaling businesses, leading high-performing teams and delivering sustainable growth in a highly competitive logistics industry.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "david-fox-bio-3",
+   "text": "Known for a collaborative and strategic leadership style, David is passionate about building strong customer relationships, unlocking new market opportunities and empowering teams to deliver exceptional results.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "eric-hauser-name",
+   "text": "Eric Hauser",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "eric-hauser-role",
+   "text": "Chairman of the Board",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "eric-hauser-bio-1",
+   "text": "Eric is the Founder and Managing Partner of Somera Private Equity. Previously, Eric was a Partner at Paladin Private Equity and held multiple roles in the Global Industrials Group at Goldman Sachs and in the Aerospace, Defense, and Government M&A Group at Houlihan Lokey. Eric also co-founded and currently serves on the Board of Directors for Mbody.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "eric-hauser-bio-2",
+   "text": "Eric earned a Bachelor of Science in Business Administration from Georgetown University.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "board-matthew-bullock-name",
+   "text": "Matthew Bullock",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "board-matthew-bullock-role",
+   "text": "Chief Executive Officer",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "reid-dove-name",
+   "text": "Reid Dove",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "reid-dove-role",
+   "text": "Director",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "reid-dove-bio-1",
+   "text": "Reid is the Chairman of AAA Cooper Transportation, a subsidiary of Knight-Swift Transportation Holdings, the largest truckload carrier in the U.S. He joined AAA Cooper Transportation in 1994 and previously served in multiple roles within the company, including CEO for 24 years. Reid currently serves on the Board of Directors of Knight-Swift Transportation Holdings in connection with their acquisition of AAA Cooper Transportation.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "reid-dove-bio-2",
+   "text": "Reid earned a Bachelor of Science in Supply Chain from Auburn University.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "howard-hammond-name",
+   "text": "Howard Hammond",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "howard-hammond-role",
+   "text": "Director",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "howard-hammond-bio-1",
+   "text": "Howard is the President & CEO of City National Bank, a subsidiary of the Royal Bank of Canada. Previously, Howard held numerous roles at Fifth Third Bancorp, including Head of Consumer Banking and Head of Retail Banking. Howard currently serves on the Board of Directors of City National Bank and the Executive Committee of RBC’s U.S. intermediate holding company.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "howard-hammond-bio-2",
+   "text": "Howard earned a Bachelor’s degree from the State University of New York at Albany and a Master of Business Administration (M.B.A.) from Wagner College.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "don-traubert-name",
+   "text": "Don Traubert",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "don-traubert-role",
+   "text": "Observer",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "don-traubert-bio-1",
+   "text": "Don is a Director with PSP Capital Partners, where he focuses on the Advanced Industrials sector. In addition to transaction sourcing and execution, Don serves on the boards of PSP portfolio companies StormTrap and E.B. Bradley Company. Previously, Don was an Associate at BDT Capital Partners and an Analyst in the Consumer / Retail Group at Goldman Sachs.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "don-traubert-bio-2",
+   "text": "Don earned a Bachelor of Arts from Yale University and a Master of Business Administration (M.B.A.) from Harvard Business School.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "john-meier-name",
+   "text": "Rear Admiral John Meier",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "john-meier-role",
+   "text": "Observer",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "john-meier-bio-1",
+   "text": "Rear Adm. John F. Meier, a native of Export, Pennsylvania, graduated from the United States Naval Academy in 1986 with a Bachelor of Science in General Engineering. He completed flight training in Beeville, Texas, and was “winged” as a Naval Aviator in August 1988.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "john-meier-bio-2",
+   "text": "Meier’s operational assignments include Electronic Attack Squadron-141 (VAQ-141), Carrier Air Wing Two (CVW-2), VAQ-128, and executive officer onboard USS Harry S. Truman (CVN-75). Command tours include VAQ-136, USS Gunston Hall (LSD-44), Precommissioning Unit Gerald R. Ford (CVN-78) and, most recently, Carrier Strike Group Ten (CSG-10), which earned the Humanitarian Service award.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "john-meier-bio-3",
+   "text": "Meier’s shore assignments include senior operations officer and emergency actions officer for the Chairman of the Joint Chiefs of Staff in the National Military Command Center, assistant commander, Navy Personnel Command for Career Management (PERS-4), and commander, Navy Warfare Development Command.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "john-meier-bio-4",
+   "text": "Meier has participated in operations around the world since Desert Storm, led Southern Partnership Station and built the crew and culture of USS Gerald R. Ford (CVN-78) as her first commanding officer. He has accumulated over 4,000 flight hours and 675 carrier landings, and assumed command of Naval Air Force Atlantic on May 1, 2020. His decorations include the Legion of Merit and various other personal and unit-level awards.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "counter",
+   "item": "regulation",
+   "text": "Regulation",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "counter",
+   "item": "load",
+   "text": "Load factor",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "counter",
+   "item": "pfas",
+   "text": "PFAS free",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "counter",
+   "item": "roadmap",
+   "text": "Roadmap",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "counter",
+   "item": "reuse",
+   "text": "Reuse",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "counter",
+   "item": "customer",
+   "text": "One customer",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "counter",
+   "item": "rnd",
+   "text": "R&D",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "counter",
+   "item": "rail",
+   "text": "Why rail",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "counter",
+   "item": "calculator",
+   "text": "Calculator",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "caption",
+   "text": "Regulation · EU PPWR",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "heading",
+   "text": "Packaging rules are tightening by 2030",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "text-1",
+   "text": "The EU’s Packaging and Packaging Waste Regulation (PPWR) replaces the packaging directive with stricter rules across the whole life of a package: design for recycling, less empty space, reuse targets and limits on single-use formats.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "text-2",
+   "text": "Securement and dunnage aren’t technically packaging, but certain dunnage types are in scope. Many details are still being defined through implementing acts.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "chart",
+   "text": "Ring chart of PPWR thresholds on a 0 to 100% scale",
+   "href": null,
+   "hidden": true
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "center-caption",
+   "text": "EU PPWR",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "center-unit",
+   "text": "targets for packaging and dunnage",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "key-1",
+   "text": "Recyclability likely required of securement materials by 2030",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "key-2",
+   "text": "Reuse target for transport packaging by 2030; a 2026 delegated act seeks to ease it for securement straps",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "key-3",
+   "text": "Most empty space allowed in a package, from 2030",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "key-4",
+   "text": "{{gardian}}’s aim: best in class, beyond the minimum",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "key-1-value",
+   "text": "20–25%",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "key-2-value",
+   "text": "40%",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "key-3-value",
+   "text": "≤ 50%",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "regulation",
+   "item": "key-4-value",
+   "text": "100%",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "load",
+   "item": "caption",
+   "text": "Load factor · {{ty-gard}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "load",
+   "item": "heading",
+   "text": "Fill the cube, protect lighter loads",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "load",
+   "item": "text-1",
+   "text": "From 2030, a package may be no more than half empty, and getting the most out of every transport unit will ultimately be required.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "load",
+   "item": "text-2",
+   "text": "{{ty-gard}} securement makes double stacking and fluid loose loading possible, eliminating void space. And as the PPWR pushes packaging lighter, flexible load securement keeps lighter packaging from turning into damage.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "load",
+   "item": "link",
+   "text": "Explore {{ty-gard}}",
+   "href": "/products/ty-gard/",
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "load",
+   "item": "drawing",
+   "text": "Isometric drawing: a container filled two tiers high, held by {{ty-gard}} bands across the face of the load",
+   "href": null,
+   "hidden": true
+  },
+  {
+   "doc": "sustainability",
+   "section": "load",
+   "item": "tag-container",
+   "text": "Container",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "load",
+   "item": "tag-tier",
+   "text": "Second tier",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "load",
+   "item": "tag-band",
+   "text": "{{ty-gard}} band",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "pfas",
+   "item": "alt",
+   "text": "{{ty-gard}} and {{ty-patch}} securing a load inside a container",
+   "href": null,
+   "hidden": true
+  },
+  {
+   "doc": "sustainability",
+   "section": "pfas",
+   "item": "caption",
+   "text": "Chemistry · PFAS",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "pfas",
+   "item": "heading",
+   "text": "100% PFAS free",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "pfas",
+   "item": "text-1",
+   "text": "PFAS are more than 14,000 synthetic “forever chemicals” used since the 1940s for water, stain and grease resistance. They persist in the environment and the human body, and limits on them now apply to packaging materials and dunnage.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "pfas",
+   "item": "text-2",
+   "text": "{{gardian}} products are manufactured without added PFAS and comply with, meet or exceed applicable PFAS regulations where they’re sold.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "pfas",
+   "item": "stat-1",
+   "text": "14,000+",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "pfas",
+   "item": "stat-1-label",
+   "text": "PFAS “forever chemicals”",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "pfas",
+   "item": "stat-2",
+   "text": "0",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "pfas",
+   "item": "stat-2-label",
+   "text": "added in {{gardian}} products",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "caption",
+   "text": "Roadmap · {{ty-gard}} and {{ty-patch}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "heading",
+   "text": "From solventless to biodegradable",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "lead",
+   "text": "We’re on track to fully comply with the PPWR and working beyond it: each development replaces one part of the product.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "drawing",
+   "text": "Isometric drawing of the layers of {{ty-gard}}: carrier, fiber and adhesive",
+   "href": null,
+   "hidden": true
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "layer-1",
+   "text": "Carrier",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "layer-2",
+   "text": "Fiber",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "layer-3",
+   "text": "Adhesive",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-1-title",
+   "text": "Solventless UV-curable adhesive",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-1-tag",
+   "text": "On track · TF27",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-1",
+   "text": "{{ty-gard}} and {{ty-patch}} made with a solventless, low-VOC adhesive, cured by ultraviolet light instead of gas-fired ovens. Functional prototype achieved; the UV line was delivered to our plant in Q3 2026.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-2-title",
+   "text": "Recyclable systems",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-2-tag",
+   "text": "For 2030",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-2",
+   "text": "We’ve identified a recyclable adhesive chemistry with the performance our portfolio needs, and we’re working with third-party recyclers to recycle {{ty-gard}} through pyrolysis, turning discarded plastic into useful materials instead of landfill.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-3-title",
+   "text": "Sugar-cane carrier",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-3-tag",
+   "text": "Final validation",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-3",
+   "text": "A sugar-cane-based PVA carrier: non-toxic and sturdier than traditional plastic, it dissolves in water within minutes above a temperature we set, leaving no microplastics.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-4-title",
+   "text": "Biodegradable fiber",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-4-tag",
+   "text": "In development",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-4",
+   "text": "An 1,800-denier biodegradable fiber to match {{ty-gard}} fiber: dissolvable, recyclable and compostable, and usable with other materials to improve end-of-life options.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-5-title",
+   "text": "Soy-based adhesive",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-5-tag",
+   "text": "By 2030",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-5",
+   "text": "A new Ty-Bond adhesive made from soybean oil: water soluble, USDA 97% bio-based and compostable, on track to be commercialized economically by 2030.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-6-title",
+   "text": "Biodegradable {{ty-gard}} and {{ty-patch}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-6-tag",
+   "text": "By 2030",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "roadmap",
+   "item": "item-6",
+   "text": "Proprietary bio-based polymers from sugarcane, soy and microbe-digestible sources, on track for a biodegradable {{ty-gard}} and {{ty-patch}} by 2030.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "reuse",
+   "item": "alt",
+   "text": "Rendering: racks of transmissions held in place by {{shock-gard}} panels in a boxcar",
+   "href": null,
+   "hidden": true
+  },
+  {
+   "doc": "sustainability",
+   "section": "reuse",
+   "item": "caption",
+   "text": "Reuse · {{shock-gard}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "reuse",
+   "item": "heading",
+   "text": "Used again, not thrown away",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "reuse",
+   "item": "text-1",
+   "text": "Single-use dunnage is made, used once and discarded. {{shock-gard}} void fill and risers are reusable: rented, used, returned and used again. {{shock-gard}} void fill is AAR approved.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "reuse",
+   "item": "text-2",
+   "text": "We help sites and receivers with load diagrams, training and a reverse logistics program, often with free or discounted return cars from the railroads, at no charge.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "reuse",
+   "item": "link",
+   "text": "{{shock-gard}} circular economy",
+   "href": "/products/shock-gard/circular-economy/",
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "customer",
+   "item": "caption",
+   "text": "Applied · one customer",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "customer",
+   "item": "heading",
+   "text": "What reuse adds up to",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "customer",
+   "item": "text-1",
+   "text": "An estimate for a paper and packaging producer replacing single-use paper honeycomb with {{shock-gard}} fillers and risers across 18 mills. Each dot is one mill, sized by the paper it would no longer use.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "customer",
+   "item": "chart",
+   "text": "Ring chart: 18 mills, each dot sized by the paper dunnage it would no longer use; 1,690 short tons a year in all",
+   "href": null,
+   "hidden": true
+  },
+  {
+   "doc": "sustainability",
+   "section": "customer",
+   "item": "center-caption",
+   "text": "Paper not used",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "customer",
+   "item": "center-figure",
+   "text": "1,690",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "customer",
+   "item": "center-unit",
+   "text": "short tons a year",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "customer",
+   "item": "stat-1",
+   "text": "793,375",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "customer",
+   "item": "stat-1-label",
+   "text": "single-use pieces replaced a year",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "customer",
+   "item": "stat-2",
+   "text": "1,437 t",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "customer",
+   "item": "stat-2-label",
+   "text": "CO₂e avoided a year (EPA, making the paper)",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "customer",
+   "item": "stat-3",
+   "text": "28,730",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "customer",
+   "item": "stat-3-label",
+   "text": "trees a year",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "customer",
+   "item": "stat-4",
+   "text": "5,070 t",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "customer",
+   "item": "stat-4-label",
+   "text": "paper saved over three years",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "rnd",
+   "item": "caption",
+   "text": "Research & development",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "rnd",
+   "item": "heading",
+   "text": "Continuous improvement is our passion",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "rnd",
+   "item": "text-1",
+   "text": "Our intellectual property portfolio includes 72 international patents, and our engineers validate new technology in-house with ASTM and PSTC tests.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "rnd",
+   "item": "link",
+   "text": "Compliance and testing",
+   "href": "/resources/compliance/",
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "rnd",
+   "item": "chart",
+   "text": "Ring of 72 dots, one per international patent",
+   "href": null,
+   "hidden": true
+  },
+  {
+   "doc": "sustainability",
+   "section": "rnd",
+   "item": "center-caption",
+   "text": "Patents",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "rnd",
+   "item": "center-unit",
+   "text": "international patents",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "counter",
+   "item": "label",
+   "text": "Slides on this page",
+   "href": null,
+   "hidden": true
+  },
+  {
+   "doc": "sustainability",
+   "section": "counter",
+   "item": "top",
+   "text": "Top",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "counter",
+   "item": "leadership",
+   "text": "Leadership",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "counter",
+   "item": "board",
+   "text": "Board",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "meta",
+   "item": "title",
+   "text": "Leadership | {{gardian}}",
+   "href": null,
+   "hidden": true
+  },
+  {
+   "doc": "team",
+   "section": "meta",
+   "item": "description",
+   "text": "Meet the {{gardian}} leadership team and board of directors.",
+   "href": null,
+   "hidden": true
+  },
+  {
+   "doc": "team",
+   "section": "intro",
+   "item": "heading",
+   "text": "Leadership",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "intro",
+   "item": "text",
+   "text": "{{gardian}} has protected cargo since 1961. Meet the leadership team and the board guiding the company today.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "intro",
+   "item": "cta",
+   "text": "Meet the board",
+   "href": "#board",
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "intro",
+   "item": "crumb",
+   "text": "Leadership",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "caption",
+   "text": "Our team",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "heading",
+   "text": "Leadership team",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "leadership",
+   "item": "lead",
+   "text": "Decades in securement, logistics and finance, led by the inventor of {{ty-gard}} and {{shock-gard}}.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "caption",
+   "text": "Governance",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "heading",
+   "text": "Board of directors",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "board",
+   "item": "lead",
+   "text": "Directors and observers from private equity, transportation, banking and the U.S. Navy.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "team",
+   "section": "counter",
+   "item": "label",
+   "text": "Sections on this page",
+   "href": null,
+   "hidden": true
+  },
+  {
+   "doc": "team",
+   "section": "counter",
+   "item": "top",
+   "text": "Top",
+   "href": null,
    "hidden": false
   }
  ],

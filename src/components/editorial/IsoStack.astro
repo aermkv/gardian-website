@@ -1,0 +1,153 @@
+---
+import { box, iso, onFace, pts } from '../../lib/iso';
+
+/**
+ * Isometric exploded stack (Anton 2026-12-16, after the DeepBook illustrations): the layers of a product drawn as
+ * plates floating above each other on a dotted panel. Used by ScrollAccordion: the open item names the layer(s) it
+ * is about (`data-layer` on the stack: a layer id, or "all"), which fill in while the others stay as outlines.
+ * Schematic only: the plates show what each development replaces, not a cross-section to scale.
+ */
+interface Props {
+  layers: { id: string; label: string; texture?: 'fiber' | 'dots' | 'plain' }[];
+  /** aria label for the drawing */
+  label: string;
+  class?: string;
+}
+
+const { layers, label, class: className } = Astro.props;
+const W = 300;
+const D = 220;
+const H = 12;
+const GAP = 64;
+const n = layers.length;
+
+const plates = layers.map((layer, i) => {
+  const z = (n - 1 - i) * GAP; // the first layer is the top one
+  const b = box(0, 0, z, W, D, H);
+  const top = z + H;
+  const lines: string[] = [];
+  if (layer.texture === 'fiber') {
+    for (let y = 14; y < D; y += 14) lines.push(pts([iso(8, y, top), iso(W - 8, y, top)]));
+  }
+  const dots: [number, number][] = [];
+  if (layer.texture === 'dots') {
+    for (let x = 18; x < W; x += 24) for (let y = 18; y < D; y += 24) dots.push(iso(x, y, top));
+  }
+  return { ...layer, z, b, lines, dots, labelAt: onFace('left', iso(16, D, z + 3.5)) };
+});
+// the posts the plates hang on: four thin verticals through the corners, drawn behind
+const corners: [number, number][] = [[0, 0], [W, 0], [W, D], [0, D]];
+const topZ = (n - 1) * GAP + H;
+const posts = corners.map(([x, y]) => pts([iso(x, y, 0), iso(x, y, topZ)]));
+const minX = iso(0, D, 0)[0] - 24;
+const maxX = iso(W, 0, 0)[0] + 24;
+const minY = -topZ - 24;
+const maxY = iso(W, D, 0)[1] + 24;
+---
+
+<div class:list={['istack', className]} data-iso-stack data-layer="none">
+  <svg class="istack__svg" viewBox={`${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${(maxY - minY).toFixed(0)}`} role="img" aria-label={label}>
+    {posts.map((p) => <polyline class="istack__post" points={p} />)}
+    {plates.slice().reverse().map((p) => (
+      <g class="istack__plate" data-plate={p.id} style={`--z:${p.z}`}>
+        <polygon class="istack__face istack__face--left" points={p.b.left} />
+        <polygon class="istack__face istack__face--right" points={p.b.right} />
+        <polygon class="istack__face istack__face--top" points={p.b.top} />
+        {p.lines.map((l) => <polyline class="istack__fiber" points={l} />)}
+        {p.dots.map(([x, y]) => <circle class="istack__dot" cx={x.toFixed(2)} cy={y.toFixed(2)} r="1.6" />)}
+        <text class="istack__label" transform={p.labelAt}>{p.label}</text>
+      </g>
+    ))}
+  </svg>
+</div>
+
+<style>
+  .istack {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+  }
+  .istack__svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .istack__post {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.75;
+    stroke-dasharray: 2 4;
+    opacity: 0.45;
+  }
+  /* plates rest closed (stacked) until the stack is in view, then open out */
+  .istack__plate {
+    transform: translateY(calc(var(--z) * 1px * (1 - var(--open, 0))));
+    transition: transform 0.9s cubic-bezier(0.45, 0, 0.15, 1);
+  }
+  :global(.is-in) .istack__plate,
+  .istack.is-in .istack__plate {
+    --open: 1;
+    transform: none;
+  }
+  .istack__face {
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linejoin: round;
+    transition: fill 0.5s ease, fill-opacity 0.5s ease;
+  }
+  .istack__face--top {
+    fill: var(--iso-glass, rgba(210, 195, 228, 0.18));
+  }
+  .istack__face--left {
+    fill: var(--iso-side, rgba(210, 195, 228, 0.28));
+  }
+  .istack__face--right {
+    fill: var(--iso-side-2, rgba(210, 195, 228, 0.12));
+  }
+  .istack__fiber {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.6;
+    opacity: 0.5;
+  }
+  .istack__dot {
+    fill: currentColor;
+    opacity: 0.5;
+  }
+  .istack__label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    fill: currentColor;
+  }
+  /* the layer the open item is about fills in */
+  .istack[data-layer='all'] .istack__face--top,
+  .istack__plate.is-on .istack__face--top {
+    fill: var(--iso-on, #392564);
+  }
+  .istack[data-layer='all'] .istack__face--left,
+  .istack__plate.is-on .istack__face--left {
+    fill: var(--iso-on-side, #2a1a4b);
+  }
+  .istack[data-layer='all'] .istack__face--right,
+  .istack__plate.is-on .istack__face--right {
+    fill: var(--iso-on-side-2, #4a3478);
+  }
+  .istack[data-layer='all'] :is(.istack__fiber, .istack__dot),
+  .istack__plate.is-on :is(.istack__fiber, .istack__dot) {
+    stroke: #d2c3e4;
+    fill: #d2c3e4;
+    opacity: 0.7;
+  }
+  .istack[data-layer='all'] .istack__label,
+  .istack__plate.is-on .istack__label {
+    fill: #fafafa;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .istack__plate {
+      transition: none;
+    }
+  }
+</style>

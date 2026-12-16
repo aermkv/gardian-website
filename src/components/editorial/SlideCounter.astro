@@ -1,0 +1,126 @@
+---
+/**
+ * Slide counter (Anton 2026-12-16, after Vestiaire Collective's report): a column of small numbered circles fixed at
+ * the right edge, one per slide, the current one filled. Each is a link to its slide (smooth-scrolled by
+ * editorial.ts); hovering shows the slide's name. The first mark (a star) goes back to the top.
+ * It turns light over dark sections (data-nav-theme="dark"). Desktop only.
+ */
+interface Props {
+  items: { id: string; short: string }[];
+  label: string;
+  topLabel: string;
+}
+
+const { items, label, topLabel } = Astro.props;
+---
+
+<nav class="scount" aria-label={label} data-slide-counter>
+  <ol class="scount__list">
+    <li>
+      <a class="scount__mark scount__mark--top" href="#top" data-target="top" aria-label={topLabel}>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0.5v11M0.5 6h11M2.1 2.1l7.8 7.8M9.9 2.1l-7.8 7.8" /></svg>
+        <span class="scount__name">{topLabel}</span>
+      </a>
+    </li>
+    {items.map((item, i) => (
+      <li>
+        <a class="scount__mark" href={`#${item.id}`} data-target={item.id}>
+          <span class="scount__n">{i + 1}</span>
+          <span class="scount__name">{item.short}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .scount {
+    display: none;
+  }
+  @media (min-width: 1024px) and (pointer: fine) {
+    .scount {
+      display: block;
+      position: fixed;
+      z-index: 40;
+      right: calc(28 * var(--u, 1px));
+      top: 50%;
+      translate: 0 -50%;
+      color: var(--color-ink);
+      transition: color 0.4s ease, opacity 0.4s ease;
+      --on: #fafafa;
+    }
+    .scount[data-theme='dark'] {
+      color: #fafafa;
+      --on: #202020;
+    }
+    .scount[data-hidden='true'] {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+  .scount__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .scount__mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    color: inherit;
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .scount__mark svg {
+    width: 10px;
+    height: 10px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+  }
+  .scount__mark[aria-current='true'] {
+    background: currentColor;
+  }
+  .scount__mark[aria-current='true'] .scount__n,
+  .scount__mark[aria-current='true'] svg {
+    color: var(--on);
+    stroke: var(--on);
+  }
+  /* the slide's name slides out to the left on hover / focus */
+  .scount__name {
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 50%;
+    translate: 6px -50%;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--color-ink);
+    color: #fafafa;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, translate 0.3s ease;
+  }
+  .scount[data-theme='dark'] .scount__name {
+    background: #fafafa;
+    color: var(--color-ink);
+  }
+  .scount__mark:hover .scount__name,
+  .scount__mark:focus-visible .scount__name {
+    opacity: 1;
+    translate: 0 -50%;
+  }
+</style>
