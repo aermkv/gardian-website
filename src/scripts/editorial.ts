@@ -27,8 +27,8 @@ function scrollToY(y: number): void {
  * Section stops with Lenis (Anton 2026-12-16): the page glides, but a gesture never carries it past a section. One
  * wheel / trackpad gesture moves to the next stop (the top of the next section, up or down), with the page locked
  * while it glides there. Pinned sequences (the calendar, the roadmap, the trip map, Why rail) scroll freely inside;
- * once a sequence reaches its end, the next gesture glides on to the next section; coming back up lands on the
- * sequence's last frame. A gesture is the run of wheel events without a pause; its tail (trackpad momentum) is spent
+ * when the scroll runs past a sequence's end it carries straight on to the next section in one glide; coming back up
+ * lands on the sequence's last frame. A gesture is the run of wheel events without a pause; its tail (trackpad momentum) is spent
  * once it has moved the page a stop.
  */
 interface Block { top: number; h: number; pinned: boolean; end: number }
@@ -53,29 +53,19 @@ function initSmooth(root: HTMLElement): void {
   let gliding = false;
   let spent = false; // the current gesture has already moved the page a stop
   let lastWheel = 0;
-  let onward = 0; // timer: from the last frame of a sequence on to the next section
   const glide = (target: number, then?: () => void) => {
     gliding = true;
     spent = true;
     l.scrollTo(target, {
-      duration: 1.15,
-      easing: (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+      duration: 1.1,
+      // ease-out: the glide picks up the gesture's speed at once and settles softly (an ease-in start read as resistance)
+      easing: (t: number) => 1 - Math.pow(1 - t, 4),
       lock: true,
       onComplete: () => {
         gliding = false;
         then?.();
       },
     });
-  };
-  // a sequence has played to its end: rest on the last frame a moment, then glide on to the next section
-  const finish = (seq: Block, list: Block[]) => {
-    const next = list.find((b) => b.top > seq.end + 2);
-    l.scrollTo(seq.end, { duration: 0.5 });
-    spent = true;
-    window.clearTimeout(onward);
-    if (next) onward = window.setTimeout(() => {
-      if (Math.abs(l.targetScroll - seq.end) < 4) glide(next.top);
-    }, 900);
   };
   const decide = (dy: number): boolean => {
     // true: let Lenis scroll this event itself
@@ -90,14 +80,20 @@ function initSmooth(root: HTMLElement): void {
       const atStart = y <= seq.top + 2;
       if (dy > 0 && !atEnd) {
         if (y + dy > seq.end) {
-          finish(seq, list);
+          // the sequence has played out: carry straight on to the next section in one glide
+          const next = list.find((b) => b.top > seq.end + 2);
+          if (next) glide(next.top);
+          else l.scrollTo(seq.end, { duration: 0.4 });
           return false;
         }
         return true;
       }
       if (dy < 0 && !atStart) {
         if (y + dy < seq.top) {
-          l.scrollTo(seq.top, { duration: 0.4 });
+          // back out of the top of the sequence: on to the stop above in one glide
+          const above = list.filter((b) => b.top < seq.top - 2).pop();
+          if (above) glide(above.pinned ? above.end : above.top);
+          else glide(0);
           return false;
         }
         return true;
@@ -134,7 +130,6 @@ function initSmooth(root: HTMLElement): void {
       if (gliding || spent) return false;
       const dy = data.deltaY;
       if (Math.abs(dy) < 1) return false;
-      if (dy < 0) window.clearTimeout(onward);
       // scrolling something inside the page that scrolls by itself (a form, the chat): leave it
       return decide(dy);
     },

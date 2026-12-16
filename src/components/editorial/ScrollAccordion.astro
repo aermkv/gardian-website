@@ -226,6 +226,11 @@ const headingId = `${id}-heading`;
     .sacc__frame {
       height: calc(900 * var(--u));
     }
+    /* the stage is a full screen tall; the vertical rules run its whole height (not just the 900 frame) */
+    .sacc__frame :global(.rules__v) {
+      top: min(0px, (900 * var(--u) - 100svh) / 2);
+      bottom: min(0px, (900 * var(--u) - 100svh) / 2);
+    }
     .sacc__media {
       position: absolute;
       left: calc(120 * var(--u));

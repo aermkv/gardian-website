@@ -286,6 +286,11 @@ const years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
     .cal__frame {
       height: calc(900 * var(--u));
     }
+    /* the stage is a full screen tall; the vertical rules run its whole height (not just the 900 frame) */
+    .cal__frame :global(.rules__v) {
+      top: min(0px, (900 * var(--u) - 100svh) / 2);
+      bottom: min(0px, (900 * var(--u) - 100svh) / 2);
+    }
     .cal__text {
       position: absolute;
       left: calc(120 * var(--u));
