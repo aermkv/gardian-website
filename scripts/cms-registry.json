@@ -5929,10 +5929,10 @@
   "doc": "sustainability",
   "section": "customer",
   "section_label": "6 · One customer",
-  "item": "text-1",
-  "label": "Text",
-  "text": "An estimate for a paper and packaging producer replacing single-use paper honeycomb with {{shock-gard}} fillers and risers across 18 mills. Each dot is one mill, sized by the paper it would no longer use.",
-  "hidden": false,
+  "item": "chart",
+  "label": "Drawing description (screen readers)",
+  "text": "Isometric drawing of a stack of paper growing to the 1,690 short tons of paper dunnage the customer would save a year",
+  "hidden": true,
   "is_link": false,
   "href": null,
   "sort": 995,
@@ -5944,10 +5944,10 @@
   "doc": "sustainability",
   "section": "customer",
   "section_label": "6 · One customer",
-  "item": "chart",
-  "label": "Chart description (screen readers)",
-  "text": "Ring chart: 18 mills, each dot sized by the paper dunnage it would no longer use; 1,690 short tons a year in all",
-  "hidden": true,
+  "item": "center-caption",
+  "label": "Figure: caption",
+  "text": "Paper saved",
+  "hidden": false,
   "is_link": false,
   "href": null,
   "sort": 996,
@@ -5959,9 +5959,9 @@
   "doc": "sustainability",
   "section": "customer",
   "section_label": "6 · One customer",
-  "item": "center-caption",
-  "label": "Chart: centre caption",
-  "text": "Paper not used",
+  "item": "center-unit",
+  "label": "Figure: unit",
+  "text": "short tons a year",
   "hidden": false,
   "is_link": false,
   "href": null,
@@ -5974,28 +5974,13 @@
   "doc": "sustainability",
   "section": "customer",
   "section_label": "6 · One customer",
-  "item": "center-figure",
-  "label": "Chart: centre figure",
-  "text": "1,690",
+  "item": "text-1",
+  "label": "Text",
+  "text": "An estimate for a paper and packaging producer replacing single-use paper honeycomb with {{shock-gard}} fillers and risers across 18 mills.",
   "hidden": false,
   "is_link": false,
   "href": null,
   "sort": 998,
-  "files": [
-   "src/pages/about/sustainability.astro"
-  ]
- },
- {
-  "doc": "sustainability",
-  "section": "customer",
-  "section_label": "6 · One customer",
-  "item": "center-unit",
-  "label": "Chart: centre text",
-  "text": "short tons a year",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 999,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6010,7 +5995,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 900,
+  "sort": 999,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6025,7 +6010,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 901,
+  "sort": 900,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6040,7 +6025,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 902,
+  "sort": 901,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6055,7 +6040,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 903,
+  "sort": 902,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6070,7 +6055,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 904,
+  "sort": 903,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6085,7 +6070,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 905,
+  "sort": 904,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6100,7 +6085,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 906,
+  "sort": 905,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6115,7 +6100,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 907,
+  "sort": 906,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6130,7 +6115,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1008,
+  "sort": 1007,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6145,7 +6130,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1009,
+  "sort": 1008,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6160,7 +6145,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1010,
+  "sort": 1009,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6175,7 +6160,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/resources/compliance/",
-  "sort": 1011,
+  "sort": 1010,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6190,7 +6175,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 1012,
+  "sort": 1011,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6205,7 +6190,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1013,
+  "sort": 1012,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6220,7 +6205,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1014,
+  "sort": 1013,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6235,7 +6220,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 315,
+  "sort": 314,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6250,7 +6235,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 316,
+  "sort": 315,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6265,7 +6250,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 317,
+  "sort": 316,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6280,7 +6265,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 318,
+  "sort": 317,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6295,7 +6280,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 119,
+  "sort": 118,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6310,7 +6295,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 120,
+  "sort": 119,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6325,7 +6310,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 221,
+  "sort": 220,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6340,7 +6325,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 222,
+  "sort": 221,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6355,7 +6340,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#board",
-  "sort": 223,
+  "sort": 222,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6370,7 +6355,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 224,
+  "sort": 223,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6385,7 +6370,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 425,
+  "sort": 424,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6400,7 +6385,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 426,
+  "sort": 425,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6415,7 +6400,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 427,
+  "sort": 426,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6430,7 +6415,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 528,
+  "sort": 527,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6445,7 +6430,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 529,
+  "sort": 528,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6460,7 +6445,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 530,
+  "sort": 529,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6475,7 +6460,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 331,
+  "sort": 330,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6490,7 +6475,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 332,
+  "sort": 331,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6505,7 +6490,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 133,
+  "sort": 132,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -6520,7 +6505,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 134,
+  "sort": 133,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -6535,7 +6520,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 135,
+  "sort": 134,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -6550,7 +6535,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 336,
+  "sort": 335,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6565,7 +6550,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 337,
+  "sort": 336,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6580,7 +6565,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 338,
+  "sort": 337,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6595,7 +6580,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 339,
+  "sort": 338,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6610,7 +6595,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 340,
+  "sort": 339,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6625,7 +6610,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 341,
+  "sort": 340,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6640,7 +6625,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 342,
+  "sort": 341,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6655,7 +6640,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 343,
+  "sort": 342,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6670,7 +6655,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 344,
+  "sort": 343,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6685,7 +6670,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 345,
+  "sort": 344,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6700,7 +6685,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 346,
+  "sort": 345,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6715,7 +6700,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 347,
+  "sort": 346,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6730,7 +6715,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 348,
+  "sort": 347,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6745,7 +6730,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 349,
+  "sort": 348,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6760,7 +6745,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 350,
+  "sort": 349,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6775,7 +6760,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 351,
+  "sort": 350,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6790,7 +6775,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 352,
+  "sort": 351,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6805,7 +6790,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 353,
+  "sort": 352,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6820,7 +6805,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 354,
+  "sort": 353,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6835,7 +6820,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 355,
+  "sort": 354,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6850,7 +6835,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 356,
+  "sort": 355,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6865,7 +6850,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 357,
+  "sort": 356,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6880,7 +6865,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 358,
+  "sort": 357,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6895,7 +6880,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 359,
+  "sort": 358,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6910,7 +6895,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 360,
+  "sort": 359,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6925,7 +6910,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 161,
+  "sort": 160,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6940,7 +6925,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 162,
+  "sort": 161,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6955,7 +6940,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 263,
+  "sort": 262,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6970,7 +6955,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 264,
+  "sort": 263,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6985,7 +6970,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 265,
+  "sort": 264,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7000,7 +6985,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 366,
+  "sort": 365,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7015,7 +7000,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 367,
+  "sort": 366,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7030,7 +7015,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 368,
+  "sort": 367,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7045,7 +7030,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 369,
+  "sort": 368,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7060,7 +7045,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 370,
+  "sort": 369,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7075,7 +7060,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 271,
+  "sort": 270,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7090,7 +7075,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 272,
+  "sort": 271,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7105,7 +7090,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 273,
+  "sort": 272,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7120,7 +7105,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 274,
+  "sort": 273,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7135,7 +7120,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 275,
+  "sort": 274,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7150,7 +7135,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 276,
+  "sort": 275,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7165,7 +7150,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 177,
+  "sort": 176,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7180,7 +7165,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 278,
+  "sort": 277,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7195,7 +7180,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 279,
+  "sort": 278,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7210,7 +7195,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 180,
+  "sort": 179,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7225,7 +7210,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 181,
+  "sort": 180,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7240,7 +7225,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 282,
+  "sort": 281,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7255,7 +7240,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 283,
+  "sort": 282,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7270,7 +7255,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 284,
+  "sort": 283,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7285,7 +7270,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 485,
+  "sort": 484,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7300,7 +7285,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 486,
+  "sort": 485,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7315,7 +7300,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 487,
+  "sort": 486,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7330,7 +7315,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 488,
+  "sort": 487,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7345,7 +7330,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 489,
+  "sort": 488,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7360,7 +7345,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 490,
+  "sort": 489,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7375,7 +7360,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 491,
+  "sort": 490,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7390,7 +7375,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 492,
+  "sort": 491,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7405,7 +7390,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 493,
+  "sort": 492,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7420,7 +7405,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 494,
+  "sort": 493,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7435,7 +7420,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 195,
+  "sort": 194,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7450,7 +7435,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 196,
+  "sort": 195,
   "files": [
    "src/pages/products/shock-gard/index.astro",
    "src/pages/products/shock-gard/products.astro"
@@ -7466,7 +7451,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 497,
+  "sort": 496,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7481,7 +7466,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 498,
+  "sort": 497,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7496,7 +7481,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 599,
+  "sort": 598,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7511,7 +7496,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 500,
+  "sort": 599,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7526,7 +7511,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 501,
+  "sort": 500,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7541,7 +7526,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 702,
+  "sort": 701,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7556,7 +7541,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 703,
+  "sort": 702,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7571,7 +7556,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 804,
+  "sort": 803,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7586,7 +7571,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 905,
+  "sort": 904,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7601,7 +7586,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 906,
+  "sort": 905,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7616,7 +7601,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 907,
+  "sort": 906,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7631,7 +7616,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 908,
+  "sort": 907,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7646,7 +7631,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 909,
+  "sort": 908,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7661,7 +7646,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 910,
+  "sort": 909,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7676,7 +7661,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 911,
+  "sort": 910,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7691,7 +7676,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 912,
+  "sort": 911,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7706,7 +7691,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 913,
+  "sort": 912,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7721,7 +7706,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 114,
+  "sort": 113,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -7736,7 +7721,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 115,
+  "sort": 114,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -7751,7 +7736,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 216,
+  "sort": 215,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -7766,7 +7751,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 117,
+  "sort": 116,
   "files": [
    "src/pages/products/ty-gard/index.astro"
   ]
@@ -7781,7 +7766,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 118,
+  "sort": 117,
   "files": [
    "src/pages/products/ty-gard/index.astro",
    "src/pages/products/ty-gard/products.astro"
@@ -7797,7 +7782,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 119,
+  "sort": 118,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -7812,7 +7797,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 120,
+  "sort": 119,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -7827,7 +7812,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 221,
+  "sort": 220,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -7842,7 +7827,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 922,
+  "sort": 921,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -7857,7 +7842,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 923,
+  "sort": 922,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -7872,7 +7857,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 424,
+  "sort": 423,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -7887,7 +7872,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 425,
+  "sort": 424,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -7902,7 +7887,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 426,
+  "sort": 425,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -7917,7 +7902,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 127,
+  "sort": 126,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -7932,7 +7917,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 128,
+  "sort": 127,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -7947,7 +7932,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 229,
+  "sort": 228,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -7962,7 +7947,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 230,
+  "sort": 229,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -7977,7 +7962,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 131,
+  "sort": 130,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -7992,7 +7977,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 132,
+  "sort": 131,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8007,7 +7992,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 233,
+  "sort": 232,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8022,7 +8007,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 234,
+  "sort": 233,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8037,7 +8022,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#approvals",
-  "sort": 235,
+  "sort": 234,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8052,7 +8037,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 336,
+  "sort": 335,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8067,7 +8052,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 337,
+  "sort": 336,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8082,7 +8067,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 338,
+  "sort": 337,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8097,7 +8082,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 439,
+  "sort": 438,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8112,7 +8097,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 440,
+  "sort": 439,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8127,7 +8112,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 441,
+  "sort": 440,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8142,7 +8127,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 542,
+  "sort": 541,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8157,7 +8142,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 543,
+  "sort": 542,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8172,7 +8157,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 544,
+  "sort": 543,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8187,7 +8172,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/resources/load-planner/",
-  "sort": 545,
+  "sort": 544,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8202,7 +8187,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 546,
+  "sort": 545,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8217,7 +8202,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 547,
+  "sort": 546,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8232,7 +8217,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 648,
+  "sort": 647,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8247,7 +8232,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 649,
+  "sort": 648,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8262,7 +8247,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 650,
+  "sort": 649,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8277,7 +8262,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/homepage-d/#contact",
-  "sort": 351,
+  "sort": 350,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8292,7 +8277,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 352,
+  "sort": 351,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8307,7 +8292,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 353,
+  "sort": 352,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8322,7 +8307,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 354,
+  "sort": 353,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8337,7 +8322,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 355,
+  "sort": 354,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8352,7 +8337,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 356,
+  "sort": 355,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8367,7 +8352,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 357,
+  "sort": 356,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8382,7 +8367,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 158,
+  "sort": 157,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8397,7 +8382,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 159,
+  "sort": 158,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8412,7 +8397,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 260,
+  "sort": 259,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8427,7 +8412,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 261,
+  "sort": 260,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8442,7 +8427,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#planner",
-  "sort": 262,
+  "sort": 261,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8457,7 +8442,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 363,
+  "sort": 362,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]

@@ -1,0 +1,379 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+import { box, iso, pts } from '../../lib/iso';
+
+/**
+ * Paper stack slide (Anton 2026-12-16): the section pins while an isometric stack of paper grows sheet by sheet with
+ * the scroll, and the "paper saved" figure counts up beside it — the single-use paper dunnage one customer would no
+ * longer use. Same drawing style as the roadmap's layers (outlines with a lilac glaze, the top sheet filled). The text
+ * and figures appear in step (`at`). Desktop: the stack centred on the three left grid columns (x 120–720), text on
+ * the right. Phones and reduced motion: the full stack, all copy shown.
+ */
+interface Props {
+  id: string;
+  short: string;
+  caption: string;
+  heading: string;
+  text: { text: string; at: number }[];
+  stats: { value: string; label: string; at: number }[];
+  figure: { caption: string; value: number; unit: string };
+  /** ruler labels: the figure at a quarter, half, three quarters and full stack */
+  label: string;
+  sheets?: number;
+}
+
+const { id, short, caption, heading, text, stats, figure, label, sheets = 32 } = Astro.props;
+const headingId = `${id}-heading`;
+const W = 210;
+const D = 150;
+const T = 3; // sheet thickness
+const STEP = 8.5; // sheet pitch: an open stack, each sheet reads on its own
+const list = Array.from({ length: sheets }, (_, i) => ({ i, b: box(0, 0, i * STEP, W, D, T) }));
+const H = sheets * STEP;
+// ruler up the front-left edge, a little in front of the stack
+const rx = -18;
+const ry = D + 18;
+const ruler = pts([iso(rx, ry, 0), iso(rx, ry, H)]);
+const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => {
+  const z = f * H;
+  const [x, y] = iso(rx, ry, z);
+  const [x2, y2] = iso(rx - 10, ry + 10, z);
+  return { f, line: pts([[x, y], [x2, y2]]), tx: x2 - 6, ty: y2 + 4, value: Math.round(figure.value * f).toLocaleString('en-US') };
+});
+const floor = pts([iso(-12, -12, 0), iso(W + 12, -12, 0), iso(W + 12, D + 12, 0), iso(-12, D + 12, 0)]);
+const minX = iso(rx - 10, ry + 10, 0)[0] - 70;
+const maxX = iso(W, 0, 0)[0] + 20;
+const minY = iso(0, 0, H + T)[1] - 20;
+const maxY = iso(W + 12, D + 12, 0)[1] + 20;
+---
+
+<section class="band pstack" id={id} aria-labelledby={headingId} data-slide={short} data-paper-stack data-value={figure.value} style={`--sheets:${sheets}`}>
+  <div class="pstack__stage">
+    <div class="frame pstack__frame">
+      <GridRules tone="light" class="pstack__rules" />
+      <div class="pstack__visual">
+        <div class="pstack__figure">
+          <span class="pstack__fcap">{figure.caption}</span>
+          <span class="pstack__fval" data-pstack-value>{figure.value.toLocaleString('en-US')}</span>
+          <span class="pstack__funit">{figure.unit}</span>
+        </div>
+        <svg class="pstack__svg" viewBox={`${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${(maxY - minY).toFixed(0)}`} role="img" aria-label={label}>
+          <polygon class="pstack__floor" points={floor} />
+          <polyline class="pstack__ruler" points={ruler} />
+          {ticks.map((t) => (
+            <g class="pstack__tick">
+              <polyline points={t.line} />
+              <text x={t.tx.toFixed(1)} y={t.ty.toFixed(1)} text-anchor="end">{t.value}</text>
+            </g>
+          ))}
+          {list.map(({ i, b }) => (
+            <g class:list={['pstack__sheet', { 'is-top': i === sheets - 1 }]} data-sheet={i} data-on="true" style={`--i:${i}`}>
+              <polygon class="pstack__face pstack__face--left" points={b.left} />
+              <polygon class="pstack__face pstack__face--right" points={b.right} />
+              <polygon class="pstack__face pstack__face--top" points={b.top} />
+            </g>
+          ))}
+        </svg>
+      </div>
+      <div class="pstack__text">
+        <p class="pstack__caption">{caption}</p>
+        <h2 class="pstack__heading" id={headingId}>{heading}</h2>
+        {text.map((t) => <p class="pstack__p" data-at={t.at}>{t.text}</p>)}
+        <dl class="pstack__stats">
+          {stats.map((s) => (
+            <div data-at={s.at}><dt>{s.value}</dt><dd>{s.label}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pstack {
+    --p-ink: var(--color-ink);
+    --p-soft: rgba(32, 32, 32, 0.62);
+    --p-line: rgba(32, 32, 32, 0.25);
+    --iso-glass: rgba(57, 37, 100, 0.05);
+    --iso-side: rgba(57, 37, 100, 0.16);
+    --iso-side-2: rgba(57, 37, 100, 0.08);
+    --iso-on: #392564;
+    --iso-on-side: #2a1a4b;
+    --iso-on-side-2: #4a3478;
+    background:
+      radial-gradient(50% 45% at 28% 55%, rgba(210, 195, 228, 0.5), rgba(210, 195, 228, 0) 70%),
+      #e8e8e8;
+    color: var(--p-ink);
+  }
+  :global(:root[data-sections='dark']) .pstack {
+    --p-ink: #fafafa;
+    --p-soft: #d2c3e4;
+    --p-line: rgba(210, 195, 228, 0.35);
+    --iso-glass: rgba(210, 195, 228, 0.08);
+    --iso-side: rgba(210, 195, 228, 0.2);
+    --iso-side-2: rgba(210, 195, 228, 0.1);
+    background:
+      radial-gradient(50% 45% at 28% 55%, rgba(161, 134, 194, 0.22), rgba(161, 134, 194, 0) 70%),
+      #202020;
+  }
+  :global(:root[data-sections='dark']) .pstack :global(.rules) {
+    --rule: var(--rule-on-dark);
+    --rule-m: var(--rule-on-dark-mobile);
+  }
+  .pstack__visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--p-ink);
+  }
+  :global(:root[data-sections='dark']) .pstack__visual {
+    color: #d2c3e4;
+  }
+  .pstack__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .pstack__floor {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.75;
+    stroke-dasharray: 2 4;
+    opacity: 0.5;
+  }
+  .pstack__ruler,
+  .pstack__tick polyline {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.9;
+  }
+  .pstack__tick text {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    fill: currentColor;
+  }
+  .pstack__face {
+    stroke: currentColor;
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+  }
+  .pstack__face--top {
+    fill: var(--iso-glass);
+  }
+  .pstack__face--left {
+    fill: var(--iso-side);
+  }
+  .pstack__face--right {
+    fill: var(--iso-side-2);
+  }
+  /* the newest sheet on top fills in, like the open layer of the roadmap stack */
+  .pstack__sheet.is-top .pstack__face--top {
+    fill: var(--iso-on);
+  }
+  .pstack__sheet.is-top .pstack__face--left {
+    fill: var(--iso-on-side);
+  }
+  .pstack__sheet.is-top .pstack__face--right {
+    fill: var(--iso-on-side-2);
+  }
+  /* sheets drop into place as they're added */
+  .pstack__sheet {
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease;
+  }
+  .pstack__sheet[data-on='false'] {
+    transform: translateY(-36px);
+    opacity: 0;
+  }
+  .pstack__figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: var(--p-ink);
+  }
+  .pstack__fcap {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--p-soft);
+  }
+  .pstack__fval {
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .pstack__funit {
+    color: var(--p-soft);
+  }
+  .pstack__caption {
+    margin: 0;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--p-soft);
+  }
+  .pstack__heading {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .pstack__p {
+    margin: 0;
+    font-weight: var(--weight-light);
+    line-height: 1.45;
+  }
+  .pstack__stats {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--p-line);
+  }
+  .pstack__stats div {
+    padding-top: 0.8em;
+  }
+  .pstack__stats div:nth-child(n + 3) {
+    border-top: 1px solid var(--p-line);
+    margin-top: 0.9em;
+  }
+  .pstack__stats dt {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .pstack__stats dd {
+    margin: 0.3em 0 0;
+    padding-right: 1em;
+    font-weight: var(--weight-light);
+    line-height: 1.35;
+    color: var(--p-soft);
+  }
+  .pstack__p,
+  .pstack__stats div {
+    transition: opacity 0.6s ease, translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  :global(.js) .pstack[data-live] :is(.pstack__p, .pstack__stats div):not([data-shown]) {
+    opacity: 0;
+    translate: 0 14px;
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .pstack {
+      height: calc(100svh * 3.5);
+      overflow: visible;
+    }
+    .pstack__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+  }
+  @media (min-width: 1024px) {
+    .pstack__frame {
+      height: calc(900 * var(--u));
+    }
+    .pstack__frame :global(.rules__v) {
+      top: min(0px, (900 * var(--u) - 100svh) / 2);
+      bottom: min(0px, (900 * var(--u) - 100svh) / 2);
+    }
+    /* centred on the three left grid columns: x 120–720 */
+    .pstack__visual {
+      position: absolute;
+      left: calc(170 * var(--u));
+      width: calc(500 * var(--u));
+      top: 50%;
+      translate: 0 -50%;
+      gap: calc(28 * var(--u));
+    }
+    .pstack__fcap {
+      font-size: calc(13 * var(--u));
+    }
+    .pstack__fval {
+      font-size: calc(61 * var(--u));
+    }
+    .pstack__funit {
+      font-size: calc(16 * var(--u));
+    }
+    .pstack__text {
+      position: absolute;
+      left: calc(840 * var(--u));
+      top: calc(112 * var(--u));
+      bottom: calc(96 * var(--u));
+      width: calc(480 * var(--u));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: calc(18 * var(--u));
+    }
+    .pstack__caption {
+      font-size: calc(13 * var(--u));
+    }
+    .pstack__heading {
+      font-size: calc(var(--fs-40, 39) * var(--u));
+    }
+    .pstack__p {
+      font-size: calc(var(--fs-18, 18) * var(--u));
+    }
+    .pstack__stats {
+      margin-top: calc(12 * var(--u));
+    }
+    .pstack__stats dt {
+      font-size: calc(31 * var(--u));
+    }
+    .pstack__stats dd {
+      font-size: calc(14 * var(--u));
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .pstack__frame {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding: 48px 24px 64px;
+    }
+    .pstack__visual {
+      gap: 16px;
+      padding: 0 24px;
+    }
+    .pstack__fcap {
+      font-size: 12px;
+    }
+    .pstack__fval {
+      font-size: 40px;
+    }
+    .pstack__funit {
+      font-size: 14px;
+    }
+    .pstack__text {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pstack__caption {
+      font-size: 12px;
+    }
+    .pstack__heading {
+      font-size: 28px;
+    }
+    .pstack__p {
+      font-size: 16px;
+    }
+    .pstack__stats dt {
+      font-size: 26px;
+    }
+    .pstack__stats dd {
+      font-size: 13px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pstack__sheet {
+      transition: none;
+    }
+  }
+</style>

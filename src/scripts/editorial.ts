@@ -454,6 +454,48 @@ function initCalendars(root: HTMLElement): void {
   });
 }
 
+function initPaperStacks(root: HTMLElement): void {
+  root.querySelectorAll<HTMLElement>('[data-paper-stack]').forEach((section) => {
+    if (!wide() || reduced()) return; // the full stack, all copy shown
+    section.dataset.live = '';
+    const sheets = Array.from(section.querySelectorAll<SVGGElement>('[data-sheet]'));
+    const valueEl = section.querySelector<HTMLElement>('[data-pstack-value]');
+    const value = Number(section.dataset.value);
+    const shows = Array.from(section.querySelectorAll<HTMLElement>('[data-at]'));
+    const fmt = new Intl.NumberFormat('en-US');
+    let last = -1;
+    const update = () => {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      const span = section.offsetHeight - window.innerHeight;
+      const p = span > 0 ? (window.scrollY - top) / span : 1;
+      const pp = Math.min(1, Math.max(0, (p - 0.04) / 0.88));
+      shows.forEach((el) => {
+        if (pp >= Number(el.dataset.at ?? 0)) el.dataset.shown = '';
+        else delete el.dataset.shown;
+      });
+      const n = Math.round(pp * sheets.length);
+      if (n === last) return;
+      last = n;
+      sheets.forEach((g, i) => {
+        g.dataset.on = i < n ? 'true' : 'false';
+        g.classList.toggle('is-top', i === n - 1);
+      });
+      if (valueEl) valueEl.textContent = fmt.format(Math.round((value * n) / sheets.length));
+    };
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          update();
+        });
+      }
+    }, { passive: true });
+    update();
+  });
+}
+
 export function initEditorial(): void {
   const root = document.querySelector<HTMLElement>('.site-root');
   if (!root) return;
@@ -465,4 +507,5 @@ export function initEditorial(): void {
   initPeople(root);
   initTrips(root);
   initCalendars(root);
+  initPaperStacks(root);
 }

@@ -4807,7 +4807,7 @@
    "doc": "sustainability",
    "section": "customer",
    "item": "text-1",
-   "text": "An estimate for a paper and packaging producer replacing single-use paper honeycomb with {{shock-gard}} fillers and risers across 18 mills. Each dot is one mill, sized by the paper it would no longer use.",
+   "text": "An estimate for a paper and packaging producer replacing single-use paper honeycomb with {{shock-gard}} fillers and risers across 18 mills.",
    "href": null,
    "hidden": false
   },
@@ -4815,7 +4815,7 @@
    "doc": "sustainability",
    "section": "customer",
    "item": "chart",
-   "text": "Ring chart: 18 mills, each dot sized by the paper dunnage it would no longer use; 1,690 short tons a year in all",
+   "text": "Isometric drawing of a stack of paper growing to the 1,690 short tons of paper dunnage the customer would save a year",
    "href": null,
    "hidden": true
   },
@@ -4823,7 +4823,7 @@
    "doc": "sustainability",
    "section": "customer",
    "item": "center-caption",
-   "text": "Paper not used",
+   "text": "Paper saved",
    "href": null,
    "hidden": false
   },
