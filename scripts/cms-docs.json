@@ -199,12 +199,14 @@
    "page": "sustainability",
    "sort": 30,
    "title": "Sustainability",
-   "note": "The economy sequence and Why rail also appear on the Shock-Gard Circular Economy tab.",
+   "note": "Gardian as a whole. Why rail and the carbon calculator also appear on the Shock-Gard Circular Economy tab; the linear and circular economy items are used there only.",
    "sections": {
     "meta": "Meta",
     "intro": "Intro band (h1)",
-    "linear": "Linear economy",
-    "circular": "Circular economy",
+    "approach": "Responsible technology",
+    "products": "Across our products",
+    "linear": "Linear economy (Shock-Gard tab)",
+    "circular": "Circular economy (Shock-Gard tab)",
     "rail": "Why rail",
     "calculator": "Carbon calculator"
    }

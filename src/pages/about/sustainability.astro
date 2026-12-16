@@ -9,10 +9,10 @@ import SolidHero from '../../components/SolidHero.astro';
 import MegaMenu from '../../components/homepage/MegaMenu.astro';
 import PinnedMenu from '../../components/homepage/PinnedMenu.astro';
 import SiteFooter from '../../components/homepage/SiteFooter.astro';
-import EconomySequence from '../../components/sustainability/EconomySequence.astro';
+import TopicGrid from '../../components/product/TopicGrid.astro';
 import RailImpact from '../../components/sustainability/RailImpact.astro';
 import CarbonCalculator from '../../components/sustainability/CarbonCalculator.astro';
-import { CIRCULAR_ECONOMY, LINEAR_ECONOMY, RAIL, RAIL_COPY } from '../../lib/sustainability';
+import { RAIL, RAIL_COPY } from '../../lib/sustainability';
 import { getHomepage, getTexts } from '../../lib/content';
 import { homepageUiKeys } from '../../lib/homepage-ui';
 import { assetVersions } from '../../lib/asset-versions';
@@ -38,13 +38,15 @@ const headerLabels = {
   mainNavigation: ui['main-navigation'],
 };
 
-// Sections after the intro: the same as the Shock-Gard Circular Economy tab for now (Anton 2026-12-10: "use the
-// exact same content"; to be rewritten later). The Ty-Gard® materials grid is parked until then.
+// General page (Anton 2026-12-16): Gardian as a whole, while the Shock-Gard Circular Economy tab keeps the Shock-Gard
+// story (the linear → circular sequence). Sections: intro, responsible technology (materials and chemistry, from the
+// "Responsible Technology" slide of the P&G case study deck), reuse and rail across the products (cards linking to
+// the product pages), Why rail and the carbon calculator (shared with the Shock-Gard tab).
 ---
 
 <BaseLayout
   title={T('meta.title', 'Sustainability | Gardian', { hidden: true, label: 'Page title' })}
-  description={T('meta.description', 'One-way blocking and bracing is used once and thrown away. Gardian’s reusable securement keeps materials in use and helps more freight move by rail.', { hidden: true, label: 'Meta description' })}
+  description={T('meta.description', 'Gardian makes cargo securement with cleaner chemistry, reusable systems and more freight moved by rail: less waste and lower emissions on every load.', { hidden: true, label: 'Meta description' })}
   locale={locale}
   noindex
 >
@@ -53,16 +55,41 @@ const headerLabels = {
       <div class="site">
         <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
         <SolidHero
-          heading={T('intro.heading', 'Less waste on every load', { label: 'Heading' })}
-          text={T('intro.text', 'One-way blocking and bracing is used once and thrown away. Gardian’s reusable securement keeps materials in use and helps more freight move by rail.', { label: 'Text' })}
-          cta={{ label: T('intro.cta', 'See how it works', { label: 'CTA' }), href: T.href('intro.cta', '#economy') }}
+          heading={T('intro.heading', 'Sustainable securement', { label: 'Heading' })}
+          text={T('intro.text', 'Gardian protects cargo with less waste: PFAS-free products made with solventless adhesives, securement built for reuse, and systems that help more freight move by rail.', { label: 'Text' })}
+          cta={{ label: T('intro.cta', 'See our approach', { label: 'CTA' }), href: T.href('intro.cta', '#approach') }}
           crumbs={[{ label: 'About', href: '/about/', preview: true }, { label: 'Sustainability' }]}
           nav={content.nav}
           labels={headerLabels}
           homeHref={VERSION_D_HOME}
         />
         <main id="main">
-          <EconomySequence linear={LINEAR_ECONOMY} circular={CIRCULAR_ECONOMY} />
+          <TopicGrid
+            id="approach"
+            caption={T('approach.caption', 'Responsible technology', { label: 'Caption' })}
+            heading={T('approach.heading', 'Cleaner materials, made to protect', { label: 'Heading' })}
+            lead={T('approach.lead', 'Gardian continues to invest in R&D to make its products more sustainable without compromising the quality and standards the industry expects.', { label: 'Lead' })}
+            columns={4}
+            cards={[
+              { title: T('approach.card-1-title', '100% PFAS free', { label: 'Card 1: title' }), text: T('approach.card-1', 'Gardian products are manufactured without added PFAS and comply with, meet or exceed applicable PFAS regulations.', { label: 'Card 1' }) },
+              { title: T('approach.card-2-title', 'Solventless, low-VOC adhesive', { label: 'Card 2: title' }), text: T('approach.card-2', 'Ty-Gard® and Ty-Patch® use a solventless, low-VOC adhesive cured with ultraviolet light instead of gas-fired ovens.', { label: 'Card 2' }) },
+              { title: T('approach.card-3-title', 'Toward 100% biodegradable', { label: 'Card 3: title' }), text: T('approach.card-3', 'We are trialing soybean-based adhesives and soybean- and sugarcane-based polyester to replace petroleum-based materials.', { label: 'Card 3' }) },
+              { title: T('approach.card-4-title', 'Lighter packaging, protected', { label: 'Card 4: title' }), text: T('approach.card-4', 'The EU PPWR limits packaging to what a product needs. Flexible load securement keeps lighter packaging from turning into damage.', { label: 'Card 4' }) },
+            ]}
+          />
+          <TopicGrid
+            id="products"
+            tone="dark"
+            caption={T('products.caption', 'Across our products', { label: 'Caption' })}
+            heading={T('products.heading', 'Less waste on every load', { label: 'Heading' })}
+            lead={T('products.lead', 'One-way blocking and bracing is used once and thrown away. Gardian securement replaces it and keeps more freight moving by rail.', { label: 'Lead' })}
+            columns={2}
+            numbered={false}
+            cards={[
+              { meta: T('products.card-1-meta', 'Ty-Gard®', { label: 'Card 1: label' }), title: T('products.card-1-title', 'Light, flexible securement', { label: 'Card 1: title' }), text: T('products.card-1', 'Ty-Gard® restrains cargo across rail, ocean and trucking without wood bracing, anchor points or nails.', { label: 'Card 1' }), href: T.href('products.card-1-cta', '/products/ty-gard/'), cta: T('products.card-1-cta', 'Explore Ty-Gard® →', { label: 'Card 1: link' }) },
+              { meta: T('products.card-2-meta', 'Shock-Gard®', { label: 'Card 2: label' }), title: T('products.card-2-title', 'Built to go back into service', { label: 'Card 2: title' }), text: T('products.card-2', 'Shock-Gard® panels are reusable: instead of ending as waste after one trip, they return for the next load.', { label: 'Card 2' }), href: T.href('products.card-2-cta', '/products/shock-gard/circular-economy/'), cta: T('products.card-2-cta', 'Shock-Gard® circular economy →', { label: 'Card 2: link' }) },
+            ]}
+          />
           <RailImpact caption={RAIL_COPY.caption} heading={RAIL_COPY.heading} items={RAIL} />
           <CarbonCalculator />
         </main>

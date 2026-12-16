@@ -1071,7 +1071,7 @@
    "doc": "sustainability",
    "section": "meta",
    "item": "description",
-   "text": "One-way blocking and bracing is used once and thrown away. {{gardian}}’s reusable securement keeps materials in use and helps more freight move by rail.",
+   "text": "{{gardian}} makes cargo securement with cleaner chemistry, reusable systems and more freight moved by rail: less waste and lower emissions on every load.",
    "href": null,
    "hidden": false
   },
@@ -1079,7 +1079,7 @@
    "doc": "sustainability",
    "section": "intro",
    "item": "heading",
-   "text": "Less waste on every load",
+   "text": "Sustainable securement",
    "href": null,
    "hidden": false
   },
@@ -1087,7 +1087,7 @@
    "doc": "sustainability",
    "section": "intro",
    "item": "text",
-   "text": "One-way blocking and bracing is used once and thrown away. {{gardian}}’s reusable securement keeps materials in use and helps more freight move by rail.",
+   "text": "{{gardian}} protects cargo with less waste: PFAS-free products made with solventless adhesives, securement built for reuse, and systems that help more freight move by rail.",
    "href": null,
    "hidden": false
   },
@@ -1095,8 +1095,8 @@
    "doc": "sustainability",
    "section": "intro",
    "item": "cta",
-   "text": "See how it works",
-   "href": "#economy",
+   "text": "See our approach",
+   "href": "#approach",
    "hidden": false
   },
   {
@@ -3697,6 +3697,182 @@
    "item": "sections-dark",
    "text": "Dark",
    "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "approach",
+   "item": "caption",
+   "text": "Responsible technology",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "approach",
+   "item": "heading",
+   "text": "Cleaner materials, made to protect",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "approach",
+   "item": "lead",
+   "text": "{{gardian}} continues to invest in R&D to make its products more sustainable without compromising the quality and standards the industry expects.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "approach",
+   "item": "card-1-title",
+   "text": "100% PFAS free",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "approach",
+   "item": "card-1",
+   "text": "{{gardian}} products are manufactured without added PFAS and comply with, meet or exceed applicable PFAS regulations.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "approach",
+   "item": "card-2-title",
+   "text": "Solventless, low-VOC adhesive",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "approach",
+   "item": "card-2",
+   "text": "{{ty-gard}} and {{ty-patch}} use a solventless, low-VOC adhesive cured with ultraviolet light instead of gas-fired ovens.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "approach",
+   "item": "card-3-title",
+   "text": "Toward 100% biodegradable",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "approach",
+   "item": "card-3",
+   "text": "We are trialing soybean-based adhesives and soybean- and sugarcane-based polyester to replace petroleum-based materials.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "approach",
+   "item": "card-4-title",
+   "text": "Lighter packaging, protected",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "approach",
+   "item": "card-4",
+   "text": "The EU PPWR limits packaging to what a product needs. Flexible load securement keeps lighter packaging from turning into damage.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "products",
+   "item": "caption",
+   "text": "Across our products",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "products",
+   "item": "heading",
+   "text": "Less waste on every load",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "products",
+   "item": "lead",
+   "text": "One-way blocking and bracing is used once and thrown away. {{gardian}} securement replaces it and keeps more freight moving by rail.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "products",
+   "item": "card-1-meta",
+   "text": "{{ty-gard}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "products",
+   "item": "card-1-title",
+   "text": "Light, flexible securement",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "products",
+   "item": "card-1",
+   "text": "{{ty-gard}} restrains cargo across rail, ocean and trucking without wood bracing, anchor points or nails.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "products",
+   "item": "card-1-cta",
+   "text": "Explore {{ty-gard}} →",
+   "href": "/products/ty-gard/",
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "products",
+   "item": "card-2-meta",
+   "text": "{{shock-gard}}",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "products",
+   "item": "card-2-title",
+   "text": "Built to go back into service",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "products",
+   "item": "card-2",
+   "text": "{{shock-gard}} panels are reusable: instead of ending as waste after one trip, they return for the next load.",
+   "href": null,
+   "hidden": false
+  },
+  {
+   "doc": "sustainability",
+   "section": "products",
+   "item": "card-2-cta",
+   "text": "{{shock-gard}} circular economy →",
+   "href": "/products/shock-gard/circular-economy/",
    "hidden": false
   }
  ],
