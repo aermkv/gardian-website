@@ -34,7 +34,6 @@ const headingId = `${id}-heading`;
   <div class="frame people__frame">
     <GridRules tone={tone === 'accent' ? 'dark' : 'light'} />
     <header class="people__head">
-      <p class="people__count"><span>{pad(n)}</span><span aria-hidden="true">—</span><span>{pad(total)}</span></p>
       <p class="people__caption">{caption}</p>
       <h2 class="people__heading" id={headingId}>{heading}</h2>
       {lead && <p class="people__lead">{lead}</p>}

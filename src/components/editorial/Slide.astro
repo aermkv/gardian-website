@@ -48,7 +48,6 @@ const headingId = `${id}-heading`;
       )}
     </div>
     <div class="slide__text">
-      <p class="slide__count" style="--d:0"><span>{pad(n)}</span><span aria-hidden="true">—</span><span>{pad(total)}</span></p>
       <p class="slide__caption" style="--d:1">{caption}</p>
       <h2 class="slide__heading" id={headingId} style="--d:2">{heading}</h2>
       {text.map((p, i) => <p class="slide__p" style={`--d:${3 + i}`}>{p}</p>)}
@@ -241,6 +240,7 @@ const headingId = `${id}-heading`;
       width: calc(480 * var(--u));
       display: flex;
       flex-direction: column;
+      justify-content: center;
       gap: calc(20 * var(--u));
     }
     .slide--text-left .slide__text {

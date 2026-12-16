@@ -70,15 +70,18 @@ const mexico = projection([-108.6, 28.2]) as [number, number];
 const totalMiles = legs.reduce((s, l) => s + l.miles, 0);
 const name = (cid: string) => cities.find((c) => c.id === cid)?.label ?? cid;
 const fmt = (v: number) => v.toLocaleString('en-US');
-// viewBox: the lower 48 plus room south of Texas for Nava
-const VB = '20 20 935 600';
+// viewBox: tight to the drawn land and cities (so the title and counters line up with the map's edges)
+const land = path.bounds(mesh(states as never, lower as never, (a: unknown, b: unknown) => a === b) as never);
+const xs = [land[0][0], land[1][0], ...Object.values(at).map((p) => p[0])];
+const ys = [land[0][1], land[1][1], ...Object.values(at).map((p) => p[1] + 18)];
+const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+const VB = `${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}`;
 ---
 
 <section class="band trip" id={id} aria-labelledby={headingId} data-slide={short} data-trip style={`--legs:${legs.length}`}>
   <div class="trip__stage">
     <div class="frame trip__frame">
       <div class="trip__text">
-        <p class="trip__count"><span>{pad(n)}</span><span aria-hidden="true">—</span><span>{pad(total)}</span></p>
         <p class="trip__caption">{caption}</p>
         <h2 class="trip__heading" id={headingId}>{heading}</h2>
         <div class="trip__blocks">
@@ -350,27 +353,27 @@ const VB = '20 20 935 600';
       overflow: hidden;
     }
   }
+  /* desktop: the copy and the map sit side by side, tops aligned (caption level with the map title), the pair centred on
+     the screen; the map title starts at the map's left edge */
   @media (min-width: 1024px) {
     .trip__frame {
       height: calc(900 * var(--u));
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: calc(400 * var(--u)) calc(760 * var(--u));
+      column-gap: calc(60 * var(--u));
+      align-content: center;
+      align-items: start;
+      padding: calc(64 * var(--u)) 0 0 calc(120 * var(--u));
     }
     .trip__text {
-      position: absolute;
-      left: calc(120 * var(--u));
-      top: calc(112 * var(--u));
-      bottom: calc(96 * var(--u));
-      width: calc(400 * var(--u));
       display: flex;
       flex-direction: column;
       gap: calc(18 * var(--u));
     }
-    .trip__count,
     .trip__caption,
     .trip__title {
       font-size: calc(13 * var(--u));
-    }
-    .trip__count {
-      margin-bottom: auto;
     }
     .trip__heading {
       font-size: calc(var(--fs-40, 39) * var(--u));
@@ -393,13 +396,9 @@ const VB = '20 20 935 600';
       height: calc(17 * var(--u));
     }
     .trip__map {
-      position: absolute;
-      left: calc(580 * var(--u));
-      top: calc(112 * var(--u));
-      width: calc(760 * var(--u));
       display: flex;
       flex-direction: column;
-      gap: calc(14 * var(--u));
+      gap: calc(18 * var(--u));
     }
     .trip__counters {
       column-gap: calc(48 * var(--u));
