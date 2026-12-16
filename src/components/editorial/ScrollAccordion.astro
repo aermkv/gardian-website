@@ -83,17 +83,19 @@ const headingId = `${id}-heading`;
     --rule: var(--rule-on-dark);
     --rule-m: var(--rule-on-dark-mobile);
   }
+  /* the drawing sits straight on the band (no panel), centred on the three left grid columns (x 120–720) */
   .sacc__media {
     position: relative;
-    overflow: hidden;
-    color: #d2c3e4;
-    background-color: #202020;
-    background-image: radial-gradient(circle, rgba(210, 195, 228, 0.45) 1.2px, transparent 1.6px);
-    background-size: calc(48 * var(--u, 1px)) calc(48 * var(--u, 1px));
-    background-position: center;
+    color: var(--color-ink);
+    --iso-glass: rgba(57, 37, 100, 0.06);
+    --iso-side: rgba(57, 37, 100, 0.14);
+    --iso-side-2: rgba(57, 37, 100, 0.08);
   }
   :global(:root[data-sections='dark']) .sacc__media {
-    background-color: #161616;
+    color: #d2c3e4;
+    --iso-glass: rgba(210, 195, 228, 0.1);
+    --iso-side: rgba(210, 195, 228, 0.22);
+    --iso-side-2: rgba(210, 195, 228, 0.1);
   }
   .sacc__count {
     display: inline-flex;
@@ -226,11 +228,11 @@ const headingId = `${id}-heading`;
     }
     .sacc__media {
       position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: calc(720 * var(--u));
-      padding: calc(120 * var(--u));
+      left: calc(120 * var(--u));
+      top: calc(150 * var(--u));
+      bottom: calc(150 * var(--u));
+      width: calc(600 * var(--u));
+      padding: 0 calc(40 * var(--u));
       box-sizing: border-box;
     }
     .sacc__text {
@@ -282,7 +284,8 @@ const headingId = `${id}-heading`;
   @media (max-width: 1023.98px) {
     .sacc__media {
       aspect-ratio: 1;
-      padding: 32px;
+      margin: 24px 24px 0;
+      padding: 24px;
     }
     .sacc__text {
       display: flex;
