@@ -14,6 +14,6 @@ const content = await getHomepage(locale);
 const ui = await getTexts(locale, homepageUiKeys);
 ---
 
-<BaseLayout title={content.title} description={content.description} locale={locale} noindex>
+<BaseLayout sectionsSwitch={false} title={content.title} description={content.description} locale={locale} noindex>
   <HomePage variant="c" content={content} ui={ui} assembly assemblyIntro steps screens typeScale captions />
 </BaseLayout>

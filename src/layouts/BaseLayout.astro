@@ -7,9 +7,11 @@ interface Props {
   description?: string;
   noindex?: boolean;
   bodyClass?: string;
+  /** false: the page looks the same in the light and dark versions (the homepages, Anton 2026-12-16) */
+  sectionsSwitch?: boolean;
 }
 
-const { title, locale, description, noindex = false, bodyClass } = Astro.props;
+const { title, locale, description, noindex = false, bodyClass, sectionsSwitch = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -22,11 +24,12 @@ const { title, locale, description, noindex = false, bodyClass } = Astro.props;
     <title>{title}</title>
     {/* Mark JS as available before first paint so scroll-reveal elements can start hidden without a
         flash of visible-then-hidden. Without JS the .js gate is absent and [data-reveal] stays visible. */}
-    <script is:inline>
+    <script is:inline define:vars={{ sectionsSwitch }}>
       document.documentElement.classList.add('js');
       // Light / dark sections (Anton 2026-12-15): ?sections=dark or ?sections=light picks the version and it sticks
       // while browsing (localStorage). Dark turns the light content bands marked [data-dark-alt] dark (base.css).
-      try {
+      if (!sectionsSwitch) document.documentElement.dataset.sectionsFixed = '';
+      else try {
         var v = new URLSearchParams(location.search).get('sections');
         if (v === 'dark' || v === 'light') localStorage.setItem('gardian-sections', v);
         document.documentElement.dataset.sections = localStorage.getItem('gardian-sections') || 'light';
@@ -39,9 +42,13 @@ const { title, locale, description, noindex = false, bodyClass } = Astro.props;
   <body class={bodyClass}>
     <slot />
     <script is:inline>
-      // dark sections: the pinned menu bar reads [data-nav-theme] to turn light-on-dark over them
-      if (document.documentElement.dataset.sections === 'dark')
-        document.querySelectorAll('[data-dark-alt]').forEach(function (el) { el.setAttribute('data-nav-theme', 'dark'); });
+      // light / dark version: the pinned menu bar reads [data-nav-theme] to turn light-on-dark over dark bands, so the
+      // bands that change tone (base.css, "Light / dark versions") change theirs to match
+      (function () {
+        var v = document.documentElement.dataset.sections;
+        if (v === 'dark') document.querySelectorAll('.btabs, .specs, .topics--light, .products, .bsec, .lin, .calc, .lp-main, .lp-after, [data-dark-alt]').forEach(function (el) { el.setAttribute('data-nav-theme', 'dark'); });
+        if (v === 'light') document.querySelectorAll('.topics--dark, .loop, .cmp-approvals').forEach(function (el) { el.removeAttribute('data-nav-theme'); });
+      })();
     </script>
   </body>
 </html>

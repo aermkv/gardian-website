@@ -375,3 +375,137 @@ a {
 :root[data-sections='dark'] .pvideo {
   color: var(--color-lilac);
 }
+
+/*
+ * Light / dark versions, site-wide (Anton 2026-12-16): the dark version is dark throughout, the light version light
+ * throughout. Neutral bands change tone; the branded ones stay as they are in both (photo and purple heroes, the indigo
+ * bands, the Ty-Gard unroll, the case study, the footer). The homepages opt out (BaseLayout sectionsSwitch={false}).
+ * :root:root raises these above each component's own (scoped) rules.
+ */
+:root[data-sections-fixed] .footer__sections {
+  display: none;
+}
+
+/* ---- dark version: light bands go dark ---- */
+:root:root[data-sections='dark'] :is(.btabs, .specs, .topics--light, .products, .bsec, .lin, .calc, .lp-main, .lp-after) {
+  background:
+    radial-gradient(60% 45% at 82% 60%, rgba(161, 134, 194, 0.22), rgba(161, 134, 194, 0) 70%),
+    #202020;
+  color: #fafafa;
+}
+:root:root[data-sections='dark'] :is(.btabs, .specs, .topics--light, .products, .bsec, .lin, .calc, .lp-main, .lp-after) .rules {
+  --rule: var(--rule-on-dark);
+  --rule-m: var(--rule-on-dark-mobile);
+}
+/* tab bar */
+:root:root[data-sections='dark'] .btabs {
+  background: #202020;
+  border-bottom-color: rgba(210, 195, 228, 0.35);
+}
+:root:root[data-sections='dark'] .btabs__tab {
+  color: #d2c3e4;
+}
+:root:root[data-sections='dark'] .btabs__tab.is-current {
+  color: #fafafa;
+  border-bottom-color: #fafafa;
+}
+/* specs table */
+:root:root[data-sections='dark'] .specs__table thead {
+  border-bottom-color: #d2c3e4;
+}
+:root:root[data-sections='dark'] .specs__row {
+  border-bottom-color: rgba(210, 195, 228, 0.25);
+}
+/* topic grids (as their own dark tone) */
+:root:root[data-sections='dark'] .topics--light {
+  color: var(--color-lilac);
+}
+:root:root[data-sections='dark'] .topics--light .topics__lead {
+  color: var(--color-bg);
+}
+:root:root[data-sections='dark'] .topics--light .topics__card:not(.topics__card--link) {
+  background: rgba(210, 195, 228, 0.08);
+  border: 1px solid rgba(210, 195, 228, 0.35);
+  color: var(--color-lilac);
+}
+/* linear economy: the step cards keep their photos; an outline separates them from the ground */
+:root:root[data-sections='dark'] .lin__step {
+  outline: 1px solid rgba(210, 195, 228, 0.35);
+}
+/* calculator: the card stays light, with its own dark text */
+:root:root[data-sections='dark'] .calc__card {
+  color: var(--color-ink);
+}
+/* Load Planner page */
+:root:root[data-sections='dark'] :is(.lp-next__heading, .lp-next__title, .lp-next__text, .lp-gci__link) {
+  color: #fafafa;
+}
+:root:root[data-sections='dark'] .lp-next__item {
+  border-top-color: rgba(210, 195, 228, 0.5);
+}
+:root:root[data-sections='dark'] .lp-next__n {
+  color: #d2c3e4;
+}
+
+/* ---- light version: neutral dark bands go light ---- */
+:root:root[data-sections='light'] :is(.topics--dark, .loop, .cmp-approvals) {
+  background:
+    radial-gradient(60% 45% at 82% 60%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
+    #e8e8e8;
+  color: var(--color-ink);
+}
+:root:root[data-sections='light'] :is(.topics--dark, .loop, .cmp-approvals) .rules {
+  --rule: var(--rule-light);
+  --rule-m: var(--rule-light-mobile);
+}
+/* topic grids (as their own light tone) */
+:root:root[data-sections='light'] .topics--dark .topics__lead {
+  color: var(--color-ink);
+}
+:root:root[data-sections='light'] .topics--dark .topics__card:not(.topics__card--link) {
+  background: #e9e4f1;
+  border: 0;
+  color: var(--color-ink);
+}
+/* circular economy loop */
+:root:root[data-sections='light'] .loop__text {
+  color: var(--color-ink);
+}
+:root:root[data-sections='light'] .loop__ring path {
+  stroke: var(--color-indigo);
+}
+:root:root[data-sections='light'] .loop__card {
+  background: #e8e8e8;
+  color: var(--color-indigo);
+}
+:root:root[data-sections='light'] .loop__card[data-active='true'] {
+  background: var(--color-indigo);
+  color: #fafafa;
+  box-shadow: 0 0 0 6px rgba(57, 35, 100, 0.12), 0 0 40px rgba(57, 35, 100, 0.25);
+}
+/* Compliance approvals: the lilac logos are drawn dark */
+:root:root[data-sections='light'] .cmp-approvals .cmp-lead {
+  color: var(--color-ink);
+}
+:root:root[data-sections='light'] .cmp-logo {
+  border-color: rgba(32, 32, 32, 0.3);
+}
+:root:root[data-sections='light'] .cmp-logo img {
+  filter: invert(1) brightness(0.9);
+}
+:root:root[data-sections='light'] .topics--dark .topics__card--link {
+  background: var(--color-ink);
+  border: 0;
+  color: var(--color-lilac);
+}
+:root:root[data-sections='light'] .topics--dark .topics__card--link:hover {
+  background: #362460;
+}
+/* Compliance test cards on the dark ground */
+:root:root[data-sections='dark'] .cmp-test {
+  background: rgba(210, 195, 228, 0.08);
+  border: 1px solid rgba(210, 195, 228, 0.35);
+}
+:root:root[data-sections='dark'] .cmp-test__meta {
+  color: #d2c3e4;
+}

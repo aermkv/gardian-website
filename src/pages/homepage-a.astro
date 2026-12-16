@@ -10,6 +10,6 @@ const content = await getHomepage(locale);
 const ui = await getTexts(locale, homepageUiKeys);
 ---
 
-<BaseLayout title={content.title} description={content.description} locale={locale}>
+<BaseLayout sectionsSwitch={false} title={content.title} description={content.description} locale={locale}>
   <HomePage variant="a" content={content} ui={ui} />
 </BaseLayout>
