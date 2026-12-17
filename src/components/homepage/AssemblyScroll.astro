@@ -1,8 +1,9 @@
 ---
 /**
  * Scroll-driven Ty-Gard® assembly (prototype). A pre-rendered Blender sequence of the IBC load
- * (Claude outputs/blender/gardian_assembly.py) is scrubbed on a canvas while the section is pinned: the container
- * walls land, the IBC totes lower in, the Ty-Gard® bands draw on and Ty-Patch® seals them, as the camera spins
+ * (Claude outputs/blender/gardian_assembly_steps.py) is scrubbed on a canvas while the section is pinned: the Ty-Gard®
+ * bands rise from the floor onto the container walls, the IBC totes lower in, the bands close over the load, and
+ * Ty-Patch® joins them as the door closes, while the camera spins
  * once around the truck and comes down to eye level.
  *
  * Frames are transparent WebP; the dark indigo gradient behind them is CSS, so it can change without re-rendering.
@@ -55,15 +56,16 @@ try {
 // Poster: the last frame, shown before the canvas is ready and when motion is reduced.
 const poster = `${base}f${String(count).padStart(3, '0')}.webp`;
 
-// Progress ranges follow the animation in the Blender script (180 frames): walls 1–40, cargo 38–84,
-// Ty-Gard® 80–128, Ty-Patch® 130–162 (all inside Seal, none of it during Tension), then the camera settles. Each range ends where its step's animation
+// Progress ranges follow the animation in the Blender script (Claude outputs/blender/gardian_assembly_steps.py, 180 frames):
+// Ty-Gard® bands rise from the floor onto the walls 1–62, cargo 62–100, bands close over the load 100–128,
+// Ty-Patch® and the door 124–172, then the camera settles. Each range ends where its step's animation
 // completes: with section stepping on, the page rests just inside that end.
 const asmHeading = T('assembly.heading', 'How Ty-Gard® secures a load, in four steps', { hidden: true, label: 'Heading (screen readers)' });
 const STEPS = [
-  { n: '01', title: T('assembly.s1-title', 'Prepare', { label: 'Step 1: title' }), text: T('assembly.s1', 'Start with the empty container. No anchor points, nails or wood bracing.', { label: 'Step 1' }), from: 0, to: 0.22 },
-  { n: '02', title: T('assembly.s2-title', 'Load', { label: 'Step 2: title' }), text: T('assembly.s2', 'Load the cargo as usual, here IBC totes, two high.', { label: 'Step 2' }), from: 0.22, to: 0.47 },
-  { n: '03', title: T('assembly.s3-title', 'Tension', { label: 'Step 3: title' }), text: T('assembly.s3', 'Ty-Gard® bands are pulled across the face of the load and tensioned.', { label: 'Step 3' }), from: 0.47, to: 0.71 },
-  { n: '04', title: T('assembly.s4-title', 'Seal', { label: 'Step 4: title' }), text: T('assembly.s4', 'Ty-Patch® seals each band to the container wall. The load is secured for the journey.', { label: 'Step 4' }), from: 0.71, to: 1.01 },
+  { n: '01', title: T('assembly.s1-title', 'Prepare', { label: 'Step 1: title' }), text: T('assembly.s1', 'Ty-Gard® goes onto the walls of the empty container. No anchor points, nails or wood bracing.', { label: 'Step 1' }), from: 0, to: 0.34 },
+  { n: '02', title: T('assembly.s2-title', 'Load', { label: 'Step 2: title' }), text: T('assembly.s2', 'Load the cargo as usual, here IBC totes, two high.', { label: 'Step 2' }), from: 0.34, to: 0.55 },
+  { n: '03', title: T('assembly.s3-title', 'Tension', { label: 'Step 3: title' }), text: T('assembly.s3', 'Ty-Gard® bands are pulled across the face of the load and tensioned.', { label: 'Step 3' }), from: 0.55, to: 0.71 },
+  { n: '04', title: T('assembly.s4-title', 'Seal', { label: 'Step 4: title' }), text: T('assembly.s4', 'Ty-Patch® joins the bands at the face of the load, and the door closes. The load is secured for the journey.', { label: 'Step 4' }), from: 0.71, to: 1.01 },
 ];
 ---
 
