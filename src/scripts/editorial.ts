@@ -8,8 +8,8 @@
  * - Ring charts: the centre figure counts up; legend rows (data-ring-key) light their dot.
  * - Scroll accordion: while pinned, the scroll position picks the open item; clicks scroll to an item's place.
  * - Slide counter: marks the slide under the middle of the window and turns light over dark sections.
- * - People list: one bio open at a time, its portrait on the right (the row under the pointer previews its own);
- *   #id in the address opens that person.
+ * - People list: held while each step opens the next person (Glide & Hold); its portrait on the right; #id opens
+ *   that person.
  */
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
@@ -25,14 +25,22 @@ function scrollToY(y: number): void {
 }
 
 /*
- * Section stops with Lenis (Anton 2026-12-16): the page glides, but a gesture never carries it past a section. One
- * wheel / trackpad gesture moves to the next stop (the top of the next section, up or down), with the page locked
- * while it glides there. Pinned sequences (the calendar, the roadmap, the trip map, Why rail) scroll freely inside;
- * when the scroll runs past a sequence's end it carries straight on to the next section in one glide; coming back up
- * lands on the sequence's last frame. A gesture is the run of wheel events without a pause; its tail (trackpad momentum) is spent
- * once it has moved the page a stop.
+ * Glide & Hold (Anton 2026-12-17): the scrolling of the editorial pages. Lenis moves the page; every gesture (one wheel
+ * flick or trackpad swipe, its momentum included) glides to the next stop, never further, and never jumps.
+ *
+ * Stops:
+ * - the top of every section (hero, each section in <main>, the footer);
+ * - held sections with steps (data-steps="n", the leadership lists): the section stays pinned while each gesture moves
+ *   one step (one person) inside it; after the last step the next gesture glides on to the next section;
+ * - pinned sequences without steps (the calendar, the roadmap, the trip map) play freely under the gesture, carry
+ *   straight on to the next section when they run out, and get a stop at their last frame when coming back up.
+ *
+ * Smoothness: a glide eases out from the gesture's speed (no slow start), takes 0.65–1.1 s depending on the distance,
+ * and never locks the page: a fresh gesture during a glide retargets it to the stop after the one it is heading for,
+ * so quick swipes chain without a stall. The tail of a gesture (trackpad momentum) is swallowed once it has moved a
+ * stop, so it can't run on. A gesture starts after a pause in wheel events or when the wheel delta jumps up again.
  */
-interface Block { top: number; h: number; pinned: boolean; end: number }
+interface Block { top: number; h: number; pinned: boolean; end: number; steps: number[] }
 function blocks(root: HTMLElement): Block[] {
   const vh = window.innerHeight;
   const max = document.documentElement.scrollHeight - vh;
@@ -45,83 +53,84 @@ function blocks(root: HTMLElement): Block[] {
     const top = Math.min(max, Math.round(el.getBoundingClientRect().top + window.scrollY));
     const h = el.offsetHeight;
     const pinned = h > vh * 1.3;
-    return { top, h, pinned, end: pinned ? Math.min(max, top + h - vh) : top };
+    const end = pinned ? Math.min(max, top + h - vh) : top;
+    const n = Number(el.dataset.steps ?? 0);
+    const steps = pinned && n > 1 ? Array.from({ length: n }, (_, k) => Math.round(top + ((end - top) * k) / (n - 1))) : [];
+    return { top, h, pinned, end, steps };
   });
 }
 
 function initSmooth(root: HTMLElement): void {
   if (!root.hasAttribute('data-smooth') || reduced() || !wide()) return;
-  if (root.dataset.smooth === 'free') {
-    // free smooth scrolling, no section stops (the leadership page; Anton 2026-12-17)
-    const free = new Lenis({ lerp: 0.12, autoRaf: true, anchors: { offset: -80 } });
-    lenis = free as unknown as LenisLike;
-    (window as unknown as { lenis?: unknown }).lenis = free;
-    document.documentElement.classList.add('lenis');
-    return;
-  }
   let gliding = false;
+  let goal = 0;
   let spent = false; // the current gesture has already moved the page a stop
   let lastWheel = 0;
-  const glide = (target: number, then?: () => void) => {
+  let lastAbs = 0;
+  let peak = 0; // the largest delta of the current gesture
+  let spentAt = 0;
+  const glide = (target: number) => {
+    const from = l.animatedScroll;
+    const dist = Math.abs(target - from);
     gliding = true;
     spent = true;
+    spentAt = performance.now();
+    goal = target;
     l.scrollTo(target, {
-      duration: 1.1,
-      // ease-out: the glide picks up the gesture's speed at once and settles softly (an ease-in start read as resistance)
+      duration: 0.65 + 0.45 * Math.min(1, dist / window.innerHeight),
+      // ease-out: the glide picks up the gesture's speed at once and settles softly
       easing: (t: number) => 1 - Math.pow(1 - t, 4),
-      lock: true,
+      force: true,
       onComplete: () => {
         gliding = false;
-        then?.();
       },
     });
   };
   const decide = (dy: number): boolean => {
-    // true: let Lenis scroll this event itself
-    const y = l.targetScroll;
+    // true: let Lenis scroll this event itself (inside a free pinned sequence)
+    const y = gliding ? goal : l.animatedScroll;
     const list = blocks(root);
     const vh = window.innerHeight;
     const max = document.documentElement.scrollHeight - vh;
-    // inside a pinned sequence: free, until it would run past an end
-    const seq = list.find((b) => b.pinned && y >= b.top - 2 && y <= b.end + 2);
+    // inside a pinned sequence without steps: free, until it would run past an end
+    const seq = !gliding && list.find((b) => b.pinned && !b.steps.length && y >= b.top - 2 && y <= b.end + 2);
     if (seq) {
       const atEnd = y >= seq.end - 2;
       const atStart = y <= seq.top + 2;
       if (dy > 0 && !atEnd) {
         if (y + dy > seq.end) {
-          // the sequence has played out: carry straight on to the next section in one glide
           const next = list.find((b) => b.top > seq.end + 2);
           if (next) glide(next.top);
-          else l.scrollTo(seq.end, { duration: 0.4 });
+          else glide(seq.end);
           return false;
         }
         return true;
       }
       if (dy < 0 && !atStart) {
         if (y + dy < seq.top) {
-          // back out of the top of the sequence: on to the stop above in one glide
           const above = list.filter((b) => b.top < seq.top - 2).pop();
-          if (above) glide(above.pinned ? above.end : above.top);
-          else glide(0);
+          glide(above ? (above.pinned ? above.end : above.top) : 0);
           return false;
         }
         return true;
       }
     }
-    // a step to the next stop: tops of sections, and the last frame of a sequence when coming back up into it
-    const stops: number[] = [];
+    // stops going down: section tops and steps; going up also the last frame of a free sequence
+    const down: number[] = [];
+    const up: number[] = [];
     list.forEach((b) => {
-      stops.push(b.top);
-      if (b.pinned) stops.push(b.end);
+      down.push(b.top, ...b.steps);
+      up.push(b.top, ...b.steps);
+      if (b.pinned && !b.steps.length) up.push(b.end);
     });
-    const sorted = [...new Set(stops.map((v) => Math.max(0, Math.min(max, v))))].sort((a, b) => a - b);
+    const clampY = (v: number) => Math.max(0, Math.min(max, v));
+    const sort = (a: number[]) => [...new Set(a.map(clampY))].sort((p, q) => p - q);
     let target: number | undefined;
     if (dy > 0) {
-      // from the end of a sequence (or anywhere), the next section top below
-      target = sorted.find((v) => v > y + 2 && list.some((b) => b.top === v));
+      target = sort(down).find((v) => v > y + 2);
       if (target === undefined && y < max - 2) target = max;
     } else {
-      target = [...sorted].reverse().find((v) => v < y - 2);
+      target = sort(up).reverse().find((v) => v < y - 2);
     }
     if (target !== undefined) glide(target);
     return false;
@@ -129,18 +138,28 @@ function initSmooth(root: HTMLElement): void {
   const l = new Lenis({
     lerp: 0.1,
     autoRaf: true,
-    anchors: true,
+    anchors: { offset: 0 },
     virtualScroll: (data) => {
       const e = data.event as WheelEvent | TouchEvent | KeyboardEvent;
-      if (e.type !== 'wheel') return true; // touch stays free (touch devices don't get Lenis anyway)
+      if (e.type !== 'wheel' || (e as WheelEvent).ctrlKey) return true; // touch and pinch zoom stay free
       const now = performance.now();
-      if (now - lastWheel > 180) spent = false; // a pause: a new gesture
-      lastWheel = now;
-      if (gliding || spent) return false;
       const dy = data.deltaY;
-      if (Math.abs(dy) < 1) return false;
-      // scrolling something inside the page that scrolls by itself (a form, the chat): leave it
-      return decide(dy);
+      const abs = Math.abs(dy);
+      // a new gesture: after a pause, or a fresh swipe on top of the fading momentum of the last one (the delta jumps
+      // up again after it had dropped well below its peak; not the ramp-up at the start of a swipe)
+      const pause = now - lastWheel > 160;
+      const reswipe = spent && now - spentAt > 220 && abs > 14 && abs > lastAbs * 1.6 && lastAbs < peak * 0.4;
+      if (pause || reswipe) {
+        spent = false;
+        peak = 0;
+      }
+      peak = Math.max(peak, abs);
+      lastWheel = now;
+      lastAbs = abs;
+      let own = false;
+      if (!spent && abs >= 1) own = decide(dy);
+      if (!own) e.preventDefault(); // nothing moves the page but the glide
+      return own;
     },
   });
   lenis = l as unknown as LenisLike;
@@ -159,6 +178,7 @@ function initArrivals(root: HTMLElement): void {
       for (const e of entries) {
         if (e.isIntersecting) {
           e.target.classList.add('is-in');
+          e.target.closest('[data-people]')?.classList.add('is-in');
           io.unobserve(e.target);
           e.target.querySelectorAll<HTMLElement>('[data-ring-figure]').forEach(countUp);
         }
@@ -166,7 +186,8 @@ function initArrivals(root: HTMLElement): void {
     },
     { threshold: 0.3 },
   );
-  els.forEach((el) => io.observe(el));
+  // held sections are several screens tall and never 30% visible: watch their frame instead
+  els.forEach((el) => io.observe(el.matches('[data-people]') ? el.querySelector('.people__frame') ?? el : el));
 }
 
 function countUp(el: HTMLElement): void {
@@ -298,15 +319,37 @@ function initCounter(root: HTMLElement): void {
 }
 
 function initPeople(root: HTMLElement): void {
+  // Held (desktop, motion allowed): the section pins and the scroll position picks the open person, one step each,
+  // starting on the first. Otherwise the rows open on click, one at a time.
+  const held = () => wide() && !reduced();
   root.querySelectorAll<HTMLElement>('[data-people]').forEach((section) => {
     const rows = Array.from(section.querySelectorAll<HTMLElement>('[data-person]'));
     const shots = Array.from(section.querySelectorAll<HTMLElement>('[data-shot]'));
+    const main = section.querySelector<HTMLElement>('.people__main');
+    const list = section.querySelector<HTMLElement>('.people__list');
     let open: HTMLElement | null = null;
     const show = (id: string | undefined) => {
       if (!id || !shots.some((s) => s.dataset.shot === id)) return;
       shots.forEach((s) => (s.dataset.on = s.dataset.shot === id ? 'true' : 'false'));
     };
+    // when an open bio would run below the screen, lift the column so it fits (it slides up with the opening row)
+    const fit = (row: HTMLElement | null) => {
+      if (!main || !list) return;
+      if (!row || !section.hasAttribute('data-held')) {
+        main.style.translate = '';
+        return;
+      }
+      const i = rows.indexOf(row);
+      let top = list.offsetTop;
+      for (let k = 0; k < i; k++) top += rows[k].querySelector<HTMLElement>('.person__title')?.offsetHeight ?? 0;
+      const bottom = top + (row.querySelector<HTMLElement>('.person__title')?.offsetHeight ?? 0) + (row.querySelector<HTMLElement>('.person__inner')?.scrollHeight ?? 0);
+      const frame = main.parentElement as HTMLElement;
+      const pad = parseFloat(getComputedStyle(frame).paddingTop);
+      const room = window.innerHeight - pad - pad * 0.5;
+      main.style.translate = `0 ${-Math.max(0, bottom - room)}px`;
+    };
     const set = (row: HTMLElement | null) => {
+      if (row === open) return;
       open = row;
       rows.forEach((r) => {
         const on = r === row;
@@ -314,27 +357,74 @@ function initPeople(root: HTMLElement): void {
         r.querySelector('[data-person-toggle]')?.setAttribute('aria-expanded', on ? 'true' : 'false');
       });
       if (row) show(row.dataset.person);
+      fit(row);
     };
-    rows.forEach((row) => {
+    const span = () => {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      const step = rows.length > 1 ? (section.offsetHeight - window.innerHeight) / (rows.length - 1) : 0;
+      return { top, step };
+    };
+    const onScroll = () => {
+      if (!section.hasAttribute('data-held')) return;
+      const { top, step } = span();
+      const i = step > 0 ? Math.round((window.scrollY - top) / step) : 0;
+      set(rows[Math.max(0, Math.min(rows.length - 1, i))]);
+    };
+    const mode = () => {
+      if (held()) section.dataset.held = '';
+      else delete section.dataset.held;
+      open = null;
+      if (held()) onScroll();
+      else set(null);
+    };
+    rows.forEach((row, i) => {
       const toggle = row.querySelector<HTMLElement>('[data-person-toggle]');
       toggle?.addEventListener('click', () => {
-        const opening = row.dataset.open !== 'true';
-        set(opening ? row : null);
-        if (opening && row.id) history.replaceState(null, '', `#${row.id}`);
+        if (section.hasAttribute('data-held')) {
+          const { top, step } = span();
+          scrollToY(top + i * step);
+        } else {
+          set(row.dataset.open !== 'true' ? row : null);
+        }
+        if (row.id) history.replaceState(null, '', `#${row.id}`);
       });
       // the row under the pointer previews its portrait; leaving the list goes back to the open one
       toggle?.addEventListener('pointerenter', () => show(row.dataset.person));
       toggle?.addEventListener('focus', () => show(row.dataset.person));
     });
-    section.querySelector('.people__list')?.addEventListener('pointerleave', () => {
+    list?.addEventListener('pointerleave', () => {
       if (open) show(open.dataset.person);
     });
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          onScroll();
+        });
+      }
+    }, { passive: true });
+    let wasHeld = held();
+    window.addEventListener('resize', () => {
+      if (held() !== wasHeld) {
+        wasHeld = held();
+        mode();
+      } else fit(open);
+    });
+    mode();
   });
+  // /about/team/#david-fox: that person (held: scroll to their step)
   const hash = decodeURIComponent(location.hash.slice(1));
   const row = hash ? root.querySelector<HTMLElement>(`[data-person][id="${CSS.escape(hash)}"]`) : null;
   if (row) {
-    row.querySelector<HTMLElement>('[data-person-toggle]')?.click();
-    setTimeout(() => scrollToY(row.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.25), 50);
+    const section = row.closest<HTMLElement>('[data-people]');
+    if (section?.hasAttribute('data-held')) {
+      setTimeout(() => row.querySelector<HTMLElement>('[data-person-toggle]')?.click(), 50);
+    } else {
+      row.querySelector<HTMLElement>('[data-person-toggle]')?.click();
+      setTimeout(() => scrollToY(row.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.25), 50);
+    }
   }
 }
 

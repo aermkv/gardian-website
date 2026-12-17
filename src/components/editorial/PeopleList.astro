@@ -4,9 +4,10 @@ import GridRules from '../homepage/GridRules.astro';
 /**
  * People list (Anton 2026-12-17): the heading and a list of people on the three left columns; a row opens to that
  * person's bio, under the name, on the left. The portrait of the open person (or of the row under the pointer) shows
- * on the three right columns, held in view while the list scrolls past. One row open at a time;
- * /about/team/#david-fox opens that person. Mobile: no side picture; the portrait opens inside the row, above the bio.
- * A slide of the slide counter (data-slide).
+ * on the three right columns. Desktop (Glide & Hold, editorial.ts sets data-held): the section is one screen tall
+ * plus one step per further person; it stays pinned while each scroll step opens the next person, first one open on
+ * arrival. Elsewhere rows open on click, one at a time. Mobile: no side picture; the portrait opens inside the row,
+ * above the bio. /about/team/#david-fox opens that person. A slide of the slide counter (data-slide).
  */
 interface Person {
   id: string;
@@ -18,24 +19,22 @@ interface Person {
 interface Props {
   id: string;
   short: string;
-  caption: string;
   heading: string;
   lead?: string;
   people: Person[];
   tone?: 'neutral' | 'accent';
 }
 
-const { id, short, caption, heading, lead, people, tone = 'neutral' } = Astro.props;
+const { id, short, heading, lead, people, tone = 'neutral' } = Astro.props;
 const pad = (v: number) => String(v).padStart(2, '0');
 const headingId = `${id}-heading`;
 ---
 
-<section class:list={['band', 'people', `people--${tone}`]} id={id} aria-labelledby={headingId} data-slide={short} data-nav-theme={tone === 'accent' ? 'dark' : undefined} data-people>
+<section class:list={['band', 'people', `people--${tone}`]} id={id} aria-labelledby={headingId} data-slide={short} data-nav-theme={tone === 'accent' ? 'dark' : undefined} data-people data-steps={people.length} style={`--steps:${people.length}`}>
   <div class="frame people__frame">
     <GridRules tone={tone === 'accent' ? 'dark' : 'light'} />
     <div class="people__main">
       <header class="people__head">
-        <p class="people__caption">{caption}</p>
         <h2 class="people__heading" id={headingId}>{heading}</h2>
         {lead && <p class="people__lead">{lead}</p>}
       </header>
@@ -108,13 +107,6 @@ const headingId = `${id}-heading`;
   }
   .people__frame {
     position: relative;
-  }
-  .people__caption {
-    margin: 0;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--p-soft);
   }
   .people__heading,
   .people__lead {
@@ -320,9 +312,6 @@ const headingId = `${id}-heading`;
       max-width: calc(480 * var(--u));
       margin-bottom: calc(48 * var(--u));
     }
-    .people__caption {
-      font-size: calc(13 * var(--u));
-    }
     .people__heading {
       font-size: calc(var(--fs-40, 39) * var(--u));
     }
@@ -374,6 +363,41 @@ const headingId = `${id}-heading`;
     }
   }
 
+  /* ---- held (Glide & Hold): one screen, pinned, plus one step of scroll per further person ---- */
+  @media (min-width: 1024px) {
+    .people[data-held] {
+      height: calc(100vh + (var(--steps) - 1) * 60vh);
+      overflow: visible; /* .band clips, which would stop the frame from sticking */
+    }
+    .people[data-held] .people__frame {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      min-height: 0;
+      overflow: hidden;
+      align-items: start;
+    }
+    .people__main {
+      transition: translate 0.6s cubic-bezier(0.45, 0, 0.15, 1);
+    }
+    .people[data-held] .people__aside {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(720 * var(--u));
+      width: calc(600 * var(--u));
+      display: flex;
+      align-items: center;
+    }
+    .people[data-held] .people__media {
+      position: relative;
+      top: auto;
+    }
+    .people[data-held] .person__toggle {
+      padding: calc(16 * var(--u)) 0;
+    }
+  }
+
   /* ---- mobile: the list alone; an open row shows the portrait above the bio ---- */
   @media (max-width: 1023.98px) {
     .people__frame {
@@ -387,9 +411,6 @@ const headingId = `${id}-heading`;
       flex-direction: column;
       gap: 12px;
       margin-bottom: 28px;
-    }
-    .people__caption {
-      font-size: 12px;
     }
     .people__heading {
       font-size: 28px;
@@ -441,6 +462,7 @@ const headingId = `${id}-heading`;
     .person__name,
     .person__body,
     .person__bio p,
+    .people__main,
     .people__shot,
     .people__shot img,
     .people__aside {
