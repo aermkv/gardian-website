@@ -32,8 +32,8 @@ function scrollToY(y: number): void {
  * - the top of every section (hero, each section in <main>, the footer);
  * - held sections with steps (data-steps="n", the leadership lists): the section stays pinned while each gesture moves
  *   one step (one person) inside it; after the last step the next gesture glides on to the next section;
- * - pinned sequences without steps (the calendar, the roadmap, the trip map) play freely under the gesture, carry
- *   straight on to the next section when they run out, and get a stop at their last frame when coming back up.
+ * - pinned sequences without steps (the timeline, the roadmap, the trip map) play freely under the gesture and rest
+ *   on their last frame (and on their first, going back up); the next gesture moves on to the next section.
  *
  * Smoothness: a glide eases out from the gesture's speed (no slow start), takes 0.65–1.1 s depending on the distance,
  * and never locks the page: a fresh gesture during a glide retargets it to the stop after the one it is heading for,
@@ -69,7 +69,10 @@ function initSmooth(root: HTMLElement): void {
   let lastAbs = 0;
   let peak = 0; // the largest delta of the current gesture
   let spentAt = 0;
-  const glide = (target: number) => {
+  let restUntil = 0; // after resting on a sequence's last (or first) frame, gestures wait a moment
+  let rested = -1; // the frame last rested on
+  const glide = (target: number, rest = false) => {
+    rested = rest ? target : -1;
     const from = l.animatedScroll;
     const dist = Math.abs(target - from);
     gliding = true;
@@ -83,12 +86,14 @@ function initSmooth(root: HTMLElement): void {
       force: true,
       onComplete: () => {
         gliding = false;
+        if (rest) restUntil = performance.now() + 700;
       },
     });
   };
   const decide = (dy: number): boolean => {
     // true: let Lenis scroll this event itself (inside a free pinned sequence)
-    const y = gliding ? goal : l.animatedScroll;
+    // where the page is heading: the glide's goal, or Lenis's own target while it scrolls freely
+    const y = gliding ? goal : l.targetScroll;
     const list = blocks(root);
     const vh = window.innerHeight;
     const max = document.documentElement.scrollHeight - vh;
@@ -97,19 +102,24 @@ function initSmooth(root: HTMLElement): void {
     if (seq) {
       const atEnd = y >= seq.end - 2;
       const atStart = y <= seq.top + 2;
+      // reached an end by scrolling freely, without a rest yet: rest here before moving on
+      if ((dy > 0 && atEnd && rested !== seq.end) || (dy < 0 && atStart && rested !== seq.top)) {
+        glide(dy > 0 ? seq.end : seq.top, true);
+        return false;
+      }
       if (dy > 0 && !atEnd) {
         if (y + dy > seq.end) {
-          const next = list.find((b) => b.top > seq.end + 2);
-          if (next) glide(next.top);
-          else glide(seq.end);
+          // rest on the last frame first (Anton 2026-12-17): the next gesture moves on to the next section, and not
+          // before a short pause there, so a long scroll can't run straight through
+          glide(seq.end, true);
           return false;
         }
         return true;
       }
       if (dy < 0 && !atStart) {
         if (y + dy < seq.top) {
-          const above = list.filter((b) => b.top < seq.top - 2).pop();
-          glide(above ? (above.pinned ? above.end : above.top) : 0);
+          // back at the first frame: rest there too
+          glide(seq.top, true);
           return false;
         }
         return true;
@@ -132,7 +142,10 @@ function initSmooth(root: HTMLElement): void {
     } else {
       target = sort(up).reverse().find((v) => v < y - 2);
     }
-    if (target !== undefined) glide(target);
+    // the last step of a held list (first, going up) is a rest too
+    const t = target;
+    const edge = t !== undefined && list.some((b) => b.steps.length && (dy > 0 ? b.steps[b.steps.length - 1] : b.steps[0]) === t);
+    if (t !== undefined) glide(t, edge);
     return false;
   };
   const l = new Lenis({
@@ -156,6 +169,7 @@ function initSmooth(root: HTMLElement): void {
       peak = Math.max(peak, abs);
       lastWheel = now;
       lastAbs = abs;
+      if (now < restUntil) spent = true; // resting on a last frame: this gesture is spent
       let own = false;
       if (!spent && abs >= 1) own = decide(dy);
       if (!own) e.preventDefault(); // nothing moves the page but the glide
