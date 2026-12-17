@@ -214,11 +214,13 @@
       radial-gradient(62% 46% at 50% 0%, rgba(136, 211, 255, 0.75), rgba(136, 211, 255, 0) 62%),
       #e8e8e8;
   }
+  /* The dark panel runs up to the 3D stage (x 433); its last pixel is the separator: the lilac of the section's grid
+     rules (--rule-light over the #e8e8e8 ground), thin, instead of the white card showing through (Anton 2026-12-17). */
   :root [data-version-d][data-screens] .products .products__card::before {
     left: 0;
-    width: calc(432 * var(--u));
+    width: calc(433 * var(--u));
     z-index: 0;
-    background: var(--color-ink);
+    background: linear-gradient(to left, #cfc6db 1px, var(--color-ink) 1px);
   }
   :root [data-version-d][data-screens] .products .products__item,
   :root [data-version-d][data-screens] .products .products__divider {
