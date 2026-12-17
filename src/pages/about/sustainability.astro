@@ -15,7 +15,7 @@ import SlideCounter from '../../components/editorial/SlideCounter.astro';
 import RingChart from '../../components/editorial/RingChart.astro';
 import IsoLoad from '../../components/editorial/IsoLoad.astro';
 import TripMap from '../../components/editorial/TripMap.astro';
-import CalendarSlide from '../../components/editorial/CalendarSlide.astro';
+import TimelineSlide from '../../components/editorial/TimelineSlide.astro';
 import PaperStack from '../../components/editorial/PaperStack.astro';
 import RailImpact from '../../components/sustainability/RailImpact.astro';
 import CarbonCalculator from '../../components/sustainability/CarbonCalculator.astro';
@@ -86,7 +86,8 @@ const S = (id: string) => SLIDES.find((x) => x.id === id)!.short;
           homeHref={VERSION_D_HOME}
         />
         <main id="main">
-          <CalendarSlide
+          {/* the vertical PPWR timeline (Anton 2026-12-17); replaces the calendar (CalendarSlide, kept for reference) */}
+          <TimelineSlide
             id="regulation"
             short={S('regulation')}
             from={2026}
@@ -94,7 +95,6 @@ const S = (id: string) => SLIDES.find((x) => x.id === id)!.short;
             caption={T('regulation.caption', 'Regulation · EU PPWR', { label: 'Caption' })}
             heading={T('regulation.heading', 'Packaging rules are tightening by 2030', { label: 'Heading' })}
             title={T('regulation.calendar-title', 'EU PPWR timeline', { label: 'Calendar: title' })}
-            months={T.list('regulation.months', 'Jan · Feb · Mar · Apr · May · Jun · Jul · Aug · Sep · Oct · Nov · Dec', { label: 'Calendar: months' })}
             marks={[
               { year: 2026, label: T('regulation.mark-2026', 'Delegated act', { label: 'Calendar: 2026 milestone' }) },
               { year: 2030, label: T('regulation.mark-2030', 'Targets apply', { label: 'Calendar: 2030 milestone' }) },

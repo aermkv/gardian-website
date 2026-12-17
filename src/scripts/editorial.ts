@@ -520,6 +520,47 @@ function initTrips(root: HTMLElement): void {
   });
 }
 
+function initTimelines(root: HTMLElement): void {
+  // the vertical timeline (TimelineSlide): the scroll through the held section moves the band (--p, 0 → 1) and marks
+  // the years it has reached; copy shows at its `at`
+  root.querySelectorAll<HTMLElement>('[data-timeline]').forEach((section) => {
+    if (!wide() || reduced()) return; // the whole timeline, all copy shown
+    section.dataset.live = '';
+    const from = Number(section.dataset.from);
+    const to = Number(section.dataset.to);
+    const rows = Array.from(section.querySelectorAll<HTMLElement>('.tl__row'));
+    const shows = Array.from(section.querySelectorAll<HTMLElement>('[data-at]'));
+    const update = () => {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      const span = section.offsetHeight - window.innerHeight;
+      const p = span > 0 ? (window.scrollY - top) / span : 1;
+      const pp = Math.min(1, Math.max(0, (p - 0.04) / 0.9));
+      section.style.setProperty('--p', pp.toFixed(4));
+      const now = from + pp * (to - from);
+      rows.forEach((r) => {
+        const y = Number(r.dataset.year);
+        r.dataset.state = y <= now + 0.02 ? (y > now - 1 ? 'now' : 'past') : 'next';
+      });
+      shows.forEach((el) => {
+        if (pp >= Number(el.dataset.at ?? 0)) el.dataset.shown = '';
+        else delete el.dataset.shown;
+      });
+    };
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          update();
+        });
+      }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+}
+
 function initCalendars(root: HTMLElement): void {
   root.querySelectorAll<HTMLElement>('[data-calendar]').forEach((section) => {
     if (!wide() || reduced()) return; // the finished calendar, all copy shown
@@ -634,5 +675,6 @@ export function initEditorial(): void {
   initPeople(root);
   initTrips(root);
   initCalendars(root);
+  initTimelines(root);
   initPaperStacks(root);
 }

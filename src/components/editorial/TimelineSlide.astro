@@ -1,0 +1,416 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+
+/**
+ * Timeline slide (Anton 2026-12-17, after a vertical "history of the engine" infographic): a vertical band on the
+ * three right grid columns runs from `from` to `to`. The milestone years are set large on one line, alternating sides
+ * of the band, with their label opposite; the years in between are small. While the section is held, the scroll moves
+ * the band up past the middle of the screen and fills it, year by year; the copy and the key figures on the left
+ * appear in step (`at`: the share of the sequence at which each shows). When it reaches `to`, Glide & Hold carries
+ * on to the next section. Phones and reduced motion: the whole timeline, all copy shown.
+ */
+interface Props {
+  id: string;
+  short: string;
+  caption: string;
+  heading: string;
+  text: { text: string; at: number }[];
+  keys: { value: string; label: string; at: number }[];
+  from: number;
+  to: number;
+  /** the label over the timeline */
+  title: string;
+  /** milestones: set large, with their label */
+  marks: { year: number; label: string }[];
+  label: string;
+}
+
+const { id, short, caption, heading, text, keys, from, to, title, marks, label } = Astro.props;
+const headingId = `${id}-heading`;
+const years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
+const mark = (y: number) => marks.find((m) => m.year === y);
+// milestones alternate sides: the first sits left of the band, the next right, …
+let m = 0;
+const rows = years.map((y, k) => {
+  const big = mark(y);
+  const side = big ? (m++ % 2 === 0 ? 'left' : 'right') : k % 2 === 0 ? 'right' : 'left';
+  return { y, k, big, side };
+});
+const quarters = years.slice(0, -1).flatMap((_, k) => [0.25, 0.5, 0.75].map((q) => k + q));
+---
+
+<section class="band tl" id={id} aria-labelledby={headingId} data-slide={short} data-timeline data-from={from} data-to={to} style={`--span:${to - from}`}>
+  <div class="tl__stage">
+    <div class="frame tl__frame">
+      <GridRules tone="light" class="tl__rules" />
+      <div class="tl__text">
+        <p class="tl__caption">{caption}</p>
+        <h2 class="tl__heading" id={headingId}>{heading}</h2>
+        {text.map((t) => <p class="tl__p" data-at={t.at}>{t.text}</p>)}
+        <dl class="tl__keys">
+          {keys.map((k) => (
+            <div class="tl__key" data-at={k.at}>
+              <dt>{k.value}</dt>
+              <dd>{k.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="tl__visual" role="img" aria-label={label} data-tl>
+        <p class="tl__title" aria-hidden="true">{title}</p>
+        <div class="tl__strip" aria-hidden="true">
+          <span class="tl__band"></span>
+          <span class="tl__fill"></span>
+          {quarters.map((q) => <span class="tl__q" style={`--k:${q}`}></span>)}
+          {rows.map((r) => (
+            <div class:list={['tl__row', `tl__row--${r.side}`, { 'tl__row--big': r.big }]} style={`--k:${r.k}`} data-year={r.y} data-state="past">
+              <span class="tl__tick"></span>
+              <span class="tl__year">{r.y}</span>
+              {r.big && <span class="tl__mark">{r.big.label}</span>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tl {
+    --t-ink: var(--color-ink);
+    --t-soft: rgba(32, 32, 32, 0.55);
+    --t-line: rgba(32, 32, 32, 0.25);
+    --t-band: rgba(57, 37, 100, 0.12);
+    --t-on: var(--color-indigo);
+    --p: 1;
+    background:
+      radial-gradient(50% 45% at 72% 50%, rgba(210, 195, 228, 0.5), rgba(210, 195, 228, 0) 70%),
+      #e8e8e8;
+    color: var(--t-ink);
+  }
+  :global(:root[data-sections='dark']) .tl {
+    --t-ink: #fafafa;
+    --t-soft: rgba(210, 195, 228, 0.7);
+    --t-line: rgba(210, 195, 228, 0.35);
+    --t-band: rgba(210, 195, 228, 0.12);
+    --t-on: var(--color-lilac);
+    background:
+      radial-gradient(50% 45% at 72% 50%, rgba(161, 134, 194, 0.22), rgba(161, 134, 194, 0) 70%),
+      #202020;
+  }
+  :global(:root[data-sections='dark']) .tl :global(.rules) {
+    --rule: var(--rule-on-dark);
+    --rule-m: var(--rule-on-dark-mobile);
+  }
+  .tl__caption,
+  .tl__title {
+    margin: 0;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--t-soft);
+  }
+  .tl__heading {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .tl__p {
+    margin: 0;
+    font-weight: var(--weight-light);
+    line-height: 1.45;
+  }
+  .tl__keys {
+    margin: 0;
+  }
+  .tl__key {
+    display: grid;
+    grid-template-columns: 5.5em 1fr;
+    gap: 1em;
+    padding: 0.55em 0;
+    border-top: 1px solid var(--t-line);
+  }
+  .tl__key:last-child {
+    border-bottom: 1px solid var(--t-line);
+  }
+  .tl__key dt {
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+  .tl__key dd {
+    margin: 0;
+    font-weight: var(--weight-light);
+    line-height: 1.35;
+    color: var(--t-soft);
+  }
+  /* copy and keys appear with the timeline (data-shown from editorial.ts) */
+  .tl__p,
+  .tl__key {
+    transition: opacity 0.6s ease, translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  :global(.js) .tl[data-live] :is(.tl__p, .tl__key):not([data-shown]) {
+    opacity: 0;
+    translate: 0 14px;
+  }
+
+  /* ---- the band ---- */
+  .tl__strip {
+    position: relative;
+    height: calc(var(--gap) * var(--span));
+  }
+  .tl__band,
+  .tl__fill {
+    position: absolute;
+    left: 50%;
+    width: var(--bw);
+    margin-left: calc(var(--bw) / -2);
+  }
+  .tl__band {
+    top: calc(var(--gap) * -3);
+    bottom: calc(var(--gap) * -3);
+    background: var(--t-band);
+  }
+  /* the filled part runs from the first year to the point reached */
+  .tl__fill {
+    top: 0;
+    height: calc(var(--gap) * var(--p) * var(--span));
+    background: var(--t-on);
+  }
+  /* quarter ticks across the band */
+  .tl__q {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--k) * var(--gap));
+    width: calc(var(--bw) * 0.5);
+    height: 1px;
+    margin-left: calc(var(--bw) * -0.25);
+    background: var(--t-line);
+  }
+  .tl__row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--k) * var(--gap));
+    height: 0;
+  }
+  .tl__tick {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: calc(var(--bw) + var(--reach) * 2);
+    height: 1.5px;
+    margin-left: calc(var(--bw) / -2 - var(--reach));
+    background: var(--t-line);
+    transition: background-color 0.3s ease;
+  }
+  .tl__year,
+  .tl__mark {
+    position: absolute;
+    top: 0;
+    translate: 0 -50%;
+    white-space: nowrap;
+    transition: color 0.35s ease, opacity 0.5s ease, translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .tl__year {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    color: var(--t-soft);
+  }
+  .tl__row--left .tl__year,
+  .tl__row--right .tl__mark {
+    right: calc(50% + var(--bw) / 2 + var(--side));
+    text-align: right;
+  }
+  .tl__row--right .tl__year,
+  .tl__row--left .tl__mark {
+    left: calc(50% + var(--bw) / 2 + var(--side));
+  }
+  /* milestones: the year large, on one line, its label across the band */
+  .tl__row--big .tl__year {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--t-ink);
+  }
+  .tl__mark {
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--t-on);
+  }
+  .tl__row[data-state='past'] .tl__tick,
+  .tl__row[data-state='now'] .tl__tick {
+    background: var(--t-on);
+  }
+  .tl__row[data-state='past'] .tl__year,
+  .tl__row[data-state='now'] .tl__year {
+    color: var(--t-ink);
+  }
+  .tl__row--big[data-state='next'] .tl__year {
+    color: var(--t-soft);
+    opacity: 0.55;
+  }
+  .tl__row--big[data-state='next'] .tl__mark {
+    opacity: 0;
+    translate: 0 calc(-50% + 12px);
+  }
+
+  /* ---- desktop: held; the band moves up past the middle of the screen ---- */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .tl {
+      height: calc(100svh * 5);
+      overflow: visible;
+    }
+    .tl__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .tl__strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      translate: 0 calc(var(--p) * var(--span) * var(--gap) * -1);
+    }
+  }
+  @media (min-width: 1024px) {
+    .tl__frame {
+      height: calc(900 * var(--u));
+    }
+    .tl__frame :global(.rules__v) {
+      top: min(0px, (900 * var(--u) - 100svh) / 2);
+      bottom: min(0px, (900 * var(--u) - 100svh) / 2);
+    }
+    .tl__text {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(112 * var(--u));
+      bottom: calc(96 * var(--u));
+      width: calc(480 * var(--u));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: calc(18 * var(--u));
+    }
+    .tl__caption,
+    .tl__title {
+      font-size: calc(13 * var(--u));
+    }
+    .tl__heading {
+      font-size: calc(var(--fs-40, 39) * var(--u));
+    }
+    .tl__p {
+      font-size: calc(var(--fs-18, 18) * var(--u));
+    }
+    .tl__keys {
+      margin-top: calc(12 * var(--u));
+    }
+    .tl__key {
+      font-size: calc(14 * var(--u));
+    }
+    /* the three right grid columns, x 720–1320; the band on their centre line */
+    .tl__visual {
+      position: absolute;
+      left: calc(720 * var(--u));
+      width: calc(600 * var(--u));
+      top: calc(-1 * max(0px, (100svh - 900 * var(--u)) / 2));
+      bottom: calc(-1 * max(0px, (100svh - 900 * var(--u)) / 2));
+      --bw: calc(44 * var(--u));
+      --gap: calc(300 * var(--u));
+      --side: calc(24 * var(--u));
+      --reach: calc(10 * var(--u));
+    }
+    .tl__title {
+      position: absolute;
+      z-index: 1;
+      /* bottom left, clear of the big years (2026 rises on the left, 2030 arrives on the right) */
+      bottom: calc(96 * var(--u) + max(0px, (100svh - 900 * var(--u)) / 2));
+      left: calc(40 * var(--u));
+    }
+    .tl__year {
+      font-size: calc(16 * var(--u));
+    }
+    .tl__row--big .tl__year {
+      font-size: calc(100 * var(--u));
+    }
+    .tl__mark {
+      font-size: calc(28 * var(--u));
+      max-width: calc(220 * var(--u));
+      white-space: normal;
+    }
+  }
+
+  /* ---- desktop with reduced motion: the whole band, static ---- */
+  @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+    .tl__visual {
+      --gap: calc(150 * var(--u));
+    }
+    .tl__strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(50% - var(--gap) * var(--span) / 2);
+    }
+  }
+
+  /* ---- phones: the whole band, static, under the copy ---- */
+  @media (max-width: 1023.98px) {
+    .tl__frame {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      padding: 48px 24px 64px;
+    }
+    .tl__text {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tl__caption,
+    .tl__title {
+      font-size: 12px;
+    }
+    .tl__heading {
+      font-size: 28px;
+    }
+    .tl__p {
+      font-size: 16px;
+    }
+    .tl__key {
+      font-size: 13px;
+    }
+    .tl__visual {
+      position: relative;
+      --bw: 28px;
+      --gap: 112px;
+      --side: 14px;
+      --reach: 6px;
+    }
+    .tl__strip {
+      height: calc(var(--gap) * var(--span));
+      margin: 72px 0 72px;
+    }
+    .tl__band {
+      top: -48px;
+      bottom: -48px;
+    }
+
+    .tl__year {
+      font-size: 13px;
+    }
+    .tl__row--big .tl__year {
+      font-size: 56px;
+    }
+    .tl__mark {
+      font-size: 18px;
+      max-width: 120px;
+      white-space: normal;
+    }
+  }
+</style>
