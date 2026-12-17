@@ -229,13 +229,43 @@
   "doc": "homepage",
   "section": "products",
   "section_label": "Our Products",
+  "item": "theme-light",
+  "label": "3D viewer: theme button, light",
+  "text": "Light theme",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 515,
+  "files": [
+   "src/components/homepage/ProductsPanel.astro"
+  ]
+ },
+ {
+  "doc": "homepage",
+  "section": "products",
+  "section_label": "Our Products",
+  "item": "theme-dark",
+  "label": "3D viewer: theme button, dark",
+  "text": "Dark theme",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 516,
+  "files": [
+   "src/components/homepage/ProductsPanel.astro"
+  ]
+ },
+ {
+  "doc": "homepage",
+  "section": "products",
+  "section_label": "Our Products",
   "item": "ty-gard-alt-d",
   "label": "Ty-Gard scene alt (live homepage)",
   "text": "Container truck with the side wall cut away, showing FIBC bags secured by {{ty-gard}} and {{ty-patch}}",
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 515,
+  "sort": 517,
   "files": [
    "src/components/homepage/ProductsPanel.astro"
   ]
@@ -250,7 +280,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 216,
+  "sort": 218,
   "files": [
    "src/components/homepage/SiteFooter.astro"
   ]
@@ -265,7 +295,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 217,
+  "sort": 219,
   "files": [
    "src/components/homepage/SiteFooter.astro"
   ]
@@ -280,7 +310,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 218,
+  "sort": 220,
   "files": [
    "src/components/homepage/SiteFooter.astro"
   ]
@@ -295,7 +325,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 819,
+  "sort": 821,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -310,7 +340,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 820,
+  "sort": 822,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -325,7 +355,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 821,
+  "sort": 823,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -340,7 +370,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 822,
+  "sort": 824,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -355,7 +385,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 823,
+  "sort": 825,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -370,7 +400,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 824,
+  "sort": 826,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -385,7 +415,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 825,
+  "sort": 827,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -400,7 +430,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 826,
+  "sort": 828,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -415,7 +445,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 827,
+  "sort": 829,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -430,7 +460,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 828,
+  "sort": 830,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -445,7 +475,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 829,
+  "sort": 831,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -460,7 +490,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 830,
+  "sort": 832,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -475,7 +505,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 831,
+  "sort": 833,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -490,7 +520,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 832,
+  "sort": 834,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -505,7 +535,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 833,
+  "sort": 835,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -520,7 +550,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 834,
+  "sort": 836,
   "files": [
    "src/components/product/BandUnroll.astro"
   ]
@@ -535,7 +565,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 235,
+  "sort": 237,
   "files": [
    "src/components/product/HowToViewer.astro"
   ]
@@ -550,7 +580,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1636,
+  "sort": 1638,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -565,7 +595,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1637,
+  "sort": 1639,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -580,7 +610,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1638,
+  "sort": 1640,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -595,7 +625,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1639,
+  "sort": 1641,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -610,7 +640,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1640,
+  "sort": 1642,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -625,7 +655,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1641,
+  "sort": 1643,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -640,7 +670,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1642,
+  "sort": 1644,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -655,7 +685,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1643,
+  "sort": 1645,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -670,7 +700,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1644,
+  "sort": 1646,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -685,7 +715,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1645,
+  "sort": 1647,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -700,7 +730,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1646,
+  "sort": 1648,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -715,7 +745,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1647,
+  "sort": 1649,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -730,7 +760,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1648,
+  "sort": 1650,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -745,7 +775,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1649,
+  "sort": 1651,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -760,7 +790,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1650,
+  "sort": 1652,
   "files": [
    "src/components/sustainability/CarbonCalculator.astro"
   ]
@@ -775,7 +805,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 351,
+  "sort": 353,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -790,7 +820,7 @@
   "hidden": false,
   "is_link": true,
   "href": "https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MSCResolutions/MSC.556%28108%29.pdf#page=3",
-  "sort": 452,
+  "sort": 454,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -805,7 +835,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 453,
+  "sort": 455,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -820,7 +850,7 @@
   "hidden": false,
   "is_link": true,
   "href": "https://www.imo.org/en/ourwork/safety/pages/ctu-code.aspx",
-  "sort": 454,
+  "sort": 456,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -835,7 +865,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 455,
+  "sort": 457,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -850,7 +880,7 @@
   "hidden": false,
   "is_link": true,
   "href": "https://wwwcdn.imo.org/localresources/en/OurWork/Safety/Documents/1497.pdf",
-  "sort": 456,
+  "sort": 458,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -865,7 +895,7 @@
   "hidden": false,
   "is_link": true,
   "href": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=36253",
-  "sort": 457,
+  "sort": 459,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -880,7 +910,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 458,
+  "sort": 460,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -895,7 +925,7 @@
   "hidden": false,
   "is_link": true,
   "href": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-174/subpart-A/section-174.5",
-  "sort": 459,
+  "sort": 461,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -910,7 +940,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 460,
+  "sort": 462,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -925,7 +955,7 @@
   "hidden": false,
   "is_link": true,
   "href": "https://aar.com/standards/damage-publications.php",
-  "sort": 461,
+  "sort": 463,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -940,7 +970,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 462,
+  "sort": 464,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -955,7 +985,7 @@
   "hidden": false,
   "is_link": true,
   "href": "https://aar.com/standards/DPLS-content-locked/2024%20Intermodal%20Loading%20Guide.pdf",
-  "sort": 463,
+  "sort": 465,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -970,7 +1000,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 464,
+  "sort": 466,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -985,7 +1015,7 @@
   "hidden": false,
   "is_link": true,
   "href": "https://aar.com/standards/DPLS-content-locked/2024%20Intermodal%20Loading%20Guide.pdf",
-  "sort": 465,
+  "sort": 467,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1000,7 +1030,7 @@
   "hidden": false,
   "is_link": true,
   "href": "https://aar.com/standards/documentServer.php?document=DPLS-content-locked%2FCircular_43.20250331.pdf",
-  "sort": 466,
+  "sort": 468,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1015,7 +1045,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 467,
+  "sort": 469,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1030,7 +1060,7 @@
   "hidden": false,
   "is_link": true,
   "href": "https://www.ippc.int/en/publications/regulation-wood-packaging-material-international-trade-0/",
-  "sort": 468,
+  "sort": 470,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1045,7 +1075,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 469,
+  "sort": 471,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1060,7 +1090,7 @@
   "hidden": false,
   "is_link": true,
   "href": "https://www.ippc.int/static/media/files/publication/en/2019/02/ISPM_15_2018_En_WoodPackaging_Post-CPM13_Rev_Annex1and2_Fixed_2019-02-01.pdf",
-  "sort": 470,
+  "sort": 472,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1075,7 +1105,7 @@
   "hidden": false,
   "is_link": true,
   "href": "https://op.europa.eu/en/publication-detail/-/publication/30c7c1dc-f26e-44af-bd4c-2434b43edd7e/language-en",
-  "sort": 471,
+  "sort": 473,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1090,7 +1120,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 472,
+  "sort": 474,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1105,7 +1135,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 573,
+  "sort": 575,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1120,7 +1150,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 574,
+  "sort": 576,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1135,7 +1165,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 575,
+  "sort": 577,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1150,7 +1180,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 576,
+  "sort": 578,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1165,7 +1195,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 577,
+  "sort": 579,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1180,7 +1210,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 578,
+  "sort": 580,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1195,7 +1225,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 679,
+  "sort": 681,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1210,7 +1240,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 680,
+  "sort": 682,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1225,7 +1255,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 681,
+  "sort": 683,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1240,7 +1270,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 682,
+  "sort": 684,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1255,7 +1285,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 683,
+  "sort": 685,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1270,7 +1300,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 684,
+  "sort": 686,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1285,7 +1315,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 685,
+  "sort": 687,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1300,7 +1330,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 686,
+  "sort": 688,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1315,7 +1345,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 687,
+  "sort": 689,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1330,7 +1360,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 688,
+  "sort": 690,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1345,7 +1375,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 689,
+  "sort": 691,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1360,7 +1390,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 690,
+  "sort": 692,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1375,7 +1405,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 691,
+  "sort": 693,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1390,7 +1420,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 692,
+  "sort": 694,
   "files": [
    "src/lib/compliance.ts"
   ]
@@ -1405,7 +1435,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 793,
+  "sort": 795,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1420,7 +1450,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 794,
+  "sort": 796,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1435,7 +1465,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 795,
+  "sort": 797,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1450,7 +1480,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 796,
+  "sort": 798,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1465,7 +1495,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 797,
+  "sort": 799,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1480,7 +1510,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 798,
+  "sort": 700,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1495,7 +1525,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 599,
+  "sort": 501,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1510,7 +1540,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 500,
+  "sort": 502,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1525,7 +1555,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 501,
+  "sort": 503,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1540,7 +1570,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 502,
+  "sort": 504,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1555,7 +1585,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 503,
+  "sort": 505,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1570,7 +1600,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 504,
+  "sort": 506,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1585,7 +1615,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 105,
+  "sort": 107,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1600,7 +1630,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 206,
+  "sort": 208,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1615,7 +1645,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 207,
+  "sort": 209,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1630,7 +1660,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 208,
+  "sort": 210,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1645,7 +1675,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 209,
+  "sort": 211,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1660,7 +1690,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 210,
+  "sort": 212,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1675,7 +1705,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 211,
+  "sort": 213,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1690,7 +1720,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 212,
+  "sort": 214,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1705,7 +1735,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 213,
+  "sort": 215,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1720,7 +1750,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 214,
+  "sort": 216,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1735,7 +1765,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 215,
+  "sort": 217,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1750,7 +1780,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 216,
+  "sort": 218,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1765,7 +1795,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 417,
+  "sort": 419,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1780,7 +1810,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 418,
+  "sort": 420,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1795,7 +1825,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 419,
+  "sort": 421,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1810,7 +1840,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 420,
+  "sort": 422,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1825,7 +1855,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 321,
+  "sort": 323,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1840,7 +1870,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 322,
+  "sort": 324,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1855,7 +1885,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 323,
+  "sort": 325,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1870,7 +1900,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 324,
+  "sort": 326,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1885,7 +1915,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 425,
+  "sort": 427,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1900,7 +1930,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 326,
+  "sort": 328,
   "files": [
    "src/lib/content.ts"
   ]
@@ -1915,7 +1945,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 227,
+  "sort": 229,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -1930,7 +1960,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 228,
+  "sort": 230,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -1945,7 +1975,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 329,
+  "sort": 331,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -1960,7 +1990,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 330,
+  "sort": 332,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -1975,7 +2005,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 831,
+  "sort": 833,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -1990,7 +2020,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 832,
+  "sort": 834,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2005,7 +2035,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 833,
+  "sort": 835,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2020,7 +2050,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 834,
+  "sort": 836,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2035,7 +2065,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 835,
+  "sort": 837,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2050,7 +2080,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 836,
+  "sort": 838,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2065,7 +2095,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1137,
+  "sort": 1139,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2080,7 +2110,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1138,
+  "sort": 1140,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2095,7 +2125,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1139,
+  "sort": 1141,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2110,7 +2140,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1140,
+  "sort": 1142,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2125,7 +2155,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1141,
+  "sort": 1143,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2140,7 +2170,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1142,
+  "sort": 1144,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2155,7 +2185,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1243,
+  "sort": 1245,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2170,7 +2200,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1244,
+  "sort": 1246,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2185,7 +2215,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1245,
+  "sort": 1247,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2200,7 +2230,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1246,
+  "sort": 1248,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2215,7 +2245,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1247,
+  "sort": 1249,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2230,7 +2260,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1348,
+  "sort": 1350,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2245,7 +2275,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1349,
+  "sort": 1351,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2260,7 +2290,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1350,
+  "sort": 1352,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2275,7 +2305,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1351,
+  "sort": 1353,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2290,7 +2320,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1352,
+  "sort": 1354,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2305,7 +2335,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1353,
+  "sort": 1355,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2320,7 +2350,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1054,
+  "sort": 1056,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2335,7 +2365,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1055,
+  "sort": 1057,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2350,7 +2380,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1056,
+  "sort": 1058,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2365,7 +2395,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1057,
+  "sort": 1059,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2380,7 +2410,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 358,
+  "sort": 360,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2395,7 +2425,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 359,
+  "sort": 361,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2410,7 +2440,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 360,
+  "sort": 362,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2425,7 +2455,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 361,
+  "sort": 363,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2440,7 +2470,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 362,
+  "sort": 364,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2455,7 +2485,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 363,
+  "sort": 365,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2470,7 +2500,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 364,
+  "sort": 366,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2485,7 +2515,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 365,
+  "sort": 367,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2500,7 +2530,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 666,
+  "sort": 668,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2515,7 +2545,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 667,
+  "sort": 669,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2530,7 +2560,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 668,
+  "sort": 670,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2545,7 +2575,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 669,
+  "sort": 671,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2560,7 +2590,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 670,
+  "sort": 672,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2575,7 +2605,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 671,
+  "sort": 673,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2590,7 +2620,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 672,
+  "sort": 674,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2605,7 +2635,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 673,
+  "sort": 675,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2620,7 +2650,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 674,
+  "sort": 676,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2635,7 +2665,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 675,
+  "sort": 677,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2650,7 +2680,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 676,
+  "sort": 678,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2665,7 +2695,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 677,
+  "sort": 679,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2680,7 +2710,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 678,
+  "sort": 680,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2695,7 +2725,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 679,
+  "sort": 681,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2710,7 +2740,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 680,
+  "sort": 682,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2725,7 +2755,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 681,
+  "sort": 683,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2740,7 +2770,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 682,
+  "sort": 684,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2755,7 +2785,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 683,
+  "sort": 685,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2770,7 +2800,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 684,
+  "sort": 686,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2785,7 +2815,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 685,
+  "sort": 687,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2800,7 +2830,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 686,
+  "sort": 688,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2815,7 +2845,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 687,
+  "sort": 689,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2830,7 +2860,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 288,
+  "sort": 290,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2845,7 +2875,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 289,
+  "sort": 291,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -2860,7 +2890,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 290,
+  "sort": 292,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -2875,7 +2905,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 291,
+  "sort": 293,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -2890,7 +2920,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 392,
+  "sort": 394,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -2905,7 +2935,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 393,
+  "sort": 395,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -2920,7 +2950,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 494,
+  "sort": 496,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -2935,7 +2965,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 495,
+  "sort": 497,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -2950,7 +2980,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 496,
+  "sort": 498,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -2965,7 +2995,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 497,
+  "sort": 499,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -2980,7 +3010,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 498,
+  "sort": 400,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -2995,7 +3025,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 499,
+  "sort": 401,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3010,7 +3040,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 400,
+  "sort": 402,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3025,7 +3055,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 401,
+  "sort": 403,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3040,7 +3070,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 502,
+  "sort": 504,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3055,7 +3085,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 503,
+  "sort": 505,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3070,7 +3100,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 504,
+  "sort": 506,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3085,7 +3115,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 505,
+  "sort": 507,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3100,7 +3130,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 506,
+  "sort": 508,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3115,7 +3145,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 607,
+  "sort": 609,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3130,7 +3160,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 608,
+  "sort": 610,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3145,7 +3175,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 609,
+  "sort": 611,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3160,7 +3190,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 610,
+  "sort": 612,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3175,7 +3205,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 611,
+  "sort": 613,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3190,7 +3220,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 712,
+  "sort": 714,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3205,7 +3235,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 713,
+  "sort": 715,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3220,7 +3250,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 714,
+  "sort": 716,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3235,7 +3265,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 715,
+  "sort": 717,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3250,7 +3280,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 716,
+  "sort": 718,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3265,7 +3295,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 717,
+  "sort": 719,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3280,7 +3310,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 318,
+  "sort": 320,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3295,7 +3325,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 319,
+  "sort": 321,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3310,7 +3340,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 320,
+  "sort": 322,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3325,7 +3355,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 321,
+  "sort": 323,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3340,7 +3370,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 322,
+  "sort": 324,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3355,7 +3385,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 323,
+  "sort": 325,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3370,7 +3400,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 324,
+  "sort": 326,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3385,7 +3415,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 325,
+  "sort": 327,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3400,7 +3430,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 326,
+  "sort": 328,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3415,7 +3445,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 327,
+  "sort": 329,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3430,7 +3460,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 328,
+  "sort": 330,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3445,7 +3475,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 329,
+  "sort": 331,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3460,7 +3490,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 330,
+  "sort": 332,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3475,7 +3505,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 331,
+  "sort": 333,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3490,7 +3520,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 332,
+  "sort": 334,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3505,7 +3535,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 333,
+  "sort": 335,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3520,7 +3550,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 334,
+  "sort": 336,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3535,7 +3565,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1535,
+  "sort": 1537,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3550,7 +3580,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1536,
+  "sort": 1538,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3565,7 +3595,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1537,
+  "sort": 1539,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3580,7 +3610,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1538,
+  "sort": 1540,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3595,7 +3625,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1539,
+  "sort": 1541,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3610,7 +3640,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1540,
+  "sort": 1542,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3625,7 +3655,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1541,
+  "sort": 1543,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3640,7 +3670,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1542,
+  "sort": 1544,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3655,7 +3685,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1543,
+  "sort": 1545,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3670,7 +3700,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1544,
+  "sort": 1546,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3685,7 +3715,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1545,
+  "sort": 1547,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3700,7 +3730,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1546,
+  "sort": 1548,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3715,7 +3745,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1547,
+  "sort": 1549,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3730,7 +3760,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1548,
+  "sort": 1550,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3745,7 +3775,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1549,
+  "sort": 1551,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3760,7 +3790,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1550,
+  "sort": 1552,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3775,7 +3805,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1551,
+  "sort": 1553,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3790,7 +3820,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1352,
+  "sort": 1354,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3805,7 +3835,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1353,
+  "sort": 1355,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3820,7 +3850,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1354,
+  "sort": 1356,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3835,7 +3865,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1355,
+  "sort": 1357,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3850,7 +3880,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 1356,
+  "sort": 1358,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3865,7 +3895,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 1357,
+  "sort": 1359,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3880,7 +3910,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 1358,
+  "sort": 1360,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3895,7 +3925,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 1359,
+  "sort": 1361,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3910,7 +3940,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 1360,
+  "sort": 1362,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3925,7 +3955,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1461,
+  "sort": 1463,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3940,7 +3970,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1462,
+  "sort": 1464,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3955,7 +3985,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1463,
+  "sort": 1465,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3970,7 +4000,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1464,
+  "sort": 1466,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -3985,7 +4015,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1465,
+  "sort": 1467,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4000,7 +4030,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 466,
+  "sort": 468,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4015,7 +4045,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 467,
+  "sort": 469,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4030,7 +4060,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 468,
+  "sort": 470,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4045,7 +4075,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 469,
+  "sort": 471,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4060,7 +4090,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 470,
+  "sort": 472,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4075,7 +4105,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 471,
+  "sort": 473,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4090,7 +4120,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 472,
+  "sort": 474,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4105,7 +4135,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 473,
+  "sort": 475,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4120,7 +4150,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 474,
+  "sort": 476,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4135,7 +4165,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 475,
+  "sort": 477,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4150,7 +4180,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 476,
+  "sort": 478,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4165,7 +4195,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 477,
+  "sort": 479,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4180,7 +4210,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 478,
+  "sort": 480,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4195,7 +4225,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 479,
+  "sort": 481,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4210,7 +4240,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 480,
+  "sort": 482,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4225,7 +4255,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 481,
+  "sort": 483,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4240,7 +4270,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 482,
+  "sort": 484,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4255,7 +4285,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 583,
+  "sort": 585,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4270,7 +4300,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 584,
+  "sort": 586,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4285,7 +4315,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 585,
+  "sort": 587,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4300,7 +4330,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 586,
+  "sort": 588,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4315,7 +4345,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 587,
+  "sort": 589,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4330,7 +4360,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 588,
+  "sort": 590,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4345,7 +4375,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 589,
+  "sort": 591,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4360,7 +4390,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 590,
+  "sort": 592,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4375,7 +4405,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 591,
+  "sort": 593,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4390,7 +4420,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 592,
+  "sort": 594,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4405,7 +4435,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 593,
+  "sort": 595,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4420,7 +4450,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 594,
+  "sort": 596,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4435,7 +4465,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 595,
+  "sort": 597,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4450,7 +4480,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 596,
+  "sort": 598,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4465,7 +4495,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 597,
+  "sort": 599,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4480,7 +4510,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 598,
+  "sort": 500,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4495,7 +4525,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 599,
+  "sort": 501,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4510,7 +4540,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 500,
+  "sort": 502,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4525,7 +4555,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 501,
+  "sort": 503,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4540,7 +4570,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 502,
+  "sort": 504,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4555,7 +4585,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 503,
+  "sort": 505,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4570,7 +4600,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 504,
+  "sort": 506,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4585,7 +4615,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 505,
+  "sort": 507,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4600,7 +4630,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 506,
+  "sort": 508,
   "files": [
    "src/lib/team.ts"
   ]
@@ -4615,7 +4645,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 307,
+  "sort": 309,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4630,7 +4660,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 308,
+  "sort": 310,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4645,7 +4675,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 309,
+  "sort": 311,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4660,7 +4690,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 310,
+  "sort": 312,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4675,7 +4705,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 311,
+  "sort": 313,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4690,7 +4720,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 312,
+  "sort": 314,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4705,7 +4735,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 313,
+  "sort": 315,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4720,7 +4750,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 314,
+  "sort": 316,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4735,7 +4765,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 315,
+  "sort": 317,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4750,7 +4780,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 116,
+  "sort": 118,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4765,7 +4795,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 117,
+  "sort": 119,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4780,7 +4810,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 218,
+  "sort": 220,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4795,7 +4825,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 219,
+  "sort": 221,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4810,7 +4840,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#roadmap",
-  "sort": 220,
+  "sort": 222,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4825,7 +4855,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 421,
+  "sort": 423,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4840,7 +4870,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 422,
+  "sort": 424,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4855,22 +4885,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 423,
-  "files": [
-   "src/pages/about/sustainability.astro"
-  ]
- },
- {
-  "doc": "sustainability",
-  "section": "regulation",
-  "section_label": "1 · Regulation (PPWR)",
-  "item": "months",
-  "label": "Calendar: months",
-  "text": "Jan · Feb · Mar · Apr · May · Jun · Jul · Aug · Sep · Oct · Nov · Dec",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 424,
+  "sort": 425,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4885,7 +4900,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 425,
+  "sort": 426,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4900,7 +4915,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 426,
+  "sort": 427,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4915,7 +4930,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 427,
+  "sort": 428,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4930,7 +4945,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 428,
+  "sort": 429,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4945,7 +4960,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 429,
+  "sort": 430,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4960,7 +4975,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 430,
+  "sort": 431,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4975,7 +4990,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 431,
+  "sort": 432,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -4990,7 +5005,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 432,
+  "sort": 433,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5005,7 +5020,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 433,
+  "sort": 434,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5020,7 +5035,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 434,
+  "sort": 435,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5035,7 +5050,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 435,
+  "sort": 436,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5050,7 +5065,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 436,
+  "sort": 437,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5065,7 +5080,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 437,
+  "sort": 438,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5080,7 +5095,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 538,
+  "sort": 539,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5095,7 +5110,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 539,
+  "sort": 540,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5110,7 +5125,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 540,
+  "sort": 541,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5125,7 +5140,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 541,
+  "sort": 542,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5140,7 +5155,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/products/ty-gard/",
-  "sort": 542,
+  "sort": 543,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5155,7 +5170,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 543,
+  "sort": 544,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5170,7 +5185,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 544,
+  "sort": 545,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5185,7 +5200,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 545,
+  "sort": 546,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5200,7 +5215,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 546,
+  "sort": 547,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5215,7 +5230,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 647,
+  "sort": 648,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5230,7 +5245,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 648,
+  "sort": 649,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5245,7 +5260,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 649,
+  "sort": 650,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5260,7 +5275,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 650,
+  "sort": 651,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5275,7 +5290,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 651,
+  "sort": 652,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5290,7 +5305,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 652,
+  "sort": 653,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5305,7 +5320,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 653,
+  "sort": 654,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5320,7 +5335,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 654,
+  "sort": 655,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5335,7 +5350,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 655,
+  "sort": 656,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5350,7 +5365,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 756,
+  "sort": 757,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5365,7 +5380,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 757,
+  "sort": 758,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5380,7 +5395,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 758,
+  "sort": 759,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5395,7 +5410,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 759,
+  "sort": 760,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5410,7 +5425,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 760,
+  "sort": 761,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5425,7 +5440,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 761,
+  "sort": 762,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5440,7 +5455,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 762,
+  "sort": 763,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5455,7 +5470,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 763,
+  "sort": 764,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5470,7 +5485,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 764,
+  "sort": 765,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5485,7 +5500,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 765,
+  "sort": 766,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5500,7 +5515,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 766,
+  "sort": 767,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5515,7 +5530,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 767,
+  "sort": 768,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5530,7 +5545,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 768,
+  "sort": 769,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5545,7 +5560,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 769,
+  "sort": 770,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5560,7 +5575,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 770,
+  "sort": 771,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5575,7 +5590,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 771,
+  "sort": 772,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5590,7 +5605,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 772,
+  "sort": 773,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5605,7 +5620,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 773,
+  "sort": 774,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5620,7 +5635,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 774,
+  "sort": 775,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5635,7 +5650,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 775,
+  "sort": 776,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5650,7 +5665,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 776,
+  "sort": 777,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5665,7 +5680,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 777,
+  "sort": 778,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5680,7 +5695,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 778,
+  "sort": 779,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5695,7 +5710,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 779,
+  "sort": 780,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5710,7 +5725,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 780,
+  "sort": 781,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5725,7 +5740,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 881,
+  "sort": 882,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5740,7 +5755,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 882,
+  "sort": 883,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5755,7 +5770,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 883,
+  "sort": 884,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5770,7 +5785,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 884,
+  "sort": 885,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5785,7 +5800,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 885,
+  "sort": 886,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5800,7 +5815,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 886,
+  "sort": 887,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5815,7 +5830,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 887,
+  "sort": 888,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5830,7 +5845,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 888,
+  "sort": 889,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5845,7 +5860,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 889,
+  "sort": 890,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5860,7 +5875,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 890,
+  "sort": 891,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5875,7 +5890,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 891,
+  "sort": 892,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5890,7 +5905,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/products/shock-gard/circular-economy/",
-  "sort": 892,
+  "sort": 893,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5905,7 +5920,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 993,
+  "sort": 994,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5920,7 +5935,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 994,
+  "sort": 995,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5935,7 +5950,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 995,
+  "sort": 996,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5950,7 +5965,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 996,
+  "sort": 997,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5965,7 +5980,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 997,
+  "sort": 998,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5980,7 +5995,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 998,
+  "sort": 999,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5995,7 +6010,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 999,
+  "sort": 900,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6010,7 +6025,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 900,
+  "sort": 901,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6025,7 +6040,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 901,
+  "sort": 902,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6040,7 +6055,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 902,
+  "sort": 903,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6055,7 +6070,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 903,
+  "sort": 904,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6070,7 +6085,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 904,
+  "sort": 905,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6085,7 +6100,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 905,
+  "sort": 906,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6100,7 +6115,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 906,
+  "sort": 907,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6115,7 +6130,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1007,
+  "sort": 1008,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6130,7 +6145,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1008,
+  "sort": 1009,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6145,7 +6160,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1009,
+  "sort": 1010,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6160,7 +6175,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/resources/compliance/",
-  "sort": 1010,
+  "sort": 1011,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6175,7 +6190,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 1011,
+  "sort": 1012,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6190,7 +6205,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1012,
+  "sort": 1013,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6205,7 +6220,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1013,
+  "sort": 1014,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6220,7 +6235,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 314,
+  "sort": 315,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6235,7 +6250,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 315,
+  "sort": 316,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6250,7 +6265,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 316,
+  "sort": 317,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6265,7 +6280,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 317,
+  "sort": 318,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6280,7 +6295,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 118,
+  "sort": 119,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6295,7 +6310,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 119,
+  "sort": 120,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6310,7 +6325,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 220,
+  "sort": 221,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6325,7 +6340,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 221,
+  "sort": 222,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6340,7 +6355,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#board",
-  "sort": 222,
+  "sort": 223,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6355,22 +6370,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 223,
-  "files": [
-   "src/pages/about/team.astro"
-  ]
- },
- {
-  "doc": "team",
-  "section": "leadership",
-  "section_label": "Leadership team",
-  "item": "caption",
-  "label": "Caption",
-  "text": "Our team",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 424,
+  "sort": 224,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6409,28 +6409,13 @@
   "doc": "team",
   "section": "board",
   "section_label": "Board of directors",
-  "item": "caption",
-  "label": "Caption",
-  "text": "Governance",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 527,
-  "files": [
-   "src/pages/about/team.astro"
-  ]
- },
- {
-  "doc": "team",
-  "section": "board",
-  "section_label": "Board of directors",
   "item": "heading",
   "label": "Heading",
   "text": "Board of directors",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 528,
+  "sort": 527,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6445,7 +6430,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 529,
+  "sort": 528,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6460,7 +6445,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 330,
+  "sort": 329,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6475,7 +6460,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 331,
+  "sort": 330,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -6490,7 +6475,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 132,
+  "sort": 131,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -6505,7 +6490,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 133,
+  "sort": 132,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -6520,7 +6505,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 134,
+  "sort": 133,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -6535,7 +6520,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 335,
+  "sort": 334,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6550,7 +6535,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 336,
+  "sort": 335,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6565,7 +6550,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 337,
+  "sort": 336,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6580,7 +6565,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 338,
+  "sort": 337,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6595,7 +6580,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 339,
+  "sort": 338,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6610,7 +6595,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 340,
+  "sort": 339,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6625,7 +6610,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 341,
+  "sort": 340,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6640,7 +6625,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 342,
+  "sort": 341,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6655,7 +6640,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 343,
+  "sort": 342,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6670,7 +6655,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 344,
+  "sort": 343,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6685,7 +6670,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 345,
+  "sort": 344,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6700,7 +6685,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 346,
+  "sort": 345,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6715,7 +6700,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 347,
+  "sort": 346,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6730,7 +6715,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 348,
+  "sort": 347,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6745,7 +6730,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 349,
+  "sort": 348,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6760,7 +6745,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 350,
+  "sort": 349,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6775,7 +6760,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 351,
+  "sort": 350,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6790,7 +6775,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 352,
+  "sort": 351,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6805,7 +6790,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 353,
+  "sort": 352,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6820,7 +6805,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 354,
+  "sort": 353,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6835,7 +6820,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 355,
+  "sort": 354,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6850,7 +6835,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 356,
+  "sort": 355,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6865,7 +6850,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 357,
+  "sort": 356,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6880,7 +6865,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 358,
+  "sort": 357,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6895,7 +6880,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 359,
+  "sort": 358,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6910,7 +6895,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 160,
+  "sort": 159,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6925,7 +6910,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 161,
+  "sort": 160,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6940,7 +6925,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 262,
+  "sort": 261,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6955,7 +6940,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 263,
+  "sort": 262,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6970,7 +6955,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 264,
+  "sort": 263,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6985,7 +6970,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 365,
+  "sort": 364,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7000,7 +6985,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 366,
+  "sort": 365,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7015,7 +7000,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 367,
+  "sort": 366,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7030,7 +7015,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 368,
+  "sort": 367,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7045,7 +7030,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 369,
+  "sort": 368,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7060,7 +7045,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 270,
+  "sort": 269,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7075,7 +7060,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 271,
+  "sort": 270,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7090,7 +7075,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 272,
+  "sort": 271,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7105,7 +7090,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 273,
+  "sort": 272,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7120,7 +7105,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 274,
+  "sort": 273,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7135,7 +7120,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 275,
+  "sort": 274,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7150,7 +7135,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 176,
+  "sort": 175,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7165,7 +7150,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 277,
+  "sort": 276,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7180,7 +7165,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 278,
+  "sort": 277,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7195,7 +7180,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 179,
+  "sort": 178,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7210,7 +7195,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 180,
+  "sort": 179,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7225,7 +7210,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 281,
+  "sort": 280,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7240,7 +7225,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 282,
+  "sort": 281,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7255,7 +7240,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 283,
+  "sort": 282,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7270,7 +7255,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 484,
+  "sort": 483,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7285,7 +7270,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 485,
+  "sort": 484,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7300,7 +7285,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 486,
+  "sort": 485,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7315,7 +7300,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 487,
+  "sort": 486,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7330,7 +7315,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 488,
+  "sort": 487,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7345,7 +7330,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 489,
+  "sort": 488,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7360,7 +7345,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 490,
+  "sort": 489,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7375,7 +7360,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 491,
+  "sort": 490,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7390,7 +7375,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 492,
+  "sort": 491,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7405,7 +7390,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 493,
+  "sort": 492,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7420,7 +7405,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 194,
+  "sort": 193,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7435,7 +7420,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 195,
+  "sort": 194,
   "files": [
    "src/pages/products/shock-gard/index.astro",
    "src/pages/products/shock-gard/products.astro"
@@ -7451,7 +7436,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 496,
+  "sort": 495,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7466,7 +7451,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 497,
+  "sort": 496,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7481,7 +7466,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 598,
+  "sort": 597,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7496,7 +7481,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 599,
+  "sort": 598,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7511,7 +7496,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 500,
+  "sort": 599,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7526,7 +7511,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 701,
+  "sort": 700,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7541,7 +7526,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 702,
+  "sort": 701,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7556,7 +7541,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 803,
+  "sort": 802,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7571,7 +7556,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 904,
+  "sort": 903,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7586,7 +7571,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 905,
+  "sort": 904,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7601,7 +7586,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 906,
+  "sort": 905,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7616,7 +7601,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 907,
+  "sort": 906,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7631,7 +7616,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 908,
+  "sort": 907,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7646,7 +7631,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 909,
+  "sort": 908,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7661,7 +7646,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 910,
+  "sort": 909,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7676,7 +7661,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 911,
+  "sort": 910,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7691,7 +7676,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 912,
+  "sort": 911,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7706,7 +7691,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 113,
+  "sort": 112,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -7721,7 +7706,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 114,
+  "sort": 113,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -7736,7 +7721,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 215,
+  "sort": 214,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -7751,7 +7736,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 116,
+  "sort": 115,
   "files": [
    "src/pages/products/ty-gard/index.astro"
   ]
@@ -7766,7 +7751,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 117,
+  "sort": 116,
   "files": [
    "src/pages/products/ty-gard/index.astro",
    "src/pages/products/ty-gard/products.astro"
@@ -7782,7 +7767,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 118,
+  "sort": 117,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -7797,7 +7782,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 119,
+  "sort": 118,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -7812,7 +7797,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 220,
+  "sort": 219,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -7827,7 +7812,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 921,
+  "sort": 920,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -7842,7 +7827,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 922,
+  "sort": 921,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -7857,7 +7842,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 423,
+  "sort": 422,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -7872,7 +7857,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 424,
+  "sort": 423,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -7887,7 +7872,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 425,
+  "sort": 424,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -7902,7 +7887,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 126,
+  "sort": 125,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -7917,7 +7902,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 127,
+  "sort": 126,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -7932,7 +7917,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 228,
+  "sort": 227,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -7947,7 +7932,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 229,
+  "sort": 228,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -7962,7 +7947,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 130,
+  "sort": 129,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -7977,7 +7962,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 131,
+  "sort": 130,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -7992,7 +7977,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 232,
+  "sort": 231,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8007,7 +7992,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 233,
+  "sort": 232,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8022,7 +8007,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#approvals",
-  "sort": 234,
+  "sort": 233,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8037,7 +8022,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 335,
+  "sort": 334,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8052,7 +8037,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 336,
+  "sort": 335,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8067,7 +8052,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 337,
+  "sort": 336,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8082,7 +8067,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 438,
+  "sort": 437,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8097,7 +8082,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 439,
+  "sort": 438,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8112,7 +8097,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 440,
+  "sort": 439,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8127,7 +8112,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 541,
+  "sort": 540,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8142,7 +8127,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 542,
+  "sort": 541,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8157,7 +8142,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 543,
+  "sort": 542,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8172,7 +8157,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/resources/load-planner/",
-  "sort": 544,
+  "sort": 543,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8187,7 +8172,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 545,
+  "sort": 544,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8202,7 +8187,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 546,
+  "sort": 545,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8217,7 +8202,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 647,
+  "sort": 646,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8232,7 +8217,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 648,
+  "sort": 647,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8247,7 +8232,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 649,
+  "sort": 648,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8262,7 +8247,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/homepage-d/#contact",
-  "sort": 350,
+  "sort": 349,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8277,7 +8262,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 351,
+  "sort": 350,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8292,7 +8277,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 352,
+  "sort": 351,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8307,7 +8292,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 353,
+  "sort": 352,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8322,7 +8307,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 354,
+  "sort": 353,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8337,7 +8322,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 355,
+  "sort": 354,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8352,7 +8337,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 356,
+  "sort": 355,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8367,7 +8352,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 157,
+  "sort": 156,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8382,7 +8367,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 158,
+  "sort": 157,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8397,7 +8382,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 259,
+  "sort": 258,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8412,7 +8397,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 260,
+  "sort": 259,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8427,7 +8412,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#planner",
-  "sort": 261,
+  "sort": 260,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8442,7 +8427,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 362,
+  "sort": 361,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]

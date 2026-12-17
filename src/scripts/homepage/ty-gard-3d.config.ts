@@ -29,6 +29,11 @@ export const BAKED_SHADOW_DRY_VAN: BakedShadow = {
   opacity: 1,
 };
 export const FLOOR_TINT = { color: '#e3e3e3', inner: 0.35, outer: 2.6 } as const;
+/**
+ * Tech Hub dark theme (viewerTheme.js, we224.com 2026-12-08): dark grey background, light floor grid, no grey disc.
+ * The products card opens in it (Anton 2026-12-17); the sun / moon button switches back to the white studio.
+ */
+export const DARK_VIEWER = { background: '#2b2b30', gridColor: '#ffffff', gridOpacity: 0.16 } as const;
 /** Tech Hub railcar baked shadows (we224.com config, read 2026-12-10): TTX (auto parts etc.) and the shortened TTX
  * of the multi-layer roll paper option. */
 export const BAKED_SHADOW_RAILCAR_TTX: BakedShadow = {

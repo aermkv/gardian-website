@@ -52,6 +52,12 @@ import { PRODUCT_APPLICATIONS } from '../../scripts/homepage/ty-gard-3d.config';
 import { versioned } from '../../lib/asset-versions';
 import { copy } from '../../lib/cms';
 const HPC = copy('homepage');
+// Sun / moon button in the canvas corner (Tech Hub theme toggle, Material Symbols Rounded light_mode / dark_mode):
+// it shows the current theme and names it, as on the Tech Hub. The card opens dark (Anton 2026-12-17).
+const themeLabels = {
+  light: HPC('products.theme-light', 'Light theme', { hidden: true, label: '3D viewer: theme button, light' }),
+  dark: HPC('products.theme-dark', 'Dark theme', { hidden: true, label: '3D viewer: theme button, dark' }),
+};
 const fibcAlt = HPC('products.ty-gard-alt-d', 'Container truck with the side wall cut away, showing FIBC bags secured by Ty-Gard® and Ty-Patch®', { hidden: true, label: 'Ty-Gard scene alt (live homepage)' });
 ---
 
@@ -131,6 +137,7 @@ const fibcAlt = HPC('products.ty-gard-alt-d', 'Container truck with the side wal
                 data-application={applicationsOf(item.id)?.default}
                 data-active={String(item.id === firstScene)}
                 data-state="idle"
+                data-viewer-theme="dark"
               >
                 {/* Variant C opens on the FIBCs application, so its Ty-Gard poster is a render of that start view. */}
                 {(() => {
@@ -150,6 +157,19 @@ const fibcAlt = HPC('products.ty-gard-alt-d', 'Container truck with the side wal
                 {/* Viewer controls and layer toggles from Anton's Figma (Interactive Area 1138:1514): Re-center,
                     Zoom in, Zoom out, then the scene's layers, e.g. Container / Ty-Patch / Ty-Gard (aria-pressed = layer shown). */}
                 <div class="products__controls" data-ty-gard-controls>
+                  <button
+                    class="products__control products__theme"
+                    type="button"
+                    aria-label={themeLabels.dark}
+                    aria-pressed="true"
+                    title={themeLabels.dark}
+                    data-ty-gard-theme
+                    data-label-light={themeLabels.light}
+                    data-label-dark={themeLabels.dark}
+                  >
+                    <svg class="products__theme-icon products__theme-icon--light" viewBox="0 -960 960 960" aria-hidden="true"><path d="M579-380.76q41-40.77 41-99Q620-538 579.24-579q-40.77-41-99-41Q422-620 381-579.24q-41 40.77-41 99Q340-422 380.76-381q40.77 41 99 41Q538-340 579-380.76ZM338.5-338.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM70-450q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32Q57.25-510 70-510h100q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H70Zm720 0q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h100q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H790ZM458.5-768.63Q450-777.25 450-790v-100q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v100q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Zm0 720Q450-57.25 450-70v-100q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v100q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63ZM240-678l-57-56q-9-9-8.63-21.6.37-12.61 8.53-21.5 8.89-8.9 21.5-8.9 12.6 0 21.6 9l56 57q8 9 8 21t-8 20.5q-8 8.5-20.5 8.5t-21.5-8Zm494 495-56-57q-8-9-8-21.38 0-12.37 8.5-20.62 8.5-9 20.5-9t21 9l57 56q9 9 8.63 21.6-.37 12.61-8.53 21.5-8.89 8.9-21.5 8.9-12.6 0-21.6-9Zm-56-495q-9-9-9-21t9-21l56-57q9-9 21.6-8.63 12.61.37 21.5 8.53 8.9 8.89 8.9 21.5 0 12.6-9 21.6l-57 56q-8 8-20.36 8-12.37 0-21.64-8ZM182.9-182.9q-8.9-8.89-8.9-21.5 0-12.6 9-21.6l57-56q8.8-9 20.9-9 12.1 0 20.71 9 9.39 9 9.39 21t-9 21l-56 57q-9 9-21.6 8.63-12.61-.37-21.5-8.53Z" /></svg>
+                    <svg class="products__theme-icon products__theme-icon--dark" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-120q-150 0-255-105T120-480q0-135 79.5-229T408-830q20-5 34-1t22 15q8 10 7.5 25t-8.5 35q-9 23-14 47t-5 49q0 90 63 153t153 63q25 0 48.5-4.5T754-461q22-8 38-7t26 9q10 8 13 23t-2 36q-27 121-121 200.5T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.5 16.5T660-384q-115 0-195.5-80.5T384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z" /></svg>
+                  </button>
                   <button class="products__control" type="button" aria-label={model.reset} title={model.reset} data-ty-gard-reset>
                     <ViewerGlyph name="recenter" class="products__control-icon" />
                   </button>
@@ -882,5 +902,87 @@ const fibcAlt = HPC('products.ty-gard-alt-d', 'Container truck with the side wal
       padding: calc(6 * var(--u)) calc(10 * var(--u));
       font-size: calc(var(--fs-14, 14) * var(--u));
     }
+  }
+
+  /* ===== Viewer theme (Tech Hub theme toggle, Anton 2026-12-17) =====
+     The card opens on the Tech Hub's dark theme (#2b2b30 stage, light grid: viewerTheme.js); the sun / moon button in
+     the top-right corner switches both product scenes back to the white studio (products-3d.ts keeps the choice).
+     The button shows the current theme, as on the Tech Hub: sun in light, moon in dark. */
+  .products__theme {
+    order: -1; /* top of the control column: the corner */
+  }
+  .products__theme-icon {
+    display: none;
+    width: 50%;
+    height: 50%;
+    fill: var(--glyph-ink);
+    pointer-events: none;
+  }
+  .products__figure[data-viewer-theme="light"] .products__theme-icon--light,
+  .products__figure[data-viewer-theme="dark"] .products__theme-icon--dark {
+    display: block;
+  }
+  @media (min-width: 1024px) {
+    /* Variant C lays the controls out in a row: the button goes last, into the corner. */
+    .products--c .products__theme {
+      order: 1;
+    }
+  }
+  .products__figure[data-viewer-theme="dark"] {
+    background: #2b2b30;
+  }
+  /* The posters are white-studio renders: in the dark theme the stage stays dark until the scene is up (and the
+     poster still shows if WebGL is missing). */
+  .products__figure[data-viewer-theme="dark"]:not([data-state="fallback"]) .products__poster {
+    visibility: hidden;
+  }
+  .products__figure[data-viewer-theme="dark"] .products__loading-bar {
+    background: var(--color-white);
+  }
+  /* Buttons on the dark stage: light outline and glyph over a translucent dark fill; hover inverts to a light pill. */
+  .products__figure[data-viewer-theme="dark"] .products__control,
+  .products--c .products__figure[data-viewer-theme="dark"] .products__layer--text {
+    --glyph-ink: var(--color-bg);
+    --glyph-surface: transparent;
+    background: rgba(43, 43, 48, 0.35);
+    border-color: var(--color-bg);
+    color: var(--color-bg);
+  }
+  .products__figure[data-viewer-theme="dark"] .products__layer[aria-pressed="false"],
+  .products--c .products__figure[data-viewer-theme="dark"] .products__layer--text[aria-pressed="false"] {
+    border-color: rgba(250, 250, 250, 0.35);
+    color: rgba(250, 250, 250, 0.35);
+  }
+  .products__figure[data-viewer-theme="dark"] .products__control:active,
+  .products--c .products__figure[data-viewer-theme="dark"] .products__layer--text:active {
+    --glyph-ink: var(--color-ink);
+    --glyph-surface: var(--color-bg);
+    background: var(--color-bg);
+    border-color: var(--color-bg);
+    color: var(--color-ink);
+  }
+  @media (hover: hover) {
+    .products__figure[data-viewer-theme="dark"] .products__control:not([data-hover-hold]):hover,
+    .products--c .products__figure[data-viewer-theme="dark"] .products__layer--text:not([data-hover-hold]):hover {
+      --glyph-ink: var(--color-ink);
+      --glyph-surface: var(--color-bg);
+      background: var(--color-bg);
+      border-color: var(--color-bg);
+      color: var(--color-ink);
+    }
+  }
+  .products__figure[data-viewer-theme="dark"] .products__hint-card {
+    color: var(--color-bg);
+  }
+  .products__figure[data-viewer-theme="dark"] :global(.products__hint-arrow),
+  .products__figure[data-viewer-theme="dark"] :global(.products__hint-hand) {
+    filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.6));
+  }
+  .products__figure[data-viewer-theme="dark"] .products__hint-label {
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.7), 0 0 12px rgba(0, 0, 0, 0.5);
+  }
+  /* The Tech Hub link sits over the stage, right after the figure. */
+  .products__figure[data-viewer-theme="dark"] + .products__link {
+    color: var(--color-bg);
   }
 </style>

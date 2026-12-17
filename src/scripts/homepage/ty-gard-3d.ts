@@ -5,7 +5,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 import type { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { createVersionedManager } from './asset-versions';
-import { FLOOR_TINT, TY_GARD_SCENE as C, type BakedShadow, type ProductScene } from './ty-gard-3d.config';
+import { DARK_VIEWER, FLOOR_TINT, TY_GARD_SCENE as C, type BakedShadow, type ProductScene } from './ty-gard-3d.config';
 
 /**
  * Interactive Ty-Gard / IBC scene for the products card. A port of the Gardian Tech Hub viewer
@@ -315,6 +315,8 @@ export interface TyGardViewer {
    * A newer call wins over one that is still loading.
    */
   setScene(product: ProductScene, onProgress?: (fraction: number) => void): Promise<void>;
+  /** Tech Hub dark theme on / off: background, floor grid and grey disc change at once. */
+  setDark(dark: boolean): void;
   dispose(): void;
 }
 
@@ -326,9 +328,10 @@ export async function mountTyGardViewer(
   container: HTMLElement,
   onProgress: (fraction: number) => void = () => {},
   product: ProductScene = C,
-  options: { soft?: boolean; studio?: boolean } = {},
+  options: { soft?: boolean; studio?: boolean; dark?: boolean } = {},
 ): Promise<TyGardViewer> {
   const soft = options.soft === true;
+  let dark = options.dark === true;
   // White studio (Tech Hub 2026-12-08: baked shadows, truck closer, camera 25% out) only where the page asks for it
   // (version D); elsewhere the scenes load as before: original trailer, no offsets, real-time sun shadow.
   const studio = options.studio === true;
@@ -430,10 +433,15 @@ export async function mountTyGardViewer(
     });
     composer.addPass(ao);
     composer.addPass(new OutputPass());
-    // The output pass tone-maps the whole frame (exposure 0.6), background included: lift it so it ends up white.
-    const lift = 1 / C.toneMappingExposure;
-    (scene.background as THREE.Color).setRGB(lift, lift, lift, THREE.LinearSRGBColorSpace);
   }
+  // Background of the current theme. The soft look's output pass tone-maps the whole frame (exposure 0.6), background
+  // included: lift it by 1 / exposure so it ends up the intended colour (white in the light theme).
+  const applyBackground = () => {
+    const color = scene.background as THREE.Color;
+    color.set(dark ? DARK_VIEWER.background : C.backgroundColor);
+    if (composer) color.multiplyScalar(1 / C.toneMappingExposure);
+  };
+  applyBackground();
   const setPixelRatio = (ratio: number) => {
     renderer.setPixelRatio(ratio);
     composer?.setPixelRatio(ratio);
@@ -712,6 +720,13 @@ export async function mountTyGardViewer(
   centerGrid();
   grid.visible = C.floorGrid;
   scene.add(grid);
+  const applyGridTheme = () => {
+    grid.material.uniforms.uColor.value.set(dark ? DARK_VIEWER.gridColor : C.floorGridColor);
+    grid.material.uniforms.uOpacity.value = dark ? DARK_VIEWER.gridOpacity : C.floorGridOpacity;
+  };
+  applyGridTheme();
+  // The grey disc only belongs on the white studio floor (Tech Hub hides it in the dark theme).
+  let tintWanted = false;
 
   // ---- Tech Hub white studio (contactShadows.js, we224.com 2026-12-08): a light grey disc under the model that fades
   // to the white background, and the baked shadow of the scene (Blender, its alpha is the shadow) in place of the
@@ -796,6 +811,7 @@ export async function mountTyGardViewer(
     floor.visible = C.planeVisible && !shadow;
     if (!shadow) {
       baked.visible = false;
+      tintWanted = false;
       tint.visible = false;
       bakedUrl = '';
       return;
@@ -826,6 +842,7 @@ export async function mountTyGardViewer(
     const box = new THREE.Box3();
     roots.forEach((root) => box.expandByObject(root));
     if (box.isEmpty()) {
+      tintWanted = false;
       tint.visible = false;
       return;
     }
@@ -839,7 +856,8 @@ export async function mountTyGardViewer(
     const extent = uniforms.uOuter.value * 2.2;
     tint.scale.set(extent, extent, 1);
     tint.position.set(center.x, -0.003, center.z);
-    tint.visible = true;
+    tintWanted = true;
+    tint.visible = !dark;
   };
 
   // ---- Sun (lighting.js setupDirectionalLight + setupShadows).
@@ -1046,6 +1064,14 @@ export async function mountTyGardViewer(
         // Lower resolution while the camera keeps moving (Tech Hub does the same during repeats).
         setPixelRatio(Math.min(C.lowQualityPixelRatio, basePixelRatio));
       }
+      requestRender();
+    },
+    setDark(next) {
+      if (next === dark) return;
+      dark = next;
+      applyBackground();
+      applyGridTheme();
+      tint.visible = tintWanted && !dark;
       requestRender();
     },
     setLayerVisible(name, visible) {

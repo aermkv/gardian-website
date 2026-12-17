@@ -162,8 +162,46 @@ function setupSceneSwitch(root: ParentNode): void {
   });
 }
 
+// ---- Viewer theme (Tech Hub theme.js): the products card opens dark (Anton 2026-12-17); the sun / moon button in the
+// canvas corner switches both product scenes at once, and the choice is kept for the next visit.
+const THEME_KEY = 'gardian-viewer-theme';
+type ViewerTheme = 'dark' | 'light';
+const themeViewers = new Set<{ setDark(dark: boolean): void }>();
+let viewerTheme: ViewerTheme = 'dark';
+try {
+  if (window.localStorage.getItem(THEME_KEY) === 'light') viewerTheme = 'light';
+} catch {
+  // Storage blocked: stay on the default.
+}
+function applyViewerTheme(root: ParentNode): void {
+  root.querySelectorAll<HTMLElement>('[data-ty-gard-3d]').forEach((figure) => (figure.dataset.viewerTheme = viewerTheme));
+  root.querySelectorAll<HTMLButtonElement>('[data-ty-gard-theme]').forEach((button) => {
+    // Tech Hub shows the current theme's icon and names it (Light theme / Dark theme).
+    const label = (viewerTheme === 'dark' ? button.dataset.labelDark : button.dataset.labelLight) ?? '';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    button.setAttribute('aria-pressed', String(viewerTheme === 'dark'));
+  });
+  themeViewers.forEach((viewer) => viewer.setDark(viewerTheme === 'dark'));
+}
+function setupThemeButtons(root: ParentNode): void {
+  applyViewerTheme(root);
+  root.querySelectorAll<HTMLButtonElement>('[data-ty-gard-theme]').forEach((button) => {
+    button.addEventListener('click', () => {
+      viewerTheme = viewerTheme === 'dark' ? 'light' : 'dark';
+      try {
+        window.localStorage.setItem(THEME_KEY, viewerTheme);
+      } catch {
+        // Not kept between visits.
+      }
+      applyViewerTheme(root);
+    });
+  });
+}
+
 export function initProducts3d(root: ParentNode): void {
   setupSceneSwitch(root);
+  setupThemeButtons(root);
   root.querySelectorAll<HTMLElement>('[data-ty-gard-3d]').forEach((figure) => initFigure(figure));
 }
 
@@ -251,8 +289,16 @@ function initFigure(figure: HTMLElement): void {
         stage,
         (fraction) => figure.style.setProperty('--progress', String(fraction)),
         mountedScene,
-        { soft, studio: figure.closest<HTMLElement>('[data-homepage]')?.dataset.versionD !== undefined },
+        {
+          soft,
+          studio: figure.closest<HTMLElement>('[data-homepage]')?.dataset.versionD !== undefined,
+          dark: figure.dataset.viewerTheme === 'dark',
+        },
       );
+      if (figure.querySelector('[data-ty-gard-theme]')) {
+        themeViewers.add(viewer);
+        viewer.setDark(viewerTheme === 'dark'); // the theme may have changed while the scene was loading
+      }
       figure.dataset.state = 'ready';
       viewerReady = viewer;
       if (mountedScene !== product || figure.dataset.application) shown = (mountedScene as { id?: string }).id ?? shown;
