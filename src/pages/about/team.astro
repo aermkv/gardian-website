@@ -9,7 +9,7 @@ import SolidHero from '../../components/SolidHero.astro';
 import MegaMenu from '../../components/homepage/MegaMenu.astro';
 import PinnedMenu from '../../components/homepage/PinnedMenu.astro';
 import SiteFooter from '../../components/homepage/SiteFooter.astro';
-import PeopleSlides from '../../components/editorial/PeopleSlides.astro';
+import PeopleList from '../../components/editorial/PeopleList.astro';
 import SlideCounter from '../../components/editorial/SlideCounter.astro';
 import { BOARD, LEADERSHIP } from '../../lib/team';
 import { getHomepage, getTexts } from '../../lib/content';
@@ -20,8 +20,8 @@ import { copy } from '../../lib/cms';
 const T = copy('team');
 
 // Leadership (/about/team/, sitemap "Team"; Anton 2026-12-16, from gardian.com/team): the leadership team and the
-// board, one profile per screen (PeopleSlides; Anton 2026-12-17, after monument.tv/team), with the slide counter and
-// the smooth scrolling with section stops of the editorial pages. Same shell as /about/sustainability/.
+// board as lists on the left that open to each bio, with the portrait on the right (PeopleList; Anton 2026-12-17). Free
+// smooth scrolling (data-smooth="free": Lenis without section stops, which felt choppy here) and the slide counter.
 const SLIDES = [
   { id: 'leadership', short: T('counter.leadership', 'Leadership', { label: 'Counter: leadership' }) },
   { id: 'board', short: T('counter.board', 'Board', { label: 'Counter: board' }) },
@@ -44,7 +44,7 @@ const headerLabels = {
   locale={locale}
   noindex
 >
-  <div class="site-root team" data-homepage data-variant="c" data-screens data-type-scale data-captions data-version-d data-smooth data-preview-notice={ui['preview-link-notice']}>
+  <div class="site-root team" data-homepage data-variant="c" data-screens data-type-scale data-captions data-version-d data-smooth="free" data-preview-notice={ui['preview-link-notice']}>
     <div class="page">
       <div class="site">
         <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
@@ -58,7 +58,7 @@ const headerLabels = {
           homeHref={VERSION_D_HOME}
         />
         <main id="main">
-          <PeopleSlides
+          <PeopleList
             id="leadership"
             short={SLIDES[0].short}
             caption={T('leadership.caption', 'Our team', { label: 'Caption' })}
@@ -66,7 +66,7 @@ const headerLabels = {
             lead={T('leadership.lead', 'Decades in securement, logistics and finance, led by the inventor of Ty-Gard® and Shock-Gard®.', { label: 'Lead' })}
             people={LEADERSHIP}
           />
-          <PeopleSlides
+          <PeopleList
             id="board"
             short={SLIDES[1].short}
             tone="accent"
