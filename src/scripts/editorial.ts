@@ -33,7 +33,8 @@ function scrollToY(y: number): void {
  * - held sections with steps (data-steps="n", the leadership lists): the section stays pinned while each gesture moves
  *   one step (one person) inside it; after the last step the next gesture glides on to the next section;
  * - pinned sequences without steps (the timeline, the roadmap, the trip map) play freely under the gesture and rest
- *   on their last frame (and on their first, going back up); the next gesture moves on to the next section.
+ *   on their last frame; the next gesture moves on to the next section. Going up they play back and carry straight on
+ *   to the stop above (no rest on a first frame).
  *
  * Smoothness: a glide eases out from the gesture's speed (no slow start), takes 0.65–1.1 s depending on the distance,
  * and never locks the page: a fresh gesture during a glide retargets it to the stop after the one it is heading for,
@@ -69,7 +70,7 @@ function initSmooth(root: HTMLElement): void {
   let lastAbs = 0;
   let peak = 0; // the largest delta of the current gesture
   let spentAt = 0;
-  let restUntil = 0; // after resting on a sequence's last (or first) frame, gestures wait a moment
+  let restUntil = 0; // after resting on a sequence's last frame, gestures wait a moment
   let rested = -1; // the frame last rested on
   const glide = (target: number, rest = false) => {
     rested = rest ? target : -1;
@@ -102,9 +103,10 @@ function initSmooth(root: HTMLElement): void {
     if (seq) {
       const atEnd = y >= seq.end - 2;
       const atStart = y <= seq.top + 2;
-      // reached an end by scrolling freely, without a rest yet: rest here before moving on
-      if ((dy > 0 && atEnd && rested !== seq.end) || (dy < 0 && atStart && rested !== seq.top)) {
-        glide(dy > 0 ? seq.end : seq.top, true);
+      // reached the end by scrolling freely, without a rest yet: rest here before moving on (going down only; going
+      // up, the first frame is no point to stop on)
+      if (dy > 0 && atEnd && rested !== seq.end) {
+        glide(seq.end, true);
         return false;
       }
       if (dy > 0 && !atEnd) {
@@ -118,8 +120,9 @@ function initSmooth(root: HTMLElement): void {
       }
       if (dy < 0 && !atStart) {
         if (y + dy < seq.top) {
-          // back at the first frame: rest there too
-          glide(seq.top, true);
+          // out of the top of the sequence: straight on to the stop above in one glide
+          const above = list.filter((b) => b.top < seq.top - 2).pop();
+          glide(above ? (above.pinned ? above.end : above.top) : 0);
           return false;
         }
         return true;
@@ -144,7 +147,7 @@ function initSmooth(root: HTMLElement): void {
     }
     // the last step of a held list (first, going up) is a rest too
     const t = target;
-    const edge = t !== undefined && list.some((b) => b.steps.length && (dy > 0 ? b.steps[b.steps.length - 1] : b.steps[0]) === t);
+    const edge = t !== undefined && dy > 0 && list.some((b) => b.steps.length && b.steps[b.steps.length - 1] === t);
     if (t !== undefined) glide(t, edge);
     return false;
   };
