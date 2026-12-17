@@ -332,21 +332,27 @@ function initPeople(root: HTMLElement): void {
       if (!id || !shots.some((s) => s.dataset.shot === id)) return;
       shots.forEach((s) => (s.dataset.on = s.dataset.shot === id ? 'true' : 'false'));
     };
-    // when an open bio would run below the screen, lift the column so it fits (it slides up with the opening row)
+    // when an open bio would run below the screen, lift the column so it fits (it slides up with the opening row); the
+    // portrait's top follows the rule above the first name (Anton 2026-12-17)
     const fit = (row: HTMLElement | null) => {
       if (!main || !list) return;
       if (!row || !section.hasAttribute('data-held')) {
         main.style.translate = '';
+        section.style.removeProperty('--shot-top');
         return;
       }
-      const i = rows.indexOf(row);
-      let top = list.offsetTop;
-      for (let k = 0; k < i; k++) top += rows[k].querySelector<HTMLElement>('.person__title')?.offsetHeight ?? 0;
-      const bottom = top + (row.querySelector<HTMLElement>('.person__title')?.offsetHeight ?? 0) + (row.querySelector<HTMLElement>('.person__inner')?.scrollHeight ?? 0);
       const frame = main.parentElement as HTMLElement;
       const pad = parseFloat(getComputedStyle(frame).paddingTop);
-      const room = window.innerHeight - pad - pad * 0.5;
-      main.style.translate = `0 ${-Math.max(0, bottom - room)}px`;
+      // the list's top in the frame, padding included (measured from boxes: the column's translate makes it the
+      // offsetParent once it has one)
+      const listTop = main.offsetTop + list.getBoundingClientRect().top - main.getBoundingClientRect().top;
+      const i = rows.indexOf(row);
+      let top = listTop;
+      for (let k = 0; k < i; k++) top += rows[k].querySelector<HTMLElement>('.person__title')?.offsetHeight ?? 0;
+      const bottom = top + (row.querySelector<HTMLElement>('.person__title')?.offsetHeight ?? 0) + (row.querySelector<HTMLElement>('.person__inner')?.scrollHeight ?? 0);
+      const shift = Math.max(0, bottom - (window.innerHeight - pad * 0.5));
+      main.style.translate = `0 ${-shift}px`;
+      section.style.setProperty('--shot-top', `${Math.max(pad * 0.6, listTop - shift)}px`);
     };
     const set = (row: HTMLElement | null) => {
       if (row === open) return;

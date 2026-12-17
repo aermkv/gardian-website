@@ -386,10 +386,11 @@ const headingId = `${id}-heading`;
       bottom: 0;
       left: calc(720 * var(--u));
       width: calc(600 * var(--u));
-      display: flex;
-      align-items: flex-start;
-      /* the portrait's top lines up with the top of the left column (the heading) */
-      padding-top: calc(112 * var(--u));
+    }
+    /* the portrait's top lines up with the rule above the first name (editorial.ts sets --shot-top) */
+    .people[data-held] .people__media {
+      translate: 0 var(--shot-top, calc(280 * var(--u)));
+      transition: translate 0.6s cubic-bezier(0.45, 0, 0.15, 1);
     }
     .people[data-held] .people__media {
       position: relative;
