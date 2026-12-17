@@ -119,8 +119,9 @@ function initSmooth(root: HTMLElement): void {
         return true;
       }
       if (dy < 0 && !atStart) {
-        if (y + dy < seq.top) {
-          // out of the top of the sequence: straight on to the stop above in one glide
+        if (y + dy < seq.top + vh * 0.25) {
+          // out of the top of the sequence (or into its first quarter screen, where a gesture's momentum would leave
+          // the page on an almost-first frame that reads as an extra stop): straight on to the stop above in one glide
           const above = list.filter((b) => b.top < seq.top - 2).pop();
           glide(above ? (above.pinned ? above.end : above.top) : 0);
           return false;
