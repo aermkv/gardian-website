@@ -394,12 +394,16 @@ function initPeople(root: HTMLElement): void {
         }
         if (row.id) history.replaceState(null, '', `#${row.id}`);
       });
-      // the row under the pointer previews its portrait; leaving the list goes back to the open one
-      toggle?.addEventListener('pointerenter', () => show(row.dataset.person));
-      toggle?.addEventListener('focus', () => show(row.dataset.person));
+      // the row under the pointer previews its portrait; leaving the list goes back to the open one. Not while held:
+      // there the scroll picks the person, and rows sliding under a still pointer would show the wrong portrait
+      const preview = () => {
+        if (!section.hasAttribute('data-held')) show(row.dataset.person);
+      };
+      toggle?.addEventListener('pointerenter', preview);
+      toggle?.addEventListener('focus', preview);
     });
     list?.addEventListener('pointerleave', () => {
-      if (open) show(open.dataset.person);
+      if (open && !section.hasAttribute('data-held')) show(open.dataset.person);
     });
     let queued = false;
     window.addEventListener('scroll', () => {
