@@ -58,7 +58,8 @@
   --frame: calc(1440 * var(--u));
   --desktop-min: 1024px;
 
-  --focus-ring: 0 0 0 3px rgba(135, 71, 255, 0.85);
+  /* no focus ring anywhere (Anton 2026-12-17): keyboard focus shows as the heavier hover weight instead */
+  --focus-ring: 0 0 0 0 transparent;
 }
 
 @supports (width: 1cqw) {

@@ -180,10 +180,9 @@ a {
   font-weight: var(--hover-weight, 600);
 }
 
+:focus,
 :focus-visible {
   outline: none;
-  box-shadow: var(--focus-ring);
-  border-radius: 4px;
 }
 
 /*
