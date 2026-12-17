@@ -58,10 +58,14 @@ const quarters = years.slice(0, -1).flatMap((_, k) => [0.25, 0.5, 0.75].map((q) 
       </div>
       <div class="tl__visual" role="img" aria-label={label} data-tl>
         <p class="tl__title" aria-hidden="true">{title}</p>
+        <div class="tl__lane" aria-hidden="true">
+          <div class="tl__strip">
+            <span class="tl__band"></span>
+            <span class="tl__fill"></span>
+            {quarters.map((q) => <span class="tl__q" style={`--k:${q}`}></span>)}
+          </div>
+        </div>
         <div class="tl__strip" aria-hidden="true">
-          <span class="tl__band"></span>
-          <span class="tl__fill"></span>
-          {quarters.map((q) => <span class="tl__q" style={`--k:${q}`}></span>)}
           {rows.map((r) => (
             <div class:list={['tl__row', `tl__row--${r.side}`, { 'tl__row--big': r.big }]} style={`--k:${r.k}`} data-year={r.y} data-state="past">
               <span class="tl__tick"></span>
@@ -155,6 +159,15 @@ const quarters = years.slice(0, -1).flatMap((_, k) => [0.25, 0.5, 0.75].map((q) 
   }
 
   /* ---- the band ---- */
+  /* the band sits in its own layer, fixed to the visual, that fades out from the centre towards the top and bottom,
+     so it doesn't read as running on above and below the section (Anton 2026-12-17) */
+  .tl__lane {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 8%, #000 40%, #000 60%, transparent 94%);
+    mask-image: linear-gradient(to bottom, transparent 8%, #000 40%, #000 60%, transparent 94%);
+  }
   .tl__strip {
     position: relative;
     height: calc(var(--gap) * var(--span));
@@ -399,6 +412,14 @@ const quarters = years.slice(0, -1).flatMap((_, k) => [0.25, 0.5, 0.75].map((q) 
     .tl__strip {
       height: calc(var(--gap) * var(--span));
       margin: 72px 0 72px;
+    }
+    /* anchored to the bottom (under the title), the same size as the strip with its margins; only the band's ends
+       past the first and last year fade out */
+    .tl__lane {
+      top: auto;
+      height: calc(var(--gap) * var(--span) + 144px);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 24px, #000 72px, #000 calc(100% - 72px), transparent calc(100% - 24px));
+      mask-image: linear-gradient(to bottom, transparent 24px, #000 72px, #000 calc(100% - 72px), transparent calc(100% - 24px));
     }
     .tl__band {
       top: -48px;
