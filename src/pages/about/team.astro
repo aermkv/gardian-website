@@ -9,7 +9,7 @@ import SolidHero from '../../components/SolidHero.astro';
 import MegaMenu from '../../components/homepage/MegaMenu.astro';
 import PinnedMenu from '../../components/homepage/PinnedMenu.astro';
 import SiteFooter from '../../components/homepage/SiteFooter.astro';
-import PeopleList from '../../components/editorial/PeopleList.astro';
+import PeopleSlides from '../../components/editorial/PeopleSlides.astro';
 import SlideCounter from '../../components/editorial/SlideCounter.astro';
 import { BOARD, LEADERSHIP } from '../../lib/team';
 import { getHomepage, getTexts } from '../../lib/content';
@@ -20,8 +20,8 @@ import { copy } from '../../lib/cms';
 const T = copy('team');
 
 // Leadership (/about/team/, sitemap "Team"; Anton 2026-12-16, from gardian.com/team): the leadership team and the
-// board as twks-style collapsible lists (PeopleList), with the slide counter and smooth scrolling of the editorial
-// pages. Same shell as /about/sustainability/.
+// board, one profile per screen (PeopleSlides; Anton 2026-12-17, after monument.tv/team), with the slide counter and
+// the smooth scrolling with section stops of the editorial pages. Same shell as /about/sustainability/.
 const SLIDES = [
   { id: 'leadership', short: T('counter.leadership', 'Leadership', { label: 'Counter: leadership' }) },
   { id: 'board', short: T('counter.board', 'Board', { label: 'Counter: board' }) },
@@ -58,21 +58,17 @@ const headerLabels = {
           homeHref={VERSION_D_HOME}
         />
         <main id="main">
-          <PeopleList
+          <PeopleSlides
             id="leadership"
             short={SLIDES[0].short}
-            n={1}
-            total={2}
             caption={T('leadership.caption', 'Our team', { label: 'Caption' })}
             heading={T('leadership.heading', 'Leadership team', { label: 'Heading' })}
             lead={T('leadership.lead', 'Decades in securement, logistics and finance, led by the inventor of Ty-Gard® and Shock-Gard®.', { label: 'Lead' })}
             people={LEADERSHIP}
           />
-          <PeopleList
+          <PeopleSlides
             id="board"
             short={SLIDES[1].short}
-            n={2}
-            total={2}
             tone="accent"
             caption={T('board.caption', 'Governance', { label: 'Caption' })}
             heading={T('board.heading', 'Board of directors', { label: 'Heading' })}

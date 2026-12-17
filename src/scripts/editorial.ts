@@ -8,7 +8,7 @@
  * - Ring charts: the centre figure counts up; legend rows (data-ring-key) light their dot.
  * - Scroll accordion: while pinned, the scroll position picks the open item; clicks scroll to an item's place.
  * - Slide counter: marks the slide under the middle of the window and turns light over dark sections.
- * - People list: one bio open at a time; #id in the address opens that person.
+ * - People slides: #id in the address lands on that profile.
  */
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
@@ -140,7 +140,7 @@ function initSmooth(root: HTMLElement): void {
 }
 
 function initArrivals(root: HTMLElement): void {
-  const els = Array.from(root.querySelectorAll<HTMLElement>('.slide, .sacc, [data-ring], [data-iso-stack], [data-iso-load], [data-people]'));
+  const els = Array.from(root.querySelectorAll<HTMLElement>('.slide, .sacc, [data-ring], [data-iso-stack], [data-iso-load], [data-person-slide]'));
   if (reduced() || !('IntersectionObserver' in window)) {
     els.forEach((el) => el.classList.add('is-in'));
     return;
@@ -289,29 +289,10 @@ function initCounter(root: HTMLElement): void {
 }
 
 function initPeople(root: HTMLElement): void {
-  root.querySelectorAll<HTMLElement>('[data-people]').forEach((list) => {
-    const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-person]'));
-    const set = (row: HTMLElement | null) => {
-      rows.forEach((r) => {
-        const on = r === row;
-        r.dataset.open = on ? 'true' : 'false';
-        r.querySelector('[data-person-toggle]')?.setAttribute('aria-expanded', on ? 'true' : 'false');
-      });
-    };
-    rows.forEach((row) => {
-      row.querySelector('[data-person-toggle]')?.addEventListener('click', () => {
-        const opening = row.dataset.open !== 'true';
-        set(opening ? row : null);
-        if (opening && row.id) history.replaceState(null, '', `#${row.id}`);
-      });
-    });
-  });
+  // the browser jumps to #david-fox before the page is laid out; settle on the profile's top once it is
   const hash = decodeURIComponent(location.hash.slice(1));
-  const row = hash ? root.querySelector<HTMLElement>(`[data-person][id="${CSS.escape(hash)}"]`) : null;
-  if (row) {
-    row.querySelector<HTMLElement>('[data-person-toggle]')?.click();
-    setTimeout(() => scrollToY(row.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.2), 50);
-  }
+  const slide = hash ? root.querySelector<HTMLElement>(`[data-person-slide][id="${CSS.escape(hash)}"]`) : null;
+  if (slide) requestAnimationFrame(() => window.scrollTo({ top: slide.getBoundingClientRect().top + window.scrollY, behavior: 'instant' }));
 }
 
 function initTrips(root: HTMLElement): void {
