@@ -8,7 +8,7 @@ import GridRules from '../homepage/GridRules.astro';
  *
  * tone 'neutral' follows the light / dark version (light grey or charcoal); 'accent' is indigo in both.
  * media 'image' fills the half with `image`; 'dots' is the DeepBook-style dotted panel for drawings; 'plain' is a
- * quiet panel for charts. The default slot is the drawing; slot "after" adds content under the text (a legend, stats).
+ * quiet panel for charts; 'none' leaves the drawing on the section itself. The default slot is the drawing; slot "after" adds content under the text (a legend, stats).
  */
 interface Props {
   id: string;
@@ -18,26 +18,31 @@ interface Props {
   total: number;
   side?: 'left' | 'right';
   tone?: 'neutral' | 'accent';
-  media?: 'image' | 'dots' | 'plain';
+  media?: 'image' | 'dots' | 'plain' | 'none';
   image?: { src: string; alt: string; position?: string };
   caption: string;
   heading: string;
   text?: string[];
   link?: { label: string; href: string };
+  /** held slide: pinned for this many screens of scroll while its drawing plays (IsoSequence); desktop with motion */
+  hold?: number;
 }
 
-const { id, short, n, total, side = 'left', tone = 'neutral', media = 'image', image, caption, heading, text = [], link } = Astro.props;
+const { id, short, n, total, side = 'left', tone = 'neutral', media = 'image', image, caption, heading, text = [], link, hold } = Astro.props;
 const pad = (v: number) => String(v).padStart(2, '0');
 const headingId = `${id}-heading`;
 ---
 
 <section
-  class:list={['band', 'slide', `slide--${tone}`, `slide--text-${side}`, `slide--${media}`]}
+  class:list={['band', 'slide', `slide--${tone}`, `slide--text-${side}`, `slide--${media}`, { 'slide--hold': hold }]}
+  style={hold ? `--hold:${hold}` : undefined}
+  data-hold={hold ? '' : undefined}
   id={id}
   aria-labelledby={headingId}
   data-slide={short}
   data-nav-theme={tone === 'accent' ? 'dark' : undefined}
 >
+  <div class="slide__stage">
   <div class="frame slide__frame">
     <GridRules tone={tone === 'accent' ? 'dark' : 'light'} class="slide__rules" />
     <div class="slide__media">
@@ -59,6 +64,7 @@ const headingId = `${id}-heading`;
         </a>
       )}
     </div>
+  </div>
   </div>
 </section>
 
@@ -112,6 +118,10 @@ const headingId = `${id}-heading`;
   }
   :global(:root[data-sections='dark']) .slide--dots .slide__media {
     --media-bg: #161616;
+  }
+  /* 'none': no panel; the drawing sits straight on the section (the isometric load, Anton 2026-12-17) */
+  .slide--none .slide__media {
+    background: none;
   }
   .slide--plain .slide__media {
     --media-bg: rgba(32, 32, 32, 0.06);
@@ -278,6 +288,30 @@ const headingId = `${id}-heading`;
       margin-top: 0;
     }
   }
+  /* ---- held slide (hold): pinned while its drawing plays; the dark panel and the rules run the full screen ---- */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .slide--hold {
+      height: calc(100svh * var(--hold));
+      overflow: visible;
+    }
+    .slide--hold .slide__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .slide--hold .slide__media,
+    .slide--hold .slide__frame :global(.rules__v) {
+      top: min(0px, (900 * var(--u) - 100svh) / 2);
+      bottom: min(0px, (900 * var(--u) - 100svh) / 2);
+    }
+    .slide--hold .slide__visual {
+      padding: calc(40 * var(--u));
+    }
+  }
+
   /* ---- phones / tablets: media on top, text below ---- */
   @media (max-width: 1023.98px) {
     .slide__frame {
@@ -288,8 +322,12 @@ const headingId = `${id}-heading`;
       aspect-ratio: 4 / 3;
     }
     .slide--plain .slide__media,
-    .slide--dots .slide__media {
+    .slide--dots .slide__media,
+    .slide--none .slide__media {
       aspect-ratio: 1;
+    }
+    .slide--none .slide__visual {
+      padding: 0;
     }
     .slide__visual {
       padding: 24px;

@@ -637,6 +637,99 @@ function initCalendars(root: HTMLElement): void {
   });
 }
 
+// Rendered sequences in held slides (IsoSequence): the frame follows the scroll through the slide. Frames load in
+// passes (every 8th, 4th, 2nd, then all), so the sequence plays roughly at once and sharpens as the rest arrive.
+function initIsoSequences(root: HTMLElement): void {
+  root.querySelectorAll<HTMLElement>('[data-isoseq]').forEach((box) => {
+    const section = box.closest<HTMLElement>('[data-hold]');
+    const count = Number(box.dataset.framesCount ?? 0);
+    const canvas = box.querySelector<HTMLCanvasElement>('canvas');
+    if (!section || !canvas || !count || !wide() || reduced()) return; // the last frame, still
+    const base = box.dataset.framesBase ?? '';
+    const url = (i: number) => `${base}f${String(i + 1).padStart(3, '0')}.webp`;
+    const frames: (HTMLImageElement | null)[] = new Array(count).fill(null);
+    const ctx = canvas.getContext('2d');
+    let shown = -1;
+    const size = () => {
+      const r = box.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(r.width * dpr);
+      canvas.height = Math.round(r.height * dpr);
+      shown = -1;
+    };
+    const want = () => {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      const span = section.offsetHeight - window.innerHeight;
+      const p = span > 0 ? (window.scrollY - top) / span : 1;
+      // a short still at both ends, like the other held sections
+      const pp = Math.min(1, Math.max(0, (p - 0.04) / 0.88));
+      return Math.round(pp * (count - 1));
+    };
+    const draw = () => {
+      const w = want();
+      // the nearest loaded frame at or before the one wanted (or after it, early on)
+      let i = w;
+      while (i >= 0 && !frames[i]) i--;
+      if (i < 0) {
+        i = w;
+        while (i < count && !frames[i]) i++;
+      }
+      if (i >= count || i === shown || !ctx) return;
+      const img = frames[i]!;
+      const s = Math.min(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+      const dw = img.naturalWidth * s;
+      const dh = img.naturalHeight * s;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+      shown = i;
+      box.dataset.ready = '';
+    };
+    const order: number[] = [];
+    const seen = new Set<number>();
+    for (const stride of [8, 4, 2, 1]) {
+      for (let i = 0; i < count; i += stride) if (!seen.has(i)) { seen.add(i); order.push(i); }
+    }
+    if (!seen.has(count - 1)) order.push(count - 1);
+    let next = 0;
+    const loadOne = () => {
+      if (next >= order.length) return;
+      const i = order[next++];
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        frames[i] = img;
+        shown = -1;
+        draw();
+        loadOne();
+      };
+      img.onerror = loadOne;
+      img.src = url(i);
+    };
+    // start loading when the slide comes near
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        size();
+        for (let k = 0; k < 6; k++) loadOne();
+      }
+    }, { rootMargin: '150% 0px' });
+    io.observe(section);
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        draw();
+      });
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      size();
+      draw();
+    });
+  });
+}
+
 function initPaperStacks(root: HTMLElement): void {
   root.querySelectorAll<HTMLElement>('[data-paper-stack]').forEach((section) => {
     if (!wide() || reduced()) return; // the full stack, all copy shown
@@ -695,4 +788,5 @@ export function initEditorial(): void {
   initCalendars(root);
   initTimelines(root);
   initPaperStacks(root);
+  initIsoSequences(root);
 }

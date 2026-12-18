@@ -13,7 +13,7 @@ import Slide from '../../components/editorial/Slide.astro';
 import ScrollAccordion from '../../components/editorial/ScrollAccordion.astro';
 import SlideCounter from '../../components/editorial/SlideCounter.astro';
 import RingChart from '../../components/editorial/RingChart.astro';
-import IsoLoad from '../../components/editorial/IsoLoad.astro';
+import IsoSequence from '../../components/editorial/IsoSequence.astro';
 import TripMap from '../../components/editorial/TripMap.astro';
 import TimelineSlide from '../../components/editorial/TimelineSlide.astro';
 import PaperStack from '../../components/editorial/PaperStack.astro';
@@ -118,7 +118,8 @@ const S = (id: string) => SLIDES.find((x) => x.id === id)!.short;
             n={2}
             total={TOTAL}
             side="right"
-            media="dots"
+            media="none"
+            hold={3}
             caption={T('load.caption', 'Load factor · Ty-Gard®', { label: 'Caption' })}
             heading={T('load.heading', 'Fill the cube, protect lighter loads', { label: 'Heading' })}
             text={[
@@ -127,9 +128,9 @@ const S = (id: string) => SLIDES.find((x) => x.id === id)!.short;
             ]}
             link={{ label: T('load.link', 'Explore Ty-Gard®', { label: 'Link' }), href: T.href('load.link', '/products/ty-gard/') }}
           >
-            <IsoLoad
-              label={T('load.drawing', 'Isometric drawing: a container filled two tiers high, held by Ty-Gard® bands across the face of the load', { hidden: true, label: 'Drawing description (screen readers)' })}
-              tags={{ container: T('load.tag-container', 'Container', { label: 'Drawing: container label' }), tier: T('load.tag-tier', 'Second tier', { label: 'Drawing: tier label' }), band: T('load.tag-band', 'Ty-Gard® band', { label: 'Drawing: band label' }) }}
+            <IsoSequence
+              base="/sequences/iso-ibc-load/"
+              label={T('load.sequence', 'Animation: a container is filled with IBC totes two tiers high, one by one, then Ty-Gard® bands close over the load and Ty-Patch® seals them', { hidden: true, label: 'Animation description (screen readers)' })}
             />
           </Slide>
 
