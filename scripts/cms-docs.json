@@ -306,17 +306,6 @@
   {
    "from": {
     "doc": "shock-gard-how-it-works",
-    "section": "film"
-   },
-   "to": {
-    "doc": "shock-gard",
-    "section": "film",
-    "section_label": "Overview: film"
-   }
-  },
-  {
-   "from": {
-    "doc": "shock-gard-how-it-works",
     "section": "register"
    },
    "to": {

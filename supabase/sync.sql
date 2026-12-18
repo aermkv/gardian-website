@@ -22,12 +22,11 @@ insert into cms.copy_docs (id, page_id, sort, title, note) values
   ('team','about-team',31,'Leadership','/about/team/: leadership team and board (bios open from the list).')
 on conflict (id) do update set page_id = excluded.page_id, sort = excluded.sort, title = excluded.title, note = excluded.note;
 
-update cms.copy_items set doc = 'shock-gard-how-to-use', section = 'steps', section_label = 'Installation steps' where doc = 'shock-gard-tabs' and section = 'steps';
-update cms.copy_items set doc = 'shock-gard-how-it-works', section = 'components', section_label = 'Components' where doc = 'shock-gard-tabs' and section = 'components';
-update cms.copy_items set doc = 'shock-gard-how-its-made', section = 'made', section_label = 'Manufacturing line' where doc = 'shock-gard-tabs' and section = 'made';
-update cms.copy_items set doc = 'shock-gard', section = 'film', section_label = 'Overview: film' where doc = 'shock-gard-how-it-works' and section = 'film';
-update cms.copy_items set doc = 'shock-gard', section = 'register', section_label = 'Overview: anatomy of a panel' where doc = 'shock-gard-how-it-works' and section = 'register';
-update cms.copy_items set doc = 'shock-gard', section = 'components', section_label = 'Overview: components' where doc = 'shock-gard-how-it-works' and section = 'components';
+update cms.copy_items set doc = 'shock-gard-how-to-use', section = 'steps', section_label = 'Installation steps' where doc = 'shock-gard-tabs' and section = 'steps' and not exists (select 1 from cms.copy_items t where t.doc = 'shock-gard-how-to-use' and t.section = 'steps' and t.item = cms.copy_items.item);
+update cms.copy_items set doc = 'shock-gard-how-it-works', section = 'components', section_label = 'Components' where doc = 'shock-gard-tabs' and section = 'components' and not exists (select 1 from cms.copy_items t where t.doc = 'shock-gard-how-it-works' and t.section = 'components' and t.item = cms.copy_items.item);
+update cms.copy_items set doc = 'shock-gard-how-its-made', section = 'made', section_label = 'Manufacturing line' where doc = 'shock-gard-tabs' and section = 'made' and not exists (select 1 from cms.copy_items t where t.doc = 'shock-gard-how-its-made' and t.section = 'made' and t.item = cms.copy_items.item);
+update cms.copy_items set doc = 'shock-gard', section = 'register', section_label = 'Overview: anatomy of a panel' where doc = 'shock-gard-how-it-works' and section = 'register' and not exists (select 1 from cms.copy_items t where t.doc = 'shock-gard' and t.section = 'register' and t.item = cms.copy_items.item);
+update cms.copy_items set doc = 'shock-gard', section = 'components', section_label = 'Overview: components' where doc = 'shock-gard-how-it-works' and section = 'components' and not exists (select 1 from cms.copy_items t where t.doc = 'shock-gard' and t.section = 'components' and t.item = cms.copy_items.item);
 delete from cms.copy_docs d where d.id = 'shock-gard-tabs' and not exists (select 1 from cms.copy_items i where i.doc = d.id);
 
 -- Items whose CMS text no longer matched the site (only where nobody has edited them since)
