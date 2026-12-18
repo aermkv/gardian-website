@@ -5179,28 +5179,13 @@
   "doc": "sustainability",
   "section": "pfas",
   "section_label": "3 · PFAS free",
-  "item": "alt",
-  "label": "Image alt",
-  "text": "{{ty-gard}} and {{ty-patch}} securing a load inside a container",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 645,
-  "files": [
-   "src/pages/about/sustainability.astro"
-  ]
- },
- {
-  "doc": "sustainability",
-  "section": "pfas",
-  "section_label": "3 · PFAS free",
   "item": "caption",
   "label": "Caption",
   "text": "Chemistry · PFAS",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 646,
+  "sort": 645,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5215,7 +5200,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 647,
+  "sort": 646,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5230,7 +5215,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 648,
+  "sort": 647,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5245,7 +5230,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 649,
+  "sort": 648,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5260,7 +5245,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 650,
+  "sort": 649,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5275,7 +5260,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 651,
+  "sort": 650,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5290,7 +5275,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 652,
+  "sort": 651,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -5303,6 +5288,21 @@
   "label": "Figure 2: label",
   "text": "added in {{gardian}} products",
   "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 652,
+  "files": [
+   "src/pages/about/sustainability.astro"
+  ]
+ },
+ {
+  "doc": "sustainability",
+  "section": "pfas",
+  "section_label": "3 · PFAS free",
+  "item": "counter",
+  "label": "Counter description (screen readers)",
+  "text": "Counter: more than 14,000 PFAS chemicals exist; zero are added in {{gardian}} products",
+  "hidden": true,
   "is_link": false,
   "href": null,
   "sort": 653,

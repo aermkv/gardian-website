@@ -14,6 +14,7 @@ import ScrollAccordion from '../../components/editorial/ScrollAccordion.astro';
 import SlideCounter from '../../components/editorial/SlideCounter.astro';
 import RingChart from '../../components/editorial/RingChart.astro';
 import IsoSequence from '../../components/editorial/IsoSequence.astro';
+import PfasCounter from '../../components/editorial/PfasCounter.astro';
 import TripMap from '../../components/editorial/TripMap.astro';
 import TimelineSlide from '../../components/editorial/TimelineSlide.astro';
 import PaperStack from '../../components/editorial/PaperStack.astro';
@@ -140,8 +141,7 @@ const S = (id: string) => SLIDES.find((x) => x.id === id)!.short;
             n={3}
             total={TOTAL}
             side="left"
-            media="image"
-            image={{ src: '/images/products/ty-gard-hero.jpg', alt: T('pfas.alt', 'Ty-Gard® and Ty-Patch® securing a load inside a container', { hidden: true, label: 'Image alt' }) }}
+            media="none"
             caption={T('pfas.caption', 'Chemistry · PFAS', { label: 'Caption' })}
             heading={T('pfas.heading', '100% PFAS free', { label: 'Heading' })}
             text={[
@@ -149,6 +149,13 @@ const S = (id: string) => SLIDES.find((x) => x.id === id)!.short;
               T('pfas.text-2', 'Gardian products are manufactured without added PFAS and comply with, meet or exceed applicable PFAS regulations where they’re sold.', { label: 'Text 2' }),
             ]}
           >
+            <PfasCounter
+              from={T('pfas.stat-1', '14,000+', { label: 'Figure 1' })}
+              fromLabel={T('pfas.stat-1-label', 'PFAS “forever chemicals”', { label: 'Figure 1: label' })}
+              to={T('pfas.stat-2', '0', { label: 'Figure 2' })}
+              toLabel={T('pfas.stat-2-label', 'added in Gardian products', { label: 'Figure 2: label' })}
+              label={T('pfas.counter', 'Counter: more than 14,000 PFAS chemicals exist; zero are added in Gardian products', { hidden: true, label: 'Counter description (screen readers)' })}
+            />
             <dl class="stats" slot="after">
               <div><dt>{T('pfas.stat-1', '14,000+', { label: 'Figure 1' })}</dt><dd>{T('pfas.stat-1-label', 'PFAS “forever chemicals”', { label: 'Figure 1: label' })}</dd></div>
               <div><dt>{T('pfas.stat-2', '0', { label: 'Figure 2' })}</dt><dd>{T('pfas.stat-2-label', 'added in Gardian products', { label: 'Figure 2: label' })}</dd></div>

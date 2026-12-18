@@ -1,0 +1,134 @@
+---
+/**
+ * PFAS counter (Anton 2026-12-18): in place of the photo on the PFAS slide, a big figure rolls up quickly to the
+ * number of PFAS chemicals, holds, then gives way to a zero: the PFAS added in Gardian products. Plays each time the
+ * slide comes into view. With reduced motion: the zero, still. Figures and labels are the slide's own CMS items.
+ */
+interface Props {
+  from: string; // e.g. 14,000+
+  fromLabel: string;
+  to: string; // e.g. 0
+  toLabel: string;
+  label: string;
+}
+const { from, fromLabel, to, toLabel, label } = Astro.props;
+---
+
+<div class="pcount" data-pfas-count data-from={from} role="img" aria-label={label}>
+  <div class="pcount__slot" aria-hidden="true">
+    <span class="pcount__num pcount__num--from" data-pcount-value>{from}</span>
+    <span class="pcount__num pcount__num--to">{to}</span>
+  </div>
+  <div class="pcount__slot pcount__slot--label" aria-hidden="true">
+    <span class="pcount__label pcount__label--from">{fromLabel}</span>
+    <span class="pcount__label pcount__label--to">{toLabel}</span>
+  </div>
+</div>
+
+<script>
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-pfas-count]').forEach((box) => {
+    const valueEl = box.querySelector<HTMLElement>('[data-pcount-value]');
+    const from = box.dataset.from ?? '';
+    const target = Number(from.replace(/[^\d.]/g, ''));
+    if (!valueEl || !Number.isFinite(target) || reduced() || !('IntersectionObserver' in window)) {
+      box.dataset.phase = 'to';
+      return;
+    }
+    const fmt = new Intl.NumberFormat('en-US');
+    let run = 0;
+    const play = () => {
+      const id = ++run;
+      box.dataset.phase = 'count';
+      const start = performance.now();
+      const dur = 1400;
+      const tick = (now: number) => {
+        if (id !== run) return;
+        const t = Math.min(1, (now - start) / dur);
+        const e = 1 - Math.pow(1 - t, 3); // fast, settling at the end
+        valueEl.textContent = t < 1 ? fmt.format(Math.round(target * e)) : from;
+        if (t < 1) requestAnimationFrame(tick);
+        else setTimeout(() => { if (id === run) box.dataset.phase = 'to'; }, 1100);
+      };
+      requestAnimationFrame(tick);
+    };
+    const reset = () => {
+      run++;
+      box.dataset.phase = 'idle';
+      valueEl.textContent = '0';
+    };
+    reset();
+    new IntersectionObserver(
+      (entries) => entries.forEach((e) => (e.isIntersecting ? play() : reset())),
+      { threshold: 0.6 },
+    ).observe(box);
+  });
+</script>
+
+<style>
+  .pcount {
+    --pc-ink: var(--slide-ink, var(--color-ink));
+    --pc-soft: var(--slide-soft, rgba(32, 32, 32, 0.72));
+    --pc-zero: var(--color-indigo);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.6em;
+    color: var(--pc-ink);
+    font-size: calc(130 * var(--u, 1px));
+  }
+  :global(:root[data-sections='dark']) .pcount {
+    --pc-zero: var(--color-lilac);
+  }
+  /* the two figures (and the two labels) share one cell and swap in place */
+  .pcount__slot {
+    display: grid;
+    justify-items: center;
+  }
+  .pcount__slot > * {
+    grid-area: 1 / 1;
+    transition: opacity 0.6s ease, translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .pcount__num {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pcount__num--to {
+    color: var(--pc-zero);
+  }
+  .pcount__label {
+    font-size: max(13px, 0.13em);
+    color: var(--pc-soft);
+  }
+  /* out of view: blank, so the count starts from nothing rather than from a zero */
+  .pcount[data-phase='idle'] .pcount__num--from,
+  .pcount__num--to,
+  .pcount__label--to,
+  .pcount[data-phase='to'] .pcount__num--from,
+  .pcount[data-phase='to'] .pcount__label--from {
+    opacity: 0;
+  }
+  .pcount__num--to,
+  .pcount__label--to {
+    translate: 0 30%;
+  }
+  .pcount[data-phase='to'] .pcount__num--from,
+  .pcount[data-phase='to'] .pcount__label--from {
+    translate: 0 -30%;
+  }
+  .pcount[data-phase='to'] .pcount__num--to,
+  .pcount[data-phase='to'] .pcount__label--to {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @media (max-width: 1023.98px) {
+    .pcount {
+      font-size: 64px;
+    }
+  }
+</style>
