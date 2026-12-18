@@ -142,6 +142,8 @@ const S = (id: string) => SLIDES.find((x) => x.id === id)!.short;
             total={TOTAL}
             side="left"
             media="none"
+            hold={2}
+            steps={2}
             caption={T('pfas.caption', 'Chemistry · PFAS', { label: 'Caption' })}
             heading={T('pfas.heading', '100% PFAS free', { label: 'Heading' })}
             text={[

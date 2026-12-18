@@ -26,9 +26,11 @@ interface Props {
   link?: { label: string; href: string };
   /** held slide: pinned for this many screens of scroll while its drawing plays (IsoSequence); desktop with motion */
   hold?: number;
+  /** with hold: Glide & Hold stops (one per gesture) instead of free play */
+  steps?: number;
 }
 
-const { id, short, n, total, side = 'left', tone = 'neutral', media = 'image', image, caption, heading, text = [], link, hold } = Astro.props;
+const { id, short, n, total, side = 'left', tone = 'neutral', media = 'image', image, caption, heading, text = [], link, hold, steps } = Astro.props;
 const pad = (v: number) => String(v).padStart(2, '0');
 const headingId = `${id}-heading`;
 ---
@@ -37,6 +39,7 @@ const headingId = `${id}-heading`;
   class:list={['band', 'slide', `slide--${tone}`, `slide--text-${side}`, `slide--${media}`, { 'slide--hold': hold }]}
   style={hold ? `--hold:${hold}` : undefined}
   data-hold={hold ? '' : undefined}
+  data-steps={hold && steps ? steps : undefined}
   id={id}
   aria-labelledby={headingId}
   data-slide={short}

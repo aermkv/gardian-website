@@ -1,8 +1,8 @@
 ---
 /**
- * PFAS counter (Anton 2026-12-18): in place of the photo on the PFAS slide, a big figure rolls up quickly to the
- * number of PFAS chemicals, holds, then gives way to a zero: the PFAS added in Gardian products. Plays each time the
- * slide comes into view. With reduced motion: the zero, still. Figures and labels are the slide's own CMS items.
+ * PFAS figure swap (Anton 2026-12-18): in place of the photo on the PFAS slide, the number of PFAS chemicals (14,000+)
+ * slides and fades in, and the next scroll replaces it with a zero: the PFAS added in Gardian products. No counting.
+ * With reduced motion: the zero, still. Figures and labels are the slide's own CMS items.
  */
 interface Props {
   from: string; // e.g. 14,000+
@@ -26,42 +26,41 @@ const { from, fromLabel, to, toLabel, label } = Astro.props;
 </div>
 
 <script>
+  // Scroll-driven: the slide holds for two steps (Glide & Hold, data-steps="2"); the first shows the 14,000+, the next
+  // gesture swaps it for the zero. Without the hold (phones, reduced motion) the swap happens as the figure passes
+  // the upper part of the screen.
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll<HTMLElement>('[data-pfas-count]').forEach((box) => {
-    const valueEl = box.querySelector<HTMLElement>('[data-pcount-value]');
-    const from = box.dataset.from ?? '';
-    const target = Number(from.replace(/[^\d.]/g, ''));
-    if (!valueEl || !Number.isFinite(target) || reduced() || !('IntersectionObserver' in window)) {
+    if (reduced()) {
       box.dataset.phase = 'to';
       return;
     }
-    const fmt = new Intl.NumberFormat('en-US');
-    let run = 0;
-    const play = () => {
-      const id = ++run;
-      box.dataset.phase = 'count';
-      const start = performance.now();
-      const dur = 1400;
-      const tick = (now: number) => {
-        if (id !== run) return;
-        const t = Math.min(1, (now - start) / dur);
-        const e = 1 - Math.pow(1 - t, 3); // fast, settling at the end
-        valueEl.textContent = t < 1 ? fmt.format(Math.round(target * e)) : from;
-        if (t < 1) requestAnimationFrame(tick);
-        else setTimeout(() => { if (id === run) box.dataset.phase = 'to'; }, 1100);
-      };
-      requestAnimationFrame(tick);
+    const section = box.closest<HTMLElement>('section');
+    const update = () => {
+      const vh = window.innerHeight;
+      const r = box.getBoundingClientRect();
+      let phase: string;
+      if (r.bottom < 0 || r.top > vh * 0.85) phase = 'idle';
+      else if (section && section.offsetHeight > vh * 1.3) {
+        const top = section.getBoundingClientRect().top;
+        const span = section.offsetHeight - vh;
+        phase = -top / span >= 0.5 ? 'to' : 'from';
+      } else phase = r.top + r.height / 2 < vh * 0.4 ? 'to' : 'from';
+      if (box.dataset.phase !== phase) box.dataset.phase = phase;
     };
-    const reset = () => {
-      run++;
-      box.dataset.phase = 'idle';
-      valueEl.textContent = '0';
+    box.dataset.phase = 'idle';
+    let queued = false;
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        update();
+      });
     };
-    reset();
-    new IntersectionObserver(
-      (entries) => entries.forEach((e) => (e.isIntersecting ? play() : reset())),
-      { threshold: 0.6 },
-    ).observe(box);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
   });
 </script>
 
@@ -113,9 +112,14 @@ const { from, fromLabel, to, toLabel, label } = Astro.props;
   .pcount[data-phase='to'] .pcount__label--from {
     opacity: 0;
   }
+  .pcount[data-phase='idle'] .pcount__num--from,
+  .pcount[data-phase='idle'] .pcount__label--from,
   .pcount__num--to,
   .pcount__label--to {
     translate: 0 30%;
+  }
+  .pcount[data-phase='idle'] .pcount__label--from {
+    opacity: 0;
   }
   .pcount[data-phase='to'] .pcount__num--from,
   .pcount[data-phase='to'] .pcount__label--from {
