@@ -310,6 +310,15 @@ const headingId = `${id}-heading`;
     .slide--hold .slide__visual {
       padding: calc(40 * var(--u));
     }
+    /* no panel: the drawing centres on the grid's half (x 120–720), not on the half of the screen */
+    .slide--none.slide--text-right .slide__visual {
+      left: calc(120 * var(--u));
+      padding-inline: 0;
+    }
+    .slide--none.slide--text-left .slide__visual {
+      right: calc(120 * var(--u));
+      padding-inline: 0;
+    }
   }
 
   /* ---- phones / tablets: media on top, text below ---- */
