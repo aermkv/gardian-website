@@ -508,3 +508,12 @@ a {
 :root:root[data-sections='dark'] .cmp-test__meta {
   color: #d2c3e4;
 }
+
+/* Glide & Hold on touch screens (editorial.ts initSmooth adds .snap): a swipe settles on the top of a section; a
+   section taller than the screen scrolls freely inside before the next one snaps in */
+html.snap {
+  scroll-snap-type: y mandatory;
+}
+html.snap :is(.solid, .hero, .phero, main > section, footer.footer) {
+  scroll-snap-align: start;
+}

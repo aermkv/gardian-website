@@ -81,7 +81,8 @@ function blocks(root: HTMLElement): Block[] {
   return els.map((el) => {
     const top = Math.min(max, Math.round(el.getBoundingClientRect().top + window.scrollY));
     const h = el.offsetHeight;
-    const pinned = h > vh * 1.3;
+    // narrow layouts have no held sections, but long sections: any section taller than the screen scrolls freely
+    const pinned = h > vh * (wide() ? 1.3 : 1.02);
     const end = pinned ? Math.min(max, top + h - vh) : top;
     const n = Number(el.dataset.steps ?? 0);
     const steps = pinned && n > 1 ? Array.from({ length: n }, (_, k) => Math.round(top + ((end - top) * k) / (n - 1))) : [];
@@ -90,7 +91,13 @@ function blocks(root: HTMLElement): Block[] {
 }
 
 function initSmooth(root: HTMLElement): void {
-  if (!root.hasAttribute('data-smooth') || reduced() || !wide()) return;
+  if (!root.hasAttribute('data-smooth') || reduced()) return;
+  // touch screens (phones, tablets): native scroll with CSS snapping to each section (base.css html.snap), so a swipe
+  // settles on one section at a time (Anton 2026-12-20); wheel and trackpad, any width: the gliding stops below
+  if (!matchMedia('(pointer: fine)').matches) {
+    document.documentElement.classList.add('snap');
+    return;
+  }
   let gliding = false;
   let goal = 0;
   let spent = false; // the current gesture has already moved the page a stop
