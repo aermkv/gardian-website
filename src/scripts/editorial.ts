@@ -19,6 +19,34 @@ let lenis: LenisLike | null = null;
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide = () => matchMedia('(pointer: fine) and (min-width: 1024px)').matches;
 
+/** Phones and tablets (no pinned scrubbing): play an animation once, on a timer, when `el` comes into view. `frame`
+ *  gets the progress 0 → 1 (eased); `ready` can hold the start back (frames still loading). */
+function playOnView(el: Element, ms: number, frame: (p: number) => void, opts: { threshold?: number; ready?: () => boolean } = {}): { poke: () => void } {
+  let seen = false;
+  let started = false;
+  const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+  const start = () => {
+    if (started || !seen || (opts.ready && !opts.ready())) return;
+    started = true;
+    const t0 = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - t0) / ms);
+      frame(ease(t));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) {
+      io.disconnect();
+      seen = true;
+      start();
+    }
+  }, { threshold: opts.threshold ?? 0.5 });
+  io.observe(el);
+  return { poke: start };
+}
+
 function scrollToY(y: number): void {
   if (lenis) lenis.scrollTo(y, { duration: 1.2 });
   else window.scrollTo({ top: y, behavior: reduced() ? 'instant' : 'smooth' });
@@ -458,7 +486,8 @@ function initPeople(root: HTMLElement): void {
 
 function initTrips(root: HTMLElement): void {
   root.querySelectorAll<HTMLElement>('[data-trip]').forEach((section) => {
-    if (!wide() || reduced()) return; // the finished map, all copy shown
+    if (reduced()) return; // the finished map, all copy shown
+    const auto = !wide(); // phones and tablets: the map draws itself once it's in view; the copy is all shown
     section.dataset.live = '';
     const legs = Array.from(section.querySelectorAll<SVGPathElement>('[data-leg]'));
     const names = JSON.parse(section.querySelector('[data-trip-names]')?.textContent ?? '{}') as Record<string, string>;
@@ -477,12 +506,7 @@ function initTrips(root: HTMLElement): void {
     const blocks = Array.from(section.querySelectorAll<HTMLElement>('.trip__block'));
     const fmt = new Intl.NumberFormat('en-US');
     let last = '';
-    const update = () => {
-      const top = section.getBoundingClientRect().top + window.scrollY;
-      const span = section.offsetHeight - window.innerHeight;
-      const p = span > 0 ? (window.scrollY - top) / span : 1;
-      // a short rest at both ends: the empty map, then the finished one
-      const pp = Math.min(1, Math.max(0, (p - 0.05) / 0.88));
+    const render = (pp: number) => {
       let target = pp * W;
       let i = 0;
       while (i < legs.length - 1 && target > weights[i]) {
@@ -518,10 +542,25 @@ function initTrips(root: HTMLElement): void {
         c.classList.toggle('is-visited', visited.has(id));
         c.classList.toggle('is-here', id === here);
       });
+      if (auto) return;
       blocks.forEach((b) => {
         if (pp >= Number(b.dataset.at ?? 0)) b.dataset.shown = '';
         else delete b.dataset.shown;
       });
+    };
+    if (auto) {
+      blocks.forEach((b) => (b.dataset.shown = ''));
+      render(0);
+      // about 11 s for the 25 cycles, steady through the middle
+      playOnView(section.querySelector('.trip__svg') ?? section, 11000, render, { threshold: 0.6 });
+      return;
+    }
+    const update = () => {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      const span = section.offsetHeight - window.innerHeight;
+      const p = span > 0 ? (window.scrollY - top) / span : 1;
+      // a short rest at both ends: the empty map, then the finished one
+      render(Math.min(1, Math.max(0, (p - 0.05) / 0.88)));
     };
     let queued = false;
     window.addEventListener('scroll', () => {
@@ -542,27 +581,37 @@ function initTimelines(root: HTMLElement): void {
   // the vertical timeline (TimelineSlide): the scroll through the held section moves the band (--p, 0 → 1) and marks
   // the years it has reached; copy shows at its `at`
   root.querySelectorAll<HTMLElement>('[data-timeline]').forEach((section) => {
-    if (!wide() || reduced()) return; // the whole timeline, all copy shown
-    section.dataset.live = '';
+    if (reduced()) return; // the whole timeline, all copy shown
+    const auto = !wide(); // phones and tablets: the band fills once the timeline is in view; the copy is all shown
+    if (!auto) section.dataset.live = '';
     const from = Number(section.dataset.from);
     const to = Number(section.dataset.to);
     const rows = Array.from(section.querySelectorAll<HTMLElement>('.tl__row'));
     const shows = Array.from(section.querySelectorAll<HTMLElement>('[data-at]'));
-    const update = () => {
-      const top = section.getBoundingClientRect().top + window.scrollY;
-      const span = section.offsetHeight - window.innerHeight;
-      const p = span > 0 ? (window.scrollY - top) / span : 1;
-      const pp = Math.min(1, Math.max(0, (p - 0.04) / 0.9));
+    const render = (pp: number) => {
       section.style.setProperty('--p', pp.toFixed(4));
       const now = from + pp * (to - from);
       rows.forEach((r) => {
         const y = Number(r.dataset.year);
         r.dataset.state = y <= now + 0.02 ? (y > now - 1 ? 'now' : 'past') : 'next';
       });
+      if (auto) return;
       shows.forEach((el) => {
         if (pp >= Number(el.dataset.at ?? 0)) el.dataset.shown = '';
         else delete el.dataset.shown;
       });
+    };
+    if (auto) {
+      render(0);
+      // about half a second a year
+      playOnView(section.querySelector('.tl__strip') ?? section, Math.max(2500, (to - from) * 550), render, { threshold: 0.4 });
+      return;
+    }
+    const update = () => {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      const span = section.offsetHeight - window.innerHeight;
+      const p = span > 0 ? (window.scrollY - top) / span : 1;
+      render(Math.min(1, Math.max(0, (p - 0.04) / 0.9)));
     };
     let queued = false;
     window.addEventListener('scroll', () => {
@@ -644,7 +693,9 @@ function initIsoSequences(root: HTMLElement): void {
     const section = box.closest<HTMLElement>('[data-hold]');
     const count = Number(box.dataset.framesCount ?? 0);
     const canvas = box.querySelector<HTMLCanvasElement>('canvas');
-    if (!section || !canvas || !count || !wide() || reduced()) return; // the last frame, still
+    if (!canvas || !count || reduced()) return; // the last frame, still
+    const auto = !wide() || !section; // phones and tablets: plays through once it's in view and loaded
+    let autoP = 0;
     const base = box.dataset.framesBase ?? '';
     const url = (i: number) => `${base}f${String(i + 1).padStart(3, '0')}.webp`;
     const frames: (HTMLImageElement | null)[] = new Array(count).fill(null);
@@ -658,6 +709,7 @@ function initIsoSequences(root: HTMLElement): void {
       shown = -1;
     };
     const want = () => {
+      if (auto || !section) return Math.round(autoP * (count - 1));
       const top = section.getBoundingClientRect().top + window.scrollY;
       const span = section.offsetHeight - window.innerHeight;
       const p = span > 0 ? (window.scrollY - top) / span : 1;
@@ -691,6 +743,14 @@ function initIsoSequences(root: HTMLElement): void {
     }
     if (!seen.has(count - 1)) order.push(count - 1);
     let next = 0;
+    let loaded = 0;
+    // phones: about 4.5 s for the 90 frames, once every frame is in
+    const player = auto
+      ? playOnView(box, Math.max(2000, count * 50), (p) => {
+          autoP = p;
+          draw();
+        }, { threshold: 0.5, ready: () => loaded >= count })
+      : null;
     const loadOne = () => {
       if (next >= order.length) return;
       const i = order[next++];
@@ -698,11 +758,17 @@ function initIsoSequences(root: HTMLElement): void {
       img.decoding = 'async';
       img.onload = () => {
         frames[i] = img;
+        loaded++;
         shown = -1;
         draw();
+        player?.poke();
         loadOne();
       };
-      img.onerror = loadOne;
+      img.onerror = () => {
+        loaded++;
+        player?.poke();
+        loadOne();
+      };
       img.src = url(i);
     };
     // start loading when the slide comes near
@@ -713,10 +779,10 @@ function initIsoSequences(root: HTMLElement): void {
         for (let k = 0; k < 6; k++) loadOne();
       }
     }, { rootMargin: '150% 0px' });
-    io.observe(section);
+    io.observe(section ?? box);
     let queued = false;
     window.addEventListener('scroll', () => {
-      if (queued) return;
+      if (auto || queued) return;
       queued = true;
       requestAnimationFrame(() => {
         queued = false;
