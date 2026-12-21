@@ -1,0 +1,404 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import GridRules from '../homepage/GridRules.astro';
+import SiteHeader from '../homepage/SiteHeader.astro';
+import BreadcrumbJsonLd from '../BreadcrumbJsonLd.astro';
+
+/**
+ * Build carousel hero (Anton 2026-12-21, a test on /applications/): the three isometric loads from the "2026 by the
+ * numbers" LinkedIn video (trailer, container, railcar) as a carousel that the scroll builds. On desktop the hero is
+ * held for `hold` screens: each third of the scroll brings one model in from the right, plays its build (cargo slides
+ * in, the securement wipes on, Ty-Patch fades in) and slides it out to the left for the next. On phones and tablets
+ * the carousel plays through once on its own when it comes into view (editorial.ts initBuildHero).
+ * Frames: public/sequences/build-<id>/f###.webp, rendered with linkedin-2026-by-the-numbers/source/iso/iso_anim.py.
+ */
+interface Item {
+  id: string;
+  title: string;
+  text: string;
+  href?: string;
+}
+interface Props {
+  caption: string;
+  heading: string;
+  text: string;
+  items: Item[];
+  label: string;
+  crumbs: { label: string; href?: string; preview?: boolean }[];
+  nav: { id: string; label: string; opensMenu?: boolean }[];
+  labels: { homeLink: string; menuOpen: string; menuClose: string; mainNavigation: string };
+  homeHref: string;
+  hold?: number;
+}
+
+const { caption, heading, text, items, label, crumbs, nav, labels, homeHref, hold = 4 } = Astro.props;
+const trail = [{ label: 'Home', href: homeHref }, ...crumbs];
+const frames = (id: string) => {
+  const dir = path.join(process.cwd(), 'public', 'sequences', `build-${id}`);
+  try {
+    return fs.readdirSync(dir).filter((f) => /^f\d{3}\.webp$/.test(f)).length;
+  } catch {
+    return 0;
+  }
+};
+const seqs = items.map((it) => ({ ...it, base: `/sequences/build-${it.id}/`, count: frames(it.id) }));
+const pad = (v: number) => String(v).padStart(2, '0');
+const last = (s: { base: string; count: number }) => `${s.base}f${String(s.count).padStart(3, '0')}.webp`;
+---
+
+<section class="band bhero" id="top" data-nav-theme="light" aria-labelledby="bhero-heading" data-build-hero style={`--hold:${hold}`}>
+  <div class="bhero__stage">
+    <div class="frame bhero__frame">
+      <GridRules tone="light" class="bhero__rules" />
+      <div class="bhero__header">
+        <SiteHeader nav={nav} labels={labels} homeHref={homeHref} />
+      </div>
+      <div class="bhero__text">
+        <p class="bhero__caption">{caption}</p>
+        <h1 class="bhero__heading" id="bhero-heading">{heading}</h1>
+        <p class="bhero__lede">{text}</p>
+      </div>
+      <div class="bhero__models" role="img" aria-label={label}>
+        {seqs.map((s, i) => (
+          <div class="bhero__model" data-build-model={i} data-frames-base={s.base} data-frames-count={s.count} data-on={i === 0 ? '' : undefined}>
+            {s.count > 0 && <img class="bhero__poster" src={last(s)} alt="" decoding="async" loading={i === 0 ? 'eager' : 'lazy'} />}
+            <canvas class="bhero__canvas"></canvas>
+          </div>
+        ))}
+      </div>
+      <ol class="bhero__index">
+        {seqs.map((s, i) => (
+          <li class="bhero__item" data-build-item={i} data-on={i === 0 ? '' : undefined} style={`--fill:${i === 0 ? 1 : 0}`}>
+            <span class="bhero__bar" aria-hidden="true"><span></span></span>
+            <span class="bhero__n">{pad(i + 1)}</span>
+            {s.href ? (
+              <a class="bhero__title hover-weight" href={s.href} data-text={s.title}>{s.title}</a>
+            ) : (
+              <span class="bhero__title">{s.title}</span>
+            )}
+            <span class="bhero__sub">{s.text}</span>
+          </li>
+        ))}
+      </ol>
+      <BreadcrumbJsonLd crumbs={crumbs} homeHref={homeHref} />
+      <nav class="bhero__crumbs" aria-label="Breadcrumb">
+        <ol>
+          {trail.map((crumb, index) => (
+            <li>
+              {crumb.href && index < trail.length - 1 ? (
+                <a class="hover-weight" href={crumb.href} data-text={crumb.label} data-preview-link={crumb.preview ? '' : undefined}>{crumb.label}</a>
+              ) : (
+                <span aria-current={index === trail.length - 1 ? 'page' : undefined}>{crumb.label}</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bhero {
+    --b-ink: var(--color-ink);
+    --b-soft: rgba(32, 32, 32, 0.62);
+    --b-line: rgba(32, 32, 32, 0.18);
+    --b-on: var(--color-indigo);
+    --b-logo: var(--color-indigo);
+    --b-glow: rgba(210, 195, 228, 0.55);
+    --b-glow-0: rgba(210, 195, 228, 0);
+    background: #e8e8e8;
+    color: var(--b-ink);
+  }
+  /* the glow sits on the screen (the sticky stage), not on the whole held height */
+  .bhero__stage {
+    background: radial-gradient(48% 52% at 68% 52%, var(--b-glow), var(--b-glow-0) 70%);
+  }
+  /* the site header on a light ground: ink links, indigo mark */
+  .bhero__header :global(.header),
+  .bhero__header :global(.header__link),
+  .bhero__header :global(.header__menu) {
+    color: var(--b-ink);
+  }
+  .bhero__header :global(.header__logo) {
+    color: var(--b-logo);
+  }
+  :global(:root[data-sections='dark']) .bhero {
+    --b-ink: #fafafa;
+    --b-soft: rgba(210, 195, 228, 0.75);
+    --b-line: rgba(210, 195, 228, 0.25);
+    --b-on: var(--color-lilac);
+    --b-logo: var(--color-lilac-light);
+    --b-glow: rgba(161, 134, 194, 0.24);
+    --b-glow-0: rgba(161, 134, 194, 0);
+    background: #202020;
+  }
+  :global(:root[data-sections='dark']) .bhero :global(.rules) {
+    --rule: var(--rule-on-dark);
+    --rule-m: var(--rule-on-dark-mobile);
+  }
+  .bhero__caption,
+  .bhero__heading,
+  .bhero__lede {
+    margin: 0;
+  }
+  .bhero__caption {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--b-soft);
+  }
+  .bhero__heading {
+    font-weight: var(--weight-bold);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .bhero__lede {
+    font-weight: var(--weight-light);
+    line-height: 1.45;
+  }
+
+  /* the models: stacked, one shown at a time (data-on); the script moves them with --x / --o */
+  .bhero__models {
+    position: relative;
+  }
+  .bhero__model {
+    position: absolute;
+    inset: 0;
+    opacity: var(--o, 0);
+    translate: calc(var(--x, 0) * 1%) 0;
+  }
+  .bhero__model[data-on] {
+    --o: 1;
+  }
+  :global(.js) .bhero[data-live] .bhero__model {
+    --o: 0;
+  }
+  :global(.js) .bhero[data-live] .bhero__model[data-on] {
+    --o: 1;
+  }
+  .bhero__poster,
+  .bhero__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .bhero__poster {
+    object-fit: contain;
+  }
+  .bhero__canvas {
+    opacity: 0;
+  }
+  .bhero__model[data-ready] .bhero__canvas {
+    opacity: 1;
+  }
+  .bhero__model[data-ready] .bhero__poster {
+    visibility: hidden;
+  }
+
+  /* the index: three entries with a progress bar each, like story bars */
+  .bhero__index {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .bhero__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35em;
+    color: var(--b-soft);
+    transition: color 0.4s ease;
+  }
+  .bhero__item[data-on] {
+    color: var(--b-ink);
+  }
+  .bhero__bar {
+    position: relative;
+    display: block;
+    height: 2px;
+    margin-bottom: 0.6em;
+    background: var(--b-line);
+    overflow: hidden;
+  }
+  .bhero__bar span {
+    position: absolute;
+    inset: 0;
+    background: var(--b-on);
+    transform-origin: left;
+    scale: var(--fill, 0) 1;
+  }
+  .bhero__n {
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+  }
+  .bhero__title {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .bhero__sub {
+    font-weight: var(--weight-light);
+    line-height: 1.35;
+  }
+  .bhero__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: var(--weight-light);
+    line-height: 1.5;
+  }
+  .bhero__crumbs li + li::before {
+    content: '/';
+    margin: 0 0.35em;
+  }
+  .bhero__crumbs a {
+    --hover-weight: 500;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* ---- desktop: text left (x120–528), models right (x552–1320), index under the models ---- */
+  @media (min-width: 1024px) {
+    .bhero__frame {
+      height: calc(900 * var(--u));
+    }
+    .bhero__header {
+      position: absolute;
+      left: calc(88 * var(--u));
+      top: calc(62 * var(--u));
+      width: calc(1264 * var(--u));
+      height: calc(776 * var(--u));
+      pointer-events: none;
+      z-index: 2;
+    }
+    .bhero__header :global(.header) {
+      pointer-events: auto;
+    }
+    .bhero__text {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(296 * var(--u));
+      width: calc(408 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(20 * var(--u));
+    }
+    .bhero__caption {
+      font-size: calc(13 * var(--u));
+    }
+    .bhero__heading {
+      font-size: calc(49 * var(--u));
+    }
+    .bhero__lede {
+      font-size: calc(18 * var(--u));
+    }
+    .bhero__models {
+      position: absolute;
+      left: calc(552 * var(--u));
+      top: calc(150 * var(--u));
+      width: calc(768 * var(--u));
+      height: calc(560 * var(--u));
+    }
+    .bhero__index {
+      position: absolute;
+      left: calc(600 * var(--u));
+      top: calc(742 * var(--u));
+      width: calc(720 * var(--u));
+      column-gap: calc(24 * var(--u));
+      font-size: calc(14 * var(--u));
+    }
+    .bhero__n {
+      font-size: calc(12 * var(--u));
+    }
+    .bhero__title {
+      font-size: calc(16 * var(--u));
+    }
+    .bhero__crumbs {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(742 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+  }
+  /* held: pinned while the scroll builds the three models */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .bhero {
+      height: calc(100svh * var(--hold));
+      overflow: visible;
+    }
+    .bhero__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .bhero__stage > .bhero__frame {
+      width: 100%;
+    }
+    .bhero__frame :global(.rules__v) {
+      top: min(0px, (900 * var(--u) - 100svh) / 2);
+      bottom: min(0px, (900 * var(--u) - 100svh) / 2);
+    }
+  }
+
+  /* ---- phones / tablets: header, text, the models (square), the index, breadcrumb ---- */
+  @media (max-width: 1023.98px) {
+    .bhero__frame {
+      position: relative;
+      box-sizing: border-box;
+      padding: 112px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .bhero__header {
+      position: absolute;
+      inset: 8px 8px auto 8px;
+      height: 64px;
+      z-index: 2;
+    }
+    .bhero__text {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bhero__caption {
+      font-size: 12px;
+    }
+    .bhero__heading {
+      font-size: 36px;
+    }
+    .bhero__lede {
+      font-size: 17px;
+    }
+    .bhero__models {
+      aspect-ratio: 4 / 3;
+      margin-inline: -24px;
+      overflow: hidden;
+    }
+    .bhero__index {
+      column-gap: 12px;
+      font-size: 12px;
+    }
+    .bhero__sub {
+      display: none;
+    }
+    .bhero__title {
+      font-size: 14px;
+    }
+    .bhero__n {
+      font-size: 11px;
+    }
+    .bhero__crumbs {
+      font-size: 13px;
+    }
+  }
+</style>

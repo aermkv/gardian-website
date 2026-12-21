@@ -267,6 +267,16 @@
     "leadership": "Leadership team",
     "board": "Board of directors"
    }
+  },
+  "applications": {
+   "page": "applications",
+   "sort": 25,
+   "title": "Applications",
+   "note": "/applications/: the Applications hub. For now only the build carousel hero (a test, 2026-12-21).",
+   "sections": {
+    "meta": "Meta",
+    "hero": "Hero (build carousel)"
+   }
   }
  },
  "moves": [

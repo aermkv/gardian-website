@@ -21,10 +21,10 @@ const wide = () => matchMedia('(pointer: fine) and (min-width: 1024px)').matches
 
 /** Phones and tablets (no pinned scrubbing): play an animation once, on a timer, when `el` comes into view. `frame`
  *  gets the progress 0 → 1 (eased); `ready` can hold the start back (frames still loading). */
-function playOnView(el: Element, ms: number, frame: (p: number) => void, opts: { threshold?: number; ready?: () => boolean } = {}): { poke: () => void } {
+function playOnView(el: Element, ms: number, frame: (p: number) => void, opts: { threshold?: number; ready?: () => boolean; linear?: boolean } = {}): { poke: () => void } {
   let seen = false;
   let started = false;
-  const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+  const ease = opts.linear ? (t: number) => t : (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
   const start = () => {
     if (started || !seen || (opts.ready && !opts.ready())) return;
     started = true;
@@ -74,7 +74,7 @@ function blocks(root: HTMLElement): Block[] {
   const vh = window.innerHeight;
   const max = document.documentElement.scrollHeight - vh;
   const els = [
-    root.querySelector<HTMLElement>('.solid, .hero, .phero'),
+    root.querySelector<HTMLElement>('.solid, .hero, .phero, .bhero'),
     ...Array.from(root.querySelectorAll<HTMLElement>('main > section')),
     root.querySelector<HTMLElement>('footer'),
   ].filter((el): el is HTMLElement => !!el && el.offsetHeight > 0);
@@ -862,4 +862,165 @@ export function initEditorial(): void {
   initTimelines(root);
   initPaperStacks(root);
   initIsoSequences(root);
+  initBuildHero(root);
+}
+
+/** A canvas that shows frames of a sequence (f001.webp …), drawing the nearest frame loaded so far. */
+function frameCanvas(box: HTMLElement) {
+  const count = Number(box.dataset.framesCount ?? 0);
+  const base = box.dataset.framesBase ?? '';
+  const canvas = box.querySelector<HTMLCanvasElement>('canvas');
+  const ctx = canvas?.getContext('2d') ?? null;
+  const frames: (HTMLImageElement | null)[] = new Array(count).fill(null);
+  let shown = -1;
+  let want = 0;
+  const size = () => {
+    if (!canvas) return;
+    const r = box.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(r.width * dpr);
+    canvas.height = Math.round(r.height * dpr);
+    shown = -1;
+  };
+  const draw = () => {
+    let i = want;
+    while (i >= 0 && !frames[i]) i--;
+    if (i < 0) {
+      i = want;
+      while (i < count && !frames[i]) i++;
+    }
+    if (i >= count || i === shown || !ctx || !canvas) return;
+    const img = frames[i]!;
+    const s = Math.min(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+    const dw = img.naturalWidth * s;
+    const dh = img.naturalHeight * s;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+    shown = i;
+    box.dataset.ready = '';
+  };
+  return {
+    count,
+    url: (i: number) => `${base}f${String(i + 1).padStart(3, '0')}.webp`,
+    set(i: number, img: HTMLImageElement) {
+      frames[i] = img;
+      shown = -1;
+    },
+    show(p: number) {
+      want = Math.round(Math.min(1, Math.max(0, p)) * (count - 1));
+      draw();
+    },
+    size,
+    draw,
+  };
+}
+
+function initBuildHero(root: HTMLElement): void {
+  // the build carousel hero (BuildHero.astro): desktop, the scroll through the held hero builds the models one after
+  // another; phones and tablets, it plays through once when it comes into view; reduced motion, the first model built
+  root.querySelectorAll<HTMLElement>('[data-build-hero]').forEach((section) => {
+    if (reduced()) return;
+    const boxes = Array.from(section.querySelectorAll<HTMLElement>('[data-build-model]'));
+    const items = Array.from(section.querySelectorAll<HTMLElement>('[data-build-item]'));
+    const seqs = boxes.map(frameCanvas);
+    if (!seqs.length || seqs.some((q) => !q.count)) return;
+    section.dataset.live = '';
+    const N = seqs.length;
+    const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    let lastP = -1;
+    const render = (p: number) => {
+      lastP = p;
+      const seg = clamp(p) * N;
+      const k = Math.min(N - 1, Math.floor(seg));
+      const t = seg - k;
+      boxes.forEach((b, i) => {
+        let x = i < k ? -24 : 24;
+        let o = 0;
+        let f = i < k ? 1 : 0;
+        if (i === k) {
+          x = 0;
+          o = 1;
+          // in from the right (not the first), built, out to the left (not the last)
+          if (k > 0 && t < 0.12) {
+            const e = ease(t / 0.12);
+            x = 24 * (1 - e);
+            o = e;
+          }
+          if (k < N - 1 && t > 0.86) {
+            const e = ease((t - 0.86) / 0.14);
+            x = -24 * e;
+            o = 1 - e;
+          }
+          f = clamp((t - 0.08) / 0.72);
+          seqs[i].show(f);
+        }
+        b.style.setProperty('--x', x.toFixed(2));
+        b.style.setProperty('--o', o.toFixed(3));
+        b.toggleAttribute('data-on', i === k);
+        items[i]?.toggleAttribute('data-on', i === k);
+        items[i]?.style.setProperty('--fill', (i < k ? 1 : i === k ? f : 0).toFixed(3));
+      });
+    };
+    // frames: every 8th of each model first (the first model ahead), then the gaps
+    const order: [number, number][] = [];
+    const seen = seqs.map(() => new Set<number>());
+    for (const stride of [8, 4, 2, 1]) {
+      seqs.forEach((q, m) => {
+        for (let i = 0; i < q.count; i += stride) if (!seen[m].has(i)) { seen[m].add(i); order.push([m, i]); }
+        if (!seen[m].has(q.count - 1)) { seen[m].add(q.count - 1); order.push([m, q.count - 1]); }
+      });
+    }
+    let next = 0;
+    let loaded = 0;
+    const total = order.length;
+    const auto = !wide();
+    const player = auto
+      ? playOnView(section.querySelector('.bhero__models') ?? section, N * 3400, render, { threshold: 0.6, linear: true, ready: () => loaded >= total })
+      : null;
+    const loadOne = () => {
+      if (next >= order.length) return;
+      const [m, i] = order[next++];
+      const img = new Image();
+      img.decoding = 'async';
+      const done = () => {
+        loaded++;
+        player?.poke();
+        loadOne();
+      };
+      img.onload = () => {
+        seqs[m].set(i, img);
+        if (lastP >= 0) render(lastP);
+        done();
+      };
+      img.onerror = done;
+      img.src = seqs[m].url(i);
+    };
+    seqs.forEach((q) => q.size());
+    for (let c = 0; c < 6; c++) loadOne();
+    window.addEventListener('resize', () => {
+      seqs.forEach((q) => q.size());
+      if (lastP >= 0) render(lastP);
+    });
+    if (auto) {
+      render(0);
+      return;
+    }
+    const update = () => {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      const span = section.offsetHeight - window.innerHeight;
+      const p = span > 0 ? (window.scrollY - top) / span : 1;
+      render(clamp((p - 0.03) / 0.94));
+    };
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        update();
+      });
+    }, { passive: true });
+    update();
+  });
 }
