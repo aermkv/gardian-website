@@ -8,7 +8,8 @@ import AssistantChat from '../../components/homepage/AssistantChat.astro';
 import MegaMenu from '../../components/homepage/MegaMenu.astro';
 import PinnedMenu from '../../components/homepage/PinnedMenu.astro';
 import SiteFooter from '../../components/homepage/SiteFooter.astro';
-import BuildHero from '../../components/editorial/BuildHero.astro';
+import SolidHero from '../../components/SolidHero.astro';
+import BuildCarousel from '../../components/editorial/BuildCarousel.astro';
 import { getHomepage, getTexts } from '../../lib/content';
 import { homepageUiKeys } from '../../lib/homepage-ui';
 import { assetVersions } from '../../lib/asset-versions';
@@ -16,9 +17,9 @@ import { VERSION_D_HOME, VERSION_D_ROUTES } from '../../lib/routes';
 import { copy } from '../../lib/cms';
 const T = copy('applications');
 
-// Applications hub, /applications/ (sitemap URL). For now a test of the build carousel hero (Anton 2026-12-21): the three
-// isometric loads from the "2026 by the numbers" LinkedIn video, built by the scroll. A departure from the solid hero
-// on purpose, to see how it looks; the hub's own content (the application pages) comes later.
+// Applications hub, /applications/ (sitemap URL). For now a test (Anton 2026-12-21): the solid hero, as on Sustainability
+// and Compliance, then the build carousel: the three isometric loads from the "2026 by the numbers" LinkedIn video,
+// centred and built by the scroll. The hub's own content (the application pages) comes later.
 const locale = 'en';
 const content = await getHomepage(locale);
 const ui = await getTexts(locale, homepageUiKeys);
@@ -40,22 +41,28 @@ const headerLabels = {
     <div class="page">
       <div class="site">
         <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
-        <BuildHero
-          caption={T('hero.caption', 'Applications', { label: 'Caption' })}
+        <SolidHero
           heading={T('hero.heading', 'Securement for every load', { label: 'Heading' })}
           text={T('hero.text', 'Totes and IBCs by road and sea, auto parts by rail: Ty-Gard® and Ty-Patch® hold the load together, Shock-Gard® fills the voids.', { label: 'Text' })}
-          items={[
-            { id: 'trailer', title: T('hero.trailer', 'Intermodal Trailers', { label: 'Model 1: title' }), text: T('hero.trailer-text', 'Double-stacked totes, Ty-Gard® and Ty-Patch®', { label: 'Model 1: text' }) },
-            { id: 'container', title: T('hero.container', 'Ocean Freight Containers', { label: 'Model 2: title' }), text: T('hero.container-text', 'IBC totes, Ty-Gard® and Ty-Patch®', { label: 'Model 2: text' }) },
-            { id: 'railcar', title: T('hero.railcar', 'Railcars', { label: 'Model 3: title' }), text: T('hero.railcar-text', 'Auto parts racks, Shock-Gard®', { label: 'Model 3: text' }) },
-          ]}
-          label={T('hero.models', 'Isometric drawings built as the page scrolls: an intermodal trailer with double-stacked totes and an ocean container with IBC totes, both secured with Ty-Gard® and Ty-Patch®, and a railcar of auto parts racks with Shock-Gard®', { hidden: true, label: 'Drawings description (screen readers)' })}
+          cta={{ label: T('hero.cta', 'See how it’s built', { label: 'CTA' }), href: T.href('hero.cta', '#modes') }}
           crumbs={[{ label: T('hero.crumb', 'Applications', { label: 'Breadcrumb' }) }]}
           nav={content.nav}
           labels={headerLabels}
           homeHref={VERSION_D_HOME}
         />
-        <main id="main"></main>
+        <main id="main">
+          <BuildCarousel
+            id="modes"
+            caption={T('modes.caption', 'Road · Sea · Rail', { label: 'Caption' })}
+            heading={T('modes.heading', 'One securement system for every mode', { label: 'Heading' })}
+            items={[
+              { id: 'trailer', title: T('hero.trailer', 'Intermodal Trailers', { label: 'Model 1: title' }), text: T('hero.trailer-text', 'Double-stacked totes, Ty-Gard® and Ty-Patch®', { label: 'Model 1: text' }) },
+              { id: 'container', title: T('hero.container', 'Ocean Freight Containers', { label: 'Model 2: title' }), text: T('hero.container-text', 'IBC totes, Ty-Gard® and Ty-Patch®', { label: 'Model 2: text' }) },
+              { id: 'railcar', title: T('hero.railcar', 'Railcars', { label: 'Model 3: title' }), text: T('hero.railcar-text', 'Auto parts racks, Shock-Gard®', { label: 'Model 3: text' }) },
+            ]}
+            label={T('hero.models', 'Isometric drawings built as the page scrolls: an intermodal trailer with double-stacked totes and an ocean container on its truck with IBC totes, both secured with Ty-Gard® and Ty-Patch®, and a railcar of auto parts racks with Shock-Gard®', { hidden: true, label: 'Drawings description (screen readers)' })}
+          />
+        </main>
         <SiteFooter
           footer={content.footer}
           homeHref={VERSION_D_HOME}

@@ -272,10 +272,11 @@
    "page": "applications",
    "sort": 25,
    "title": "Applications",
-   "note": "/applications/: the Applications hub. For now only the build carousel hero (a test, 2026-12-21).",
+   "note": "/applications/: the Applications hub. For now the solid hero and the build carousel (a test, 2026-12-21).",
    "sections": {
     "meta": "Meta",
-    "hero": "Hero (build carousel)"
+    "hero": "Hero (solid) and the carousel's models",
+    "modes": "Build carousel"
    }
   }
  },

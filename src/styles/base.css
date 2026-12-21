@@ -514,6 +514,6 @@ a {
 html.snap {
   scroll-snap-type: y mandatory;
 }
-html.snap :is(.solid, .hero, .phero, .bhero, main > section, footer.footer) {
+html.snap :is(.solid, .hero, .phero, main > section, footer.footer) {
   scroll-snap-align: start;
 }

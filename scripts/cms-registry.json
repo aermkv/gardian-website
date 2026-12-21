@@ -6468,10 +6468,10 @@
  {
   "doc": "applications",
   "section": "hero",
-  "section_label": "Hero (build carousel)",
-  "item": "caption",
-  "label": "Caption",
-  "text": "Applications",
+  "section_label": "Hero (solid) and the carousel's models",
+  "item": "heading",
+  "label": "Heading",
+  "text": "Securement for every load",
   "hidden": false,
   "is_link": false,
   "href": null,
@@ -6483,10 +6483,10 @@
  {
   "doc": "applications",
   "section": "hero",
-  "section_label": "Hero (build carousel)",
-  "item": "heading",
-  "label": "Heading",
-  "text": "Securement for every load",
+  "section_label": "Hero (solid) and the carousel's models",
+  "item": "text",
+  "label": "Text",
+  "text": "Totes and IBCs by road and sea, auto parts by rail: {{ty-gard}} and {{ty-patch}} hold the load together, {{shock-gard}} fills the voids.",
   "hidden": false,
   "is_link": false,
   "href": null,
@@ -6498,13 +6498,13 @@
  {
   "doc": "applications",
   "section": "hero",
-  "section_label": "Hero (build carousel)",
-  "item": "text",
-  "label": "Text",
-  "text": "Totes and IBCs by road and sea, auto parts by rail: {{ty-gard}} and {{ty-patch}} hold the load together, {{shock-gard}} fills the voids.",
+  "section_label": "Hero (solid) and the carousel's models",
+  "item": "cta",
+  "label": "CTA",
+  "text": "See how it’s built",
   "hidden": false,
-  "is_link": false,
-  "href": null,
+  "is_link": true,
+  "href": "#modes",
   "sort": 233,
   "files": [
    "src/pages/applications/index.astro"
@@ -6513,10 +6513,10 @@
  {
   "doc": "applications",
   "section": "hero",
-  "section_label": "Hero (build carousel)",
-  "item": "trailer",
-  "label": "Model 1: title",
-  "text": "Intermodal Trailers",
+  "section_label": "Hero (solid) and the carousel's models",
+  "item": "crumb",
+  "label": "Breadcrumb",
+  "text": "Applications",
   "hidden": false,
   "is_link": false,
   "href": null,
@@ -6527,15 +6527,30 @@
  },
  {
   "doc": "applications",
-  "section": "hero",
-  "section_label": "Hero (build carousel)",
-  "item": "trailer-text",
-  "label": "Model 1: text",
-  "text": "Double-stacked totes, {{ty-gard}} and {{ty-patch}}",
+  "section": "modes",
+  "section_label": "Build carousel",
+  "item": "caption",
+  "label": "Caption",
+  "text": "Road · Sea · Rail",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 235,
+  "sort": 335,
+  "files": [
+   "src/pages/applications/index.astro"
+  ]
+ },
+ {
+  "doc": "applications",
+  "section": "modes",
+  "section_label": "Build carousel",
+  "item": "heading",
+  "label": "Heading",
+  "text": "One securement system for every mode",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 336,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -6543,25 +6558,10 @@
  {
   "doc": "applications",
   "section": "hero",
-  "section_label": "Hero (build carousel)",
-  "item": "container",
-  "label": "Model 2: title",
-  "text": "Ocean Freight Containers",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 236,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "hero",
-  "section_label": "Hero (build carousel)",
-  "item": "container-text",
-  "label": "Model 2: text",
-  "text": "IBC totes, {{ty-gard}} and {{ty-patch}}",
+  "section_label": "Hero (solid) and the carousel's models",
+  "item": "trailer",
+  "label": "Model 1: title",
+  "text": "Intermodal Trailers",
   "hidden": false,
   "is_link": false,
   "href": null,
@@ -6573,10 +6573,10 @@
  {
   "doc": "applications",
   "section": "hero",
-  "section_label": "Hero (build carousel)",
-  "item": "railcar",
-  "label": "Model 3: title",
-  "text": "Railcars",
+  "section_label": "Hero (solid) and the carousel's models",
+  "item": "trailer-text",
+  "label": "Model 1: text",
+  "text": "Double-stacked totes, {{ty-gard}} and {{ty-patch}}",
   "hidden": false,
   "is_link": false,
   "href": null,
@@ -6588,10 +6588,10 @@
  {
   "doc": "applications",
   "section": "hero",
-  "section_label": "Hero (build carousel)",
-  "item": "railcar-text",
-  "label": "Model 3: text",
-  "text": "Auto parts racks, {{shock-gard}}",
+  "section_label": "Hero (solid) and the carousel's models",
+  "item": "container",
+  "label": "Model 2: title",
+  "text": "Ocean Freight Containers",
   "hidden": false,
   "is_link": false,
   "href": null,
@@ -6603,11 +6603,11 @@
  {
   "doc": "applications",
   "section": "hero",
-  "section_label": "Hero (build carousel)",
-  "item": "models",
-  "label": "Drawings description (screen readers)",
-  "text": "Isometric drawings built as the page scrolls: an intermodal trailer with double-stacked totes and an ocean container with IBC totes, both secured with {{ty-gard}} and {{ty-patch}}, and a railcar of auto parts racks with {{shock-gard}}",
-  "hidden": true,
+  "section_label": "Hero (solid) and the carousel's models",
+  "item": "container-text",
+  "label": "Model 2: text",
+  "text": "IBC totes, {{ty-gard}} and {{ty-patch}}",
+  "hidden": false,
   "is_link": false,
   "href": null,
   "sort": 240,
@@ -6618,14 +6618,44 @@
  {
   "doc": "applications",
   "section": "hero",
-  "section_label": "Hero (build carousel)",
-  "item": "crumb",
-  "label": "Breadcrumb",
-  "text": "Applications",
+  "section_label": "Hero (solid) and the carousel's models",
+  "item": "railcar",
+  "label": "Model 3: title",
+  "text": "Railcars",
   "hidden": false,
   "is_link": false,
   "href": null,
   "sort": 241,
+  "files": [
+   "src/pages/applications/index.astro"
+  ]
+ },
+ {
+  "doc": "applications",
+  "section": "hero",
+  "section_label": "Hero (solid) and the carousel's models",
+  "item": "railcar-text",
+  "label": "Model 3: text",
+  "text": "Auto parts racks, {{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 242,
+  "files": [
+   "src/pages/applications/index.astro"
+  ]
+ },
+ {
+  "doc": "applications",
+  "section": "hero",
+  "section_label": "Hero (solid) and the carousel's models",
+  "item": "models",
+  "label": "Drawings description (screen readers)",
+  "text": "Isometric drawings built as the page scrolls: an intermodal trailer with double-stacked totes and an ocean container on its truck with IBC totes, both secured with {{ty-gard}} and {{ty-patch}}, and a railcar of auto parts racks with {{shock-gard}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 243,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -6640,7 +6670,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 142,
+  "sort": 144,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -6655,7 +6685,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 143,
+  "sort": 145,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -6670,7 +6700,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 144,
+  "sort": 146,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -6685,7 +6715,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 345,
+  "sort": 347,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6700,7 +6730,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 346,
+  "sort": 348,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6715,7 +6745,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 347,
+  "sort": 349,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6730,7 +6760,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 348,
+  "sort": 350,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6745,7 +6775,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 349,
+  "sort": 351,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6760,7 +6790,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 350,
+  "sort": 352,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6775,7 +6805,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 351,
+  "sort": 353,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6790,7 +6820,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 352,
+  "sort": 354,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6805,7 +6835,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 353,
+  "sort": 355,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6820,7 +6850,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 354,
+  "sort": 356,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6835,7 +6865,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 355,
+  "sort": 357,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6850,7 +6880,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 356,
+  "sort": 358,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6865,7 +6895,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 357,
+  "sort": 359,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6880,7 +6910,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 358,
+  "sort": 360,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6895,7 +6925,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 359,
+  "sort": 361,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6910,7 +6940,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 360,
+  "sort": 362,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6925,7 +6955,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 361,
+  "sort": 363,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6940,7 +6970,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 362,
+  "sort": 364,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6955,7 +6985,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 363,
+  "sort": 365,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6970,7 +7000,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 364,
+  "sort": 366,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -6985,7 +7015,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 365,
+  "sort": 367,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7000,7 +7030,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 366,
+  "sort": 368,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7015,7 +7045,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 367,
+  "sort": 369,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7030,7 +7060,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 368,
+  "sort": 370,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7045,7 +7075,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 369,
+  "sort": 371,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7060,7 +7090,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 170,
+  "sort": 172,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7075,7 +7105,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 171,
+  "sort": 173,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7090,7 +7120,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 272,
+  "sort": 274,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7105,7 +7135,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 273,
+  "sort": 275,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7120,7 +7150,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 274,
+  "sort": 276,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7135,7 +7165,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 375,
+  "sort": 377,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7150,7 +7180,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 376,
+  "sort": 378,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7165,7 +7195,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 377,
+  "sort": 379,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7180,7 +7210,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 378,
+  "sort": 380,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7195,7 +7225,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 379,
+  "sort": 381,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7210,7 +7240,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 280,
+  "sort": 282,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7225,7 +7255,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 281,
+  "sort": 283,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7240,7 +7270,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 282,
+  "sort": 284,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7255,7 +7285,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 283,
+  "sort": 285,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7270,7 +7300,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 284,
+  "sort": 286,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7285,7 +7315,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 285,
+  "sort": 287,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7300,7 +7330,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 186,
+  "sort": 188,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7315,7 +7345,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 287,
+  "sort": 289,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7330,7 +7360,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 288,
+  "sort": 290,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -7345,7 +7375,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 189,
+  "sort": 191,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7360,7 +7390,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 190,
+  "sort": 192,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7375,7 +7405,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 291,
+  "sort": 293,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7390,7 +7420,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 292,
+  "sort": 294,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7405,7 +7435,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 293,
+  "sort": 295,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7420,7 +7450,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 494,
+  "sort": 496,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7435,7 +7465,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 495,
+  "sort": 497,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7450,7 +7480,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 496,
+  "sort": 498,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7465,7 +7495,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 497,
+  "sort": 499,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7480,7 +7510,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 498,
+  "sort": 400,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7495,7 +7525,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 499,
+  "sort": 401,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7510,7 +7540,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 400,
+  "sort": 402,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7525,7 +7555,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 401,
+  "sort": 403,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7540,7 +7570,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 402,
+  "sort": 404,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7555,7 +7585,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 403,
+  "sort": 405,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -7570,7 +7600,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 104,
+  "sort": 106,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7585,7 +7615,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 105,
+  "sort": 107,
   "files": [
    "src/pages/products/shock-gard/index.astro",
    "src/pages/products/shock-gard/products.astro"
@@ -7601,7 +7631,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 406,
+  "sort": 408,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7616,7 +7646,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 407,
+  "sort": 409,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7631,7 +7661,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 508,
+  "sort": 510,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7646,7 +7676,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 509,
+  "sort": 511,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7661,7 +7691,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 510,
+  "sort": 512,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -7676,7 +7706,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 711,
+  "sort": 713,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7691,7 +7721,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 712,
+  "sort": 714,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7706,7 +7736,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 813,
+  "sort": 815,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7721,7 +7751,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 914,
+  "sort": 916,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7736,7 +7766,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 915,
+  "sort": 917,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7751,7 +7781,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 916,
+  "sort": 918,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7766,7 +7796,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 917,
+  "sort": 919,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7781,7 +7811,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 918,
+  "sort": 920,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7796,7 +7826,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 919,
+  "sort": 921,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7811,7 +7841,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 920,
+  "sort": 922,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7826,7 +7856,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 921,
+  "sort": 923,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7841,7 +7871,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 922,
+  "sort": 924,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -7856,7 +7886,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 123,
+  "sort": 125,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -7871,7 +7901,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 124,
+  "sort": 126,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -7886,7 +7916,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 225,
+  "sort": 227,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -7901,7 +7931,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 126,
+  "sort": 128,
   "files": [
    "src/pages/products/ty-gard/index.astro"
   ]
@@ -7916,7 +7946,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 127,
+  "sort": 129,
   "files": [
    "src/pages/products/ty-gard/index.astro",
    "src/pages/products/ty-gard/products.astro"
@@ -7932,7 +7962,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 128,
+  "sort": 130,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -7947,7 +7977,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 129,
+  "sort": 131,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -7962,7 +7992,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 230,
+  "sort": 232,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -7977,7 +8007,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 931,
+  "sort": 933,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -7992,7 +8022,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 932,
+  "sort": 934,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -8007,7 +8037,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 433,
+  "sort": 435,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -8022,7 +8052,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 434,
+  "sort": 436,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -8037,7 +8067,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 435,
+  "sort": 437,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -8052,7 +8082,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 136,
+  "sort": 138,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -8067,7 +8097,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 137,
+  "sort": 139,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -8082,7 +8112,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 238,
+  "sort": 240,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -8097,7 +8127,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 239,
+  "sort": 241,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -8112,7 +8142,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 140,
+  "sort": 142,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8127,7 +8157,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 141,
+  "sort": 143,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8142,7 +8172,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 242,
+  "sort": 244,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8157,7 +8187,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 243,
+  "sort": 245,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8172,7 +8202,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#approvals",
-  "sort": 244,
+  "sort": 246,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8187,7 +8217,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 345,
+  "sort": 347,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8202,7 +8232,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 346,
+  "sort": 348,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8217,7 +8247,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 347,
+  "sort": 349,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8232,7 +8262,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 448,
+  "sort": 450,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8247,7 +8277,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 449,
+  "sort": 451,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8262,7 +8292,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 450,
+  "sort": 452,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8277,7 +8307,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 551,
+  "sort": 553,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8292,7 +8322,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 552,
+  "sort": 554,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8307,7 +8337,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 553,
+  "sort": 555,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8322,7 +8352,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/resources/load-planner/",
-  "sort": 554,
+  "sort": 556,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8337,7 +8367,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 555,
+  "sort": 557,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8352,7 +8382,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 556,
+  "sort": 558,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8367,7 +8397,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 657,
+  "sort": 659,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8382,7 +8412,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 658,
+  "sort": 660,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8397,7 +8427,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 659,
+  "sort": 661,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -8412,7 +8442,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/homepage-d/#contact",
-  "sort": 360,
+  "sort": 362,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8427,7 +8457,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 361,
+  "sort": 363,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8442,7 +8472,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 362,
+  "sort": 364,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8457,7 +8487,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 363,
+  "sort": 365,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8472,7 +8502,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 364,
+  "sort": 366,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8487,7 +8517,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 365,
+  "sort": 367,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8502,7 +8532,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 366,
+  "sort": 368,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8517,7 +8547,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 167,
+  "sort": 169,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8532,7 +8562,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 168,
+  "sort": 170,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8547,7 +8577,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 269,
+  "sort": 271,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8562,7 +8592,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 270,
+  "sort": 272,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8577,7 +8607,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#planner",
-  "sort": 271,
+  "sort": 273,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -8592,7 +8622,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 372,
+  "sort": 374,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]

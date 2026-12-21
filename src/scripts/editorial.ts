@@ -74,7 +74,7 @@ function blocks(root: HTMLElement): Block[] {
   const vh = window.innerHeight;
   const max = document.documentElement.scrollHeight - vh;
   const els = [
-    root.querySelector<HTMLElement>('.solid, .hero, .phero, .bhero'),
+    root.querySelector<HTMLElement>('.solid, .hero, .phero'),
     ...Array.from(root.querySelectorAll<HTMLElement>('main > section')),
     root.querySelector<HTMLElement>('footer'),
   ].filter((el): el is HTMLElement => !!el && el.offsetHeight > 0);
