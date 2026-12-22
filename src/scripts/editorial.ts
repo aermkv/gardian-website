@@ -62,13 +62,18 @@ function scrollToY(y: number): void {
  *   one step (one person) inside it; after the last step the next gesture glides on to the next section;
  * - pinned sequences without steps (the timeline, the roadmap, the trip map) play freely under the gesture and rest
  *   on their last frame; the next gesture moves on to the next section. Going up they play back and carry straight on
- *   to the stop above (no rest on a first frame).
+ *   to the stop above (no rest on a first frame). They have a speed limit (Anton 2026-12-22, a hard swipe ran the trip
+ *   map in 0.4 s): however hard the swipe, going down a sequence takes at least PACE seconds per screen of its scroll
+ *   and never less than PACE_MIN; back up it may go twice as fast. Slower scrolling is untouched. A swipe made while the
+ *   page is still gliding to a sequence, or to its last frame, can't skip past it.
  *
  * Smoothness: a glide eases out from the gesture's speed (no slow start), takes 0.65–1.1 s depending on the distance,
  * and never locks the page: a fresh gesture during a glide retargets it to the stop after the one it is heading for,
  * so quick swipes chain without a stall. The tail of a gesture (trackpad momentum) is swallowed once it has moved a
  * stop, so it can't run on. A gesture starts after a pause in wheel events or when the wheel delta jumps up again.
  */
+const PACE = 1.1;
+const PACE_MIN = 2.8;
 interface Block { top: number; h: number; pinned: boolean; end: number; steps: number[]; slow: number }
 function blocks(root: HTMLElement): Block[] {
   const vh = window.innerHeight;
@@ -105,6 +110,7 @@ function initSmooth(root: HTMLElement): void {
   let spent = false; // the current gesture has already moved the page a stop
   let lastWheel = 0;
   let lastAbs = 0;
+  let lastDir = 0;
   let peak = 0; // the largest delta of the current gesture
   let spentAt = 0;
   let restUntil = 0; // after resting on a sequence's last frame, gestures wait a moment
@@ -130,7 +136,23 @@ function initSmooth(root: HTMLElement): void {
       },
     });
   };
-  const decide = (dy: number): boolean => {
+  // the speed limit inside a free sequence: scroll "allowance" builds up with time, at most 0.2 s of it, and what a
+  // gesture asks for beyond it is dropped
+  let allowance = 0;
+  let allowedAt = 0;
+  const limit = (dy: number, seq: Block): number => {
+    const now = performance.now();
+    const span = seq.end - seq.top;
+    const seconds = Math.max(PACE_MIN, (PACE * span) / window.innerHeight);
+    const speed = (span / seconds / 1000) * (dy < 0 ? 2 : 1); // px per ms
+    allowance = Math.min(speed * 200, allowance + speed * (now - allowedAt));
+    allowedAt = now;
+    const move = Math.min(Math.abs(dy), allowance);
+    allowance -= move;
+    return Math.sign(dy) * move;
+  };
+  const decide = (data: { deltaY: number }): boolean => {
+    let dy = data.deltaY;
     // true: let Lenis scroll this event itself (inside a free pinned sequence)
     // where the page is heading: the glide's goal, or Lenis's own target while it scrolls freely
     const y = gliding ? goal : l.targetScroll;
@@ -139,7 +161,14 @@ function initSmooth(root: HTMLElement): void {
     const max = document.documentElement.scrollHeight - vh;
     // inside a pinned sequence without steps: free, until it would run past an end
     const seq = !gliding && list.find((b) => b.pinned && !b.steps.length && y >= b.top - 2 && y <= b.end + 2);
+    // on the way to a sequence, or to its last frame: it plays before anything else
+    const plays = (b: Block) => b.pinned && (!b.steps.length || b.slow > 0);
+    if (gliding && dy > 0 && list.some((b) => plays(b) && (Math.abs(goal - b.top) < 2 || Math.abs(goal - b.end) < 2))) {
+      spent = true;
+      return false;
+    }
     if (seq) {
+      dy = data.deltaY = limit(dy, seq); // Lenis scrolls by the limited amount
       const atEnd = y >= seq.end - 2;
       const atStart = y <= seq.top + 2;
       // reached the end by scrolling freely, without a rest yet: rest here before moving on (going down only; going
@@ -207,18 +236,26 @@ function initSmooth(root: HTMLElement): void {
       const abs = Math.abs(dy);
       // a new gesture: after a pause, or a fresh swipe on top of the fading momentum of the last one (the delta jumps
       // up again after it had dropped well below its peak; not the ramp-up at the start of a swipe)
-      const pause = now - lastWheel > 160;
+      // (by the events' own timestamps: a busy page, e.g. a 3D viewer starting up, can't fake a pause and turn one swipe
+      // into two)
+      const stamp = e.timeStamp || now;
+      // after a gap, input still fading in the same direction is the same swipe arriving late (as in scroll-steps.ts); a
+      // new swipe starts small and grows, a mouse wheel's notches repeat the same size
+      const gap = stamp - lastWheel;
+      const lateTail = spent && Math.sign(dy) === lastDir && gap < 1500 && abs < lastAbs && abs > 2;
+      const pause = gap > 160 && !lateTail;
       const reswipe = spent && now - spentAt > 220 && abs > 14 && abs > lastAbs * 1.6 && lastAbs < peak * 0.4;
       if (pause || reswipe) {
         spent = false;
         peak = 0;
       }
       peak = Math.max(peak, abs);
-      lastWheel = now;
+      lastWheel = stamp;
       lastAbs = abs;
+      lastDir = Math.sign(dy);
       if (now < restUntil) spent = true; // resting on a last frame: this gesture is spent
       let own = false;
-      if (!spent && abs >= 1) own = decide(dy);
+      if (!spent && abs >= 1) own = decide(data);
       if (!own) e.preventDefault(); // nothing moves the page but the glide
       return own;
     },

@@ -28,9 +28,11 @@ interface Props {
   hold?: number;
   /** with hold: Glide & Hold stops (one per gesture) instead of free play */
   steps?: number;
+  /** Seconds each step takes going down, however fast the gesture (default: the normal glide). */
+  glide?: number;
 }
 
-const { id, short, n, total, side = 'left', tone = 'neutral', media = 'image', image, caption, heading, text = [], link, hold, steps } = Astro.props;
+const { id, short, n, total, side = 'left', tone = 'neutral', media = 'image', image, caption, heading, text = [], link, hold, steps, glide } = Astro.props;
 const pad = (v: number) => String(v).padStart(2, '0');
 const headingId = `${id}-heading`;
 ---
@@ -40,6 +42,7 @@ const headingId = `${id}-heading`;
   style={hold ? `--hold:${hold}` : undefined}
   data-hold={hold ? '' : undefined}
   data-steps={hold && steps ? steps : undefined}
+  data-glide={hold && steps && glide ? glide : undefined}
   id={id}
   aria-labelledby={headingId}
   data-slide={short}
