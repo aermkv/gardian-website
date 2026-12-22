@@ -48,6 +48,8 @@ export function initPinnedNav(root: HTMLElement): void {
       // The detection line sits just inside the bar's lower edge.
       const line = (bar.offsetHeight || 64) - 1;
       const dark = darkSections.some((section) => {
+        // data-nav-theme-wide: dark on desktop only (the Load Planner band is light on phones)
+        if (section.hasAttribute('data-nav-theme-wide') && window.innerWidth < 1024) return false;
         const rect = section.getBoundingClientRect();
         return rect.top <= line && rect.bottom > line;
       });

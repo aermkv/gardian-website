@@ -13,7 +13,7 @@ import BuildCarousel from '../../components/editorial/BuildCarousel.astro';
 import ProductsPanel from '../../components/homepage/ProductsPanel.astro';
 import CaseStudy from '../../components/homepage/CaseStudy.astro';
 import GridRules from '../../components/homepage/GridRules.astro';
-import Icon from '../../components/homepage/Icon.astro';
+import ContactBlock from '../../components/homepage/ContactBlock.astro';
 import TopicGrid from '../../components/product/TopicGrid.astro';
 import { getHomepage, getTexts } from '../../lib/content';
 import { homepageUiKeys } from '../../lib/homepage-ui';
@@ -24,8 +24,8 @@ const T = copy('applications');
 
 // Applications hub, /applications/ (sitemap URL): the solid hero, the build carousel (the three isometric loads from the
 // "2026 by the numbers" LinkedIn video), then the sections planned in the sitemap (Anton 2026-12-22): the transport units
-// as a 3D viewer, the five applications, the inquiry panel, considerations, an image pair, recommended products and
-// related reading. Copy is a first draft; the case study is a placeholder, as on the brand pages.
+// as a 3D viewer, the five applications, the Load Planner (in place of the sitemap's inquiry panel), considerations,
+// an image pair, recommended products and related reading. Copy is a first draft; the case study is a placeholder, as on the brand pages.
 const locale = 'en';
 const content = await getHomepage(locale);
 const ui = await getTexts(locale, homepageUiKeys);
@@ -35,7 +35,6 @@ const headerLabels = {
   menuClose: ui['menu-close'],
   mainNavigation: ui['main-navigation'],
 };
-const inquireCta = T('inquire.cta', 'Inquire about your securement solution', { label: 'CTA' });
 // Left panel of the 3D viewer: transport units; which Tech Hub scenes each one loads is in TRANSPORT_UNITS.
 const units = [
   { id: 'container-20', title: T('units.container-20-title', '20′ Ocean Container', { label: '20′ container: title' }), text: T('units.container-20', 'IBCs, bulk bags, boxes and drums, held to the container walls.', { label: '20′ container' }) },
@@ -101,17 +100,14 @@ const units = [
               { title: T('cargo.palletized-title', 'Palletized', { label: 'Palletized: title' }), text: T('cargo.palletized', 'Boxes, bags, cans and cases, with the gaps between pallets under control.', { label: 'Palletized' }) },
             ]}
           />
-          <section class="band apps-ask" id="inquire" aria-labelledby="inquire-heading" data-nav-theme="dark">
-            <div class="frame apps-ask__frame">
-              <GridRules tone="dark" hlines={[106]} />
-              <h2 class="apps-ask__heading" id="inquire-heading" data-reveal>{T('inquire.heading', 'Don’t see your load? We’ve probably secured it.', { label: 'Heading' })}</h2>
-              <p class="apps-ask__text" data-reveal style="--reveal-order: 1">{T('inquire.text', 'Tell us what you ship, how it’s packed and where it’s going. A Gardian specialist will recommend a securement plan.', { label: 'Text' })}</p>
-              <a class="apps-ask__cta" href="#inquiry" data-preview-link data-reveal style="--reveal-order: 2">
-                <span class="hover-weight" data-text={inquireCta}>{inquireCta}</span>
-                <Icon name="arrow" class="apps-ask__arrow" />
-              </a>
-            </div>
-          </section>
+          <ContactBlock
+            heading={T('planner.heading', 'Don’t see your load? Tell us what you’re shipping.', { label: 'Heading' })}
+            links={content.contact.links}
+            border={1}
+            bottom={127}
+            variant="c"
+            headline
+          />
           <TopicGrid
             id="considerations"
             caption={T('considerations.caption', 'Considerations', { label: 'Caption' })}
@@ -197,45 +193,18 @@ const units = [
 </BaseLayout>
 
 <style>
-  /* Inquiry panel: the build carousel's indigo, so the page's two dark moments belong together */
-  .apps-ask {
-    background:
-      radial-gradient(60% 80% at 50% 0%, rgba(88, 58, 150, 0.6), rgba(88, 58, 150, 0) 70%),
-      linear-gradient(180deg, #1c1236, #0e081c);
-    color: #f3f1ed;
-  }
   .apps-pair {
     background: #202020;
     color: var(--color-lilac);
   }
-  .apps-ask__heading,
-  .apps-ask__text,
   .apps-pair__heading,
   .apps-pair__item {
     margin: 0;
   }
-  .apps-ask__heading,
   .apps-pair__heading {
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.01em;
-  }
-  .apps-ask__text {
-    font-weight: var(--weight-light);
-    line-height: 1.35;
-  }
-  .apps-ask__cta {
-    --hover-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    color: #88d3ff;
-    font-weight: var(--weight-medium);
-    text-decoration: none;
-  }
-  .apps-ask__cta :global(.apps-ask__arrow) {
-    flex: none;
-    width: 1em;
-    height: 0.85em;
   }
   .apps-pair__item img {
     display: block;
@@ -258,32 +227,9 @@ const units = [
     }
   }
   @media (min-width: 1024px) {
-    .apps-ask__frame,
     .apps-pair__frame {
       box-sizing: border-box;
       height: calc(900 * var(--u));
-    }
-    .apps-ask__frame {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: calc(28 * var(--u));
-      padding-inline: calc(120 * var(--u));
-    }
-    .apps-ask__heading {
-      width: calc(900 * var(--u));
-      font-size: calc(61 * var(--u));
-      line-height: 1.1;
-    }
-    .apps-ask__text {
-      width: calc(620 * var(--u));
-      font-size: calc(20 * var(--u));
-    }
-    .apps-ask__cta {
-      gap: calc(14 * var(--u));
-      margin-top: calc(12 * var(--u));
-      font-size: calc(25 * var(--u));
     }
     .apps-pair__heading {
       position: absolute;
@@ -309,22 +255,11 @@ const units = [
     }
   }
   @media (max-width: 1023.98px) {
-    .apps-ask__frame,
     .apps-pair__frame {
       display: flex;
       flex-direction: column;
       gap: 20px;
       padding: 72px 24px;
-    }
-    .apps-ask__heading {
-      font-size: 34px;
-    }
-    .apps-ask__text {
-      font-size: 17px;
-    }
-    .apps-ask__cta {
-      gap: 10px;
-      font-size: 18px;
     }
     .apps-pair__heading {
       font-size: 28px;
