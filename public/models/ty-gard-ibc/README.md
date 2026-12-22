@@ -24,3 +24,6 @@ application buttons — `boxes_with_pallets`, `totes_double_stacked`, `fibc`, `m
 `palletized_drums`, `shuttles` (plus `ibc` above): every glTF, its .bin and the maps it references, copied unchanged
 from `interactive_website_2.0/models`. Scene lists and cameras: `TY_GARD_APPLICATIONS` in
 `src/scripts/homepage/ty-gard-3d.config.ts`.
+
+**2026-12-22 — transport units (Applications page).** Tech Hub options `boxes_with_pallets_40` (0036-0041) and `reefer` (0042-0047), with their maps and baked shadows,
+copied unchanged from www.gardiantechhub.com. Scene lists: `UNIT_APPLICATIONS` in `src/scripts/homepage/ty-gard-3d.config.ts`.

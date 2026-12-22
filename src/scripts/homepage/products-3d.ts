@@ -12,7 +12,7 @@
  * layer out or in.
  */
 import type { TyGardLayer } from './ty-gard-3d';
-import { PRODUCT_APPLICATIONS, PRODUCT_SCENES } from './ty-gard-3d.config';
+import { applicationScenes, PRODUCT_SCENES } from './ty-gard-3d.config';
 
 const HINT_DELAY_MS = 500;
 const ZOOM_HOLD_DELAY_MS = 250;
@@ -230,7 +230,7 @@ function initFigure(figure: HTMLElement): void {
   // Variant C: the card opens on its default application scene and its application buttons swap it.
   // Variant C: each product card (Ty-Gard, Shock-Gard) has its own application buttons for this figure.
   const productId = figure.dataset.productScene ?? 'ty-gard';
-  const applications = figure.dataset.application ? (PRODUCT_APPLICATIONS[productId]?.scenes ?? []) : [];
+  const applications = figure.dataset.application ? applicationScenes(productId) : [];
   const appButtons = figure.dataset.application
     ? Array.from(document.querySelectorAll<HTMLButtonElement>(`[data-ty-gard-app][data-app-product="${productId}"]`))
     : [];

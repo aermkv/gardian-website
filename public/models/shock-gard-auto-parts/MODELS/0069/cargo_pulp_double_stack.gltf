@@ -1,0 +1,445 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "babylon.js glTF exporter for 3dsmax 2020 v20251022.3"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "mesh": 0,
+      "translation": [
+        -0.9131178,
+        1.16241825,
+        8.879142
+      ],
+      "name": "Object1273",
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 1,
+      "translation": [
+        -0.008532569,
+        3.48882747,
+        -4.529649
+      ],
+      "rotation": [
+        0.5,
+        -0.5,
+        0.50000006,
+        0.49999994
+      ],
+      "scale": [
+        1,
+        0.5553685,
+        1
+      ],
+      "name": "Object1274"
+    },
+    {
+      "mesh": 2,
+      "translation": [
+        -0.9131178,
+        1.16241825,
+        9.047791
+      ],
+      "name": "Object1275",
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mesh": 3,
+      "translation": [
+        -0.8850564,
+        4.26435375,
+        9.02524
+      ],
+      "rotation": [
+        0.49999994,
+        -0.50000006,
+        0.50000006,
+        0.49999994
+      ],
+      "scale": [
+        1,
+        0.5553685,
+        1
+      ],
+      "name": "Rectangle027"
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TEXCOORD_0": 3
+          },
+          "indices": 0,
+          "material": 0,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 0,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "Object1273"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 5,
+            "NORMAL": 6
+          },
+          "indices": 4,
+          "material": 1,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 1,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1
+              }
+            }
+          }
+        }
+      ],
+      "name": "Object1274"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 8,
+            "NORMAL": 9,
+            "TEXCOORD_0": 10
+          },
+          "indices": 7,
+          "material": 0,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 2,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            }
+          }
+        }
+      ],
+      "name": "Object1275"
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 12,
+            "NORMAL": 13
+          },
+          "indices": 11,
+          "material": 1,
+          "mode": 4,
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 3,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1
+              }
+            }
+          }
+        }
+      ],
+      "name": "Rectangle027"
+    }
+  ],
+  "accessors": [
+    {
+      "componentType": 5123,
+      "count": 17820,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 12960,
+      "max": [
+        2.2019314319370085,
+        3.1020901945406827,
+        -9.090654023097112
+      ],
+      "min": [
+        -0.4487216489028871,
+        1.550352543097113,
+        -18.21672057690289
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 12960,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 12960,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 6480,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 4594,
+      "max": [
+        4.32017068532259,
+        1.6337727963480433,
+        0.7779316753500578
+      ],
+      "min": [
+        -4.80996622532259,
+        -1.6337964953225905,
+        -0.7778414253225905
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 4594,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5123,
+      "count": 17424,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 12672,
+      "max": [
+        2.2020122306063605,
+        3.1022728471525367,
+        0.27468359023377964
+      ],
+      "min": [
+        -0.4487165622337789,
+        1.5503575097662212,
+        -8.76803789023378
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 12672,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    },
+    {
+      "componentType": 5126,
+      "count": 12672,
+      "type": "VEC2",
+      "name": "accessorUVs"
+    },
+    {
+      "componentType": 5123,
+      "count": 6336,
+      "type": "SCALAR",
+      "name": "accessorIndices"
+    },
+    {
+      "componentType": 5126,
+      "count": 4774,
+      "max": [
+        0.29924621477140967,
+        0.6146809075853024,
+        1.5531158777520564
+      ],
+      "min": [
+        -8.34899881477141,
+        -3.720789624771409,
+        -0.0023542535914093878
+      ],
+      "type": "VEC3",
+      "name": "accessorPositions"
+    },
+    {
+      "componentType": 5126,
+      "count": 4774,
+      "type": "VEC3",
+      "name": "accessorNormals"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 25574
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 25576,
+      "byteLength": 3778
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 29360,
+      "byteLength": 25461
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 54824,
+      "byteLength": 4113
+    }
+  ],
+  "buffers": [
+    {
+      "name": "cargo_pulp_double_stack",
+      "byteLength": 58944,
+      "uri": "cargo_pulp_double_stack.bin"
+    }
+  ],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1,
+          "texCoord": 0
+        },
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "normalTexture": {
+        "index": 0,
+        "scale": 0.3,
+        "texCoord": 0
+      },
+      "doubleSided": true,
+      "name": "Material #2097697376",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.03529412,
+          0.03529412,
+          0.03529412,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      },
+      "doubleSided": true,
+      "name": "Material #2097697377",
+      "extras": {
+        "babylonSeparateCullingPass": false
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE"
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0,
+      "name": "paper_normal_002.jpg"
+    },
+    {
+      "sampler": 0,
+      "source": 1,
+      "name": "paper_diffuse_003.jpg"
+    }
+  ],
+  "images": [
+    {
+      "name": "paper_normal_002",
+      "uri": "../MAPS/paper_normal_002.jpg"
+    },
+    {
+      "name": "paper_diffuse_003",
+      "uri": "../MAPS/paper_diffuse_003.jpg"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "extensionsRequired": [
+    "KHR_draco_mesh_compression"
+  ],
+  "extensionsUsed": [
+    "KHR_draco_mesh_compression"
+  ]
+}

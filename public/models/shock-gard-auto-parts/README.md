@@ -15,3 +15,6 @@ project was modified.
 
 The HDRI is shared with the Ty-Gard scene (`../ty-gard-ibc/hdr/`). Viewer settings: `SHOCK_GARD_SCENE` in
 `src/scripts/homepage/ty-gard-3d.config.ts`. To refresh the scene, copy the same files again from the Tech Hub project.
+
+**2026-12-22 — transport units (Applications page).** Tech Hub options `pulp` (0067-0070) and `kegs` (0060), with their maps and baked shadows,
+copied unchanged from www.gardiantechhub.com. Scene lists: `UNIT_APPLICATIONS` in `src/scripts/homepage/ty-gard-3d.config.ts`.

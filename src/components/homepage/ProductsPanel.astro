@@ -42,7 +42,7 @@ const isC = variant === 'c';
 // The scene of the first product is shown first; opening another product with a scene swaps it (products-3d.ts).
 const unitRows = (units ?? []).map((unit) => {
   const { product, scenes } = TRANSPORT_UNITS.find((u) => u.id === unit.id)!;
-  return { ...unit, product, loads: scenes.map((id) => PRODUCT_APPLICATIONS[product].scenes.find((app) => app.id === id)!) };
+  return { ...unit, product, loads: scenes.map((id) => applicationScenes(product).find((app) => app.id === id)!) };
 });
 const firstScene = unitRows[0]?.product ?? items.find((item) => item.scene)?.id;
 /** The application a viewer opens on: with units, the first load of the first unit it shows. */
@@ -58,7 +58,7 @@ const applicationsOf = (id: string) => {
   const entry = isC ? PRODUCT_APPLICATIONS[id] : undefined;
   return entry && studio ? { ...entry, default: entry.studioDefault ?? entry.default } : entry;
 };
-import { PRODUCT_APPLICATIONS, TRANSPORT_UNITS } from '../../scripts/homepage/ty-gard-3d.config';
+import { applicationScenes, PRODUCT_APPLICATIONS, TRANSPORT_UNITS } from '../../scripts/homepage/ty-gard-3d.config';
 import { versioned } from '../../lib/asset-versions';
 import { copy } from '../../lib/cms';
 const HPC = copy('homepage');

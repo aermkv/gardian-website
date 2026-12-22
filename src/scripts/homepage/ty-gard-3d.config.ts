@@ -568,6 +568,92 @@ export const PRODUCT_APPLICATIONS: Record<string, { scenes: readonly Application
 };
 
 /**
+ * More Tech Hub options, only for the Applications page's transport units (the homepage buttons stay as they are);
+ * models copied unchanged from gardiantechhub.com, 2026-12-22. Pulp shows both tiers of the option.
+ */
+const UNIT_APPLICATIONS: Record<TransportUnit['product'], readonly ApplicationScene[]> = {
+  'ty-gard': [
+    {
+      id: 'boxes_with_pallets_40',
+      label: 'Palletized Boxes',
+      base: '/models/ty-gard-ibc/',
+      models: [
+        { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+        { name: 'Trailer', file: 'MODELS/0036/trailer_for_container_40.gltf' },
+        { name: 'Container bottom', file: 'MODELS/0037/container_40_bottom.gltf' },
+        { name: 'Cargo', file: 'MODELS/0039/cargo_40_boxes_with_pallets.gltf', layer: 'cargo' },
+        { name: 'Ty-Gard', file: 'MODELS/0040/ty_gard_40_boxes_with_pallets.gltf', layer: 'ty-gard' },
+        { name: 'Ty-Patch', file: 'MODELS/0041/ty_patch_40_boxes_with_pallets.gltf', layer: 'ty-patch' },
+        { name: 'Container Walls', file: 'MODELS/0038/container_40_top.gltf', layer: 'container', mipmaps: 9729 },
+      ],
+      scale: 1,
+      startCameraPosition: [4.88, 4.33, 11.79],
+      startCameraTarget: [1.68, 2.17, 4.92],
+      cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+      bakedShadow: { url: '/models/ty-gard-ibc/shadows/container_40.webp', center: [1.2283, -1.491], size: [8.0493, 18.2602], opacity: 1 },
+    },
+    {
+      id: 'reefer',
+      label: 'Bulk Bins',
+      base: '/models/ty-gard-ibc/',
+      models: [
+        { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+        { name: 'Trailer', file: 'MODELS/0021/trailer_for_container_close_cab.gltf', offset: CONTAINER_OFFSET },
+        { name: 'Reefer bottom', file: 'MODELS/0042/reffer_bottom.gltf', offset: CONTAINER_OFFSET },
+        { name: 'Cargo', file: 'MODELS/0044/cargo_reefer.gltf', layer: 'cargo', offset: CONTAINER_OFFSET },
+        { name: 'Ty-Gard', file: 'MODELS/0046/ty_gard_reefer_02.gltf', layer: 'ty-gard', offset: CONTAINER_OFFSET },
+        { name: 'Ty-Patch', file: 'MODELS/0047/ty_patch_reefer_02.gltf', layer: 'ty-patch', offset: CONTAINER_OFFSET },
+        { name: 'Trailer Walls', file: 'MODELS/0043/reffer_top.gltf', layer: 'container', mipmaps: 9729, offset: CONTAINER_OFFSET },
+      ],
+      scale: 1,
+      startCameraPosition: [5.98, 5.21, 7.09],
+      startCameraTarget: [1.77, 2.05, -0.13],
+      cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+      bakedShadow: { url: '/models/ty-gard-ibc/shadows/reefer_container.webp', center: [1.2283, -4.3429], size: [8.0493, 12.5564], opacity: 1 },
+    },
+  ],
+  'shock-gard': [
+    {
+      id: 'pulp',
+      label: 'Pulp Bales',
+      base: '/models/shock-gard-auto-parts/',
+      models: [
+        { name: 'TTX Railcar', file: 'MODELS/0048/railcar_ttx_bottom.gltf' },
+        { name: 'Cargo, lower tier', file: 'MODELS/0067/cargo_pulp_single_stack.gltf', layer: 'cargo' },
+        { name: 'Shock-Gard, lower tier', file: 'MODELS/0068/shock_gard_pulp_single_stack.gltf', layer: 'shock-gard' },
+        { name: 'Cargo, upper tier', file: 'MODELS/0069/cargo_pulp_double_stack.gltf', layer: 'cargo' },
+        { name: 'Shock-Gard, upper tier', file: 'MODELS/0070/shock_gard_pulp_double_stack.gltf', layer: 'shock-gard' },
+        { name: 'TTX Railcar Walls', file: 'MODELS/0049/railcar_ttx_top.gltf', layer: 'railcar' },
+      ],
+      scale: 0.7,
+      startCameraPosition: SHOCK_GARD_SCENE.startCameraPosition,
+      startCameraTarget: SHOCK_GARD_SCENE.startCameraTarget,
+      bakedShadow: BAKED_SHADOW_RAILCAR_TTX,
+    },
+    {
+      id: 'kegs',
+      label: 'Beverage Kegs',
+      base: '/models/shock-gard-auto-parts/',
+      models: [
+        { name: 'Reefer Railcar', file: 'MODELS/0057/railcar_reefer_bottom.gltf' },
+        { name: 'Cargo', file: 'MODELS/0060/cargo_kegs.gltf', layer: 'cargo' },
+        { name: 'Shock-Gard', file: 'MODELS/0053/shock_gard_palletized_cans.gltf', layer: 'shock-gard' },
+        { name: 'Reefer Railcar Walls', file: 'MODELS/0058/railcar_reefer_top.gltf', layer: 'railcar' },
+      ],
+      scale: 0.7,
+      startCameraPosition: SHOCK_GARD_SCENE.startCameraPosition,
+      startCameraTarget: SHOCK_GARD_SCENE.startCameraTarget,
+      bakedShadow: { url: '/models/shock-gard-auto-parts/shadows/railcar_reefer.webp', center: [-0.0179, -0.0742], size: [5.0465, 17.5097], opacity: 1 },
+    },
+  ],
+};
+/** Every application scene a product's viewer can load: the homepage buttons' and the transport units'. */
+export const applicationScenes = (product: string): readonly ApplicationScene[] => [
+  ...(PRODUCT_APPLICATIONS[product]?.scenes ?? []),
+  ...(UNIT_APPLICATIONS[product as TransportUnit['product']] ?? []),
+];
+
+/**
  * Transport units of the Applications page (Anton 2026-12-22: "show 6 or 7 transport unit types in the left panel …
  * and load the corresponding models"): the same Tech Hub scenes grouped by the vehicle they load. `product` is the card
  * scene that shows them (its viewer and layer buttons); `scenes` are application ids of that product, first = opened.
@@ -580,7 +666,9 @@ export interface TransportUnit {
 }
 export const TRANSPORT_UNITS: readonly TransportUnit[] = [
   { id: 'container-20', product: 'ty-gard', scenes: ['ibc', 'fibc', 'boxes_with_pallets', 'loose_drums', 'palletized_drums'] },
+  { id: 'container-40', product: 'ty-gard', scenes: ['boxes_with_pallets_40'] },
   { id: 'dry-van', product: 'ty-gard', scenes: ['totes_double_stacked', 'mobile_carts', 'shuttles'] },
-  { id: 'boxcar', product: 'shock-gard', scenes: ['auto_parts', 'multi_layer_roll_paper', '50_lbs_bags', 'palletized_cans', 'bins'] },
-  { id: 'reefer-railcar', product: 'shock-gard', scenes: ['palletized_cases'] },
+  { id: 'reefer-trailer', product: 'ty-gard', scenes: ['reefer'] },
+  { id: 'boxcar', product: 'shock-gard', scenes: ['auto_parts', 'multi_layer_roll_paper', 'pulp', '50_lbs_bags', 'palletized_cans', 'bins'] },
+  { id: 'reefer-railcar', product: 'shock-gard', scenes: ['palletized_cases', 'kegs'] },
 ];
