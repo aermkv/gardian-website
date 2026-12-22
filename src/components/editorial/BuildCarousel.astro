@@ -47,7 +47,7 @@ const last = (s: { base: string; count: number }) => `${s.base}f${String(s.count
     <h2 class="visually-hidden" id={`${id}-heading`}>{heading}</h2>
     <div class="bhero__models" role="img" aria-label={label}>
       {seqs.map((s, i) => (
-        <div class="bhero__model" data-build-model={i} data-frames-base={s.base} data-frames-count={s.count} data-on={i === 0 ? '' : undefined}>
+        <div class="bhero__model" data-build-model={i} data-frames-base={s.base} data-frames-count={s.count} data-zoom="1.45" data-on={i === 0 ? '' : undefined}>
           {s.count > 0 && <img class="bhero__poster" src={last(s)} alt="" decoding="async" loading="lazy" />}
           <canvas class="bhero__canvas"></canvas>
         </div>

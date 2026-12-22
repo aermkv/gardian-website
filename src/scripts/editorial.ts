@@ -891,7 +891,11 @@ function frameCanvas(box: HTMLElement) {
     }
     if (i >= count || i === shown || !ctx || !canvas) return;
     const img = frames[i]!;
-    const s = Math.min(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+    // the frames are square with room round the model; on a wide box they're drawn larger (data-zoom, up to it),
+    // which only crops the faded margins (Anton 2026-12-22: the models a little larger)
+    const zmax = Number(box.dataset.zoom ?? 1);
+    const z = Math.min(zmax, Math.max(1, (canvas.width / canvas.height) * 0.75));
+    const s = Math.min(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight) * z;
     const dw = img.naturalWidth * s;
     const dh = img.naturalHeight * s;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
