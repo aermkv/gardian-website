@@ -67,13 +67,15 @@ function scrollToY(y: number): void {
  *   and never less than PACE_MIN; back up it may go twice as fast. Slower scrolling is untouched. A swipe made while the
  *   page is still gliding to a sequence, or to its last frame, can't skip past it.
  *
- * Smoothness: a glide eases out from the gesture's speed (no slow start), takes 0.65–1.1 s depending on the distance,
+ * Smoothness: a glide eases out from the gesture's speed (no slow start), takes 0.5–0.85 s depending on the distance,
  * and never locks the page: a fresh gesture during a glide retargets it to the stop after the one it is heading for,
  * so quick swipes chain without a stall. The tail of a gesture (trackpad momentum) is swallowed once it has moved a
  * stop, so it can't run on. A gesture starts after a pause in wheel events or when the wheel delta jumps up again.
  */
-const PACE = 1.1;
-const PACE_MIN = 2.8;
+const PACE = 0.74;
+const PACE_MIN = 1.85;
+/** ms a sequence rests on its last frame before the next gesture counts */
+const REST = 540;
 interface Block { top: number; h: number; pinned: boolean; end: number; steps: number[]; slow: number }
 function blocks(root: HTMLElement): Block[] {
   const vh = window.innerHeight;
@@ -123,16 +125,16 @@ function initSmooth(root: HTMLElement): void {
     spent = true;
     spentAt = performance.now();
     goal = target;
-    if (slow) restUntil = performance.now() + slow * 1000 + 700; // no gesture cuts a slow step short
+    if (slow) restUntil = performance.now() + slow * 1000 + REST; // no gesture cuts a slow step short
     l.scrollTo(target, {
-      duration: slow || 0.65 + 0.45 * Math.min(1, dist / window.innerHeight),
+      duration: slow || 0.5 + 0.35 * Math.min(1, dist / window.innerHeight),
       // ease-out: the glide picks up the gesture's speed at once and settles softly (a slow step: a gentler curve, so
       // the animation it plays keeps moving to the end)
       easing: slow ? (t: number) => Math.sin((t * Math.PI) / 2) : (t: number) => 1 - Math.pow(1 - t, 4),
       force: true,
       onComplete: () => {
         gliding = false;
-        if (rest) restUntil = performance.now() + 700;
+        if (rest) restUntil = performance.now() + REST;
       },
     });
   };
@@ -603,8 +605,8 @@ function initTrips(root: HTMLElement): void {
     if (auto) {
       blocks.forEach((b) => (b.dataset.shown = ''));
       render(0);
-      // about 11 s for the 25 cycles, steady through the middle
-      playOnView(section.querySelector('.trip__svg') ?? section, 11000, render, { threshold: 0.6 });
+      // about 8.5 s for the 25 cycles, steady through the middle
+      playOnView(section.querySelector('.trip__svg') ?? section, 8500, render, { threshold: 0.6 });
       return;
     }
     const update = () => {
@@ -656,7 +658,7 @@ function initTimelines(root: HTMLElement): void {
     if (auto) {
       render(0);
       // about half a second a year
-      playOnView(section.querySelector('.tl__strip') ?? section, Math.max(2500, (to - from) * 550), render, { threshold: 0.4 });
+      playOnView(section.querySelector('.tl__strip') ?? section, Math.max(1900, (to - from) * 420), render, { threshold: 0.4 });
       return;
     }
     const update = () => {
@@ -798,7 +800,7 @@ function initIsoSequences(root: HTMLElement): void {
     let loaded = 0;
     // phones: about 4.5 s for the 90 frames, once every frame is in
     const player = auto
-      ? playOnView(box, Math.max(2000, count * 50), (p) => {
+      ? playOnView(box, Math.max(1550, count * 38), (p) => {
           autoP = p;
           draw();
         }, { threshold: 0.5, ready: () => loaded >= count })
@@ -899,7 +901,7 @@ function initPatents(root: HTMLElement): void {
   root.querySelectorAll<HTMLElement>('[data-patents]').forEach((el) => {
     const value = el.querySelector<HTMLElement>('[data-patents-value]');
     const fall = Number(el.dataset.fall ?? 0);
-    const lands = Array.from(el.querySelectorAll<SVGGElement>('[data-delay]'), (g) => Number(g.dataset.delay) + fall * 0.7).sort((a, b) => a - b);
+    const lands = Array.from(el.querySelectorAll<SVGGElement>('[data-delay]'), (g) => Number(g.dataset.delay) + fall * 0.55).sort((a, b) => a - b);
     el.dataset.live = '';
     if (value) value.textContent = '0';
     const io = new IntersectionObserver((entries) => {
@@ -1049,7 +1051,7 @@ function initBuildHero(root: HTMLElement): void {
     const total = order.length;
     const auto = !wide();
     const player = auto
-      ? playOnView(section.querySelector('.bhero__models') ?? section, N * 3400, render, { threshold: 0.6, linear: true, ready: () => loaded >= total })
+      ? playOnView(section.querySelector('.bhero__models') ?? section, N * 2600, render, { threshold: 0.6, linear: true, ready: () => loaded >= total })
       : null;
     const loadOne = () => {
       if (next >= order.length) return;

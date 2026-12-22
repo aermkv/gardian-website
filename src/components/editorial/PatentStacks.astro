@@ -4,7 +4,7 @@ import { box, iso, pts } from '../../lib/iso';
 /**
  * Patents being filed (Anton 2026-12-22): purple documents with the G logo land one after another on six tight stacks,
  * two rows of three, one stack per grid column on the right (x 720–1320), and the figure counts them. One sheet per
- * patent, so 72 make six stacks of 12. The first few land slowly enough to follow, then the pace picks up. Plays once
+ * patent, so 72 make six stacks of 12. Each page fades in as it settles; the pace starts and ends gently. Plays once
  * when the slide comes into view (initPatents in scripts/editorial.ts sets [data-play] and counts by the same delays);
  * without JavaScript or with reduced motion the full stacks show.
  */
@@ -23,8 +23,8 @@ const W = 88;
 const D = 116;
 const T = 2.6;
 const PITCH = 3.9; // barely more than a sheet: a tight pile
-const FALL = 0.62; // seconds a sheet takes to land
-const LAST = 4.2; // when the last sheet sets off
+const FALL = 1.15; // seconds a sheet takes to land
+const LAST = 4; // when the last sheet sets off
 const pile = Math.ceil(count / STACKS) * PITCH;
 const foot = iso(W, D, 0)[1];
 const ROW = foot + pile + 26;
@@ -43,11 +43,13 @@ const [tx, ty] = iso(0, 0, T);
 const floor = pts([iso(-7, -7, 0), iso(W + 7, -7, 0), iso(W + 7, D + 7, 0), iso(-7, D + 7, 0)]);
 // the pile isn't perfect: each sheet a hair off the one below (fixed pattern, the same on every build)
 const jitter = (i: number, k: number) => Math.sin(i * 12.9898 + k * 78.233) * 0.9;
+// when each sheet sets off (0–1): slow at both ends, quicker in the middle
+const pace = (p: number) => 0.45 * p + 0.55 * (0.5 - Math.sin(Math.asin(1 - 2 * p) / 3));
 const sheets = Array.from({ length: count }, (_, i) => ({
   i,
   stack: i % STACKS,
   level: Math.floor(i / STACKS),
-  delay: LAST * Math.pow(i / Math.max(1, count - 1), 0.62),
+  delay: LAST * pace(i / Math.max(1, count - 1)),
 }));
 const stacks = Array.from({ length: STACKS }, (_, s) => sheets.filter((sh) => sh.stack === s));
 ---
@@ -172,21 +174,21 @@ const stacks = Array.from({ length: STACKS }, (_, s) => sheets.filter((sh) => sh
     opacity: 0;
   }
   .patents[data-play] .patents__sheet {
-    animation: patent-land var(--fall) var(--t) cubic-bezier(0.22, 0.75, 0.25, 1) both;
+    animation:
+      patent-settle var(--fall) var(--t) cubic-bezier(0.25, 0.6, 0.2, 1) both,
+      patent-fade calc(var(--fall) * 0.6) var(--t) cubic-bezier(0.4, 0, 0.4, 1) both;
   }
-  @keyframes patent-land {
+  @keyframes patent-settle {
+    from {
+      transform: translateY(-46px);
+    }
+  }
+  @keyframes patent-fade {
     from {
       opacity: 0;
-      transform: translate(20px, -84px) rotate(6deg);
-    }
-    35% {
-      opacity: 1;
-    }
-    to {
-      opacity: 1;
-      transform: none;
     }
   }
+
   @media (min-width: 1024px) {
     .patents {
       gap: calc(36 * var(--u));

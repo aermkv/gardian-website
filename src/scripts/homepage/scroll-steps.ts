@@ -123,7 +123,7 @@ export function initScrollSteps(root: HTMLElement): void {
     moving = true;
     const vh = window.innerHeight;
     // Longer travel takes a little longer, so the assembly steps play out rather than flash by.
-    const dur = clamp(650 + (Math.abs(to - from) / vh) * 450, 900, 1600);
+    const dur = clamp(500 + (Math.abs(to - from) / vh) * 350, 700, 1230);
     const t0 = performance.now();
     const run = (now: number) => {
       const f = Math.min(1, (now - t0) / dur);
