@@ -12,7 +12,7 @@ import SiteFooter from '../../components/homepage/SiteFooter.astro';
 import Slide from '../../components/editorial/Slide.astro';
 import ScrollAccordion from '../../components/editorial/ScrollAccordion.astro';
 import SlideCounter from '../../components/editorial/SlideCounter.astro';
-import RingChart from '../../components/editorial/RingChart.astro';
+import PatentStacks from '../../components/editorial/PatentStacks.astro';
 import IsoSequence from '../../components/editorial/IsoSequence.astro';
 import PfasCounter from '../../components/editorial/PfasCounter.astro';
 import TripMap from '../../components/editorial/TripMap.astro';
@@ -238,7 +238,7 @@ const S = (id: string) => SLIDES.find((x) => x.id === id)!.short;
             n={7}
             total={TOTAL}
             side="left"
-            media="plain"
+            media="none"
             caption={T('rnd.caption', 'Research & development', { label: 'Caption' })}
             heading={T('rnd.heading', 'Continuous improvement is our passion', { label: 'Heading' })}
             text={[
@@ -246,11 +246,10 @@ const S = (id: string) => SLIDES.find((x) => x.id === id)!.short;
             ]}
             link={{ label: T('rnd.link', 'Compliance and testing', { label: 'Link' }), href: T.href('rnd.link', '/resources/compliance/') }}
           >
-            <RingChart
-              mode="count"
+            <PatentStacks
               count={72}
-              label={T('rnd.chart', 'Ring of 72 dots, one per international patent', { hidden: true, label: 'Chart description (screen readers)' })}
-              center={{ caption: T('rnd.center-caption', 'Patents', { label: 'Chart: centre caption' }), figure: '72', unit: T('rnd.center-unit', 'international patents', { label: 'Chart: centre text' }) }}
+              label={T('rnd.stacks', 'Animation: patent documents land one by one on three stacks, 72 in all', { hidden: true, label: 'Drawing description (screen readers)' })}
+              center={{ caption: T('rnd.center-caption', 'Patents', { label: 'Figure: caption' }), figure: '72', unit: T('rnd.center-unit', 'international patents', { label: 'Figure: text' }) }}
             />
           </Slide>
 

@@ -1,0 +1,266 @@
+---
+import { box, iso, pts } from '../../lib/iso';
+
+/**
+ * Patents being filed (Anton 2026-12-22, in place of the ring of dots): documents land one after another on three
+ * stacks, one per grid column on the right (x 720–1320), and the figure counts them. One sheet per patent, so 72 make
+ * three stacks of 24. The first few land slowly enough to follow, then the pace picks up; at the end the top sheet of
+ * each stack gets its seal. Plays once when the slide comes into view (initPatents in scripts/editorial.ts sets
+ * [data-play] and counts by the same delays); without JavaScript or with reduced motion the full stacks show.
+ */
+interface Props {
+  count: number;
+  center: { caption: string; figure: string; unit: string };
+  /** description of the drawing for screen readers */
+  label: string;
+}
+const { count, center, label } = Astro.props;
+const STACKS = 3;
+const COL = 200; // a grid column in frame units: the drawing is 600 wide, drawn 1:1
+const W = 84;
+const D = 112;
+const T = 2.5;
+const PITCH = 9.5;
+const FALL = 0.62; // seconds a sheet takes to land
+const LAST = 4.2; // when the last sheet sets off
+const perStack = Math.ceil(count / STACKS);
+const top = perStack * PITCH;
+// an isometric footprint is lopsided: this centres it on its column
+const dx = (iso(W, 0, 0)[0] + iso(0, D, 0)[0]) / 2;
+const footX = (s: number) => COL * (s + 0.5) - dx;
+const footY = top + 26;
+const height = footY + iso(W, D, 0)[1] + 16;
+const f = (v: number) => v.toFixed(2);
+// a flat page (0,0)–(W,D) laid on the top face
+const [ax, ay] = iso(1, 0, 0);
+const [bx, by] = iso(0, 1, 0);
+const flat = `matrix(${ax.toFixed(4)} ${ay.toFixed(4)} ${bx.toFixed(4)} ${by.toFixed(4)} 0 0)`;
+const sheet = box(0, 0, 0, W, D, T);
+const [tx, ty] = iso(0, 0, T);
+const floor = pts([iso(-7, -7, 0), iso(W + 7, -7, 0), iso(W + 7, D + 7, 0), iso(-7, D + 7, 0)]);
+// the pile isn't perfect: each sheet a hair off the one below (fixed pattern, the same on every build)
+const jitter = (i: number, k: number) => Math.sin(i * 12.9898 + k * 78.233) * 1.5;
+const sheets = Array.from({ length: count }, (_, i) => ({
+  i,
+  stack: i % STACKS,
+  level: Math.floor(i / STACKS),
+  delay: LAST * Math.pow(i / Math.max(1, count - 1), 0.62),
+}));
+const stacks = Array.from({ length: STACKS }, (_, s) => sheets.filter((sh) => sh.stack === s));
+const seal = Array.from({ length: 32 }, (_, k) => {
+  const a = (k / 32) * Math.PI * 2;
+  const r = k % 2 ? 10 : 11.8;
+  return `${f(Math.cos(a) * r)},${f(Math.sin(a) * r)}`;
+}).join(' ');
+---
+
+<div class="patents" data-patents data-count={count} data-fall={FALL} style={`--fall:${FALL}s;--done:${(LAST + FALL).toFixed(2)}s`}>
+  <div class="patents__figure">
+    <span class="patents__cap">{center.caption}</span>
+    <span class="patents__val" data-patents-value>{center.figure}</span>
+    <span class="patents__unit">{center.unit}</span>
+  </div>
+  <svg class="patents__svg" viewBox={`0 0 ${COL * STACKS} ${f(height)}`} role="img" aria-label={label}>
+    <defs>
+      {/* the three pages differ only in their technical drawing: a band round a load, a patch, a panel */}
+      {[0, 1, 2].map((s) => (
+        <g id={`patent-page-${s}`}>
+          <polygon class="patents__side" points={sheet.left} />
+          <polygon class="patents__side patents__side--2" points={sheet.right} />
+          <polygon class="patents__page" points={sheet.top} />
+          <g transform={`translate(${f(tx)} ${f(ty)}) ${flat}`} class="patents__print">
+            <path class="patents__bold" d={`M9 11H48M9 17H34`} />
+            <path d={`M9 24H${W - 9}`} />
+            {s === 0 && <path d="M22 36H62V66H22ZM22 46H62M22 55H62M42 36V46M42 55V66M18 46V55H66V46Z" />}
+            {s === 1 && <path d="M20 40H64V62H20ZM26 46H58V56H26ZM20 40L26 46M64 40L58 46M64 62L58 56M20 62L26 56" />}
+            {s === 2 && <path d="M26 34H58V68H26ZM26 42.5H58M26 51H58M26 59.5H58M36.7 34V68M47.3 34V68" />}
+            <path d={`M9 78H${W - 9}M9 84H${W - 9}M9 90H${W - 14}M9 96H46M9 102H40`} />
+          </g>
+        </g>
+      ))}
+    </defs>
+    {stacks.map((list, s) => (
+      <g transform={`translate(${f(footX(s))} ${f(footY)})`}>
+        <polygon class="patents__floor" points={floor} />
+        {list.map((sh) => (
+          <g transform={`translate(${f(sh.level === 0 ? 0 : jitter(sh.i, 1))} ${f(-sh.level * PITCH + (sh.level === 0 ? 0 : jitter(sh.i, 2) * 0.5))})`}>
+            <g class="patents__sheet" data-delay={sh.delay.toFixed(3)} style={`--t:${sh.delay.toFixed(3)}s`}>
+              <use href={`#patent-page-${s}`} />
+              {sh === list[list.length - 1] && (
+                <g transform={`translate(${f(tx)} ${f(ty)}) ${flat} translate(${W - 19} ${D - 18})`}>
+                  <g class="patents__seal" style={`--s:${s}`}>
+                    <polygon points={seal} />
+                    <circle r="7.4" />
+                    <circle class="patents__core" r="3.4" />
+                  </g>
+                </g>
+              )}
+            </g>
+          </g>
+        ))}
+      </g>
+    ))}
+  </svg>
+</div>
+
+<style>
+  .patents {
+    --pt-line: #202020;
+    --pt-page: #fafafa;
+    --pt-side: #cfc6dd;
+    --pt-side-2: #e4deed;
+    --pt-print: rgba(32, 32, 32, 0.55);
+    --pt-soft: rgba(32, 32, 32, 0.62);
+    --pt-seal: #392564;
+    --pt-seal-ink: #fafafa;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  :global(:root[data-sections='dark']) .patents {
+    --pt-line: #d2c3e4;
+    --pt-page: #2d2835;
+    --pt-side: #4a4157;
+    --pt-side-2: #39323f;
+    --pt-print: rgba(210, 195, 228, 0.6);
+    --pt-soft: #d2c3e4;
+    --pt-seal: #d2c3e4;
+    --pt-seal-ink: #202020;
+  }
+  .patents__figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .patents__cap {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pt-soft);
+  }
+  .patents__val {
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .patents__unit {
+    color: var(--pt-soft);
+  }
+  .patents__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .patents__floor {
+    fill: none;
+    stroke: var(--pt-line);
+    stroke-width: 0.75;
+    stroke-dasharray: 2 4;
+    opacity: 0.5;
+  }
+  .patents__page,
+  .patents__side {
+    stroke: var(--pt-line);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+  }
+  .patents__page {
+    fill: var(--pt-page);
+  }
+  .patents__side {
+    fill: var(--pt-side);
+  }
+  .patents__side--2 {
+    fill: var(--pt-side-2);
+  }
+  .patents__print path {
+    fill: none;
+    stroke: var(--pt-print);
+    stroke-width: 0.9;
+  }
+  .patents__print .patents__bold {
+    stroke: var(--pt-line);
+    stroke-width: 2.4;
+  }
+  .patents__seal polygon {
+    fill: var(--pt-seal);
+  }
+  .patents__seal circle {
+    fill: none;
+    stroke: var(--pt-seal-ink);
+    stroke-width: 0.8;
+  }
+  .patents__seal .patents__core {
+    fill: var(--pt-seal-ink);
+  }
+
+  /* waiting for the slide to come into view, then filing: each sheet comes down onto its stack */
+  .patents[data-live]:not([data-play]) :is(.patents__sheet, .patents__seal) {
+    opacity: 0;
+  }
+  .patents[data-play] .patents__sheet {
+    animation: patent-land var(--fall) var(--t) cubic-bezier(0.22, 0.75, 0.25, 1) both;
+  }
+  .patents[data-play] .patents__seal {
+    animation: patent-seal 0.45s calc(var(--done) + 0.1s + var(--s) * 0.14s) cubic-bezier(0.3, 0, 0.2, 1) both;
+  }
+  @keyframes patent-land {
+    from {
+      opacity: 0;
+      transform: translate(26px, -120px) rotate(7deg);
+    }
+    35% {
+      opacity: 1;
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes patent-seal {
+    from {
+      opacity: 0;
+      transform: scale(2.1);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .patents {
+      gap: calc(36 * var(--u));
+    }
+    .patents__cap {
+      font-size: calc(13 * var(--u));
+    }
+    .patents__val {
+      font-size: calc(61 * var(--u));
+    }
+    .patents__unit {
+      font-size: calc(16 * var(--u));
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .patents {
+      gap: 16px;
+      padding: 0 24px;
+      box-sizing: border-box;
+      max-width: 640px;
+    }
+    .patents__cap {
+      font-size: 12px;
+    }
+    .patents__val {
+      font-size: 40px;
+    }
+    .patents__unit {
+      font-size: 14px;
+    }
+  }
+</style>

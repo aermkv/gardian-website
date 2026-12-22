@@ -893,6 +893,32 @@ function initPaperStacks(root: HTMLElement): void {
   });
 }
 
+/** Patent stacks: play once when half in view; the figure counts the sheets as they land (the CSS delays are the clock). */
+function initPatents(root: HTMLElement): void {
+  if (reduced() || !('IntersectionObserver' in window)) return;
+  root.querySelectorAll<HTMLElement>('[data-patents]').forEach((el) => {
+    const value = el.querySelector<HTMLElement>('[data-patents-value]');
+    const fall = Number(el.dataset.fall ?? 0);
+    const lands = Array.from(el.querySelectorAll<SVGGElement>('[data-delay]'), (g) => Number(g.dataset.delay) + fall * 0.7).sort((a, b) => a - b);
+    el.dataset.live = '';
+    if (value) value.textContent = '0';
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      el.dataset.play = '';
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        const t = (now - t0) / 1000;
+        const n = lands.filter((at) => at <= t).length;
+        if (value) value.textContent = String(n);
+        if (n < lands.length) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.6 });
+    io.observe(el);
+  });
+}
+
 export function initEditorial(): void {
   const root = document.querySelector<HTMLElement>('.site-root');
   if (!root) return;
@@ -906,6 +932,7 @@ export function initEditorial(): void {
   initCalendars(root);
   initTimelines(root);
   initPaperStacks(root);
+  initPatents(root);
   initIsoSequences(root);
   initBuildHero(root);
 }
