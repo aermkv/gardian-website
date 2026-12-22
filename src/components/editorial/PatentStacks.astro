@@ -4,9 +4,9 @@ import { box, iso, pts } from '../../lib/iso';
 /**
  * Patents being filed (Anton 2026-12-22): purple documents with the G logo land one after another on six tight stacks,
  * two rows of three, one stack per grid column on the right (x 720–1320), and the figure counts them. One sheet per
- * patent, so 72 make six stacks of 12. Each page fades in as it settles; the pace starts and ends gently. Plays once
- * when the slide comes into view (initPatents in scripts/editorial.ts sets [data-play] and counts by the same delays);
- * without JavaScript or with reduced motion the full stacks show.
+ * patent, so 72 make six stacks of 12. Each page fades in as it settles; the pace starts and ends gently. On
+ * desktop the slide is held and the scroll drives it, both ways; on phones it plays once in view (initPatents in
+ * scripts/editorial.ts); without JavaScript or with reduced motion the full stacks show.
  */
 interface Props {
   count: number;

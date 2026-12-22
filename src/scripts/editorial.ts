@@ -895,15 +895,56 @@ function initPaperStacks(root: HTMLElement): void {
   });
 }
 
-/** Patent stacks: play once when half in view; the figure counts the sheets as they land (the CSS delays are the clock). */
+/**
+ * Patent stacks. Desktop: the slide is held and the scroll drives the filing, so it runs backwards going up, like the
+ * paper stack before it (Anton 2026-12-22). Phones: it plays once when in view. The figure counts the sheets as they
+ * land; the CSS delays are the clock in both.
+ */
 function initPatents(root: HTMLElement): void {
   if (reduced() || !('IntersectionObserver' in window)) return;
   root.querySelectorAll<HTMLElement>('[data-patents]').forEach((el) => {
     const value = el.querySelector<HTMLElement>('[data-patents-value]');
     const fall = Number(el.dataset.fall ?? 0);
-    const lands = Array.from(el.querySelectorAll<SVGGElement>('[data-delay]'), (g) => Number(g.dataset.delay) + fall * 0.55).sort((a, b) => a - b);
+    const delays = Array.from(el.querySelectorAll<SVGGElement>('[data-delay]'), (g) => Number(g.dataset.delay));
+    const lands = delays.map((d) => d + fall * 0.55).sort((a, b) => a - b);
+    const count = (t: number) => {
+      const n = lands.filter((at) => at <= t).length;
+      if (value) value.textContent = String(n);
+      return n;
+    };
     el.dataset.live = '';
-    if (value) value.textContent = '0';
+    count(-1);
+    const section = el.closest<HTMLElement>('[data-hold]');
+    if (section && wide()) {
+      el.dataset.play = '';
+      const anims = el.getAnimations({ subtree: true });
+      anims.forEach((a) => a.pause());
+      const total = Math.max(...delays) + fall;
+      let last = -1;
+      const update = () => {
+        const span = section.offsetHeight - window.innerHeight;
+        const p = span > 0 ? -section.getBoundingClientRect().top / span : 1;
+        const t = Math.min(1, Math.max(0, (p - 0.03) / 0.9)) * total;
+        if (t === last) return;
+        last = t;
+        anims.forEach((a) => {
+          a.currentTime = t * 1000;
+        });
+        count(t);
+      };
+      let queued = false;
+      window.addEventListener('scroll', () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          update();
+        });
+      }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+      return;
+    }
     const io = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       io.disconnect();
@@ -911,9 +952,7 @@ function initPatents(root: HTMLElement): void {
       const t0 = performance.now();
       const tick = (now: number) => {
         const t = (now - t0) / 1000;
-        const n = lands.filter((at) => at <= t).length;
-        if (value) value.textContent = String(n);
-        if (n < lands.length) requestAnimationFrame(tick);
+        if (count(t) < lands.length) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     }, { threshold: 0.6 });
