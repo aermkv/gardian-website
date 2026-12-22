@@ -10,7 +10,8 @@ import path from 'node:path';
  * in, the securement wipes on, Ty-Patch fades in) and slides it out to the left for the next. On phones and tablets
  * the carousel plays through once on its own when it comes into view (editorial.ts initBuildHero).
  * Frames: public/sequences/build-<id>/f###.webp, rendered with linkedin-2026-by-the-numbers/source/iso/iso_site.py
- * (iso_anim.py plus the truck under the container and a soft ground shadow).
+ * (iso_anim.py plus the trucks and a soft ground shadow; SHADE=3500 MARGIN=1.22, 960px), converted to WebP with alpha
+ * under 5 cleared and the outer 6 % of each frame faded out, so the shadow never ends in a hard edge.
  */
 interface Item {
   id: string;
