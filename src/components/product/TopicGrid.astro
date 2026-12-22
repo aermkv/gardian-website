@@ -3,7 +3,7 @@ import GridRules from '../homepage/GridRules.astro';
 
 /**
  * One 900 screen of topics (Anton 2026-12-10): caption, heading, lead and a grid of cards in the homepage D look
- * (grey band with the lilac / charcoal glow, lilac-pale cards). Used for the Shock-Gard tabs (How to Use steps, How
+ * (grey band with the lilac / charcoal glow, charcoal cards: Anton 2026-12-22, no pale lilac cards on grey). Used for the Shock-Gard tabs (How to Use steps, How
  * It Works components, How It's Made stages, Circular Economy topics) and the sustainability overview topics.
  * `level` 1 makes the heading the page's H1 (sub-tabs keep their H1 off the hero, as BrandSection does).
  * A card with `href` is a link (e.g. the circular-economy teaser → the Shock-Gard tab).
@@ -101,8 +101,8 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
     display: flex;
     flex-direction: column;
     border-radius: var(--radius);
-    background: #e9e4f1;
-    color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-lilac);
     text-decoration: none;
   }
   .topics--dark .topics__card {
@@ -111,8 +111,6 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
     color: var(--color-lilac);
   }
   .topics__card--link {
-    background: var(--color-ink);
-    color: var(--color-lilac);
     transition: background-color 0.3s ease;
   }
   .topics__card--link:hover {

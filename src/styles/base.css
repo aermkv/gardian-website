@@ -462,9 +462,9 @@ a {
   color: var(--color-ink);
 }
 :root:root[data-sections='light'] .topics--dark .topics__card:not(.topics__card--link) {
-  background: #e9e4f1;
+  background: var(--color-ink);
   border: 0;
-  color: var(--color-ink);
+  color: var(--color-lilac);
 }
 /* circular economy loop */
 :root:root[data-sections='light'] .loop__text {
