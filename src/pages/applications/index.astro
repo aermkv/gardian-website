@@ -10,16 +10,17 @@ import PinnedMenu from '../../components/homepage/PinnedMenu.astro';
 import SiteFooter from '../../components/homepage/SiteFooter.astro';
 import SolidHero from '../../components/SolidHero.astro';
 import BuildCarousel from '../../components/editorial/BuildCarousel.astro';
+import ProductsPanel from '../../components/homepage/ProductsPanel.astro';
 import { getHomepage, getTexts } from '../../lib/content';
 import { homepageUiKeys } from '../../lib/homepage-ui';
 import { assetVersions } from '../../lib/asset-versions';
-import { VERSION_D_HOME, VERSION_D_ROUTES } from '../../lib/routes';
+import { VERSION_D_HOME, VERSION_D_ROUTES, routeFor } from '../../lib/routes';
 import { copy } from '../../lib/cms';
 const T = copy('applications');
 
 // Applications hub, /applications/ (sitemap URL). For now a test (Anton 2026-12-21): the solid hero, as on Sustainability
 // and Compliance, then the build carousel: the three isometric loads from the "2026 by the numbers" LinkedIn video,
-// centred and built by the scroll. The hub's own content (the application pages) comes later.
+// centred and built by the scroll, then the 3D viewer of every Tech Hub application. The hub's own content (the application pages) comes later.
 const locale = 'en';
 const content = await getHomepage(locale);
 const ui = await getTexts(locale, homepageUiKeys);
@@ -29,6 +30,9 @@ const headerLabels = {
   menuClose: ui['menu-close'],
   mainNavigation: ui['main-navigation'],
 };
+// After the build carousel (Anton 2026-12-22): the homepage's 3D products panel, listing every application of the
+// Gardian Tech Hub (Ty-Gard®: boxes to shuttles; Shock-Gard®: the railcar loads), each button loading its scene.
+const productItems = content.products.items.map((item) => ({ ...item, href: routeFor('products', item.id) }));
 ---
 
 <BaseLayout
@@ -60,6 +64,15 @@ const headerLabels = {
               { id: 'railcar', title: T('hero.railcar', 'Railcars', { label: 'Model 3: title' }), text: T('hero.railcar-text', 'Auto parts racks in a boxcar, the voids filled with Shock-Gard®.', { label: 'Model 3: text' }) },
             ]}
             label={T('hero.models', 'Isometric drawings built as the page scrolls: an intermodal trailer with double-stacked totes and an ocean container, each on its truck with IBC totes, both secured with Ty-Gard® and Ty-Patch®, and a railcar of auto parts racks with Shock-Gard®', { hidden: true, label: 'Drawings description (screen readers)' })}
+          />
+          <ProductsPanel
+            variant="c"
+            heading={T('explore.heading', 'Explore every application in 3D', { label: 'Heading' })}
+            items={productItems}
+            model={content.products.model}
+            link={content.products.link}
+            placeholder={ui['accordion-placeholder']}
+            studio
           />
         </main>
         <SiteFooter

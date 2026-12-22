@@ -69,7 +69,7 @@ function scrollToY(y: number): void {
  * so quick swipes chain without a stall. The tail of a gesture (trackpad momentum) is swallowed once it has moved a
  * stop, so it can't run on. A gesture starts after a pause in wheel events or when the wheel delta jumps up again.
  */
-interface Block { top: number; h: number; pinned: boolean; end: number; steps: number[] }
+interface Block { top: number; h: number; pinned: boolean; end: number; steps: number[]; slow: number }
 function blocks(root: HTMLElement): Block[] {
   const vh = window.innerHeight;
   const max = document.documentElement.scrollHeight - vh;
@@ -86,7 +86,9 @@ function blocks(root: HTMLElement): Block[] {
     const end = pinned ? Math.min(max, top + h - vh) : top;
     const n = Number(el.dataset.steps ?? 0);
     const steps = pinned && n > 1 ? Array.from({ length: n }, (_, k) => Math.round(top + ((end - top) * k) / (n - 1))) : [];
-    return { top, h, pinned, end, steps };
+    // data-glide: seconds for each step's glide going down (the build carousel: one model built per gesture, slowly)
+    const slow = Number(el.dataset.glide ?? 0);
+    return { top, h, pinned, end, steps, slow };
   });
 }
 
@@ -107,7 +109,7 @@ function initSmooth(root: HTMLElement): void {
   let spentAt = 0;
   let restUntil = 0; // after resting on a sequence's last frame, gestures wait a moment
   let rested = -1; // the frame last rested on
-  const glide = (target: number, rest = false) => {
+  const glide = (target: number, rest = false, slow = 0) => {
     rested = rest ? target : -1;
     const from = l.animatedScroll;
     const dist = Math.abs(target - from);
@@ -115,10 +117,12 @@ function initSmooth(root: HTMLElement): void {
     spent = true;
     spentAt = performance.now();
     goal = target;
+    if (slow) restUntil = performance.now() + slow * 1000 + 700; // no gesture cuts a slow step short
     l.scrollTo(target, {
-      duration: 0.65 + 0.45 * Math.min(1, dist / window.innerHeight),
-      // ease-out: the glide picks up the gesture's speed at once and settles softly
-      easing: (t: number) => 1 - Math.pow(1 - t, 4),
+      duration: slow || 0.65 + 0.45 * Math.min(1, dist / window.innerHeight),
+      // ease-out: the glide picks up the gesture's speed at once and settles softly (a slow step: a gentler curve, so
+      // the animation it plays keeps moving to the end)
+      easing: slow ? (t: number) => Math.sin((t * Math.PI) / 2) : (t: number) => 1 - Math.pow(1 - t, 4),
       force: true,
       onComplete: () => {
         gliding = false;
@@ -184,7 +188,11 @@ function initSmooth(root: HTMLElement): void {
     // the last step of a held list (first, going up) is a rest too
     const t = target;
     const edge = t !== undefined && dy > 0 && list.some((b) => b.steps.length && b.steps[b.steps.length - 1] === t);
-    if (t !== undefined) glide(t, edge);
+    // a slow held section (data-glide), going down from one of its steps to the next: the step plays at its own pace
+    // and rests when it lands, so a long or fast scroll can't run on through the next steps (Anton 2026-12-22)
+    const slowBlock = t !== undefined && dy > 0 ? list.find((b) => b.slow && b.steps.length && y >= b.top - 2 && t > b.top + 2 && t <= b.end + 2) : undefined;
+    if (slowBlock && t !== undefined) glide(t, true, slowBlock.slow);
+    else if (t !== undefined) glide(t, edge);
     return false;
   };
   const l = new Lenis({
@@ -935,29 +943,25 @@ function initBuildHero(root: HTMLElement): void {
     let lastP = -1;
     const render = (p: number) => {
       lastP = p;
+      // one model per third of the scroll, each finished exactly at its Glide & Hold stop (data-steps = models + 1):
+      // the next model comes in from the right as the last one leaves to the left, at the start of its own third
       const seg = clamp(p) * N;
       const k = Math.min(N - 1, Math.floor(seg));
       const t = seg - k;
+      const swap = k > 0 && t < 0.15 ? ease(t / 0.15) : 1;
       boxes.forEach((b, i) => {
         let x = i < k ? -24 : 24;
         let o = 0;
         let f = i < k ? 1 : 0;
         if (i === k) {
-          x = 0;
-          o = 1;
-          // in from the right (not the first), built, out to the left (not the last)
-          if (k > 0 && t < 0.12) {
-            const e = ease(t / 0.12);
-            x = 24 * (1 - e);
-            o = e;
-          }
-          if (k < N - 1 && t > 0.86) {
-            const e = ease((t - 0.86) / 0.14);
-            x = -24 * e;
-            o = 1 - e;
-          }
-          f = clamp((t - 0.08) / 0.72);
+          x = 24 * (1 - swap);
+          o = swap;
+          f = clamp((t - 0.12) / 0.85);
           seqs[i].show(f);
+        } else if (i === k - 1 && swap < 1) {
+          x = -24 * swap;
+          o = 1 - swap;
+          seqs[i].show(1);
         }
         b.style.setProperty('--x', x.toFixed(2));
         b.style.setProperty('--o', o.toFixed(3));
@@ -1015,7 +1019,7 @@ function initBuildHero(root: HTMLElement): void {
       const top = section.getBoundingClientRect().top + window.scrollY;
       const span = section.offsetHeight - window.innerHeight;
       const p = span > 0 ? (window.scrollY - top) / span : 1;
-      render(clamp((p - 0.03) / 0.94));
+      render(clamp(p));
     };
     let queued = false;
     window.addEventListener('scroll', () => {

@@ -9,6 +9,8 @@ import path from 'node:path';
  * dark indigo gradient, no visible heading, the steps in a bar along the bottom with one progress line. On desktop the section is held for `hold` screens: each third of the scroll brings one model in from the right, plays its build (cargo slides
  * in, the securement wipes on, Ty-Patch fades in) and slides it out to the left for the next. On phones and tablets
  * the carousel plays through once on its own when it comes into view (editorial.ts initBuildHero).
+ * Glide & Hold stops (Anton 2026-12-22, a fast scroll built all three at once): one stop per model (data-steps), and
+ * each gesture down plays one build over data-glide seconds, then rests, so no scroll can run through several.
  * Frames: public/sequences/build-<id>/f###.webp, rendered with linkedin-2026-by-the-numbers/source/iso/iso_site.py
  * (iso_anim.py plus the trucks and a soft ground shadow; SHADE=3500 MARGIN=1.22, 960px), converted to WebP with alpha
  * under 5 cleared and the outer 6 % of each frame faded out, so the shadow never ends in a hard edge.
@@ -42,7 +44,7 @@ const pad = (v: number) => String(v).padStart(2, '0');
 const last = (s: { base: string; count: number }) => `${s.base}f${String(s.count).padStart(3, '0')}.webp`;
 ---
 
-<section class="bcar" id={id} aria-labelledby={`${id}-heading`} data-nav-theme="dark" data-build-hero style={`--hold:${hold}`}>
+<section class="bcar" id={id} aria-labelledby={`${id}-heading`} data-nav-theme="dark" data-build-hero data-steps={seqs.length + 1} data-glide="2.2" style={`--hold:${hold}`}>
   <div class="bhero__stage">
     <h2 class="visually-hidden" id={`${id}-heading`}>{heading}</h2>
     <div class="bhero__models" role="img" aria-label={label}>
