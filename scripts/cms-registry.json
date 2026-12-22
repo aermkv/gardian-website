@@ -6437,180 +6437,150 @@
  },
  {
   "doc": "applications",
-  "section": "units",
-  "section_label": "Transport units (3D viewer)",
-  "item": "container-20-title",
-  "label": "20′ container: title",
-  "text": "20′ Ocean Container",
+  "section": "cargo",
+  "section_label": "What are you shipping? (3D viewer)",
+  "item": "drums-title",
+  "label": "Drums: title",
+  "text": "Drums",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 429,
+  "sort": 329,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "units",
-  "section_label": "Transport units (3D viewer)",
-  "item": "container-20",
-  "label": "20′ container",
-  "text": "IBCs, bulk bags, boxes and drums, held to the container walls.",
+  "section": "cargo",
+  "section_label": "What are you shipping? (3D viewer)",
+  "item": "drums",
+  "label": "Drums",
+  "text": "Loose or palletized, banded to the walls so rows can’t shift or tip.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 430,
+  "sort": 330,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "units",
-  "section_label": "Transport units (3D viewer)",
-  "item": "container-40-title",
-  "label": "40′ container: title",
-  "text": "40′ Ocean Container",
+  "section": "cargo",
+  "section_label": "What are you shipping? (3D viewer)",
+  "item": "ibc-title",
+  "label": "IBC Totes: title",
+  "text": "IBC Totes",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 431,
+  "sort": 331,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "units",
-  "section_label": "Transport units (3D viewer)",
-  "item": "container-40",
-  "label": "40′ container",
-  "text": "Longer runs of palletized goods, secured in sections.",
+  "section": "cargo",
+  "section_label": "What are you shipping? (3D viewer)",
+  "item": "ibc",
+  "label": "IBC Totes",
+  "text": "Single or double-stacked liquid loads, held against surge and sudden stops.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 432,
+  "sort": 332,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "units",
-  "section_label": "Transport units (3D viewer)",
-  "item": "dry-van-title",
-  "label": "Dry van: title",
-  "text": "53′ Dry Van Trailer",
+  "section": "cargo",
+  "section_label": "What are you shipping? (3D viewer)",
+  "item": "fibc-title",
+  "label": "FIBC Bulk Bags: title",
+  "text": "FIBC Bulk Bags",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 433,
+  "sort": 333,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "units",
-  "section_label": "Transport units (3D viewer)",
-  "item": "dry-van",
-  "label": "Dry van",
-  "text": "Double-stacked totes, carts and shuttles for over-the-road loads.",
+  "section": "cargo",
+  "section_label": "What are you shipping? (3D viewer)",
+  "item": "fibc",
+  "label": "FIBC Bulk Bags",
+  "text": "Soft-sided bags kept upright and in place without cutting into the fabric.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 434,
+  "sort": 334,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "units",
-  "section_label": "Transport units (3D viewer)",
-  "item": "reefer-trailer-title",
-  "label": "Reefer trailer: title",
-  "text": "Refrigerated Trailer",
+  "section": "cargo",
+  "section_label": "What are you shipping? (3D viewer)",
+  "item": "paper-title",
+  "label": "Pulp & Paper: title",
+  "text": "Pulp & Paper",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 435,
+  "sort": 335,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "units",
-  "section_label": "Transport units (3D viewer)",
-  "item": "reefer-trailer",
-  "label": "Reefer trailer",
-  "text": "Bulk bins of fresh produce, held in a temperature-controlled unit.",
+  "section": "cargo",
+  "section_label": "What are you shipping? (3D viewer)",
+  "item": "paper",
+  "label": "Pulp & Paper",
+  "text": "Rolls and bales cushioned by reusable panels that protect their edges.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 436,
+  "sort": 336,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "units",
-  "section_label": "Transport units (3D viewer)",
-  "item": "boxcar-title",
-  "label": "Boxcar: title",
-  "text": "Boxcar",
+  "section": "cargo",
+  "section_label": "What are you shipping? (3D viewer)",
+  "item": "palletized-title",
+  "label": "Palletized: title",
+  "text": "Palletized",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 437,
+  "sort": 337,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "units",
-  "section_label": "Transport units (3D viewer)",
-  "item": "boxcar",
-  "label": "Boxcar",
-  "text": "Auto parts, paper, pulp and palletized goods, the voids filled for rail.",
+  "section": "cargo",
+  "section_label": "What are you shipping? (3D viewer)",
+  "item": "palletized",
+  "label": "Palletized",
+  "text": "Boxes, bags, cans and cases, with the gaps between pallets under control.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 438,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "units",
-  "section_label": "Transport units (3D viewer)",
-  "item": "reefer-railcar-title",
-  "label": "Reefer railcar: title",
-  "text": "Refrigerated Railcar",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 439,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "units",
-  "section_label": "Transport units (3D viewer)",
-  "item": "reefer-railcar",
-  "label": "Reefer railcar",
-  "text": "Palletized cases and beverage kegs, protected in transit.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 440,
+  "sort": 338,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -6625,7 +6595,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 141,
+  "sort": 139,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -6634,13 +6604,13 @@
   "doc": "applications",
   "section": "meta",
   "section_label": "Meta",
-  "item": "description",
+  "item": "description-cargo",
   "label": "Meta description",
-  "text": "Load securement for intermodal trailers, ocean freight containers and railcars: {{ty-gard}} and {{ty-patch}} for totes and IBCs, {{shock-gard}} for railcar loads.",
+  "text": "Load securement by cargo: drums, IBC totes, FIBC bulk bags, pulp and paper, and palletized goods, held in place with {{ty-gard}}, {{ty-patch}} and {{shock-gard}}.",
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 142,
+  "sort": 140,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -6648,13 +6618,43 @@
  {
   "doc": "applications",
   "section": "hero",
-  "section_label": "Hero (solid) and the carousel's models",
+  "section_label": "Hero (solid)",
   "item": "heading",
   "label": "Heading",
   "text": "Securement for every load",
   "hidden": false,
   "is_link": false,
   "href": null,
+  "sort": 241,
+  "files": [
+   "src/pages/applications/index.astro"
+  ]
+ },
+ {
+  "doc": "applications",
+  "section": "hero",
+  "section_label": "Hero (solid)",
+  "item": "intro",
+  "label": "Text",
+  "text": "Drums, totes, bulk bags, paper and pallets each move in their own way. Find your cargo and see how {{ty-gard}} and {{shock-gard}} keep it in place.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 242,
+  "files": [
+   "src/pages/applications/index.astro"
+  ]
+ },
+ {
+  "doc": "applications",
+  "section": "hero",
+  "section_label": "Hero (solid)",
+  "item": "cta-cargo",
+  "label": "CTA",
+  "text": "Find your cargo",
+  "hidden": false,
+  "is_link": true,
+  "href": "#explore-products",
   "sort": 243,
   "files": [
    "src/pages/applications/index.astro"
@@ -6663,10 +6663,10 @@
  {
   "doc": "applications",
   "section": "hero",
-  "section_label": "Hero (solid) and the carousel's models",
-  "item": "text",
-  "label": "Text",
-  "text": "Totes and IBCs by road and sea, auto parts by rail: {{ty-gard}} and {{ty-patch}} hold the load together, {{shock-gard}} fills the voids.",
+  "section_label": "Hero (solid)",
+  "item": "crumb",
+  "label": "Breadcrumb",
+  "text": "Applications",
   "hidden": false,
   "is_link": false,
   "href": null,
@@ -6677,375 +6677,15 @@
  },
  {
   "doc": "applications",
-  "section": "hero",
-  "section_label": "Hero (solid) and the carousel's models",
-  "item": "cta",
-  "label": "CTA",
-  "text": "See how it’s built",
-  "hidden": false,
-  "is_link": true,
-  "href": "#modes",
-  "sort": 245,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "hero",
-  "section_label": "Hero (solid) and the carousel's models",
-  "item": "crumb",
-  "label": "Breadcrumb",
-  "text": "Applications",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 246,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "modes",
-  "section_label": "Build carousel",
-  "item": "heading",
-  "label": "Heading (screen readers)",
-  "text": "How {{gardian}} secures loads by road, sea and rail",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 347,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "hero",
-  "section_label": "Hero (solid) and the carousel's models",
-  "item": "trailer",
-  "label": "Model 1: title",
-  "text": "Intermodal Trailers",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 248,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "hero",
-  "section_label": "Hero (solid) and the carousel's models",
-  "item": "trailer-text",
-  "label": "Model 1: text",
-  "text": "Double-stacked totes in a 53′ trailer, held by {{ty-gard}} and {{ty-patch}}.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 249,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "hero",
-  "section_label": "Hero (solid) and the carousel's models",
-  "item": "container",
-  "label": "Model 2: title",
-  "text": "Ocean Freight Containers",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 250,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "hero",
-  "section_label": "Hero (solid) and the carousel's models",
-  "item": "container-text",
-  "label": "Model 2: text",
-  "text": "IBC totes in a 20′ container, held by {{ty-gard}} and {{ty-patch}}.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 251,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "hero",
-  "section_label": "Hero (solid) and the carousel's models",
-  "item": "railcar",
-  "label": "Model 3: title",
-  "text": "Railcars",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 252,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "hero",
-  "section_label": "Hero (solid) and the carousel's models",
-  "item": "railcar-text",
-  "label": "Model 3: text",
-  "text": "Auto parts racks in a boxcar, the voids filled with {{shock-gard}}.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 253,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "hero",
-  "section_label": "Hero (solid) and the carousel's models",
-  "item": "models",
-  "label": "Drawings description (screen readers)",
-  "text": "Isometric drawings built as the page scrolls: an intermodal trailer with double-stacked totes and an ocean container, each on its truck with IBC totes, both secured with {{ty-gard}} and {{ty-patch}}, and a railcar of auto parts racks with {{shock-gard}}",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 254,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "units",
-  "section_label": "Transport units (3D viewer)",
-  "item": "heading",
-  "label": "Heading",
-  "text": "Securement for every transport unit",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 455,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
   "section": "cargo",
-  "section_label": "By application (five cards)",
-  "item": "caption",
-  "label": "Caption",
-  "text": "By application",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 556,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "cargo",
-  "section_label": "By application (five cards)",
+  "section_label": "What are you shipping? (3D viewer)",
   "item": "heading",
   "label": "Heading",
   "text": "What are you shipping?",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 557,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "cargo",
-  "section_label": "By application (five cards)",
-  "item": "lead",
-  "label": "Lead",
-  "text": "Every cargo moves differently. We match the securement to the packaging, the weight and the route.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 558,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "cargo",
-  "section_label": "By application (five cards)",
-  "item": "drums-title",
-  "label": "Drums: title",
-  "text": "Drums",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 559,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "cargo",
-  "section_label": "By application (five cards)",
-  "item": "drums",
-  "label": "Drums",
-  "text": "Loose or palletized, banded to the walls so rows can’t shift or tip.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 560,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "cargo",
-  "section_label": "By application (five cards)",
-  "item": "ibc-title",
-  "label": "IBC Totes: title",
-  "text": "IBC Totes",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 561,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "cargo",
-  "section_label": "By application (five cards)",
-  "item": "ibc",
-  "label": "IBC Totes",
-  "text": "Single or double-stacked liquid loads, held against surge and sudden stops.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 562,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "cargo",
-  "section_label": "By application (five cards)",
-  "item": "fibc-title",
-  "label": "FIBC Bulk Bags: title",
-  "text": "FIBC Bulk Bags",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 563,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "cargo",
-  "section_label": "By application (five cards)",
-  "item": "fibc",
-  "label": "FIBC Bulk Bags",
-  "text": "Soft-sided bags kept upright and in place without cutting into the fabric.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 564,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "cargo",
-  "section_label": "By application (five cards)",
-  "item": "paper-title",
-  "label": "Pulp & Paper: title",
-  "text": "Pulp & Paper",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 565,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "cargo",
-  "section_label": "By application (five cards)",
-  "item": "paper",
-  "label": "Pulp & Paper",
-  "text": "Rolls and bales cushioned by reusable panels that protect their edges.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 566,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "cargo",
-  "section_label": "By application (five cards)",
-  "item": "palletized-title",
-  "label": "Palletized: title",
-  "text": "Palletized",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 567,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "cargo",
-  "section_label": "By application (five cards)",
-  "item": "palletized",
-  "label": "Palletized",
-  "text": "Boxes, bags, cans and cases, with the gaps between pallets under control.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 568,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "planner",
-  "section_label": "Load Planner",
-  "item": "heading",
-  "label": "Heading",
-  "text": "Don’t see your load? Tell us what you’re shipping.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 669,
+  "sort": 345,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7060,7 +6700,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 770,
+  "sort": 446,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7075,7 +6715,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 771,
+  "sort": 447,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7090,7 +6730,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 772,
+  "sort": 448,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7105,7 +6745,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 773,
+  "sort": 449,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7120,7 +6760,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 774,
+  "sort": 450,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7135,7 +6775,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 775,
+  "sort": 451,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7150,7 +6790,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 776,
+  "sort": 452,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7165,7 +6805,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 777,
+  "sort": 453,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7180,7 +6820,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 778,
+  "sort": 454,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7195,7 +6835,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 779,
+  "sort": 455,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7210,7 +6850,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 780,
+  "sort": 456,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7225,232 +6865,232 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 781,
+  "sort": 457,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "pair",
-  "section_label": "Photo pair",
+  "section": "planner",
+  "section_label": "Load Planner",
   "item": "heading",
   "label": "Heading",
-  "text": "In the field",
+  "text": "Don’t see your load? Tell us what you’re shipping.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 882,
+  "sort": 558,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "pair",
-  "section_label": "Photo pair",
-  "item": "ty-gard-alt",
-  "label": "Photo 1: description",
-  "text": "IBC totes at the end of an ocean container, held by {{ty-gard}} and a white {{ty-patch}}",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 883,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "pair",
-  "section_label": "Photo pair",
-  "item": "ty-gard",
-  "label": "Photo 1: caption",
-  "text": "IBC totes in an ocean container, secured with {{ty-gard}} and {{ty-patch}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 884,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "pair",
-  "section_label": "Photo pair",
-  "item": "shock-gard-alt",
-  "label": "Photo 2: description",
-  "text": "Stacked bulk bags in a railcar with {{shock-gard}} panels between them",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 885,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "pair",
-  "section_label": "Photo pair",
-  "item": "shock-gard",
-  "label": "Photo 2: caption",
-  "text": "Bulk bags in a railcar, protected with {{shock-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 886,
-  "files": [
-   "src/pages/applications/index.astro"
-  ]
- },
- {
-  "doc": "applications",
-  "section": "products",
-  "section_label": "Recommended products",
+  "section": "next",
+  "section_label": "Keep exploring (three cards)",
   "item": "caption",
   "label": "Caption",
-  "text": "Recommended products",
+  "text": "Keep exploring",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 987,
+  "sort": 659,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "products",
-  "section_label": "Recommended products",
+  "section": "next",
+  "section_label": "Keep exploring (three cards)",
   "item": "heading",
   "label": "Heading",
-  "text": "Two systems, one goal: cargo that arrives as it left",
+  "text": "The systems, and the way they travel",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 988,
+  "sort": 660,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "products",
-  "section_label": "Recommended products",
+  "section": "next",
+  "section_label": "Keep exploring (three cards)",
   "item": "ty-gard-meta",
   "label": "Ty-Gard: label",
-  "text": "Containers and trailers",
+  "text": "Drums, totes, bags and pallets",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 989,
+  "sort": 661,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "products",
-  "section_label": "Recommended products",
+  "section": "next",
+  "section_label": "Keep exploring (three cards)",
   "item": "ty-gard-title",
   "label": "Ty-Gard: title",
   "text": "{{ty-gard}}",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 990,
+  "sort": 662,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "products",
-  "section_label": "Recommended products",
+  "section": "next",
+  "section_label": "Keep exploring (three cards)",
   "item": "ty-gard",
   "label": "Ty-Gard",
-  "text": "Adhesive-backed bands bond to the walls and wrap the load, with no blocking or bracing to build.",
+  "text": "Adhesive-backed bands that hold the load to the walls of the container or trailer.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 991,
+  "sort": 663,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "products",
-  "section_label": "Recommended products",
+  "section": "next",
+  "section_label": "Keep exploring (three cards)",
   "item": "ty-gard-cta",
   "label": "Ty-Gard: link",
   "text": "Explore {{ty-gard}} →",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 992,
+  "sort": 664,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "products",
-  "section_label": "Recommended products",
+  "section": "next",
+  "section_label": "Keep exploring (three cards)",
   "item": "shock-gard-meta",
   "label": "Shock-Gard: label",
-  "text": "Railcars",
+  "text": "Paper, bags, cans and cases",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 993,
+  "sort": 665,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "products",
-  "section_label": "Recommended products",
+  "section": "next",
+  "section_label": "Keep exploring (three cards)",
   "item": "shock-gard-title",
   "label": "Shock-Gard: title",
   "text": "{{shock-gard}}",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 994,
+  "sort": 666,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "products",
-  "section_label": "Recommended products",
+  "section": "next",
+  "section_label": "Keep exploring (three cards)",
   "item": "shock-gard",
   "label": "Shock-Gard",
-  "text": "Reusable shock-absorbent panels fill the voids and take the impacts of rail, then go back into service.",
+  "text": "Reusable panels that fill the voids in a railcar and absorb the impacts.",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 995,
+  "sort": 667,
   "files": [
    "src/pages/applications/index.astro"
   ]
  },
  {
   "doc": "applications",
-  "section": "products",
-  "section_label": "Recommended products",
+  "section": "next",
+  "section_label": "Keep exploring (three cards)",
   "item": "shock-gard-cta",
   "label": "Shock-Gard: link",
   "text": "Explore {{shock-gard}} →",
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 996,
+  "sort": 668,
+  "files": [
+   "src/pages/applications/index.astro"
+  ]
+ },
+ {
+  "doc": "applications",
+  "section": "next",
+  "section_label": "Keep exploring (three cards)",
+  "item": "modes-meta",
+  "label": "Modes: label",
+  "text": "Road, rail and ocean",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 669,
+  "files": [
+   "src/pages/applications/index.astro"
+  ]
+ },
+ {
+  "doc": "applications",
+  "section": "next",
+  "section_label": "Keep exploring (three cards)",
+  "item": "modes-title",
+  "label": "Modes: title",
+  "text": "Modes of Transportation",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 670,
+  "files": [
+   "src/pages/applications/index.astro"
+  ]
+ },
+ {
+  "doc": "applications",
+  "section": "next",
+  "section_label": "Keep exploring (three cards)",
+  "item": "modes",
+  "label": "Modes",
+  "text": "The same cargo in a trailer, a container or a railcar, and what each one asks of it.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 671,
+  "files": [
+   "src/pages/applications/index.astro"
+  ]
+ },
+ {
+  "doc": "applications",
+  "section": "next",
+  "section_label": "Keep exploring (three cards)",
+  "item": "modes-cta",
+  "label": "Modes: link",
+  "text": "See how it travels →",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 672,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7465,7 +7105,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1097,
+  "sort": 773,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7480,7 +7120,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1098,
+  "sort": 774,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7495,7 +7135,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1099,
+  "sort": 775,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -7510,9 +7150,909 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1000,
+  "sort": 776,
   "files": [
    "src/pages/applications/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "units",
+  "section_label": "Transport units (3D viewer)",
+  "item": "container-20-title",
+  "label": "20′ container: title",
+  "text": "20′ Ocean Container",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 477,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "units",
+  "section_label": "Transport units (3D viewer)",
+  "item": "container-20",
+  "label": "20′ container",
+  "text": "IBCs, bulk bags, boxes and drums, held to the container walls.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 478,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "units",
+  "section_label": "Transport units (3D viewer)",
+  "item": "container-40-title",
+  "label": "40′ container: title",
+  "text": "40′ Ocean Container",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 479,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "units",
+  "section_label": "Transport units (3D viewer)",
+  "item": "container-40",
+  "label": "40′ container",
+  "text": "Longer runs of palletized goods, secured in sections.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 480,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "units",
+  "section_label": "Transport units (3D viewer)",
+  "item": "dry-van-title",
+  "label": "Dry van: title",
+  "text": "53′ Dry Van Trailer",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 481,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "units",
+  "section_label": "Transport units (3D viewer)",
+  "item": "dry-van",
+  "label": "Dry van",
+  "text": "Double-stacked totes, carts and shuttles for over-the-road loads.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 482,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "units",
+  "section_label": "Transport units (3D viewer)",
+  "item": "reefer-trailer-title",
+  "label": "Reefer trailer: title",
+  "text": "Refrigerated Trailer",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 483,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "units",
+  "section_label": "Transport units (3D viewer)",
+  "item": "reefer-trailer",
+  "label": "Reefer trailer",
+  "text": "Bulk bins of fresh produce, held in a temperature-controlled unit.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 484,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "units",
+  "section_label": "Transport units (3D viewer)",
+  "item": "boxcar-title",
+  "label": "Boxcar: title",
+  "text": "Boxcar",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 485,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "units",
+  "section_label": "Transport units (3D viewer)",
+  "item": "boxcar",
+  "label": "Boxcar",
+  "text": "Auto parts, paper, pulp and palletized goods, the voids filled for rail.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 486,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "units",
+  "section_label": "Transport units (3D viewer)",
+  "item": "reefer-railcar-title",
+  "label": "Reefer railcar: title",
+  "text": "Refrigerated Railcar",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 487,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "units",
+  "section_label": "Transport units (3D viewer)",
+  "item": "reefer-railcar",
+  "label": "Reefer railcar",
+  "text": "Palletized cases and beverage kegs, protected in transit.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 488,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "meta",
+  "section_label": "Meta",
+  "item": "title",
+  "label": "Page title",
+  "text": "Modes of Transportation | {{gardian}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 189,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "meta",
+  "section_label": "Meta",
+  "item": "description",
+  "label": "Meta description",
+  "text": "Load securement for intermodal trailers, ocean freight containers and railcars: {{ty-gard}} and {{ty-patch}} for totes and IBCs, {{shock-gard}} for railcar loads.",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 190,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "hero",
+  "section_label": "Hero (solid)",
+  "item": "heading",
+  "label": "Heading",
+  "text": "Securement for every mode of transportation",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 291,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "hero",
+  "section_label": "Hero (solid)",
+  "item": "text",
+  "label": "Text",
+  "text": "Totes and IBCs by road and sea, auto parts by rail: {{ty-gard}} and {{ty-patch}} hold the load together, {{shock-gard}} fills the voids.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 292,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "hero",
+  "section_label": "Hero (solid)",
+  "item": "cta",
+  "label": "CTA",
+  "text": "See how it’s built",
+  "hidden": false,
+  "is_link": true,
+  "href": "#modes",
+  "sort": 293,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "hero",
+  "section_label": "Hero (solid)",
+  "item": "crumb",
+  "label": "Breadcrumb",
+  "text": "Modes of Transportation",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 294,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "carousel",
+  "section_label": "Build carousel",
+  "item": "heading",
+  "label": "Heading (screen readers)",
+  "text": "How {{gardian}} secures loads by road, sea and rail",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 395,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "carousel",
+  "section_label": "Build carousel",
+  "item": "trailer",
+  "label": "Model 1: title",
+  "text": "Intermodal Trailers",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 396,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "carousel",
+  "section_label": "Build carousel",
+  "item": "trailer-text",
+  "label": "Model 1: text",
+  "text": "Double-stacked totes in a 53′ trailer, held by {{ty-gard}} and {{ty-patch}}.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 397,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "carousel",
+  "section_label": "Build carousel",
+  "item": "container",
+  "label": "Model 2: title",
+  "text": "Ocean Freight Containers",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 398,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "carousel",
+  "section_label": "Build carousel",
+  "item": "container-text",
+  "label": "Model 2: text",
+  "text": "IBC totes in a 20′ container, held by {{ty-gard}} and {{ty-patch}}.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 399,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "carousel",
+  "section_label": "Build carousel",
+  "item": "railcar",
+  "label": "Model 3: title",
+  "text": "Railcars",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 300,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "carousel",
+  "section_label": "Build carousel",
+  "item": "railcar-text",
+  "label": "Model 3: text",
+  "text": "Auto parts racks in a boxcar, the voids filled with {{shock-gard}}.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 301,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "carousel",
+  "section_label": "Build carousel",
+  "item": "models",
+  "label": "Drawings description (screen readers)",
+  "text": "Isometric drawings built as the page scrolls: an intermodal trailer with double-stacked totes and an ocean container, each on its truck with IBC totes, both secured with {{ty-gard}} and {{ty-patch}}, and a railcar of auto parts racks with {{shock-gard}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 302,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "units",
+  "section_label": "Transport units (3D viewer)",
+  "item": "heading",
+  "label": "Heading",
+  "text": "Securement for every transport unit",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 403,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "five",
+  "section_label": "The five modes (cards)",
+  "item": "caption",
+  "label": "Caption",
+  "text": "By mode of transportation",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 504,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "five",
+  "section_label": "The five modes (cards)",
+  "item": "heading",
+  "label": "Heading",
+  "text": "How does it travel?",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 505,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "five",
+  "section_label": "The five modes (cards)",
+  "item": "lead",
+  "label": "Lead",
+  "text": "Every mode pushes the load in its own way. We match the securement to the whole route.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 506,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "five",
+  "section_label": "The five modes (cards)",
+  "item": "otr-title",
+  "label": "Over the Road: title",
+  "text": "Over the Road",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 507,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "five",
+  "section_label": "The five modes (cards)",
+  "item": "otr",
+  "label": "Over the Road",
+  "text": "Hard braking, cornering and lane changes, mile after mile.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 508,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "five",
+  "section_label": "The five modes (cards)",
+  "item": "ocean-title",
+  "label": "Ocean: title",
+  "text": "Ocean",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 509,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "five",
+  "section_label": "The five modes (cards)",
+  "item": "ocean",
+  "label": "Ocean",
+  "text": "Rolling and pitching at sea, in a container that stays closed the whole way.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 510,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "five",
+  "section_label": "The five modes (cards)",
+  "item": "rail-title",
+  "label": "Rail: title",
+  "text": "Rail",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 511,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "five",
+  "section_label": "The five modes (cards)",
+  "item": "rail",
+  "label": "Rail",
+  "text": "Coupling impacts and steady vibration along the length of the car.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 512,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "five",
+  "section_label": "The five modes (cards)",
+  "item": "road-ocean-title",
+  "label": "Road & Ocean: title",
+  "text": "Road & Ocean",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 513,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "five",
+  "section_label": "The five modes (cards)",
+  "item": "road-ocean",
+  "label": "Road & Ocean",
+  "text": "One securement from the loading dock to the port and across the water.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 514,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "five",
+  "section_label": "The five modes (cards)",
+  "item": "intermodal-title",
+  "label": "Intermodal: title",
+  "text": "Intermodal",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 515,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "five",
+  "section_label": "The five modes (cards)",
+  "item": "intermodal",
+  "label": "Intermodal",
+  "text": "Truck, train and terminal lifts, with the load untouched in between.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 516,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "pair",
+  "section_label": "Photo pair",
+  "item": "heading",
+  "label": "Heading",
+  "text": "In the field",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 617,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "pair",
+  "section_label": "Photo pair",
+  "item": "ty-gard-alt",
+  "label": "Photo 1: description",
+  "text": "IBC totes at the end of an ocean container, held by {{ty-gard}} and a white {{ty-patch}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 618,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "pair",
+  "section_label": "Photo pair",
+  "item": "ty-gard",
+  "label": "Photo 1: caption",
+  "text": "IBC totes in an ocean container, secured with {{ty-gard}} and {{ty-patch}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 619,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "pair",
+  "section_label": "Photo pair",
+  "item": "shock-gard-alt",
+  "label": "Photo 2: description",
+  "text": "Stacked bulk bags in a railcar with {{shock-gard}} panels between them",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 620,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "pair",
+  "section_label": "Photo pair",
+  "item": "shock-gard",
+  "label": "Photo 2: caption",
+  "text": "Bulk bags in a railcar, protected with {{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 621,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "planner",
+  "section_label": "Load Planner",
+  "item": "heading",
+  "label": "Heading",
+  "text": "More than one mode? Tell us where it’s going.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 722,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "products",
+  "section_label": "Recommended products",
+  "item": "caption",
+  "label": "Caption",
+  "text": "Recommended products",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 823,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "products",
+  "section_label": "Recommended products",
+  "item": "heading",
+  "label": "Heading",
+  "text": "Two systems, one goal: cargo that arrives as it left",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 824,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "products",
+  "section_label": "Recommended products",
+  "item": "ty-gard-meta",
+  "label": "Ty-Gard: label",
+  "text": "Containers and trailers",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 825,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "products",
+  "section_label": "Recommended products",
+  "item": "ty-gard-title",
+  "label": "Ty-Gard: title",
+  "text": "{{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 826,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "products",
+  "section_label": "Recommended products",
+  "item": "ty-gard",
+  "label": "Ty-Gard",
+  "text": "Adhesive-backed bands bond to the walls and wrap the load, with no blocking or bracing to build.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 827,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "products",
+  "section_label": "Recommended products",
+  "item": "ty-gard-cta",
+  "label": "Ty-Gard: link",
+  "text": "Explore {{ty-gard}} →",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 828,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "products",
+  "section_label": "Recommended products",
+  "item": "shock-gard-meta",
+  "label": "Shock-Gard: label",
+  "text": "Railcars",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 829,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "products",
+  "section_label": "Recommended products",
+  "item": "shock-gard-title",
+  "label": "Shock-Gard: title",
+  "text": "{{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 830,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "products",
+  "section_label": "Recommended products",
+  "item": "shock-gard",
+  "label": "Shock-Gard",
+  "text": "Reusable shock-absorbent panels fill the voids and take the impacts of rail, then go back into service.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 831,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "products",
+  "section_label": "Recommended products",
+  "item": "shock-gard-cta",
+  "label": "Shock-Gard: link",
+  "text": "Explore {{shock-gard}} →",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 832,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "case",
+  "section_label": "Related reading (case study)",
+  "item": "label",
+  "label": "Label",
+  "text": "Related reading: case study",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 933,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "case",
+  "section_label": "Related reading (case study)",
+  "item": "quote",
+  "label": "Quote (placeholder)",
+  "text": "Placeholder headline: how an auto parts shipper protects railcar loads with {{shock-gard}}.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 934,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "case",
+  "section_label": "Related reading (case study)",
+  "item": "read",
+  "label": "Read link",
+  "text": "Read the case study",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 935,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
+  ]
+ },
+ {
+  "doc": "modes-of-transportation",
+  "section": "case",
+  "section_label": "Related reading (case study)",
+  "item": "all",
+  "label": "All link",
+  "text": "All case studies",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 936,
+  "files": [
+   "src/pages/modes-of-transportation/index.astro"
   ]
  },
  {
@@ -7525,7 +8065,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 101,
+  "sort": 137,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -7540,7 +8080,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 102,
+  "sort": 138,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -7555,7 +8095,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 103,
+  "sort": 139,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -7570,7 +8110,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 304,
+  "sort": 340,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7585,7 +8125,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 305,
+  "sort": 341,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7600,7 +8140,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 306,
+  "sort": 342,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7615,7 +8155,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 307,
+  "sort": 343,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7630,7 +8170,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 308,
+  "sort": 344,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7645,7 +8185,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 309,
+  "sort": 345,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7660,7 +8200,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 310,
+  "sort": 346,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7675,7 +8215,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 311,
+  "sort": 347,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7690,7 +8230,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 312,
+  "sort": 348,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7705,7 +8245,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 313,
+  "sort": 349,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7720,7 +8260,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 314,
+  "sort": 350,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7735,7 +8275,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 315,
+  "sort": 351,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7750,7 +8290,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 316,
+  "sort": 352,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7765,7 +8305,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 317,
+  "sort": 353,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7780,7 +8320,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 318,
+  "sort": 354,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7795,7 +8335,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 319,
+  "sort": 355,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7810,7 +8350,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 320,
+  "sort": 356,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7825,7 +8365,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 321,
+  "sort": 357,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7840,7 +8380,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 322,
+  "sort": 358,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7855,7 +8395,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 323,
+  "sort": 359,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7870,7 +8410,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 324,
+  "sort": 360,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7885,7 +8425,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 325,
+  "sort": 361,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7900,7 +8440,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 326,
+  "sort": 362,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7915,7 +8455,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 327,
+  "sort": 363,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7930,7 +8470,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 328,
+  "sort": 364,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7945,7 +8485,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 129,
+  "sort": 165,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7960,7 +8500,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 130,
+  "sort": 166,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7975,7 +8515,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 231,
+  "sort": 267,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -7990,7 +8530,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 232,
+  "sort": 268,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -8005,7 +8545,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 233,
+  "sort": 269,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -8020,7 +8560,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 334,
+  "sort": 370,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -8035,7 +8575,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 335,
+  "sort": 371,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -8050,7 +8590,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 336,
+  "sort": 372,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -8065,7 +8605,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 337,
+  "sort": 373,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -8080,7 +8620,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 338,
+  "sort": 374,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -8095,7 +8635,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 239,
+  "sort": 275,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -8110,7 +8650,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 240,
+  "sort": 276,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -8125,7 +8665,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 241,
+  "sort": 277,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -8140,7 +8680,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 242,
+  "sort": 278,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -8155,7 +8695,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 243,
+  "sort": 279,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -8170,7 +8710,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 244,
+  "sort": 280,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -8185,7 +8725,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 145,
+  "sort": 181,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -8200,7 +8740,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 246,
+  "sort": 282,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -8215,7 +8755,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 247,
+  "sort": 283,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -8230,7 +8770,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 148,
+  "sort": 184,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -8245,7 +8785,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 149,
+  "sort": 185,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -8260,7 +8800,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 250,
+  "sort": 286,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -8275,7 +8815,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 251,
+  "sort": 287,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -8290,7 +8830,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 252,
+  "sort": 288,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -8305,7 +8845,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 453,
+  "sort": 489,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -8320,7 +8860,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 454,
+  "sort": 490,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -8335,7 +8875,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 455,
+  "sort": 491,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -8350,7 +8890,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 456,
+  "sort": 492,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -8365,7 +8905,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 457,
+  "sort": 493,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -8380,7 +8920,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 458,
+  "sort": 494,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -8395,7 +8935,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 459,
+  "sort": 495,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -8410,7 +8950,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 460,
+  "sort": 496,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -8425,7 +8965,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 461,
+  "sort": 497,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -8440,7 +8980,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 462,
+  "sort": 498,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -8455,7 +8995,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 163,
+  "sort": 199,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -8470,7 +9010,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 164,
+  "sort": 100,
   "files": [
    "src/pages/products/shock-gard/index.astro",
    "src/pages/products/shock-gard/products.astro"
@@ -8486,7 +9026,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 465,
+  "sort": 401,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -8501,7 +9041,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 466,
+  "sort": 402,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -8516,7 +9056,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 567,
+  "sort": 503,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -8531,7 +9071,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 568,
+  "sort": 504,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -8546,7 +9086,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 569,
+  "sort": 505,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -8561,7 +9101,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 770,
+  "sort": 706,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -8576,7 +9116,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 771,
+  "sort": 707,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -8591,7 +9131,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 872,
+  "sort": 808,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -8606,7 +9146,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 973,
+  "sort": 909,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -8621,7 +9161,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 974,
+  "sort": 910,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -8636,7 +9176,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 975,
+  "sort": 911,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -8651,7 +9191,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 976,
+  "sort": 912,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -8666,7 +9206,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 977,
+  "sort": 913,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -8681,7 +9221,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 978,
+  "sort": 914,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -8696,7 +9236,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 979,
+  "sort": 915,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -8711,7 +9251,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 980,
+  "sort": 916,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -8726,7 +9266,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 981,
+  "sort": 917,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -8741,7 +9281,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 182,
+  "sort": 118,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -8756,7 +9296,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 183,
+  "sort": 119,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -8771,7 +9311,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 284,
+  "sort": 220,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -8786,7 +9326,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 185,
+  "sort": 121,
   "files": [
    "src/pages/products/ty-gard/index.astro"
   ]
@@ -8801,7 +9341,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 186,
+  "sort": 122,
   "files": [
    "src/pages/products/ty-gard/index.astro",
    "src/pages/products/ty-gard/products.astro"
@@ -8817,7 +9357,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 187,
+  "sort": 123,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -8832,7 +9372,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 188,
+  "sort": 124,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -8847,7 +9387,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 289,
+  "sort": 225,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -8862,7 +9402,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 990,
+  "sort": 926,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -8877,7 +9417,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 991,
+  "sort": 927,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -8892,7 +9432,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 492,
+  "sort": 428,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -8907,7 +9447,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 493,
+  "sort": 429,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -8922,7 +9462,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 494,
+  "sort": 430,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -8937,7 +9477,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 195,
+  "sort": 131,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -8952,7 +9492,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 196,
+  "sort": 132,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -8967,7 +9507,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 297,
+  "sort": 233,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -8982,7 +9522,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 298,
+  "sort": 234,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -8997,7 +9537,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 199,
+  "sort": 135,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9012,7 +9552,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 100,
+  "sort": 136,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9027,7 +9567,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 201,
+  "sort": 237,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9042,7 +9582,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 202,
+  "sort": 238,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9057,7 +9597,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#approvals",
-  "sort": 203,
+  "sort": 239,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9072,7 +9612,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 304,
+  "sort": 340,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9087,7 +9627,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 305,
+  "sort": 341,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9102,7 +9642,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 306,
+  "sort": 342,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9117,7 +9657,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 407,
+  "sort": 443,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9132,7 +9672,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 408,
+  "sort": 444,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9147,7 +9687,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 409,
+  "sort": 445,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9162,7 +9702,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 510,
+  "sort": 546,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9177,7 +9717,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 511,
+  "sort": 547,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9192,7 +9732,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 512,
+  "sort": 548,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9207,7 +9747,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/resources/load-planner/",
-  "sort": 513,
+  "sort": 549,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9222,7 +9762,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 514,
+  "sort": 550,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9237,7 +9777,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 515,
+  "sort": 551,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9252,7 +9792,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 616,
+  "sort": 652,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9267,7 +9807,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 617,
+  "sort": 653,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9282,7 +9822,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 618,
+  "sort": 654,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -9297,7 +9837,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/homepage-d/#contact",
-  "sort": 319,
+  "sort": 355,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -9312,7 +9852,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 320,
+  "sort": 356,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -9327,7 +9867,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 321,
+  "sort": 357,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -9342,7 +9882,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 322,
+  "sort": 358,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -9357,7 +9897,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 323,
+  "sort": 359,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -9372,7 +9912,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 324,
+  "sort": 360,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -9387,7 +9927,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 325,
+  "sort": 361,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -9402,7 +9942,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 126,
+  "sort": 162,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -9417,7 +9957,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 127,
+  "sort": 163,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -9432,7 +9972,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 228,
+  "sort": 264,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -9447,7 +9987,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 229,
+  "sort": 265,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -9462,7 +10002,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#planner",
-  "sort": 230,
+  "sort": 266,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -9477,7 +10017,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 331,
+  "sort": 367,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]

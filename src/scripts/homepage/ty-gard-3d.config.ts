@@ -568,10 +568,10 @@ export const PRODUCT_APPLICATIONS: Record<string, { scenes: readonly Application
 };
 
 /**
- * More Tech Hub options, only for the Applications page's transport units (the homepage buttons stay as they are);
+ * More Tech Hub options, only for the transport units and cargo of the two hub pages (the homepage buttons stay as they are);
  * models copied unchanged from gardiantechhub.com, 2026-12-22. Pulp shows both tiers of the option.
  */
-const UNIT_APPLICATIONS: Record<TransportUnit['product'], readonly ApplicationScene[]> = {
+const UNIT_APPLICATIONS: Record<UnitProduct, readonly ApplicationScene[]> = {
   'ty-gard': [
     {
       id: 'boxes_with_pallets_40',
@@ -610,6 +610,62 @@ const UNIT_APPLICATIONS: Record<TransportUnit['product'], readonly ApplicationSc
       startCameraTarget: [1.77, 2.05, -0.13],
       cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
       bakedShadow: { url: '/models/ty-gard-ibc/shadows/reefer_container.webp', center: [1.2283, -4.3429], size: [8.0493, 12.5564], opacity: 1 },
+    },
+    {
+      id: 'palletized_fibc_centered_load',
+      label: 'Palletized Bulk Bags',
+      base: '/models/ty-gard-ibc/',
+      models: [
+        { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+        { name: 'Trailer', file: 'MODELS/0002/trailer.gltf' },
+        { name: 'Cargo', file: 'MODELS/0141/cargo_long_fibc.gltf', layer: 'cargo' },
+        { name: 'Ty-Gard', file: 'MODELS/0142/ty_gard_long_fibc_02.gltf', layer: 'ty-gard' },
+        { name: 'Ty-Patch', file: 'MODELS/0143/ty_patch_long_fibc_02.gltf', layer: 'ty-patch' },
+        { name: 'Wood blockers', file: 'MODELS/0144/wood_blockers_long_fibc.gltf', layer: 'cargo' },
+        { name: 'Reverse bulkhead panel', file: 'MODELS/0145/ty_block_panels_long_fibc.gltf', layer: 'ty-gard' },
+        { name: 'Trailer Walls', file: 'MODELS/0003/trailer_top.gltf', layer: 'container', mipmaps: 9729 },
+      ],
+      scale: 1,
+      startCameraPosition: [4.88, 4.33, 11.79],
+      startCameraTarget: [1.68, 2.17, 4.92],
+      cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+      bakedShadow: BAKED_SHADOW_DRY_VAN,
+    },
+    {
+      id: 'palletized_cans_trailer',
+      label: 'Cans',
+      base: '/models/ty-gard-ibc/',
+      models: [
+        { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+        { name: 'Trailer', file: 'MODELS/0002/trailer.gltf' },
+        { name: 'Cargo', file: 'MODELS/0130/cargo_palletized_cans.gltf', layer: 'cargo' },
+        { name: 'Ty-Gard', file: 'MODELS/0131/ty_gard_palletized_cans.gltf', layer: 'ty-gard' },
+        { name: 'Ty-Patch', file: 'MODELS/0132/ty_patch_palletized_cans.gltf', layer: 'ty-patch' },
+        { name: 'Trailer Walls', file: 'MODELS/0003/trailer_top.gltf', layer: 'container', mipmaps: 9729 },
+      ],
+      scale: 1,
+      startCameraPosition: [4.88, 4.33, 11.79],
+      startCameraTarget: [1.68, 2.17, 4.92],
+      cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+      bakedShadow: BAKED_SHADOW_DRY_VAN,
+    },
+    {
+      id: 'pet_food',
+      label: 'Pet Food',
+      base: '/models/ty-gard-ibc/',
+      models: [
+        { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+        { name: 'Trailer', file: 'MODELS/0002/trailer.gltf' },
+        { name: 'Cargo', file: 'MODELS/0125/cargo_pet_food.gltf', layer: 'cargo' },
+        { name: 'Ty-Gard', file: 'MODELS/0126/ty_gard_pet_food.gltf', layer: 'ty-gard' },
+        { name: 'Ty-Patch', file: 'MODELS/0127/ty_patch_pet_food.gltf', layer: 'ty-patch' },
+        { name: 'Trailer Walls', file: 'MODELS/0003/trailer_top.gltf', layer: 'container', mipmaps: 9729 },
+      ],
+      scale: 1,
+      startCameraPosition: [4.88, 4.33, 11.79],
+      startCameraTarget: [1.68, 2.17, 4.92],
+      cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+      bakedShadow: BAKED_SHADOW_DRY_VAN,
     },
   ],
   'shock-gard': [
@@ -650,25 +706,40 @@ const UNIT_APPLICATIONS: Record<TransportUnit['product'], readonly ApplicationSc
 /** Every application scene a product's viewer can load: the homepage buttons' and the transport units'. */
 export const applicationScenes = (product: string): readonly ApplicationScene[] => [
   ...(PRODUCT_APPLICATIONS[product]?.scenes ?? []),
-  ...(UNIT_APPLICATIONS[product as TransportUnit['product']] ?? []),
+  ...(UNIT_APPLICATIONS[product as UnitProduct] ?? []),
 ];
 
-/**
- * Transport units of the Applications page (Anton 2026-12-22: "show 6 or 7 transport unit types in the left panel …
- * and load the corresponding models"): the same Tech Hub scenes grouped by the vehicle they load. `product` is the card
- * scene that shows them (its viewer and layer buttons); `scenes` are application ids of that product, first = opened.
- * Titles and texts: the page's copy (pages/applications/index.astro).
- */
+type UnitProduct = 'ty-gard' | 'shock-gard';
+/** A row of the 3D panel's list on the hub pages and the Tech Hub scenes it loads (application ids, first = opened). */
 export interface TransportUnit {
   id: string;
-  product: 'ty-gard' | 'shock-gard';
   scenes: readonly string[];
 }
+/**
+ * Modes of Transportation page (Anton 2026-12-22: "show 6 or 7 transport unit types in the left panel … and load the
+ * corresponding models"): the scenes grouped by the vehicle. Titles and texts: pages/modes-of-transportation/index.astro.
+ */
 export const TRANSPORT_UNITS: readonly TransportUnit[] = [
-  { id: 'container-20', product: 'ty-gard', scenes: ['ibc', 'fibc', 'boxes_with_pallets', 'loose_drums', 'palletized_drums'] },
-  { id: 'container-40', product: 'ty-gard', scenes: ['boxes_with_pallets_40'] },
-  { id: 'dry-van', product: 'ty-gard', scenes: ['totes_double_stacked', 'mobile_carts', 'shuttles'] },
-  { id: 'reefer-trailer', product: 'ty-gard', scenes: ['reefer'] },
-  { id: 'boxcar', product: 'shock-gard', scenes: ['auto_parts', 'multi_layer_roll_paper', 'pulp', '50_lbs_bags', 'palletized_cans', 'bins'] },
-  { id: 'reefer-railcar', product: 'shock-gard', scenes: ['palletized_cases', 'kegs'] },
+  { id: 'container-20', scenes: ['ibc', 'fibc', 'boxes_with_pallets', 'loose_drums', 'palletized_drums'] },
+  { id: 'container-40', scenes: ['boxes_with_pallets_40'] },
+  { id: 'dry-van', scenes: ['totes_double_stacked', 'mobile_carts', 'shuttles'] },
+  { id: 'reefer-trailer', scenes: ['reefer'] },
+  { id: 'boxcar', scenes: ['auto_parts', 'multi_layer_roll_paper', 'pulp', '50_lbs_bags', 'palletized_cans', 'bins'] },
+  { id: 'reefer-railcar', scenes: ['palletized_cases', 'kegs'] },
 ];
+/** Applications page: the same scenes grouped by cargo, the sitemap's five applications. Copy: pages/applications/index.astro. */
+export const CARGO_UNITS: readonly TransportUnit[] = [
+  { id: 'drums', scenes: ['loose_drums', 'palletized_drums'] },
+  { id: 'ibc-totes', scenes: ['ibc', 'totes_double_stacked'] },
+  { id: 'fibc-bulk-bags', scenes: ['fibc', 'palletized_fibc_centered_load'] },
+  { id: 'pulp-paper', scenes: ['multi_layer_roll_paper', 'pulp'] },
+  { id: 'palletized', scenes: ['boxes_with_pallets', 'pet_food', 'palletized_cans_trailer', 'palletized_cases', '50_lbs_bags'] },
+];
+/** A row's loads, each with the product card (viewer and layer buttons) that shows it. */
+export const unitLoads = (unitId: string): (ApplicationScene & { product: UnitProduct })[] =>
+  [...TRANSPORT_UNITS, ...CARGO_UNITS]
+    .find((unit) => unit.id === unitId)!
+    .scenes.map((id) => {
+      const product = (['ty-gard', 'shock-gard'] as const).find((p) => applicationScenes(p).some((app) => app.id === id))!;
+      return { ...applicationScenes(product).find((app) => app.id === id)!, product };
+    });

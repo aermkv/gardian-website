@@ -1,0 +1,267 @@
+---
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import '../../styles/screens.css';
+import '../../styles/type-scale.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AssistantChat from '../../components/homepage/AssistantChat.astro';
+import MegaMenu from '../../components/homepage/MegaMenu.astro';
+import PinnedMenu from '../../components/homepage/PinnedMenu.astro';
+import SiteFooter from '../../components/homepage/SiteFooter.astro';
+import SolidHero from '../../components/SolidHero.astro';
+import BuildCarousel from '../../components/editorial/BuildCarousel.astro';
+import ProductsPanel from '../../components/homepage/ProductsPanel.astro';
+import CaseStudy from '../../components/homepage/CaseStudy.astro';
+import GridRules from '../../components/homepage/GridRules.astro';
+import ContactBlock from '../../components/homepage/ContactBlock.astro';
+import TopicGrid from '../../components/product/TopicGrid.astro';
+import { getHomepage, getTexts } from '../../lib/content';
+import { homepageUiKeys } from '../../lib/homepage-ui';
+import { assetVersions, versioned } from '../../lib/asset-versions';
+import { VERSION_D_HOME, VERSION_D_ROUTES } from '../../lib/routes';
+import { copy } from '../../lib/cms';
+const T = copy('modes-of-transportation');
+
+// Modes of Transportation hub, /modes-of-transportation/ (sitemap URL): how a load travels. Built as the Applications page
+// and moved here (Anton 2026-12-22), since the sitemap keeps Applications for what is shipped: the solid hero, the build
+// carousel (the three isometric loads from the "2026 by the numbers" LinkedIn video), the transport units as a 3D viewer,
+// the five modes, an image pair, the Load Planner, recommended products and related reading. Draft copy; the case study
+// is a placeholder, as on the brand pages.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+const headerLabels = {
+  homeLink: ui['home-link'],
+  menuOpen: ui['menu-open'],
+  menuClose: ui['menu-close'],
+  mainNavigation: ui['main-navigation'],
+};
+// Left panel of the 3D viewer: transport units; which Tech Hub scenes each one loads is in TRANSPORT_UNITS.
+const units = [
+  { id: 'container-20', title: T('units.container-20-title', '20′ Ocean Container', { label: '20′ container: title' }), text: T('units.container-20', 'IBCs, bulk bags, boxes and drums, held to the container walls.', { label: '20′ container' }) },
+  { id: 'container-40', title: T('units.container-40-title', '40′ Ocean Container', { label: '40′ container: title' }), text: T('units.container-40', 'Longer runs of palletized goods, secured in sections.', { label: '40′ container' }) },
+  { id: 'dry-van', title: T('units.dry-van-title', '53′ Dry Van Trailer', { label: 'Dry van: title' }), text: T('units.dry-van', 'Double-stacked totes, carts and shuttles for over-the-road loads.', { label: 'Dry van' }) },
+  { id: 'reefer-trailer', title: T('units.reefer-trailer-title', 'Refrigerated Trailer', { label: 'Reefer trailer: title' }), text: T('units.reefer-trailer', 'Bulk bins of fresh produce, held in a temperature-controlled unit.', { label: 'Reefer trailer' }) },
+  { id: 'boxcar', title: T('units.boxcar-title', 'Boxcar', { label: 'Boxcar: title' }), text: T('units.boxcar', 'Auto parts, paper, pulp and palletized goods, the voids filled for rail.', { label: 'Boxcar' }) },
+  { id: 'reefer-railcar', title: T('units.reefer-railcar-title', 'Refrigerated Railcar', { label: 'Reefer railcar: title' }), text: T('units.reefer-railcar', 'Palletized cases and beverage kegs, protected in transit.', { label: 'Reefer railcar' }) },
+];
+---
+
+<BaseLayout
+  title={T('meta.title', 'Modes of Transportation | Gardian', { hidden: true, label: 'Page title' })}
+  description={T('meta.description', 'Load securement for intermodal trailers, ocean freight containers and railcars: Ty-Gard® and Ty-Patch® for totes and IBCs, Shock-Gard® for railcar loads.', { hidden: true, label: 'Meta description' })}
+  locale={locale}
+  noindex
+>
+  <div class="site-root modes" data-homepage data-variant="c" data-screens data-type-scale data-captions data-version-d data-smooth data-preview-notice={ui['preview-link-notice']}>
+    <div class="page">
+      <div class="site">
+        <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
+        <SolidHero
+          heading={T('hero.heading', 'Securement for every mode of transportation', { label: 'Heading' })}
+          text={T('hero.text', 'Totes and IBCs by road and sea, auto parts by rail: Ty-Gard® and Ty-Patch® hold the load together, Shock-Gard® fills the voids.', { label: 'Text' })}
+          cta={{ label: T('hero.cta', 'See how it’s built', { label: 'CTA' }), href: T.href('hero.cta', '#modes') }}
+          crumbs={[{ label: T('hero.crumb', 'Modes of Transportation', { label: 'Breadcrumb' }) }]}
+          nav={content.nav}
+          labels={headerLabels}
+          homeHref={VERSION_D_HOME}
+        />
+        <main id="main">
+          <BuildCarousel
+            id="modes"
+            heading={T('carousel.heading', 'How Gardian secures loads by road, sea and rail', { hidden: true, label: 'Heading (screen readers)' })}
+            items={[
+              { id: 'trailer', title: T('carousel.trailer', 'Intermodal Trailers', { label: 'Model 1: title' }), text: T('carousel.trailer-text', 'Double-stacked totes in a 53′ trailer, held by Ty-Gard® and Ty-Patch®.', { label: 'Model 1: text' }) },
+              { id: 'container', title: T('carousel.container', 'Ocean Freight Containers', { label: 'Model 2: title' }), text: T('carousel.container-text', 'IBC totes in a 20′ container, held by Ty-Gard® and Ty-Patch®.', { label: 'Model 2: text' }) },
+              { id: 'railcar', title: T('carousel.railcar', 'Railcars', { label: 'Model 3: title' }), text: T('carousel.railcar-text', 'Auto parts racks in a boxcar, the voids filled with Shock-Gard®.', { label: 'Model 3: text' }) },
+            ]}
+            label={T('carousel.models', 'Isometric drawings built as the page scrolls: an intermodal trailer with double-stacked totes and an ocean container, each on its truck with IBC totes, both secured with Ty-Gard® and Ty-Patch®, and a railcar of auto parts racks with Shock-Gard®', { hidden: true, label: 'Drawings description (screen readers)' })}
+          />
+          <ProductsPanel
+            variant="c"
+            heading={T('units.heading', 'Securement for every transport unit', { label: 'Heading' })}
+            items={content.products.items}
+            model={content.products.model}
+            link={content.products.link}
+            placeholder={ui['accordion-placeholder']}
+            units={units}
+            studio
+          />
+          <TopicGrid
+            id="by-mode"
+            caption={T('five.caption', 'By mode of transportation', { label: 'Caption' })}
+            heading={T('five.heading', 'How does it travel?', { label: 'Heading' })}
+            lead={T('five.lead', 'Every mode pushes the load in its own way. We match the securement to the whole route.', { label: 'Lead' })}
+            columns={5}
+            cards={[
+              { title: T('five.otr-title', 'Over the Road', { label: 'Over the Road: title' }), text: T('five.otr', 'Hard braking, cornering and lane changes, mile after mile.', { label: 'Over the Road' }) },
+              { title: T('five.ocean-title', 'Ocean', { label: 'Ocean: title' }), text: T('five.ocean', 'Rolling and pitching at sea, in a container that stays closed the whole way.', { label: 'Ocean' }) },
+              { title: T('five.rail-title', 'Rail', { label: 'Rail: title' }), text: T('five.rail', 'Coupling impacts and steady vibration along the length of the car.', { label: 'Rail' }) },
+              { title: T('five.road-ocean-title', 'Road & Ocean', { label: 'Road & Ocean: title' }), text: T('five.road-ocean', 'One securement from the loading dock to the port and across the water.', { label: 'Road & Ocean' }) },
+              { title: T('five.intermodal-title', 'Intermodal', { label: 'Intermodal: title' }), text: T('five.intermodal', 'Truck, train and terminal lifts, with the load untouched in between.', { label: 'Intermodal' }) },
+            ]}
+          />
+          <section class="band modes-pair" aria-labelledby="pair-heading" data-nav-theme="dark">
+            <div class="frame modes-pair__frame">
+              <GridRules tone="dark" hlines={[106]} />
+              <h2 class="modes-pair__heading" id="pair-heading" data-reveal>{T('pair.heading', 'In the field', { label: 'Heading' })}</h2>
+              <div class="modes-pair__grid">
+                <figure class="modes-pair__item" data-reveal style="--reveal-order: 1">
+                  <img src={versioned('/images/products/ty-gard-hero.jpg')} alt={T('pair.ty-gard-alt', 'IBC totes at the end of an ocean container, held by Ty-Gard® and a white Ty-Patch®', { hidden: true, label: 'Photo 1: description' })} width="1920" height="1440" loading="lazy" decoding="async" />
+                  <figcaption>{T('pair.ty-gard', 'IBC totes in an ocean container, secured with Ty-Gard® and Ty-Patch®', { label: 'Photo 1: caption' })}</figcaption>
+                </figure>
+                <figure class="modes-pair__item" data-reveal style="--reveal-order: 2">
+                  <img src={versioned('/images/shock-gard/applications/bags-1.jpg')} alt={T('pair.shock-gard-alt', 'Stacked bulk bags in a railcar with Shock-Gard® panels between them', { hidden: true, label: 'Photo 2: description' })} width="1600" height="930" loading="lazy" decoding="async" />
+                  <figcaption>{T('pair.shock-gard', 'Bulk bags in a railcar, protected with Shock-Gard®', { label: 'Photo 2: caption' })}</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+          <ContactBlock
+            heading={T('planner.heading', 'More than one mode? Tell us where it’s going.', { label: 'Heading' })}
+            links={content.contact.links}
+            border={1}
+            bottom={127}
+            variant="c"
+            headline
+          />
+          <TopicGrid
+            id="products"
+            caption={T('products.caption', 'Recommended products', { label: 'Caption' })}
+            heading={T('products.heading', 'Two systems, one goal: cargo that arrives as it left', { label: 'Heading' })}
+            columns={2}
+            numbered={false}
+            cards={[
+              { meta: T('products.ty-gard-meta', 'Containers and trailers', { label: 'Ty-Gard: label' }), title: T('products.ty-gard-title', 'Ty-Gard®', { label: 'Ty-Gard: title' }), text: T('products.ty-gard', 'Adhesive-backed bands bond to the walls and wrap the load, with no blocking or bracing to build.', { label: 'Ty-Gard' }), href: '/products/ty-gard/', cta: T('products.ty-gard-cta', 'Explore Ty-Gard® →', { label: 'Ty-Gard: link' }) },
+              { meta: T('products.shock-gard-meta', 'Railcars', { label: 'Shock-Gard: label' }), title: T('products.shock-gard-title', 'Shock-Gard®', { label: 'Shock-Gard: title' }), text: T('products.shock-gard', 'Reusable shock-absorbent panels fill the voids and take the impacts of rail, then go back into service.', { label: 'Shock-Gard' }), href: '/products/shock-gard/', cta: T('products.shock-gard-cta', 'Explore Shock-Gard® →', { label: 'Shock-Gard: link' }) },
+            ]}
+          />
+          <CaseStudy
+            label={T('case.label', 'Related reading: case study', { label: 'Label' })}
+            quoteMain={T('case.quote', 'Placeholder headline: how an auto parts shipper protects railcar loads with Shock-Gard®.', { label: 'Quote (placeholder)' })}
+            quoteAccent=""
+            links={[
+              { id: 'read-case-study', label: T('case.read', 'Read the case study', { label: 'Read link' }) },
+              { id: 'all-case-studies', label: T('case.all', 'All case studies', { label: 'All link' }) },
+            ]}
+          />
+        </main>
+        <SiteFooter
+          footer={content.footer}
+          homeHref={VERSION_D_HOME}
+          routes={VERSION_D_ROUTES}
+          labels={{ homeLink: ui['home-link'], footerNavigation: ui['footer-navigation'], legalNavigation: ui['legal-navigation'] }}
+        />
+      </div>
+    </div>
+    <MegaMenu
+      tagline={content.footer.tagline}
+      columns={content.footer.columns}
+      assistant={content.assistant}
+      homeHref={VERSION_D_HOME}
+      routes={VERSION_D_ROUTES}
+      labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
+    />
+    <PinnedMenu nav={content.nav} labels={headerLabels} homeHref={VERSION_D_HOME} />
+  </div>
+  <AssistantChat
+    content={content.chat}
+    messages={{
+      demoNotice: ui['assistant-demo-notice'],
+      selectedLabel: ui['assistant-selected-label'],
+      previewNotice: ui['preview-link-notice'],
+    }}
+  />
+  <script type="application/json" id="asset-versions" set:html={JSON.stringify(assetVersions())} />
+  <script src="../../scripts/homepage/index.ts"></script>
+  <script>
+    import { initEditorial } from '../../scripts/editorial';
+    initEditorial();
+  </script>
+</BaseLayout>
+
+<style>
+  .modes-pair {
+    background: #202020;
+    color: var(--color-lilac);
+  }
+  .modes-pair__heading,
+  .modes-pair__item {
+    margin: 0;
+  }
+  .modes-pair__heading {
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .modes-pair__item img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .modes-pair__item figcaption {
+    color: var(--color-bg);
+    font-weight: var(--weight-light);
+    line-height: 1.35;
+  }
+  /* dark sections: the link cards keep an outline, and the 3D panel's heading (on the page's ground on phones) turns light */
+  :global(:root[data-sections='dark']) .modes :global(.topics__card--link) {
+    border: 1px solid rgba(210, 195, 228, 0.6);
+  }
+  @media (max-width: 1023.98px) {
+    :global(:root[data-sections='dark']) .modes :global(.products__heading) {
+      color: var(--color-lilac);
+    }
+  }
+  @media (min-width: 1024px) {
+    .modes-pair__frame {
+      box-sizing: border-box;
+      height: calc(900 * var(--u));
+    }
+    .modes-pair__heading {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(136 * var(--u));
+      font-size: calc(39 * var(--u));
+    }
+    .modes-pair__grid {
+      position: absolute;
+      left: calc(88 * var(--u));
+      top: calc(228 * var(--u));
+      width: calc(1264 * var(--u));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(16 * var(--u));
+    }
+    .modes-pair__item img {
+      height: calc(530 * var(--u));
+    }
+    .modes-pair__item figcaption {
+      padding: calc(16 * var(--u)) calc(32 * var(--u)) 0;
+      font-size: calc(16 * var(--u));
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .modes-pair__frame {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 72px 24px;
+    }
+    .modes-pair__heading {
+      font-size: 28px;
+    }
+    .modes-pair__grid {
+      display: grid;
+      gap: 24px;
+    }
+    .modes-pair__item img {
+      height: 56vw;
+    }
+    .modes-pair__item figcaption {
+      padding-top: 10px;
+      font-size: 15px;
+    }
+  }
+</style>

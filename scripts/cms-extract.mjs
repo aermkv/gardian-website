@@ -117,7 +117,7 @@ if (process.argv.includes('--sql')) {
     '  ' + Object.entries(docsCfg.docs).map(([id, d]) => `(${q(id)},${q(d.page)},${d.sort},${q(d.title)},${q(d.note ?? null)})`).join(',\n  '),
     'on conflict (id) do update set page_id = excluded.page_id, sort = excluded.sort, title = excluded.title, note = excluded.note;',
     '',
-    ...(docsCfg.moves ?? []).map((m) => `update cms.copy_items set doc = ${q(m.to.doc)}, section = ${q(m.to.section)}${m.to.section_label ? `, section_label = ${q(m.to.section_label)}` : ''} where doc = ${q(m.from.doc)} and section = ${q(m.from.section)} and not exists (select 1 from cms.copy_items t where t.doc = ${q(m.to.doc)} and t.section = ${q(m.to.section)} and t.item = cms.copy_items.item);`),
+    ...(docsCfg.moves ?? []).map((m) => `update cms.copy_items set doc = ${q(m.to.doc)}, section = ${q(m.to.section)}${m.to.section_label ? `, section_label = ${q(m.to.section_label)}` : ''} where doc = ${q(m.from.doc)} and section = ${q(m.from.section)}${m.from.items ? ` and item in (${m.from.items.map(q).join(', ')})` : ''} and not exists (select 1 from cms.copy_items t where t.doc = ${q(m.to.doc)} and t.section = ${q(m.to.section)} and t.item = cms.copy_items.item);`),
     ...(docsCfg.retireDocs ?? []).map((id) => `delete from cms.copy_docs d where d.id = ${q(id)} and not exists (select 1 from cms.copy_items i where i.doc = d.id);`),
     '',
     '-- Items whose CMS text no longer matched the site (only where nobody has edited them since)',

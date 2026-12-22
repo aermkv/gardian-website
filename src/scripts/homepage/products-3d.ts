@@ -200,20 +200,35 @@ function setupThemeButtons(root: ParentNode): void {
 }
 
 /**
- * Transport units (Applications page): opening a unit loads its first load, unless one of its loads is already on
- * screen, and shows the viewer that carries it (Ty-Gard for road units, Shock-Gard for railcars).
+ * Transport units and cargo (hub pages): opening a row loads its first load, unless one of its loads is already in a
+ * viewer. The viewer that carries the load shows (Ty-Gard for road loads, Shock-Gard for railcars); a row can mix both.
  */
 function setupUnitSwitch(root: ParentNode): void {
+  const toggles = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-unit-toggle]'));
+  if (!toggles.length) return;
   const scenes = Array.from(root.querySelectorAll<HTMLElement>('[data-product-scene]'));
-  root.querySelectorAll<HTMLButtonElement>('[data-unit-product]').forEach((toggle) => {
+  const viewerOf = (load: HTMLButtonElement) => scenes.find((scene) => scene.dataset.productScene === load.dataset.appProduct);
+  const inViewer = (load: HTMLButtonElement) => viewerOf(load)?.dataset.application === load.dataset.tyGardApp;
+  const lists = toggles.map((toggle) =>
+    Array.from(toggle.closest('[data-accordion-item]')?.querySelectorAll<HTMLButtonElement>('[data-ty-gard-app]') ?? []),
+  );
+  /** Shows the load's viewer; only the load on screen stays pressed (the hidden viewer keeps its own). */
+  const show = (load: HTMLButtonElement) => {
+    const viewer = viewerOf(load);
+    scenes.forEach((scene) => (scene.dataset.active = String(scene === viewer)));
+    lists.flat().forEach((other) => other.setAttribute('aria-pressed', String(viewerOf(other) === viewer && inViewer(other))));
+  };
+  // after the figures' own listeners (initFigure), which load the scene
+  root.addEventListener('click', (event) => {
+    const load = (event.target as Element).closest<HTMLButtonElement>('[data-ty-gard-app]');
+    if (load && lists.some((list) => list.includes(load))) show(load);
+  });
+  toggles.forEach((toggle, index) => {
     toggle.addEventListener('click', () => {
       if (toggle.getAttribute('aria-expanded') !== 'true') return;
-      const loads = Array.from(
-        toggle.closest('[data-accordion-item]')?.querySelectorAll<HTMLButtonElement>('[data-ty-gard-app]') ?? [],
-      );
-      // before the viewer shows: a viewer that is not mounted yet opens straight on this load
-      if (!loads.some((load) => load.getAttribute('aria-pressed') === 'true')) loads[0]?.click();
-      scenes.forEach((scene) => (scene.dataset.active = String(scene.dataset.productScene === toggle.dataset.unitProduct)));
+      const current = lists[index].find(inViewer);
+      if (current) show(current);
+      else lists[index][0]?.click(); // before the viewer shows: one that is not mounted yet opens straight on this load
     });
   });
 }
@@ -249,6 +264,7 @@ function initFigure(figure: HTMLElement): void {
   /** The application whose models are on screen (the pressed button returns to it if a load fails). */
   let shown = chosen;
   const markChosen = (id: string | undefined) => {
+    if (id) figure.dataset.application = id;
     appButtons.forEach((other) => other.setAttribute('aria-pressed', String(other.dataset.tyGardApp === id)));
     const scene = applicationScene(id);
     if (!scene) return;

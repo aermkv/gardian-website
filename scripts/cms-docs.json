@@ -272,16 +272,30 @@
    "page": "applications",
    "sort": 25,
    "title": "Applications",
-   "note": "/applications/: the main Applications page. First-draft copy (2026-12-22); the case study is a placeholder.",
+   "note": "/applications/: what is shipped, organized by cargo. First-draft copy (2026-12-22); the case study is a placeholder.",
    "sections": {
     "meta": "Meta",
-    "hero": "Hero (solid) and the carousel's models",
-    "modes": "Build carousel",
-    "units": "Transport units (3D viewer)",
-    "cargo": "By application (five cards)",
-    "planner": "Load Planner",
+    "hero": "Hero (solid)",
+    "cargo": "What are you shipping? (3D viewer)",
     "considerations": "Considerations",
+    "planner": "Load Planner",
+    "next": "Keep exploring (three cards)",
+    "case": "Related reading (case study)"
+   }
+  },
+  "modes-of-transportation": {
+   "page": "modes",
+   "sort": 26,
+   "title": "Modes of Transportation",
+   "note": "/modes-of-transportation/: how a load travels. Moved from the Applications page 2026-12-22; first-draft copy, the case study is a placeholder.",
+   "sections": {
+    "meta": "Meta",
+    "hero": "Hero (solid)",
+    "carousel": "Build carousel",
+    "units": "Transport units (3D viewer)",
+    "five": "The five modes (cards)",
     "pair": "Photo pair",
+    "planner": "Load Planner",
     "products": "Recommended products",
     "case": "Related reading (case study)"
    }
@@ -341,6 +355,85 @@
     "doc": "shock-gard",
     "section": "components",
     "section_label": "Overview: components"
+   }
+  },
+  {
+   "from": {
+    "doc": "applications",
+    "section": "hero",
+    "items": [
+     "text",
+     "cta"
+    ]
+   },
+   "to": {
+    "doc": "modes-of-transportation",
+    "section": "hero",
+    "section_label": "Hero (solid)"
+   }
+  },
+  {
+   "from": {
+    "doc": "applications",
+    "section": "hero",
+    "items": [
+     "trailer",
+     "trailer-text",
+     "container",
+     "container-text",
+     "railcar",
+     "railcar-text",
+     "models"
+    ]
+   },
+   "to": {
+    "doc": "modes-of-transportation",
+    "section": "carousel",
+    "section_label": "Build carousel"
+   }
+  },
+  {
+   "from": {
+    "doc": "applications",
+    "section": "modes"
+   },
+   "to": {
+    "doc": "modes-of-transportation",
+    "section": "carousel",
+    "section_label": "Build carousel"
+   }
+  },
+  {
+   "from": {
+    "doc": "applications",
+    "section": "units"
+   },
+   "to": {
+    "doc": "modes-of-transportation",
+    "section": "units",
+    "section_label": "Transport units (3D viewer)"
+   }
+  },
+  {
+   "from": {
+    "doc": "applications",
+    "section": "pair"
+   },
+   "to": {
+    "doc": "modes-of-transportation",
+    "section": "pair",
+    "section_label": "Photo pair"
+   }
+  },
+  {
+   "from": {
+    "doc": "applications",
+    "section": "products"
+   },
+   "to": {
+    "doc": "modes-of-transportation",
+    "section": "products",
+    "section_label": "Recommended products"
    }
   }
  ],
