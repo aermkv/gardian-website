@@ -961,6 +961,7 @@ function initBuildHero(root: HTMLElement): void {
         items[i]?.toggleAttribute('data-on', i === k);
         items[i]?.style.setProperty('--fill', (i < k ? 1 : i === k ? f : 0).toFixed(3));
       });
+      section.style.setProperty('--bp', clamp(p).toFixed(4));
     };
     // frames: every 8th of each model first (the first model ahead), then the gaps
     const order: [number, number][] = [];

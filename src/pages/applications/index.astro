@@ -53,14 +53,13 @@ const headerLabels = {
         <main id="main">
           <BuildCarousel
             id="modes"
-            caption={T('modes.caption', 'Road · Sea · Rail', { label: 'Caption' })}
-            heading={T('modes.heading', 'One securement system for every mode', { label: 'Heading' })}
+            heading={T('modes.heading', 'How Gardian secures loads by road, sea and rail', { hidden: true, label: 'Heading (screen readers)' })}
             items={[
-              { id: 'trailer', title: T('hero.trailer', 'Intermodal Trailers', { label: 'Model 1: title' }), text: T('hero.trailer-text', 'Double-stacked totes, Ty-Gard® and Ty-Patch®', { label: 'Model 1: text' }) },
-              { id: 'container', title: T('hero.container', 'Ocean Freight Containers', { label: 'Model 2: title' }), text: T('hero.container-text', 'IBC totes, Ty-Gard® and Ty-Patch®', { label: 'Model 2: text' }) },
-              { id: 'railcar', title: T('hero.railcar', 'Railcars', { label: 'Model 3: title' }), text: T('hero.railcar-text', 'Auto parts racks, Shock-Gard®', { label: 'Model 3: text' }) },
+              { id: 'trailer', title: T('hero.trailer', 'Intermodal Trailers', { label: 'Model 1: title' }), text: T('hero.trailer-text', 'Double-stacked totes in a 53′ trailer, held by Ty-Gard® and Ty-Patch®.', { label: 'Model 1: text' }) },
+              { id: 'container', title: T('hero.container', 'Ocean Freight Containers', { label: 'Model 2: title' }), text: T('hero.container-text', 'IBC totes in a 20′ container, held by Ty-Gard® and Ty-Patch®.', { label: 'Model 2: text' }) },
+              { id: 'railcar', title: T('hero.railcar', 'Railcars', { label: 'Model 3: title' }), text: T('hero.railcar-text', 'Auto parts racks in a boxcar, the voids filled with Shock-Gard®.', { label: 'Model 3: text' }) },
             ]}
-            label={T('hero.models', 'Isometric drawings built as the page scrolls: an intermodal trailer with double-stacked totes and an ocean container on its truck with IBC totes, both secured with Ty-Gard® and Ty-Patch®, and a railcar of auto parts racks with Shock-Gard®', { hidden: true, label: 'Drawings description (screen readers)' })}
+            label={T('hero.models', 'Isometric drawings built as the page scrolls: an intermodal trailer with double-stacked totes and an ocean container, each on its truck with IBC totes, both secured with Ty-Gard® and Ty-Patch®, and a railcar of auto parts racks with Shock-Gard®', { hidden: true, label: 'Drawings description (screen readers)' })}
           />
         </main>
         <SiteFooter

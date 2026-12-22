@@ -1,12 +1,12 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
-import GridRules from '../homepage/GridRules.astro';
 
 /**
  * Build carousel (Anton 2026-12-21, a test on /applications/, the section after the solid hero): the three isometric
- * loads from the "2026 by the numbers" LinkedIn video (trailer, container on its truck, railcar), centred, as a
- * carousel that the scroll builds. On desktop the section is held for `hold` screens: each third of the scroll brings one model in from the right, plays its build (cargo slides
+ * loads from the "2026 by the numbers" LinkedIn video (trailer and container on their trucks, railcar), centred, as a
+ * carousel that the scroll builds. Styled like the homepage assembly scroll (AssemblyScroll, Anton 2026-12-22): the
+ * dark indigo gradient, no visible heading, the steps in a bar along the bottom with one progress line. On desktop the section is held for `hold` screens: each third of the scroll brings one model in from the right, plays its build (cargo slides
  * in, the securement wipes on, Ty-Patch fades in) and slides it out to the left for the next. On phones and tablets
  * the carousel plays through once on its own when it comes into view (editorial.ts initBuildHero).
  * Frames: public/sequences/build-<id>/f###.webp, rendered with linkedin-2026-by-the-numbers/source/iso/iso_site.py
@@ -20,14 +20,14 @@ interface Item {
 }
 interface Props {
   id: string;
-  caption: string;
+  /** for screen readers only */
   heading: string;
   items: Item[];
   label: string;
   hold?: number;
 }
 
-const { id, caption, heading, items, label, hold = 4 } = Astro.props;
+const { id, heading, items, label, hold = 7 } = Astro.props;
 const frames = (id: string) => {
   const dir = path.join(process.cwd(), 'public', 'sequences', `build-${id}`);
   try {
@@ -41,90 +41,57 @@ const pad = (v: number) => String(v).padStart(2, '0');
 const last = (s: { base: string; count: number }) => `${s.base}f${String(s.count).padStart(3, '0')}.webp`;
 ---
 
-<section class="band bhero" id={id} aria-labelledby={`${id}-heading`} data-build-hero style={`--hold:${hold}`}>
+<section class="bcar" id={id} aria-labelledby={`${id}-heading`} data-nav-theme="dark" data-build-hero style={`--hold:${hold}`}>
   <div class="bhero__stage">
-    <div class="frame bhero__frame">
-      <GridRules tone="light" class="bhero__rules" />
-      <div class="bhero__col">
-        <div class="bhero__text">
-          <p class="bhero__caption">{caption}</p>
-          <h2 class="bhero__heading" id={`${id}-heading`}>{heading}</h2>
+    <h2 class="visually-hidden" id={`${id}-heading`}>{heading}</h2>
+    <div class="bhero__models" role="img" aria-label={label}>
+      {seqs.map((s, i) => (
+        <div class="bhero__model" data-build-model={i} data-frames-base={s.base} data-frames-count={s.count} data-on={i === 0 ? '' : undefined}>
+          {s.count > 0 && <img class="bhero__poster" src={last(s)} alt="" decoding="async" loading="lazy" />}
+          <canvas class="bhero__canvas"></canvas>
         </div>
-        <div class="bhero__models" role="img" aria-label={label}>
-          {seqs.map((s, i) => (
-            <div class="bhero__model" data-build-model={i} data-frames-base={s.base} data-frames-count={s.count} data-on={i === 0 ? '' : undefined}>
-              {s.count > 0 && <img class="bhero__poster" src={last(s)} alt="" decoding="async" loading="lazy" />}
-              <canvas class="bhero__canvas"></canvas>
-            </div>
-          ))}
-        </div>
-        <ol class="bhero__index">
-          {seqs.map((s, i) => (
-            <li class="bhero__item" data-build-item={i} data-on={i === 0 ? '' : undefined} style={`--fill:${i === 0 ? 1 : 0}`}>
-              <span class="bhero__bar" aria-hidden="true"><span></span></span>
-              <span class="bhero__n">{pad(i + 1)}</span>
-              {s.href ? (
-                <a class="bhero__title hover-weight" href={s.href} data-text={s.title}>{s.title}</a>
-              ) : (
-                <span class="bhero__title">{s.title}</span>
-              )}
-              <span class="bhero__sub">{s.text}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
+      ))}
+    </div>
+    <div class="bcar__bar">
+      <div class="bcar__progress" aria-hidden="true"><span></span></div>
+      <ol class="bcar__steps">
+        {seqs.map((s, i) => (
+          <li class="bcar__step" data-build-item={i} data-on={i === 0 ? '' : undefined}>
+            <span class="bcar__n">{pad(i + 1)}</span>
+            {s.href ? (
+              <a class="bcar__title hover-weight" href={s.href} data-text={s.title}>{s.title}</a>
+            ) : (
+              <span class="bcar__title">{s.title}</span>
+            )}
+            <span class="bcar__text">{s.text}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   </div>
 </section>
 
 <style>
-  .bhero {
-    --b-ink: var(--color-ink);
-    --b-soft: rgba(32, 32, 32, 0.62);
-    --b-line: rgba(32, 32, 32, 0.18);
-    --b-on: var(--color-indigo);
-    --b-glow: rgba(210, 195, 228, 0.55);
-    --b-glow-0: rgba(210, 195, 228, 0);
-    background: #e8e8e8;
-    color: var(--b-ink);
+  .bcar {
+    position: relative;
+    color: #f3f1ed;
+    /* as the homepage assembly: starts at the hero's indigo, so the two run together */
+    background:
+      radial-gradient(60% 55% at 52% 46%, rgba(75, 49, 134, 0.85), rgba(75, 49, 134, 0) 70%),
+      linear-gradient(180deg, var(--color-indigo) 0%, #1c1236 35%, #0e081c 100%);
   }
-  /* the glow sits on the screen (the sticky stage), not on the whole held height */
   .bhero__stage {
-    background: radial-gradient(48% 52% at 68% 52%, var(--b-glow), var(--b-glow-0) 70%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
-  :global(:root[data-sections='dark']) .bhero {
-    --b-ink: #fafafa;
-    --b-soft: rgba(210, 195, 228, 0.75);
-    --b-line: rgba(210, 195, 228, 0.25);
-    --b-on: var(--color-lilac);
-    --b-glow: rgba(161, 134, 194, 0.24);
-    --b-glow-0: rgba(161, 134, 194, 0);
-    background: #202020;
-  }
-  :global(:root[data-sections='dark']) .bhero :global(.rules) {
-    --rule: var(--rule-on-dark);
-    --rule-m: var(--rule-on-dark-mobile);
-  }
-  .bhero__caption,
-  .bhero__heading {
-    margin: 0;
-  }
-  .bhero__caption {
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--b-soft);
-  }
-  .bhero__heading {
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-  }
-
-  /* the models: stacked, one shown at a time (data-on); the script moves them with --x / --o */
   .bhero__models {
     position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
   }
+  /* the models: stacked, one shown at a time (data-on); the script moves them with --x / --o */
   .bhero__model {
     position: absolute;
     inset: 0;
@@ -132,12 +99,6 @@ const last = (s: { base: string; count: number }) => `${s.base}f${String(s.count
     translate: calc(var(--x, 0) * 1%) 0;
   }
   .bhero__model[data-on] {
-    --o: 1;
-  }
-  :global(.js) .bhero[data-live] .bhero__model {
-    --o: 0;
-  }
-  :global(.js) .bhero[data-live] .bhero__model[data-on] {
     --o: 1;
   }
   .bhero__poster,
@@ -160,164 +121,138 @@ const last = (s: { base: string; count: number }) => `${s.base}f${String(s.count
     visibility: hidden;
   }
 
-  /* the index: three entries with a progress bar each, like story bars */
-  .bhero__index {
+  /* the bar along the bottom: one progress line, the three steps (the active one lit), as on the homepage */
+  .bcar__progress {
+    height: 1px;
+    background: rgba(136, 211, 255, 0.25);
+  }
+  .bcar__progress span {
+    display: block;
+    height: 100%;
+    width: calc(var(--bp, 0) * 100%);
+    background: #88d3ff;
+  }
+  .bcar__steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  .bcar__step {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: auto 1fr;
+    align-content: start;
+    opacity: 0.4;
+    transition: opacity 0.35s ease;
   }
-  .bhero__item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35em;
-    color: var(--b-soft);
-    transition: color 0.4s ease;
+  .bcar__step[data-on] {
+    opacity: 1;
   }
-  .bhero__item[data-on] {
-    color: var(--b-ink);
+  .bcar__n {
+    font-weight: 600;
+    color: #88d3ff;
+    font-variant-numeric: tabular-nums;
   }
-  .bhero__bar {
-    position: relative;
-    display: block;
-    height: 2px;
-    margin-bottom: 0.6em;
-    background: var(--b-line);
-    overflow: hidden;
-  }
-  .bhero__bar span {
-    position: absolute;
-    inset: 0;
-    background: var(--b-on);
-    transform-origin: left;
-    scale: var(--fill, 0) 1;
-  }
-  .bhero__n {
-    font-family: var(--font-mono);
-    letter-spacing: 0.06em;
-  }
-  .bhero__title {
+  .bcar__title {
+    font-weight: var(--weight-bold);
     color: inherit;
     text-decoration: none;
-    font-weight: 600;
   }
-  .bhero__sub {
-    font-weight: var(--weight-light);
+  .bcar__text {
+    grid-column: 2;
     line-height: 1.35;
-  }
-  /* one centred column: caption and heading, the models, the index */
-  .bhero__col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .bhero__text {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .bhero__models {
-    width: 100%;
-  }
-  .bhero__index {
-    text-align: left;
+    color: rgba(243, 241, 237, 0.8);
   }
 
-  /* ---- desktop ---- */
   @media (min-width: 1024px) {
-    .bhero__frame {
+    .bhero__stage {
       height: calc(900 * var(--u));
     }
-    .bhero__col {
-      position: absolute;
-      inset: calc(96 * var(--u)) calc(120 * var(--u)) calc(72 * var(--u));
-      gap: calc(28 * var(--u));
-    }
-    .bhero__text {
-      gap: calc(14 * var(--u));
-    }
-    .bhero__caption {
-      font-size: calc(13 * var(--u));
-    }
-    .bhero__heading {
-      font-size: calc(var(--fs-40, 39) * var(--u));
-    }
     .bhero__models {
-      flex: 1 1 auto;
-      min-height: 0;
+      margin: calc(40 * var(--u)) calc(120 * var(--u)) 0;
     }
-    .bhero__index {
-      width: calc(840 * var(--u));
-      column-gap: calc(24 * var(--u));
-      font-size: calc(14 * var(--u));
+    .bcar__steps {
+      width: calc(1200 * var(--u));
+      margin-inline: auto;
+      /* bottom room for the AI assistant button that floats bottom-right */
+      padding: calc(24 * var(--u)) 0 calc(96 * var(--u));
+      gap: calc(32 * var(--u));
     }
-    .bhero__n {
-      font-size: calc(12 * var(--u));
+    .bcar__step {
+      column-gap: calc(12 * var(--u));
+      row-gap: calc(6 * var(--u));
     }
-    .bhero__title {
-      font-size: calc(16 * var(--u));
+    .bcar__n {
+      font-size: calc(var(--fs-14, 14) * var(--u));
+      padding-top: calc(4 * var(--u));
+    }
+    .bcar__title {
+      font-size: calc(var(--fs-22, 22) * var(--u));
+    }
+    .bcar__text {
+      font-size: calc(var(--fs-15, 15) * var(--u));
     }
   }
-  /* held: pinned while the scroll builds the three models; on short screens the column fits the screen */
+  /* held: pinned while the scroll builds the three models (about two screens each, Anton 2026-12-22: slower) */
   @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-    .bhero {
+    .bcar {
       height: calc(100svh * var(--hold));
-      overflow: visible;
     }
     .bhero__stage {
       position: sticky;
       top: 0;
       height: 100svh;
-      overflow: hidden;
     }
-    .bhero__stage > .bhero__frame {
-      height: 100svh;
-    }
-    .bhero__col {
-      inset: calc(64px + max(calc(40 * var(--u)), 5svh)) calc(120 * var(--u)) max(calc(40 * var(--u)), 6svh);
+    .bhero__models {
+      margin-top: calc(64px + 2svh);
     }
   }
 
-  /* ---- phones / tablets: caption and heading, the models (4:3), the index ---- */
+  /* phones / tablets: the models (4:3), then the numbers in a row with only the active step's title and text */
   @media (max-width: 1023.98px) {
-    .bhero__frame {
-      position: relative;
-      box-sizing: border-box;
-      padding: 56px 24px 48px;
-    }
-    .bhero__col {
-      gap: 24px;
-    }
-    .bhero__text {
-      gap: 12px;
-    }
-    .bhero__caption {
-      font-size: 12px;
-    }
-    .bhero__heading {
-      font-size: 28px;
+    /* one screen: the models fill what the bar leaves */
+    .bhero__stage {
+      min-height: 100svh;
     }
     .bhero__models {
-      aspect-ratio: 4 / 3;
-      margin-inline: -24px;
-      width: calc(100% + 48px);
-      overflow: hidden;
+      flex: 1 1 auto;
+      min-height: 280px;
+      margin-top: 64px;
     }
-    .bhero__index {
-      width: 100%;
-      column-gap: 12px;
-      font-size: 12px;
+    .bcar__steps {
+      grid-template-columns: repeat(3, auto) 1fr;
+      padding: 16px 20px 84px;
+      gap: 6px 14px;
     }
-    .bhero__sub {
+    .bcar__step {
+      display: contents;
+    }
+    .bcar__step .bcar__title,
+    .bcar__step .bcar__text {
       display: none;
     }
-    .bhero__title {
-      font-size: 14px;
+    .bcar__step[data-on] .bcar__title,
+    .bcar__step[data-on] .bcar__text {
+      display: block;
+      grid-column: 1 / -1;
     }
-    .bhero__n {
-      font-size: 11px;
+    .bcar__step[data-on] .bcar__title {
+      grid-row: 2;
+      font-size: calc(var(--fs-20, 20) * 1px);
+      margin-top: 6px;
+    }
+    .bcar__step[data-on] .bcar__text {
+      grid-row: 3;
+      font-size: calc(var(--fs-15, 15) * 1px);
+    }
+    .bcar__n {
+      grid-row: 1;
+      font-size: calc(var(--fs-13, 13) * 1px);
+      opacity: 0.45;
+    }
+    .bcar__step[data-on] .bcar__n {
+      opacity: 1;
     }
   }
 </style>
