@@ -143,6 +143,10 @@ const NEXT_STEPS = [
       box-sizing: border-box;
       min-height: calc(900 * var(--u));
       padding-bottom: calc(64 * var(--u)) !important;
+      /* the shorter Load Planner sits in the middle of the screen (Anton 2026-12-22) */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .lpage .lp-after__frame {
       box-sizing: border-box;

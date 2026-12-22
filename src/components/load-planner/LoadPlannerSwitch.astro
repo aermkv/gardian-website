@@ -8,8 +8,8 @@ import LoadPlannerFull from './LoadPlannerFull.astro';
  *   homepage. "Try Load Planner Pro" top right switches.
  * - Load Planner Pro (components/load-planner/LoadPlannerFull.astro): the five-step form; default on the Load Planner
  *   page and the product Load Planner tabs. The "Load Planner Pro" switch above the steps goes back.
- * The swap is animated both ways: the card's height eases between the two while the outgoing planner fades and
- * settles back and the incoming one fades and rises in.
+ * The swap is one card changing size, never a blank (Anton 2026-12-22: "smooth and elegant"): both cards are stacked and
+ * follow the same easing height, the old contents fade out, the new card fades in over the old one, its contents after.
  */
 interface Props {
   mode?: 'lite' | 'pro';
@@ -30,66 +30,89 @@ const { mode = 'lite', presetSecurement } = Astro.props;
 
 <script>
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ease = 'cubic-bezier(0.45, 0, 0.15, 1)';
+  const EASE = 'cubic-bezier(0.45, 0, 0.15, 1)';
+  const RESIZE = 560;
+  const frames = (n: number) =>
+    new Promise<void>((done) => {
+      const next = () => (n-- > 0 ? requestAnimationFrame(next) : done());
+      next();
+    });
 
   document.querySelectorAll<HTMLElement>('[data-lps]').forEach((root) => {
     const views = {
       lite: root.querySelector<HTMLElement>('[data-lps-view="lite"]')!,
       pro: root.querySelector<HTMLElement>('[data-lps-view="pro"]')!,
     };
+    // a headline above the planner that steps aside in Pro (ContactBlock) closes and opens with the card
+    const heading = root.closest('section')?.querySelector<HTMLElement>('[data-lps-headline]');
     let busy = false;
 
     const focusIn = (view: HTMLElement) =>
       view.querySelector<HTMLElement>('[data-lps-to]')?.focus?.({ preventScroll: true });
+    const contents = (view: HTMLElement) => Array.from(view.firstElementChild!.children);
+    const opaque = (view: HTMLElement) => /^rgb\(/.test(getComputedStyle(view.firstElementChild!).backgroundColor);
+    const headingBox = () => {
+      if (!heading) return null;
+      const { marginBottom, opacity } = getComputedStyle(heading);
+      return { height: `${heading.offsetHeight}px`, marginBottom, opacity };
+    };
 
     async function switchTo(mode: 'lite' | 'pro') {
       if (busy || root.dataset.mode === mode) return;
       const from = views[mode === 'pro' ? 'lite' : 'pro'];
       const to = views[mode];
-      const toggle = from.querySelector<HTMLElement>('[role="switch"]');
-      toggle?.setAttribute('aria-checked', 'false');
+      from.querySelector('[role="switch"]')?.setAttribute('aria-checked', 'false');
+      to.querySelector('[role="switch"]')?.setAttribute('aria-checked', 'true');
 
       if (reduced()) {
         from.hidden = true;
         to.hidden = false;
         root.dataset.mode = mode;
-        to.querySelector('[role="switch"]')?.setAttribute('aria-checked', 'true');
+        focusIn(to);
         return;
       }
       busy = true;
-      const h0 = root.offsetHeight;
-      root.style.height = `${h0}px`;
-      root.style.overflow = 'hidden';
-      // let a switch's knob finish its slide first
-      if (toggle) await new Promise((r) => setTimeout(r, 220));
-      await from.animate(
-        [
-          { opacity: 1, transform: 'none' },
-          { opacity: 0, transform: 'scale(0.985)' },
-        ],
-        { duration: 220, easing: 'ease-in', fill: 'forwards' },
-      ).finished;
-      from.hidden = true;
-      from.getAnimations().forEach((a) => a.cancel());
-      to.hidden = false;
-      to.querySelector('[role="switch"]')?.setAttribute('aria-checked', 'true');
-      root.dataset.mode = mode;
-      root.style.height = 'auto';
-      const h1 = root.offsetHeight;
-      root.style.height = `${h0}px`;
-      void root.offsetHeight;
-      const grow = root.animate([{ height: `${h0}px` }, { height: `${h1}px` }], { duration: 480, easing: ease });
-      const show = to.animate(
-        [
-          { opacity: 0, transform: 'translateY(14px)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        { duration: 420, delay: 160, easing: ease, fill: 'backwards' },
-      );
-      await Promise.all([grow.finished, show.finished]);
-      root.style.height = '';
-      root.style.overflow = '';
-      busy = false;
+      const running: Animation[] = [];
+      try {
+        // the incoming card is laid out unseen first (two frames: the options balance their rows), then measured
+        to.dataset.measuring = '';
+        to.hidden = false;
+        await frames(2);
+        const h0 = root.getBoundingClientRect().height;
+        const h1 = to.getBoundingClientRect().height;
+        const head0 = headingBox();
+        root.dataset.swapping = '';
+        root.dataset.mode = mode;
+        delete to.dataset.measuring;
+        const head1 = headingBox();
+
+        const play = (el: Element, keyframes: Keyframe[], options: KeyframeAnimationOptions) =>
+          running.push(el.animate(keyframes, { easing: EASE, fill: 'both', ...options }));
+        play(root, [{ height: `${h0}px` }, { height: `${h1}px` }], { duration: RESIZE });
+        if (heading && head0 && head1) {
+          const { opacity: o0, ...box0 } = head0;
+          const { opacity: o1, ...box1 } = head1;
+          const closing = mode === 'pro';
+          play(heading, [box0, box1], { duration: RESIZE });
+          // gone before its line starts to close, back once the line is open
+          play(heading, [{ opacity: o0 }, { opacity: o1 }], { duration: closing ? 160 : 260, delay: closing ? 0 : 340, easing: 'ease-out' });
+        }
+        contents(from).forEach((el) => play(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out' }));
+        play(to, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 80, easing: 'ease-in-out' });
+        // under an opaque card the old one simply stays; a glass card needs it gone
+        if (!opaque(to)) play(from, [{ opacity: 1 }, { opacity: 0 }], { duration: 320, delay: 80, easing: 'ease-in-out' });
+        contents(to).forEach((el) =>
+          play(el, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 440, delay: 170, easing: 'ease-out' }),
+        );
+        await Promise.all(running.map((animation) => animation.finished));
+      } finally {
+        // the held end state and the resting layout are the same size, so nothing moves here
+        from.hidden = true;
+        delete to.dataset.measuring;
+        delete root.dataset.swapping;
+        running.forEach((animation) => animation.cancel());
+        busy = false;
+      }
       focusIn(to);
     }
 
@@ -105,6 +128,39 @@ const { mode = 'lite', presetSecurement } = Astro.props;
   .lps {
     position: relative;
     width: 100%;
+  }
+  /* while swapping, both cards fill the box whose height is animated */
+  .lps[data-swapping] {
+    overflow: hidden;
+  }
+  .lps__view[data-measuring],
+  .lps[data-swapping] .lps__view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+  .lps__view[data-measuring] {
+    visibility: hidden;
+  }
+  .lps[data-swapping] .lps__view {
+    height: 100%;
+    pointer-events: none;
+  }
+  .lps[data-swapping] .lps__view > :global(*) {
+    box-sizing: border-box;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+  .lps[data-mode='lite'] [data-lps-view='lite'],
+  .lps[data-mode='pro'] [data-lps-view='pro'] {
+    z-index: 1;
+  }
+  /* narrow screens: the title clears "Try the Load Planner Pro" */
+  @media (max-width: 1023.98px) {
+    .lps :global(.lp__title) {
+      margin-top: 24px;
+    }
   }
   .lps__view[hidden] {
     display: none;

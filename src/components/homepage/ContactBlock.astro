@@ -30,7 +30,7 @@ const sectionStart = 1080 - (42 + 180 + bottom);
   <div class="frame contact__frame">
     <GridRules tone="light" />
     <div class="contact__inner">
-      <h2 class="section-heading" id="contact-heading">{heading}</h2>
+      <h2 class="section-heading" id="contact-heading" data-lps-headline={headline ? '' : undefined}>{heading}</h2>
       {isC ? (
         <>
           <div class="contact__planner">
@@ -248,11 +248,13 @@ const sectionStart = 1080 - (42 + 180 + bottom);
     }
     /* Load Planner Pro fills the screen and opens with its own question: the headline steps aside */
     .contact--headline:has(:global([data-lps][data-mode="pro"])) .section-heading {
-      position: absolute;
-      width: 1px;
-      height: 1px;
+      height: 0;
+      margin-bottom: calc(-36 * var(--u)); /* the column's gap */
       overflow: hidden;
-      clip-path: inset(50%);
+      opacity: 0;
+    }
+    :global(:root [data-screens]) .contact--headline .contact__frame {
+      transition: padding-top 0.56s cubic-bezier(0.45, 0, 0.15, 1);
     }
     :global(:root [data-screens]) .contact--headline:has(:global([data-lps][data-mode="pro"])) .contact__frame {
       padding-top: calc(64 * var(--u)); /* clear of the pinned menu */
@@ -266,10 +268,6 @@ const sectionStart = 1080 - (42 + 180 + bottom);
       font-size: 28px;
       font-weight: 600;
       line-height: 1.2;
-    }
-    /* the planner's title clears "Try the Load Planner Pro" on narrow phones */
-    .contact--headline :global(.lp__title) {
-      margin-top: 24px;
     }
   }
 </style>

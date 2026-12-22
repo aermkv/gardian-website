@@ -175,6 +175,9 @@
     font-size: calc(20 * var(--u));
     line-height: 1.25;
   }
+  :root [data-type-scale][data-captions][data-screens] .contact .contact__gci-arrow {
+    transition: width 0.48s cubic-bezier(0.45, 0, 0.15, 1), height 0.48s cubic-bezier(0.45, 0, 0.15, 1);
+  }
   :root [data-type-scale][data-captions][data-screens] .contact:has([data-lps][data-mode="pro"]) .contact__gci-arrow {
     width: calc(20 * var(--u));
     height: calc(17 * var(--u));

@@ -49,6 +49,13 @@ const { heading, hiddenSuffix, id } = Astro.props;
       margin-bottom: calc(36 * var(--u));
       line-height: calc(52 * var(--u));
     }
+    /* the Load Planner is shorter than Pro: it sits in the middle of the band (Anton 2026-12-22) */
+    .bsec__frame:has(:global([data-lps])) {
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
   }
   @media (max-width: 1023.98px) {
     .bsec__frame {
