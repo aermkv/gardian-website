@@ -199,8 +199,28 @@ function setupThemeButtons(root: ParentNode): void {
   });
 }
 
+/**
+ * Transport units (Applications page): opening a unit loads its first load, unless one of its loads is already on
+ * screen, and shows the viewer that carries it (Ty-Gard for road units, Shock-Gard for railcars).
+ */
+function setupUnitSwitch(root: ParentNode): void {
+  const scenes = Array.from(root.querySelectorAll<HTMLElement>('[data-product-scene]'));
+  root.querySelectorAll<HTMLButtonElement>('[data-unit-product]').forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
+      const loads = Array.from(
+        toggle.closest('[data-accordion-item]')?.querySelectorAll<HTMLButtonElement>('[data-ty-gard-app]') ?? [],
+      );
+      // before the viewer shows: a viewer that is not mounted yet opens straight on this load
+      if (!loads.some((load) => load.getAttribute('aria-pressed') === 'true')) loads[0]?.click();
+      scenes.forEach((scene) => (scene.dataset.active = String(scene.dataset.productScene === toggle.dataset.unitProduct)));
+    });
+  });
+}
+
 export function initProducts3d(root: ParentNode): void {
   setupSceneSwitch(root);
+  setupUnitSwitch(root);
   setupThemeButtons(root);
   root.querySelectorAll<HTMLElement>('[data-ty-gard-3d]').forEach((figure) => initFigure(figure));
 }

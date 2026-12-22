@@ -566,3 +566,21 @@ export const PRODUCT_APPLICATIONS: Record<string, { scenes: readonly Application
   // studioDefault: version D (white studio) opens on the Tech Hub's current Shock-Gard scene
   'shock-gard': { scenes: SHOCK_GARD_APPLICATIONS, default: 'auto_parts', studioDefault: 'multi_layer_roll_paper' },
 };
+
+/**
+ * Transport units of the Applications page (Anton 2026-12-22: "show 6 or 7 transport unit types in the left panel …
+ * and load the corresponding models"): the same Tech Hub scenes grouped by the vehicle they load. `product` is the card
+ * scene that shows them (its viewer and layer buttons); `scenes` are application ids of that product, first = opened.
+ * Titles and texts: the page's copy (pages/applications/index.astro).
+ */
+export interface TransportUnit {
+  id: string;
+  product: 'ty-gard' | 'shock-gard';
+  scenes: readonly string[];
+}
+export const TRANSPORT_UNITS: readonly TransportUnit[] = [
+  { id: 'container-20', product: 'ty-gard', scenes: ['ibc', 'fibc', 'boxes_with_pallets', 'loose_drums', 'palletized_drums'] },
+  { id: 'dry-van', product: 'ty-gard', scenes: ['totes_double_stacked', 'mobile_carts', 'shuttles'] },
+  { id: 'boxcar', product: 'shock-gard', scenes: ['auto_parts', 'multi_layer_roll_paper', '50_lbs_bags', 'palletized_cans', 'bins'] },
+  { id: 'reefer-railcar', product: 'shock-gard', scenes: ['palletized_cases'] },
+];

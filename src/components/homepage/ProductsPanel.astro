@@ -32,12 +32,22 @@ interface Props {
   showApplications?: boolean;
   /** White studio (version D): Shock-Gard opens on the Tech Hub's current scene (PRODUCT_APPLICATIONS studioDefault). */
   studio?: boolean;
+  /** Applications page: the left panel lists transport units (each with its loads as buttons) instead of the products;
+   * `items` then only supply the two viewers, Ty-Gard for the road units and Shock-Gard for the railcars. */
+  units?: { id: string; title: string; text: string }[];
 }
 
-const { variant = 'b', heading, items, model, link, placeholder, showApplications = true, studio = false } = Astro.props;
+const { variant = 'b', heading, items, model, link, placeholder, showApplications = true, studio = false, units } = Astro.props;
 const isC = variant === 'c';
 // The scene of the first product is shown first; opening another product with a scene swaps it (products-3d.ts).
-const firstScene = items.find((item) => item.scene)?.id;
+const unitRows = (units ?? []).map((unit) => {
+  const { product, scenes } = TRANSPORT_UNITS.find((u) => u.id === unit.id)!;
+  return { ...unit, product, loads: scenes.map((id) => PRODUCT_APPLICATIONS[product].scenes.find((app) => app.id === id)!) };
+});
+const firstScene = unitRows[0]?.product ?? items.find((item) => item.scene)?.id;
+/** The application a viewer opens on: with units, the first load of the first unit it shows. */
+const openingApp = (id: string) =>
+  units ? unitRows.find((unit) => unit.product === id)?.loads[0].id : applicationsOf(id)?.default;
 // Variant C (Desktop - 20) drops the upper horizontal from 93 to 118 so it sits on the "Our Products" baseline.
 const productsHlines = isC ? [118, 696] : [93, 696];
 // Variant C: application buttons under the Ty-Gard portfolio (Figma 1287:4515) + FIBCs after IBCs (Anton 04.11).
@@ -48,7 +58,7 @@ const applicationsOf = (id: string) => {
   const entry = isC ? PRODUCT_APPLICATIONS[id] : undefined;
   return entry && studio ? { ...entry, default: entry.studioDefault ?? entry.default } : entry;
 };
-import { PRODUCT_APPLICATIONS } from '../../scripts/homepage/ty-gard-3d.config';
+import { PRODUCT_APPLICATIONS, TRANSPORT_UNITS } from '../../scripts/homepage/ty-gard-3d.config';
 import { versioned } from '../../lib/asset-versions';
 import { copy } from '../../lib/cms';
 const HPC = copy('homepage');
@@ -61,15 +71,56 @@ const themeLabels = {
 const fibcAlt = HPC('products.ty-gard-alt-d', 'Container truck with the side wall cut away, showing FIBC bags secured by Ty-Gard® and Ty-Patch®', { hidden: true, label: 'Ty-Gard scene alt (live homepage)' });
 ---
 
-<section class:list={['band', 'products', { 'products--c': isC }]} id="explore-products" aria-labelledby="products-heading" data-glow-grow>
+<section class:list={['band', 'products', { 'products--c': isC, 'products--units': units }]} id="explore-products" aria-labelledby="products-heading" data-glow-grow>
   <div class="frame products__frame">
     <GridRules tone="light" hlines={productsHlines} />
     <h2 class="section-heading products__heading" id="products-heading" data-reveal>{heading}</h2>
     <div class="products__card" data-accordion="exclusive" data-reveal style="--reveal-order: 1">
-      {items.map((item, index) => (
+      {unitRows.map((unit, index) => (
         <>
           {index > 0 && <hr class="products__divider" />}
           <div class="products__item" data-accordion-item>
+            <h3 class="products__title">
+              <button
+                class="products__toggle"
+                type="button"
+                aria-expanded={index === 0 ? 'true' : 'false'}
+                aria-controls={`unit-${unit.id}`}
+                data-accordion-toggle
+                data-unit-product={unit.product}
+              >
+                <span>{unit.title}</span>
+                <span class="products__icon" aria-hidden="true">
+                  <Icon name="minus" class="products__minus" />
+                  <Icon name="plus" class="products__plus" />
+                </span>
+              </button>
+            </h3>
+            <div class="products__panel" id={`unit-${unit.id}`} data-accordion-panel data-open={index === 0 ? 'true' : 'false'} hidden={index !== 0}>
+              <div class="products__panel-inner">
+                <p class="products__text">{unit.text}</p>
+                <div class="products__apps" role="group" aria-label={unit.title}>
+                  {unit.loads.map((app) => (
+                    <button
+                      class="products__app"
+                      type="button"
+                      aria-pressed={app.id === openingApp(unit.product) ? 'true' : 'false'}
+                      data-ty-gard-app={app.id}
+                      data-app-product={unit.product}
+                    >
+                      {app.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </>
+      ))}
+      {items.map((item, index) => (
+        <>
+          {!units && index > 0 && <hr class="products__divider" />}
+          {!units && <div class="products__item" data-accordion-item>
             <h3 class="products__title">
               <button
                 class="products__toggle"
@@ -124,7 +175,7 @@ const fibcAlt = HPC('products.ty-gard-alt-d', 'Container truck with the side wal
                 )}
               </div>
             </div>
-          </div>
+          </div>}
           {item.scene && (
             <>
               {/* Interactive 3D scene of this product (Gardian Tech Hub: option IBC for Ty-Gard, Auto Parts for Shock-Gard);
@@ -134,7 +185,7 @@ const fibcAlt = HPC('products.ty-gard-alt-d', 'Container truck with the side wal
                 class="products__figure"
                 data-ty-gard-3d
                 data-product-scene={item.id}
-                data-application={applicationsOf(item.id)?.default}
+                data-application={openingApp(item.id)}
                 data-active={String(item.id === firstScene)}
                 data-state="idle"
                 data-viewer-theme="dark"
@@ -984,5 +1035,48 @@ const fibcAlt = HPC('products.ty-gard-alt-d', 'Container truck with the side wal
   /* The Tech Hub link sits over the stage, right after the figure. */
   .products__figure[data-viewer-theme="dark"] + .products__link {
     color: var(--color-bg);
+  }
+
+  /* ===== Transport units (Applications page) =====
+     Up to seven rows in the 680 card: smaller titles and tighter rules than the two products. */
+  @media (min-width: 1024px) {
+    :root [data-version-d][data-screens] .products--units .products__toggle {
+      min-height: calc(36 * var(--u));
+      font-size: calc(20 * var(--u));
+    }
+    .products--units .products__icon {
+      height: calc(36 * var(--u));
+    }
+    .products--units .products__divider {
+      margin-block: calc(10 * var(--u));
+    }
+    .products--units .products__text {
+      padding-top: calc(4 * var(--u));
+      width: calc(370 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .products--units .products__apps {
+      gap: calc(8 * var(--u));
+      margin-block: calc(12 * var(--u)) calc(6 * var(--u));
+    }
+  }
+  @media (max-width: 1023.98px) {
+    /* the viewer stays above the list, so a tap on a unit shows its model */
+    .products--units .products__figure {
+      order: -2;
+    }
+    .products--units .products__link {
+      order: -1;
+    }
+    .products--units .products__item {
+      padding-block: 4px;
+    }
+    .products--units .products__toggle {
+      min-height: 48px;
+      font-size: 19px;
+    }
+    .products--units .products__apps {
+      margin-bottom: 14px;
+    }
   }
 </style>

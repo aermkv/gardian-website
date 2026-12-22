@@ -272,11 +272,18 @@
    "page": "applications",
    "sort": 25,
    "title": "Applications",
-   "note": "/applications/: the Applications hub. For now the solid hero and the build carousel (a test, 2026-12-21).",
+   "note": "/applications/: the main Applications page. First-draft copy (2026-12-22); the case study is a placeholder.",
    "sections": {
     "meta": "Meta",
     "hero": "Hero (solid) and the carousel's models",
-    "modes": "Build carousel"
+    "modes": "Build carousel",
+    "units": "Transport units (3D viewer)",
+    "cargo": "By application (five cards)",
+    "inquire": "Inquiry panel",
+    "considerations": "Considerations",
+    "pair": "Photo pair",
+    "products": "Recommended products",
+    "case": "Related reading (case study)"
    }
   }
  },
