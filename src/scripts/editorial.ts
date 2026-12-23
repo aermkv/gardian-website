@@ -268,7 +268,7 @@ function initSmooth(root: HTMLElement): void {
 }
 
 function initArrivals(root: HTMLElement): void {
-  const els = Array.from(root.querySelectorAll<HTMLElement>('.slide, .sacc, [data-ring], [data-iso-stack], [data-iso-load], [data-people]'));
+  const els = Array.from(root.querySelectorAll<HTMLElement>('.slide, .sacc, [data-ring], [data-iso-stack], [data-iso-load], [data-people], [data-locations]'));
   if (reduced() || !('IntersectionObserver' in window)) {
     els.forEach((el) => el.classList.add('is-in'));
     return;

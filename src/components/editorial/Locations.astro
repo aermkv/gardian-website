@@ -6,7 +6,8 @@ import GridRules from '../homepage/GridRules.astro';
 
 /**
  * Where Gardian works (Our Story, Anton 2026-12-23): the addresses on the left, a U.S. map with their pins on the
- * right. Resting on an address lights up its pin. The map is drawn at build time (as TripMap).
+ * right. Resting on an address lights up its pin. On arrival (Anton 2026-12-23) the map fades in, then each
+ * location arrives in turn: its address rises in the list as its pin drops onto the map with a single ping. The map is drawn at build time (as TripMap).
  */
 interface Place { id: string; lat: number; lon: number; side: 'up' | 'down' | 'left'; city: string; role: string; address: string }
 interface Props { id: string; short: string; caption: string; heading: string; mapLabel: string; places: Place[] }
@@ -24,15 +25,15 @@ const pins = places.map((p) => ({ ...p, at: projection([p.lon, p.lat]) as [numbe
 const label = { up: { x: 0, y: -20, anchor: 'middle' }, down: { x: 0, y: 34, anchor: 'middle' }, left: { x: -18, y: 5, anchor: 'end' } } as const;
 ---
 
-<section class="band loc" id={id} aria-labelledby={headingId} data-slide={short}>
+<section class="band loc" id={id} aria-labelledby={headingId} data-slide={short} data-locations>
   <div class="frame loc__frame">
     <GridRules tone="light" />
     <div class="loc__text">
       <p class="loc__caption">{caption}</p>
       <h2 class="loc__heading" id={headingId}>{heading}</h2>
       <ul class="loc__list">
-        {places.map((p) => (
-          <li class="loc__place" data-place={p.id}>
+        {places.map((p, i) => (
+          <li class="loc__place" data-place={p.id} style={`--i:${i}`}>
             <span class="loc__role">{p.role}</span>
             <h3 class="loc__city">{p.city}</h3>
             <p class="loc__address">{p.address}</p>
@@ -45,8 +46,11 @@ const label = { up: { x: 0, y: -20, anchor: 'middle' }, down: { x: 0, y: 34, anc
       <path class="loc__borders" d={borders} />
       {pins.map((p, i) => (
         <g class="loc__pin" data-pin={p.id} transform={`translate(${p.at[0].toFixed(1)} ${p.at[1].toFixed(1)})`} style={`--i:${i}`}>
-          <circle class="loc__ring" r="7.5" />
-          <circle class="loc__dot" r="3.6" />
+          <circle class="loc__ping" r="7.5" />
+          <g class="loc__mark">
+            <circle class="loc__ring" r="7.5" />
+            <circle class="loc__dot" r="3.6" />
+          </g>
           <text x={label[p.side].x} y={label[p.side].y} text-anchor={label[p.side].anchor}>{p.city.split(',')[0]}</text>
         </g>
       ))}
@@ -153,6 +157,71 @@ const label = { up: { x: 0, y: -20, anchor: 'middle' }, down: { x: 0, y: 34, anc
   }
   .loc__pin[data-on] .loc__ring {
     r: 15px;
+  }
+  /* arrival: heading, then the map, then one location at a time (list row + pin together) */
+  .loc__caption,
+  .loc__heading,
+  .loc__place,
+  .loc__map path,
+  .loc__pin text {
+    transition: opacity 0.7s ease, translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .loc__heading {
+    transition-delay: 0.08s;
+  }
+  .loc__map path {
+    transition-duration: 1s;
+    transition-delay: 0.2s;
+  }
+  .loc__place {
+    transition-delay: calc(0.55s + var(--i) * 0.45s);
+  }
+  .loc__pin text {
+    transition-delay: calc(0.75s + var(--i) * 0.45s);
+  }
+  .loc__mark {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.6s + var(--i) * 0.45s);
+  }
+  .loc__ping {
+    fill: none;
+    stroke: var(--l-on);
+    stroke-width: 1.2;
+    opacity: 0;
+    pointer-events: none;
+  }
+  :global(.js) .loc:not(.is-in) :is(.loc__caption, .loc__heading, .loc__place) {
+    opacity: 0;
+    translate: 0 20px;
+  }
+  :global(.js) .loc:not(.is-in) .loc__map path {
+    opacity: 0;
+  }
+  :global(.js) .loc:not(.is-in) .loc__mark {
+    scale: 0;
+  }
+  :global(.js) .loc:not(.is-in) .loc__pin text {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  .loc.is-in .loc__ping {
+    animation: loc-ping 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.75s + var(--i) * 0.45s) both;
+  }
+  @keyframes loc-ping {
+    from {
+      r: 7.5px;
+      opacity: 0.7;
+    }
+    to {
+      r: 34px;
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loc.is-in .loc__ping {
+      animation: none;
+    }
   }
   .loc__pin text {
     fill: var(--l-ink);
