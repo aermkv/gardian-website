@@ -1,0 +1,278 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+import type { Video, VideoProduct } from '../../lib/videos';
+
+/**
+ * All films in three columns (two grid columns each) with the product filter (Anton 2026-12-23: Ty-Gard® and
+ * Shock-Gard® only). The filter row stays at the top while the films scroll; the choice is in the address (#ty-gard),
+ * and the cards glide to their new places. A film for both products shows under both.
+ */
+interface Props {
+  videos: Video[];
+  heading: string;
+  filterLabel: string;
+  all: string;
+  names: Record<VideoProduct, string>;
+  play: string;
+  /** read out after a filter change; {n} is the number of films */
+  status: string;
+}
+const { videos, heading, filterLabel, all, names, play, status } = Astro.props;
+const filters = [
+  { id: 'all', label: all, count: videos.length },
+  ...(['ty-gard', 'shock-gard'] as const).map((id) => ({ id, label: names[id], count: videos.filter((v) => v.products.includes(id)).length })),
+];
+---
+
+<section class="band vlib" id="library" aria-labelledby="vlib-heading">
+  <div class="frame vlib__frame">
+    <GridRules tone="light" />
+    <h2 class="vlib__heading" id="vlib-heading">{heading}</h2>
+    <div class="vlib__filters" role="group" aria-label={filterLabel} data-video-filters>
+      {filters.map((f) => (
+        <button class="vlib__filter" type="button" data-filter={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'}>
+          {f.label}<span class="vlib__count">{f.count}</span>
+        </button>
+      ))}
+    </div>
+    <p class="visually-hidden" role="status" data-video-status={status}></p>
+    <ul class="vlib__grid" data-video-grid>
+      {videos.map((v) => (
+        <li class="vlib__item" data-products={v.products.join(' ')}>
+          <a class="vlib__card" href={`https://vimeo.com/${v.id}`} data-video={v.id}>
+            <span class="vlib__media" data-preview>
+              <img src={v.thumb(640)} srcset={`${v.thumb(640)} 640w, ${v.thumb(960)} 960w`} sizes="(min-width: 1024px) 380px, 100vw" alt="" width="640" height="360" loading="lazy" decoding="async" />
+              <span class="vlib__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" /></svg></span>
+              <span class="vlib__length">{v.length}</span>
+            </span>
+            <span class="vlib__product">{v.products.map((p) => names[p]).join(' + ')}</span>
+            <span class="vlib__title" role="heading" aria-level="3"><span class="visually-hidden">{play}: </span>{v.title}</span>
+            <span class="vlib__text">{v.text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .vlib {
+    --v-ink: var(--color-ink);
+    --v-soft: rgba(32, 32, 32, 0.6);
+    --v-line: rgba(32, 32, 32, 0.25);
+    --v-ground: #e8e8e8;
+    --v-on: var(--color-indigo);
+    --v-on-text: #fff;
+    overflow: clip;
+    background: var(--v-ground);
+    color: var(--v-ink);
+  }
+  :global(:root[data-sections='dark']) .vlib {
+    --v-ink: #fafafa;
+    --v-soft: rgba(210, 195, 228, 0.75);
+    --v-line: rgba(210, 195, 228, 0.35);
+    --v-ground: #202020;
+    --v-on: var(--color-lilac);
+    --v-on-text: #202020;
+  }
+  :global(:root[data-sections='dark']) .vlib :global(.rules) {
+    --rule: var(--rule-on-dark);
+    --rule-m: var(--rule-on-dark-mobile);
+  }
+  .vlib__heading {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .vlib__filters {
+    position: sticky;
+    z-index: 3;
+    display: flex;
+    width: max-content;
+    max-width: 100%;
+  }
+  .vlib__filter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+    border: 1px solid var(--v-line);
+    border-radius: 99px;
+    background: var(--v-ground);
+    color: var(--v-ink);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+  .vlib__filter:is(:hover, :focus-visible) {
+    border-color: var(--v-on);
+  }
+  .vlib__filter[aria-pressed='true'] {
+    border-color: var(--v-on);
+    background: var(--v-on);
+    color: var(--v-on-text);
+  }
+  .vlib__count {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    font-weight: 400;
+    opacity: 0.75;
+  }
+  .vlib__grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+  }
+  .vlib__item[hidden] {
+    display: none;
+  }
+  .vlib__card {
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+  }
+  .vlib__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--color-indigo);
+  }
+  .vlib__media img,
+  .vlib__media :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+  }
+  .vlib__media img {
+    transition: scale 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .vlib__card:is(:hover, :focus-visible) img {
+    scale: 1.04;
+  }
+  .vlib__play {
+    position: absolute;
+    z-index: 2;
+    left: 12px;
+    bottom: 12px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(250, 250, 250, 0.94);
+    transition: scale 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .vlib__card:is(:hover, :focus-visible) .vlib__play {
+    scale: 1.12;
+  }
+  .vlib__play svg {
+    width: 20px;
+    fill: var(--color-indigo);
+  }
+  .vlib__length {
+    position: absolute;
+    z-index: 2;
+    right: 12px;
+    bottom: 12px;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: rgba(32, 32, 32, 0.82);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .vlib__product {
+    font-family: var(--font-mono);
+    color: var(--v-soft);
+  }
+  .vlib__title {
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .vlib__text {
+    font-weight: var(--weight-light);
+    line-height: 1.4;
+  }
+
+  @media (min-width: 1024px) {
+    .vlib__frame {
+      min-height: calc(900 * var(--u));
+      box-sizing: border-box;
+      padding: calc(92 * var(--u)) calc(120 * var(--u)) calc(120 * var(--u));
+    }
+    .vlib__heading {
+      font-size: calc(39 * var(--u));
+    }
+    .vlib__filters {
+      top: calc(88 * var(--u));
+      margin: calc(28 * var(--u)) 0 calc(40 * var(--u));
+      gap: calc(8 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .vlib__filter {
+      padding: calc(10 * var(--u)) calc(18 * var(--u));
+    }
+    .vlib__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: calc(56 * var(--u)) calc(20 * var(--u));
+    }
+    .vlib__product {
+      margin-top: calc(16 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    .vlib__title {
+      margin-top: calc(6 * var(--u));
+      font-size: calc(22 * var(--u));
+    }
+    .vlib__text {
+      margin-top: calc(6 * var(--u));
+      font-size: calc(16 * var(--u));
+      max-width: calc(350 * var(--u));
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .vlib__frame {
+      padding: 48px 24px 72px;
+    }
+    .vlib__heading {
+      font-size: 28px;
+    }
+    .vlib__filters {
+      top: 76px;
+      margin: 18px 0 24px;
+      gap: 6px;
+      font-size: 14px;
+    }
+    .vlib__filter {
+      padding: 10px 13px;
+    }
+    .vlib__grid {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+      gap: 36px 16px;
+    }
+    .vlib__product {
+      margin-top: 12px;
+      font-size: 12px;
+    }
+    .vlib__title {
+      margin-top: 4px;
+      font-size: 20px;
+    }
+    .vlib__text {
+      margin-top: 4px;
+      font-size: 15px;
+    }
+  }
+</style>

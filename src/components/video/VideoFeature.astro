@@ -1,0 +1,204 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+import type { Video } from '../../lib/videos';
+
+/**
+ * The featured film (Videos page, Anton 2026-12-23): one 900 screen with the film's still across the 1264 card, its
+ * title and length on it. Opens in the theater (VideoTheater); a muted preview plays while the pointer rests on it.
+ */
+interface Props {
+  video: Video;
+  caption: string;
+  play: string;
+}
+const { video, caption, play } = Astro.props;
+---
+
+<section class="band vfeat" id="featured" aria-labelledby="vfeat-title">
+  <div class="frame vfeat__frame">
+    <GridRules tone="light" hlines={[106]} />
+    <p class="vfeat__caption">{caption}</p>
+    <a class="vfeat__card" href={`https://vimeo.com/${video.id}`} data-video={video.id}>
+      <span class="vfeat__media" data-preview>
+        <img src={video.thumb(1920)} alt="" width="1920" height="1080" decoding="async" />
+      </span>
+      <span class="vfeat__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" /></svg></span>
+      <span class="vfeat__copy">
+        <span class="vfeat__title" id="vfeat-title" role="heading" aria-level="2"><span class="visually-hidden">{play}: </span>{video.title}</span>
+        <span class="vfeat__text">{video.text}</span>
+      </span>
+      <span class="vfeat__length">{video.length}</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .vfeat {
+    background:
+      radial-gradient(60% 45% at 82% 60%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
+      #e8e8e8;
+    color: var(--color-ink);
+  }
+  :global(:root[data-sections='dark']) .vfeat {
+    background: #202020;
+    color: var(--color-lilac);
+  }
+  :global(:root[data-sections='dark']) .vfeat :global(.rules) {
+    --rule: var(--rule-on-dark);
+    --rule-m: var(--rule-on-dark-mobile);
+  }
+  .vfeat__caption {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .vfeat__card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--color-indigo);
+    color: #fff;
+    text-decoration: none;
+    isolation: isolate;
+  }
+  .vfeat__media,
+  .vfeat__media :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .vfeat__media {
+    z-index: -1;
+  }
+  .vfeat__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(24, 14, 46, 0.82), rgba(24, 14, 46, 0) 55%);
+  }
+  .vfeat__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .vfeat__card:is(:hover, :focus-visible) img {
+    scale: 1.025;
+  }
+  .vfeat__play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(250, 250, 250, 0.94);
+    transition: scale 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .vfeat__card:is(:hover, :focus-visible) .vfeat__play {
+    scale: 1.1;
+  }
+  .vfeat__play svg {
+    width: 45%;
+    fill: var(--color-indigo);
+  }
+  .vfeat__copy {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+  }
+  .vfeat__title {
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .vfeat__text {
+    font-weight: var(--weight-light);
+    line-height: 1.35;
+  }
+  .vfeat__length {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 1024px) {
+    .vfeat__frame {
+      height: calc(900 * var(--u));
+    }
+    .vfeat__caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(92 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    .vfeat__card {
+      position: absolute;
+      left: calc(88 * var(--u));
+      top: calc(132 * var(--u));
+      width: calc(1264 * var(--u));
+      height: calc(704 * var(--u));
+    }
+    .vfeat__play {
+      width: calc(96 * var(--u));
+      height: calc(96 * var(--u));
+    }
+    .vfeat__copy {
+      left: calc(32 * var(--u));
+      bottom: calc(32 * var(--u));
+      width: calc(760 * var(--u));
+      gap: calc(10 * var(--u));
+    }
+    .vfeat__title {
+      font-size: calc(39 * var(--u));
+    }
+    .vfeat__text {
+      font-size: calc(18 * var(--u));
+    }
+    .vfeat__length {
+      right: calc(32 * var(--u));
+      bottom: calc(34 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .vfeat__frame {
+      padding: 64px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vfeat__caption {
+      font-size: 13px;
+    }
+    .vfeat__card {
+      aspect-ratio: 4 / 5;
+      max-height: 78svh;
+    }
+    .vfeat__play {
+      width: 72px;
+      height: 72px;
+      top: 42%;
+    }
+    .vfeat__copy {
+      left: 20px;
+      right: 72px;
+      bottom: 20px;
+      gap: 8px;
+    }
+    .vfeat__title {
+      font-size: 26px;
+    }
+    .vfeat__text {
+      font-size: 15px;
+    }
+    .vfeat__length {
+      right: 20px;
+      bottom: 22px;
+      font-size: 13px;
+    }
+  }
+</style>

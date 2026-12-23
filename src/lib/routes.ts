@@ -27,6 +27,9 @@ export const VERSION_D_ROUTES: Record<string, string> = {
   // the general page sits at the sitemap URL (Anton 2026-12-10); /sustainability/ forwards there
   'about/sustainability': '/about/sustainability/',
   'about/team': '/about/team/',
+  // Anton 2026-12-23: the About us page (sitemap "Our Story") and the video library
+  'about/our-story': '/about/story/',
+  'resources/videos': '/resources/videos/',
   // Anton 2026-12-22: the two hubs, by cargo and by how it travels
   'securement/applications': '/applications/',
   'securement/modes-of-transportation': '/modes-of-transportation/',

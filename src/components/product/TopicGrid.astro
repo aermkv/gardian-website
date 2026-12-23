@@ -18,16 +18,18 @@ interface Props {
   numbered?: boolean;
   cards: { title: string; text?: string; meta?: string; href?: string; cta?: string }[];
   tone?: 'light' | 'dark';
+  /** a short band for a few cards with little text, instead of the full 900 screen */
+  compact?: boolean;
 }
 
-const { id, caption, heading, level = 2, lead, columns = 4, numbered = true, cards, tone = 'light' } = Astro.props;
+const { id, caption, heading, level = 2, lead, columns = 4, numbered = true, cards, tone = 'light', compact = false } = Astro.props;
 const Heading = level === 1 ? 'h1' : 'h2';
 const headingId = `${id ?? 'topics'}-heading`;
 const rows = Math.ceil(cards.length / columns);
 const n = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
-<section class:list={['band', 'topics', `topics--${tone}`, { 'topics--dense': columns >= 6 }]} id={id} aria-labelledby={headingId} data-nav-theme={tone === 'dark' ? 'dark' : undefined} style={`--cols:${columns};--rows:${rows}`}>
+<section class:list={['band', 'topics', `topics--${tone}`, { 'topics--dense': columns >= 6, 'topics--compact': compact }]} id={id} aria-labelledby={headingId} data-nav-theme={tone === 'dark' ? 'dark' : undefined} style={`--cols:${columns};--rows:${rows}`}>
   <div class="frame topics__frame">
     <GridRules tone={tone === 'dark' ? 'dark' : 'light'} hlines={[106]} />
     <p class="topics__caption">{caption}</p>
@@ -187,7 +189,14 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
     .topics__text,
     .topics__cta {
       font-size: calc(16 * var(--u));
-    }    /* six across: smaller titles so two rows of narrow cards still fit the screen */
+    }
+    .topics--compact .topics__frame {
+      height: calc(560 * var(--u));
+    }
+    .topics--compact .topics__head:not(:has(.topics__lead)) + .topics__cards {
+      top: calc(232 * var(--u));
+    }
+    /* six across: smaller titles so two rows of narrow cards still fit the screen */
     .topics--dense .topics__card {
       padding: calc(20 * var(--u));
     }

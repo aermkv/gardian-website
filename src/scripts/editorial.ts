@@ -960,6 +960,90 @@ function initPatents(root: HTMLElement): void {
   });
 }
 
+/**
+ * Company history (HistoryTimeline): desktop, the held scroll pays the band out from the roll. Everything follows from
+ * `pan`, the length of band laid out (frame units): the milestones' place, the roll's radius and turn, the year.
+ * Phones: the band and its roll follow the scroll down the list. Both run back when scrolling up.
+ */
+function initHistory(root: HTMLElement): void {
+  const section = root.querySelector<HTMLElement>('[data-history]');
+  const list = section?.querySelector<HTMLElement>('[data-history-list]');
+  if (!section || !list || reduced()) return;
+  section.dataset.live = '';
+  const items = Array.from(list.children) as HTMLElement[];
+  const years = items.map((li) => Number(li.dataset.year));
+  const reels = Array.from(section.querySelectorAll<HTMLElement>('.hist__reel'));
+  const roll = section.querySelector<SVGElement>('.hist__roll');
+  const spin = section.querySelector('[data-history-spin]');
+  const circles = section.querySelectorAll('[data-history-clip], [data-history-edge]');
+  const PITCH = 300; // between milestones
+  const FIRST = 120; // the first milestone's x
+  const CONTACT = 1170; // where the band leaves the roll
+  const [R0, R1] = [172, 98]; // the roll's radius at the start and at the end
+  const from = FIRST + PITCH / 2 - CONTACT; // pan with only the first milestone out
+  const to = from + (items.length - 1) * PITCH;
+  const state = (li: HTMLElement, value: string) => {
+    if (li.dataset.state !== value) li.dataset.state = value;
+  };
+  const desktop = () => {
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    const span = section.offsetHeight - window.innerHeight;
+    const p = Math.min(1, Math.max(0, span > 0 ? (window.scrollY - top) / span : 1));
+    // first step: from the first milestone to the fourth; every later step: four more
+    const steps = Number(section.dataset.steps) - 1;
+    const s = p * steps;
+    const out = s <= 1 ? s * 3 : 3 + (s - 1) * 4;
+    const pan = from + out * PITCH;
+    section.style.setProperty('--pan', pan.toFixed(1));
+    // the band's length and the roll's area shrink together; the turn follows from the radius at each point
+    const area = (R0 ** 2 - R1 ** 2) / (to - from);
+    const r = Math.sqrt(R0 ** 2 - area * (pan - from));
+    section.style.setProperty('--r', r.toFixed(2));
+    circles.forEach((c) => c.setAttribute('r', r.toFixed(2)));
+    spin?.setAttribute('transform', `rotate(${(((2 * (R0 - r)) / area) * (180 / Math.PI)).toFixed(2)})`);
+    items.forEach((li, i) => {
+      const x = FIRST + i * PITCH - pan;
+      state(li, x > CONTACT - 24 ? 'next' : x < FIRST - 60 ? 'past' : 'now');
+    });
+    // the year holds while its milestone settles, then rolls on to the next one's
+    const at = Math.min(items.length - 1, Math.floor(out + 1e-6));
+    const f = Math.min(1, Math.max(0, (out - at - 0.08) / 0.84));
+    const eased = f < 0.5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2;
+    const year = years[at]! + ((years[at + 1] ?? years[at]!) - years[at]!) * eased;
+    // digits, right to left: a wheel moves only while the one to its right goes from 9 to 0
+    let carry = year % 10;
+    reels[3]?.style.setProperty('--d', carry.toFixed(3));
+    for (let k = 2, unit = 10; k >= 0; k -= 1, unit *= 10) {
+      carry = (Math.floor(year / unit) % 10) + Math.max(0, carry - 9);
+      reels[k]?.style.setProperty('--d', carry.toFixed(3));
+    }
+  };
+  const phone = () => {
+    const box = list.getBoundingClientRect();
+    // the band ends two thirds down the screen, and at the bottom of the list by the time the section ends
+    const through = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height - window.innerHeight)));
+    const fill = Math.min(box.height, Math.max(0, window.innerHeight * (0.68 + 0.27 * through ** 3) - box.top));
+    list.style.setProperty('--fill', `${fill.toFixed(1)}px`);
+    roll?.style.setProperty('--roll-top', `${(list.offsetTop + fill).toFixed(1)}px`);
+    spin?.setAttribute('transform', `rotate(${(fill * 2.2).toFixed(1)})`);
+    circles.forEach((c) => c.setAttribute('r', '172'));
+    items.forEach((li) => state(li, li.offsetTop + 8 <= fill ? 'now' : 'next'));
+  };
+  const update = () => (wide() ? desktop() : phone());
+  let queued = false;
+  window.addEventListener('scroll', () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        update();
+      });
+    }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
 export function initEditorial(): void {
   const root = document.querySelector<HTMLElement>('.site-root');
   if (!root) return;
@@ -972,6 +1056,7 @@ export function initEditorial(): void {
   initTrips(root);
   initCalendars(root);
   initTimelines(root);
+  initHistory(root);
   initPaperStacks(root);
   initPatents(root);
   initIsoSequences(root);

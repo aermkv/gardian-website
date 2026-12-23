@@ -106,6 +106,9 @@ function applyLists(h: H) {
     if (colTitle[c.id]) c.title = colTitle[c.id];
     if (colLinks[c.id]) setLabels(c.links, colLinks[c.id]);
   }
+  // added after the column's list was in the CMS (2026-12-23), so it has its own item
+  const videos = h.footer.columns.find((c) => c.id === 'resources')?.links.find((x) => x.id === 'videos');
+  if (videos) videos.label = SH('footer.videos', 'Videos', { label: 'Resources column: Videos' });
   h.footer.contact.title = SH('footer.contact-title', 'Contact', { label: 'Contact column: title' });
   setLabels(h.footer.contact.links, SH.list('footer.contact', 'Contact Us · Submit an Inquiry', { label: 'Contact column' }));
   setLabels(h.footer.legal, SH.list('footer.legal', 'Privacy policy · Terms of use', { label: 'Legal links' }));

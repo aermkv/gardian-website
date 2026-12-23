@@ -1,0 +1,143 @@
+---
+import type { Video, VideoProduct } from '../../lib/videos';
+
+/**
+ * The player: a film opens over the page (native dialog), with the previous and next film of the current filter. The
+ * Vimeo player loads only when a film is opened, with Vimeo's do-not-track setting. Behavior: src/scripts/videos.ts.
+ */
+interface Props {
+  videos: Video[];
+  names: Record<VideoProduct, string>;
+  labels: { close: string; previous: string; next: string; vimeo: string };
+}
+const { videos, names, labels } = Astro.props;
+const data = Object.fromEntries(videos.map((v) => [v.id, { title: v.title, text: v.text, product: v.products.map((p) => names[p]).join(' + ') }]));
+---
+
+<dialog class="vth" data-video-theater aria-labelledby="vth-title">
+  <div class="vth__box">
+    <div class="vth__screen" data-theater-screen></div>
+    <div class="vth__bar">
+      <div class="vth__copy">
+        <p class="vth__product" data-theater-product></p>
+        <h2 class="vth__title" id="vth-title" data-theater-title></h2>
+        <p class="vth__text"><span data-theater-text></span> <a data-theater-link href="https://vimeo.com/" target="_blank" rel="noopener">{labels.vimeo}</a></p>
+      </div>
+      <div class="vth__nav">
+        <button type="button" data-theater-step="-1" aria-label={labels.previous}><svg viewBox="0 0 25 21" aria-hidden="true"><path d="M24 10.5H2M11 1.5L2 10.5L11 19.5" /></svg></button>
+        <button type="button" data-theater-step="1" aria-label={labels.next}><svg viewBox="0 0 25 21" aria-hidden="true"><path d="M1 10.5H23M14 1.5L23 10.5L14 19.5" /></svg></button>
+      </div>
+    </div>
+  </div>
+  <button class="vth__close" type="button" data-theater-close aria-label={labels.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20" /></svg></button>
+  <script type="application/json" data-theater-films set:html={JSON.stringify(data)} />
+</dialog>
+
+<style>
+  .vth {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(22, 13, 42, 0.97);
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.35s ease, overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+  }
+  .vth[open] {
+    display: grid;
+    place-items: center;
+    opacity: 1;
+  }
+  @starting-style {
+    .vth[open] {
+      opacity: 0;
+    }
+  }
+  .vth::backdrop {
+    background: none;
+  }
+  .vth__box {
+    width: min(1200px, 100vw - 48px, (100svh - 210px) * 16 / 9);
+  }
+  .vth__screen {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #000;
+  }
+  .vth__screen :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .vth__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding-top: 18px;
+  }
+  .vth__copy p,
+  .vth__title {
+    margin: 0;
+  }
+  .vth__product {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--color-lilac);
+  }
+  .vth__title {
+    margin-top: 4px;
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .vth__copy .vth__text {
+    margin-top: 6px;
+    font-size: 16px;
+    font-weight: var(--weight-light);
+    line-height: 1.4;
+  }
+  .vth__text a {
+    color: var(--color-lilac);
+    white-space: nowrap;
+  }
+  .vth__nav {
+    display: flex;
+    gap: 8px;
+  }
+  .vth button {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(210, 195, 228, 0.4);
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .vth button:is(:hover, :focus-visible) {
+    background: rgba(210, 195, 228, 0.2);
+  }
+  .vth button svg {
+    width: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+  .vth__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+  }
+</style>

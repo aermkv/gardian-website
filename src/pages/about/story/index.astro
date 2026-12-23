@@ -1,0 +1,144 @@
+---
+import '../../../styles/tokens.css';
+import '../../../styles/base.css';
+import '../../../styles/screens.css';
+import '../../../styles/type-scale.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AssistantChat from '../../../components/homepage/AssistantChat.astro';
+import SolidHero from '../../../components/SolidHero.astro';
+import MegaMenu from '../../../components/homepage/MegaMenu.astro';
+import PinnedMenu from '../../../components/homepage/PinnedMenu.astro';
+import SiteFooter from '../../../components/homepage/SiteFooter.astro';
+import HistoryTimeline from '../../../components/editorial/HistoryTimeline.astro';
+import Locations from '../../../components/editorial/Locations.astro';
+import Slide from '../../../components/editorial/Slide.astro';
+import TopicGrid from '../../../components/product/TopicGrid.astro';
+import SlideCounter from '../../../components/editorial/SlideCounter.astro';
+import { MILESTONES } from '../../../lib/history';
+import { getHomepage, getTexts } from '../../../lib/content';
+import { homepageUiKeys } from '../../../lib/homepage-ui';
+import { assetVersions } from '../../../lib/asset-versions';
+import { VERSION_D_HOME, VERSION_D_ROUTES } from '../../../lib/routes';
+import { copy } from '../../../lib/cms';
+const T = copy('story');
+
+// Our Story (/about/story/, sitemap "Our Story"; Anton 2026-12-23, from gardian.com/about-us): the intro, the history
+// as a timeline that unrolls with the scroll, the three locations and where to go next.
+const SLIDES = [
+  { id: 'intro', short: T('counter.intro', 'Who we are', { label: 'Counter: intro' }) },
+  { id: 'history', short: T('counter.history', 'History', { label: 'Counter: history' }) },
+  { id: 'locations', short: T('counter.locations', 'Locations', { label: 'Counter: locations' }) },
+  { id: 'next', short: T('counter.next', 'Keep exploring', { label: 'Counter: keep exploring' }) },
+];
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+const headerLabels = {
+  homeLink: ui['home-link'],
+  menuOpen: ui['menu-open'],
+  menuClose: ui['menu-close'],
+  mainNavigation: ui['main-navigation'],
+};
+
+---
+
+<BaseLayout
+  title={T('meta.title', 'Our Story | Gardian', { hidden: true, label: 'Page title' })}
+  description={T('meta.description', 'How Gardian grew from the first restraint systems of the 1970s into Ty-Gard® and Shock-Gard®.', { hidden: true, label: 'Meta description' })}
+  locale={locale}
+  noindex
+>
+  <div class="site-root story" data-homepage data-variant="c" data-screens data-type-scale data-captions data-version-d data-smooth data-preview-notice={ui['preview-link-notice']}>
+    <div class="page">
+      <div class="site">
+        <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
+        <SolidHero
+          heading={T('hero.heading', 'Our story', { label: 'Heading' })}
+          text={T('hero.text', 'Gardian makes Ty-Gard® and Shock-Gard®, protecting cargo on road, rail and ocean.', { label: 'Text' })}
+          cta={{ label: T('hero.cta', 'See our history', { label: 'CTA' }), href: T.href('hero.cta', '#history') }}
+          crumbs={[{ label: 'About', href: '/about/', preview: true }, { label: T('hero.crumb', 'Our Story', { label: 'Breadcrumb' }) }]}
+          nav={content.nav}
+          labels={headerLabels}
+          homeHref={VERSION_D_HOME}
+        />
+        <main id="main">
+          <Slide
+            id="intro"
+            short={SLIDES[0].short}
+            n={1}
+            total={SLIDES.length}
+            image={{ src: '/images/homepage/sustainability-truck@2x.jpg', alt: T('intro.alt', 'A truck on the road', { hidden: true, label: 'Image description' }) }}
+            caption={T('intro.caption', 'Who we are', { label: 'Caption' })}
+            heading={T('intro.heading', 'We changed how cargo is secured', { label: 'Heading' })}
+            text={[
+              T('intro.p1', 'Gardian works in cargo securement, damage prevention and shock absorption for transportation and logistics.', { label: 'Paragraph 1' }),
+              T('intro.p2', 'For years, large companies struggled with damaged goods, workplace injuries and slow loading and unloading. The solutions available before Ty-Gard® and Shock-Gard® were largely ineffective.', { label: 'Paragraph 2' }),
+            ]}
+          />
+          <HistoryTimeline
+            id="history"
+            short={SLIDES[1].short}
+            caption={T('history.caption', 'Our history', { label: 'Caption' })}
+            heading={T('history.heading', 'From one restraint system to a full line of protection', { label: 'Heading' })}
+            milestones={MILESTONES}
+          />
+          <Locations
+            id="locations"
+            short={SLIDES[2].short}
+            caption={T('locations.caption', 'Locations', { label: 'Caption' })}
+            heading={T('locations.heading', 'Where we work', { label: 'Heading' })}
+            mapLabel={T('locations.map', 'Map of the United States with Plano and Lancaster, Texas, and Bensalem, Pennsylvania', { hidden: true, label: 'Map description' })}
+            places={[
+              { id: 'plano', lat: 33.08, lon: -96.8, side: 'up', city: T('locations.plano', 'Plano, Texas', { label: 'Plano: name' }), role: T('locations.plano-role', 'Corporate headquarters', { label: 'Plano: role' }), address: T('locations.plano-address', '5700 Tennyson, Suite 275, Plano, TX 75024', { label: 'Plano: address' }) },
+              { id: 'bensalem', lat: 40.1, lon: -74.94, side: 'left', city: T('locations.bensalem', 'Bensalem, Pennsylvania', { label: 'Bensalem: name' }), role: T('locations.bensalem-role', 'Ty-Gard® manufacturing', { label: 'Bensalem: role' }), address: T('locations.bensalem-address', '1356 Adams Rd, Bensalem, PA 19020', { label: 'Bensalem: address' }) },
+              { id: 'lancaster', lat: 32.6, lon: -96.77, side: 'down', city: T('locations.lancaster', 'Lancaster, Texas', { label: 'Lancaster: name' }), role: T('locations.lancaster-role', 'Shock-Gard® manufacturing', { label: 'Lancaster: role' }), address: T('locations.lancaster-address', '3951 Corporate Dr, Suite 200, Lancaster, TX 75134', { label: 'Lancaster: address' }) },
+            ]}
+          />
+          <TopicGrid
+            id="next"
+            caption={T('next.caption', 'Keep exploring', { label: 'Caption' })}
+            heading={T('next.heading', 'More about Gardian', { label: 'Heading' })}
+            columns={3}
+            compact
+            numbered={false}
+            cards={[
+              { title: T('next.team', 'Leadership', { label: 'Card 1: title' }), text: T('next.team-text', 'The leadership team and the board of directors.', { label: 'Card 1: text' }), cta: T('next.team-cta', 'Meet the team', { label: 'Card 1: link' }), href: T.href('next.team-cta', '/about/team/') },
+              { title: T('next.sustainability', 'Sustainability', { label: 'Card 2: title' }), text: T('next.sustainability-text', 'Materials, reuse and what each load saves.', { label: 'Card 2: text' }), cta: T('next.sustainability-cta', 'Read more', { label: 'Card 2: link' }), href: T.href('next.sustainability-cta', '/about/sustainability/') },
+              { title: T('next.videos', 'Videos', { label: 'Card 3: title' }), text: T('next.videos-text', 'Ty-Gard® and Shock-Gard® being installed, removed and tested.', { label: 'Card 3: text' }), cta: T('next.videos-cta', 'Watch the videos', { label: 'Card 3: link' }), href: T.href('next.videos-cta', '/resources/videos/') },
+            ]}
+          />
+        </main>
+        <SiteFooter
+          footer={content.footer}
+          homeHref={VERSION_D_HOME}
+          routes={VERSION_D_ROUTES}
+          labels={{ homeLink: ui['home-link'], footerNavigation: ui['footer-navigation'], legalNavigation: ui['legal-navigation'] }}
+        />
+      </div>
+    </div>
+    <MegaMenu
+      tagline={content.footer.tagline}
+      columns={content.footer.columns}
+      assistant={content.assistant}
+      homeHref={VERSION_D_HOME}
+      routes={VERSION_D_ROUTES}
+      labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
+    />
+    <PinnedMenu nav={content.nav} labels={headerLabels} homeHref={VERSION_D_HOME} />
+    <SlideCounter items={SLIDES} label={T('counter.label', 'Sections on this page', { hidden: true, label: 'Counter: name (screen readers)' })} topLabel={T('counter.top', 'Top', { label: 'Counter: back to top' })} />
+  </div>
+  <AssistantChat
+    content={content.chat}
+    messages={{
+      demoNotice: ui['assistant-demo-notice'],
+      selectedLabel: ui['assistant-selected-label'],
+      previewNotice: ui['preview-link-notice'],
+    }}
+  />
+  <script type="application/json" id="asset-versions" set:html={JSON.stringify(assetVersions())} />
+  <script src="../../../scripts/homepage/index.ts"></script>
+  <script>
+    import { initEditorial } from '../../../scripts/editorial';
+    initEditorial();
+  </script>
+</BaseLayout>

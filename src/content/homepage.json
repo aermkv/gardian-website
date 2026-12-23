@@ -209,7 +209,8 @@
             { "id": "load-planner", "label": "Load Planner" },
             { "id": "compliance", "label": "Compliance" },
             { "id": "case-studies", "label": "Case Studies" },
-            { "id": "downloads", "label": "Downloads" }
+            { "id": "downloads", "label": "Downloads" },
+            { "id": "videos", "label": "Videos" }
           ]
         },
         {

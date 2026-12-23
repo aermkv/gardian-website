@@ -255,6 +255,34 @@
     "open": "Open questions"
    }
   },
+  "story": {
+   "page": "about-story",
+   "sort": 29,
+   "title": "Our Story (About us)",
+   "note": "/about/story/: intro, history timeline, locations. From gardian.com/about-us.",
+   "sections": {
+    "meta": "Meta",
+    "hero": "Hero (solid)",
+    "counter": "Slide counter",
+    "intro": "Intro",
+    "history": "History timeline",
+    "locations": "Locations",
+    "next": "Keep exploring (three cards)"
+   }
+  },
+  "videos": {
+   "page": "videos",
+   "sort": 42,
+   "title": "Videos",
+   "note": "/resources/videos/: films from Vimeo. Titles and descriptions here are the website's own; the film files live on Vimeo.",
+   "sections": {
+    "meta": "Meta",
+    "hero": "Hero (solid)",
+    "library": "Library and filter",
+    "player": "Player",
+    "films": "Films (titles and descriptions)"
+   }
+  },
   "team": {
    "page": "about-team",
    "sort": 31,

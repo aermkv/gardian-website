@@ -1,0 +1,244 @@
+---
+import { geoAlbers, geoPath } from 'd3-geo';
+import { mesh } from 'topojson-client';
+import states from 'us-atlas/states-albers-10m.json';
+import GridRules from '../homepage/GridRules.astro';
+
+/**
+ * Where Gardian works (Our Story, Anton 2026-12-23): the addresses on the left, a U.S. map with their pins on the
+ * right. Resting on an address lights up its pin. The map is drawn at build time (as TripMap).
+ */
+interface Place { id: string; lat: number; lon: number; side: 'up' | 'down' | 'left'; city: string; role: string; address: string }
+interface Props { id: string; short: string; caption: string; heading: string; mapLabel: string; places: Place[] }
+const { id, short, caption, heading, mapLabel, places } = Astro.props;
+const headingId = `${id}-heading`;
+const projection = geoAlbers().scale(1300).translate([487.5, 305]);
+const path = geoPath();
+const topo = states as unknown as { objects: { states: { geometries: { id: string }[] } } };
+const lower = { ...topo.objects.states, geometries: topo.objects.states.geometries.filter((g) => g.id !== '02' && g.id !== '15') };
+const borders = path(mesh(states as never, lower as never, (a: unknown, b: unknown) => a !== b) as never) ?? '';
+const land = mesh(states as never, lower as never, (a: unknown, b: unknown) => a === b) as never;
+const outline = path(land) ?? '';
+const [[x0, y0], [x1, y1]] = path.bounds(land);
+const pins = places.map((p) => ({ ...p, at: projection([p.lon, p.lat]) as [number, number] }));
+const label = { up: { x: 0, y: -20, anchor: 'middle' }, down: { x: 0, y: 34, anchor: 'middle' }, left: { x: -18, y: 5, anchor: 'end' } } as const;
+---
+
+<section class="band loc" id={id} aria-labelledby={headingId} data-slide={short}>
+  <div class="frame loc__frame">
+    <GridRules tone="light" />
+    <div class="loc__text">
+      <p class="loc__caption">{caption}</p>
+      <h2 class="loc__heading" id={headingId}>{heading}</h2>
+      <ul class="loc__list">
+        {places.map((p) => (
+          <li class="loc__place" data-place={p.id}>
+            <span class="loc__role">{p.role}</span>
+            <h3 class="loc__city">{p.city}</h3>
+            <p class="loc__address">{p.address}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <svg class="loc__map" viewBox={`${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}`} role="img" aria-label={mapLabel}>
+      <path class="loc__land" d={outline} />
+      <path class="loc__borders" d={borders} />
+      {pins.map((p, i) => (
+        <g class="loc__pin" data-pin={p.id} transform={`translate(${p.at[0].toFixed(1)} ${p.at[1].toFixed(1)})`} style={`--i:${i}`}>
+          <circle class="loc__ring" r="7.5" />
+          <circle class="loc__dot" r="3.6" />
+          <text x={label[p.side].x} y={label[p.side].y} text-anchor={label[p.side].anchor}>{p.city.split(',')[0]}</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>('.loc');
+  section?.querySelectorAll<HTMLElement>('[data-place]').forEach((place) => {
+    const pin = section.querySelector<SVGElement>(`[data-pin="${place.dataset.place}"]`);
+    place.addEventListener('pointerenter', () => pin?.setAttribute('data-on', ''));
+    place.addEventListener('pointerleave', () => pin?.removeAttribute('data-on'));
+  });
+</script>
+
+<style>
+  .loc {
+    --l-ink: var(--color-ink);
+    --l-soft: rgba(32, 32, 32, 0.62);
+    --l-line: rgba(32, 32, 32, 0.25);
+    --l-land: rgba(57, 37, 100, 0.07);
+    --l-on: var(--color-indigo);
+    background: #e8e8e8;
+    color: var(--l-ink);
+  }
+  :global(:root[data-sections='dark']) .loc {
+    --l-ink: #fafafa;
+    --l-soft: rgba(210, 195, 228, 0.78);
+    --l-line: rgba(210, 195, 228, 0.35);
+    --l-land: rgba(210, 195, 228, 0.09);
+    --l-on: var(--color-lilac);
+    background: #202020;
+  }
+  :global(:root[data-sections='dark']) .loc :global(.rules) {
+    --rule: var(--rule-on-dark);
+    --rule-m: var(--rule-on-dark-mobile);
+  }
+  .loc__caption,
+  .loc__heading,
+  .loc__city,
+  .loc__address,
+  .loc__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .loc__caption {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    color: var(--l-soft);
+  }
+  .loc__heading {
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .loc__place {
+    border-top: 1px solid var(--l-line);
+  }
+  .loc__place:last-child {
+    border-bottom: 1px solid var(--l-line);
+  }
+  .loc__role {
+    font-family: var(--font-mono);
+    color: var(--l-soft);
+  }
+  .loc__city {
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .loc__address {
+    font-weight: var(--weight-light);
+    line-height: 1.4;
+  }
+  .loc__map {
+    display: block;
+    overflow: visible;
+  }
+  .loc__land {
+    fill: var(--l-land);
+    stroke: var(--l-line);
+    stroke-width: 1.2;
+  }
+  .loc__borders {
+    fill: none;
+    stroke: var(--l-line);
+    stroke-width: 0.6;
+  }
+  .loc__dot {
+    fill: var(--l-on);
+    transition: r 0.35s ease;
+  }
+  .loc__ring {
+    fill: none;
+    stroke: var(--l-on);
+    stroke-width: 1.4;
+    transition: r 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .loc__pin[data-on] .loc__dot {
+    r: 6px;
+  }
+  .loc__pin[data-on] .loc__ring {
+    r: 15px;
+  }
+  .loc__pin text {
+    fill: var(--l-ink);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 19px;
+  }
+  @media (min-width: 1024px) {
+    .loc__frame {
+      height: calc(900 * var(--u));
+    }
+    .loc__text {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: 50%;
+      translate: 0 -50%;
+      width: calc(400 * var(--u));
+    }
+    .loc__caption {
+      font-size: calc(13 * var(--u));
+    }
+    .loc__heading {
+      margin-top: calc(14 * var(--u));
+      font-size: calc(39 * var(--u));
+    }
+    .loc__list {
+      margin-top: calc(36 * var(--u));
+    }
+    .loc__place {
+      padding: calc(20 * var(--u)) 0;
+    }
+    .loc__role {
+      font-size: calc(13 * var(--u));
+    }
+    .loc__city {
+      margin-top: calc(4 * var(--u));
+      font-size: calc(22 * var(--u));
+    }
+    .loc__address {
+      margin-top: calc(4 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .loc__map {
+      position: absolute;
+      left: calc(600 * var(--u));
+      top: 50%;
+      translate: 0 -50%;
+      width: calc(720 * var(--u));
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .loc__frame {
+      padding: 64px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .loc__caption {
+      font-size: 13px;
+    }
+    .loc__heading {
+      margin-top: 12px;
+      font-size: 28px;
+    }
+    .loc__list {
+      margin-top: 20px;
+    }
+    .loc__place {
+      padding: 14px 0;
+    }
+    .loc__role {
+      font-size: 12px;
+    }
+    .loc__city {
+      margin-top: 2px;
+      font-size: 20px;
+    }
+    .loc__address {
+      margin-top: 2px;
+      font-size: 15px;
+    }
+    .loc__pin text {
+      font-size: 34px;
+    }
+    .loc__map {
+      width: 100%;
+    }
+  }
+</style>

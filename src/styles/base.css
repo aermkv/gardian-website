@@ -427,6 +427,12 @@ a {
   border: 1px solid rgba(210, 195, 228, 0.35);
   color: var(--color-lilac);
 }
+/* link cards too: charcoal on charcoal had no edge (2026-12-23) */
+:root:root[data-sections='dark'] .topics--light .topics__card--link:not(:hover) {
+  background: rgba(210, 195, 228, 0.08);
+  border: 1px solid rgba(210, 195, 228, 0.35);
+  color: var(--color-lilac);
+}
 /* linear economy: the step cards keep their photos; an outline separates them from the ground */
 :root:root[data-sections='dark'] .lin__step {
   outline: 1px solid rgba(210, 195, 228, 0.35);

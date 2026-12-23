@@ -1,0 +1,126 @@
+---
+import '../../../styles/tokens.css';
+import '../../../styles/base.css';
+import '../../../styles/screens.css';
+import '../../../styles/type-scale.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AssistantChat from '../../../components/homepage/AssistantChat.astro';
+import SolidHero from '../../../components/SolidHero.astro';
+import MegaMenu from '../../../components/homepage/MegaMenu.astro';
+import PinnedMenu from '../../../components/homepage/PinnedMenu.astro';
+import SiteFooter from '../../../components/homepage/SiteFooter.astro';
+import VideoFeature from '../../../components/video/VideoFeature.astro';
+import VideoLibrary from '../../../components/video/VideoLibrary.astro';
+import VideoTheater from '../../../components/video/VideoTheater.astro';
+import { VIDEOS } from '../../../lib/videos';
+import { getHomepage, getTexts } from '../../../lib/content';
+import { homepageUiKeys } from '../../../lib/homepage-ui';
+import { assetVersions } from '../../../lib/asset-versions';
+import { VERSION_D_HOME, VERSION_D_ROUTES } from '../../../lib/routes';
+import { copy } from '../../../lib/cms';
+const T = copy('videos');
+
+// Videos (/resources/videos/, sitemap "Videos"; Anton 2026-12-23): the films on Gardian's Vimeo page, one featured,
+// then the library with the Ty-Gard® / Shock-Gard® filter. Plain scrolling: a list to browse, no held sections.
+const names = {
+  'ty-gard': T('library.ty-gard', 'Ty-Gard®', { label: 'Filter: Ty-Gard' }),
+  'shock-gard': T('library.shock-gard', 'Shock-Gard®', { label: 'Filter: Shock-Gard' }),
+};
+const play = T('library.play', 'Play', { hidden: true, label: 'Play (screen readers)' });
+const jsonLd = VIDEOS.map((v) => ({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: v.title,
+  description: v.text,
+  thumbnailUrl: v.thumb(1280),
+  uploadDate: v.date,
+  duration: v.iso,
+  embedUrl: `https://player.vimeo.com/video/${v.id}`,
+}));
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+const headerLabels = {
+  homeLink: ui['home-link'],
+  menuOpen: ui['menu-open'],
+  menuClose: ui['menu-close'],
+  mainNavigation: ui['main-navigation'],
+};
+
+---
+
+<BaseLayout
+  title={T('meta.title', 'Videos | Gardian', { hidden: true, label: 'Page title' })}
+  description={T('meta.description', 'Films on installing, removing and testing Ty-Gard® and Shock-Gard®.', { hidden: true, label: 'Meta description' })}
+  locale={locale}
+  noindex
+>
+  <div class="site-root videos" data-homepage data-variant="c" data-screens data-type-scale data-captions data-version-d data-preview-notice={ui['preview-link-notice']}>
+    <div class="page">
+      <div class="site">
+        <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
+        <SolidHero
+          heading={T('hero.heading', 'Videos', { label: 'Heading' })}
+          text={T('hero.text', 'See how Ty-Gard® and Shock-Gard® are installed, removed and tested.', { label: 'Text' })}
+          cta={{ label: T('hero.cta', 'Browse all videos', { label: 'CTA' }), href: T.href('hero.cta', '#library') }}
+          crumbs={[{ label: 'Resources', href: '/resources/', preview: true }, { label: T('hero.crumb', 'Videos', { label: 'Breadcrumb' }) }]}
+          nav={content.nav}
+          labels={headerLabels}
+          homeHref={VERSION_D_HOME}
+        />
+        <main id="main">
+          <VideoFeature video={VIDEOS[0]} caption={T('library.featured', 'Featured', { label: 'Featured film: caption' })} play={play} />
+          <VideoLibrary
+            videos={VIDEOS}
+            heading={T('library.heading', 'All videos', { label: 'Heading' })}
+            filterLabel={T('library.filter', 'Filter by product', { hidden: true, label: 'Filter: name (screen readers)' })}
+            all={T('library.all', 'All', { label: 'Filter: all' })}
+            names={names}
+            play={play}
+            status={T('library.status', '{n} videos', { hidden: true, label: 'After filtering (screen readers)' })}
+          />
+        </main>
+        <SiteFooter
+          footer={content.footer}
+          homeHref={VERSION_D_HOME}
+          routes={VERSION_D_ROUTES}
+          labels={{ homeLink: ui['home-link'], footerNavigation: ui['footer-navigation'], legalNavigation: ui['legal-navigation'] }}
+        />
+      </div>
+    </div>
+    <MegaMenu
+      tagline={content.footer.tagline}
+      columns={content.footer.columns}
+      assistant={content.assistant}
+      homeHref={VERSION_D_HOME}
+      routes={VERSION_D_ROUTES}
+      labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
+    />
+    <PinnedMenu nav={content.nav} labels={headerLabels} homeHref={VERSION_D_HOME} />
+  </div>
+  <VideoTheater
+    videos={VIDEOS}
+    names={names}
+    labels={{
+      close: T('player.close', 'Close the video', { hidden: true, label: 'Close' }),
+      previous: T('player.previous', 'Previous video', { hidden: true, label: 'Previous' }),
+      next: T('player.next', 'Next video', { hidden: true, label: 'Next' }),
+      vimeo: T('player.vimeo', 'Watch on Vimeo', { label: 'Vimeo link' }),
+    }}
+  />
+  {jsonLd.map((v) => <script is:inline type="application/ld+json" set:html={JSON.stringify(v)} />)}
+  <AssistantChat
+    content={content.chat}
+    messages={{
+      demoNotice: ui['assistant-demo-notice'],
+      selectedLabel: ui['assistant-selected-label'],
+      previewNotice: ui['preview-link-notice'],
+    }}
+  />
+  <script type="application/json" id="asset-versions" set:html={JSON.stringify(assetVersions())} />
+  <script src="../../../scripts/homepage/index.ts"></script>
+  <script>
+    import { initVideos } from '../../../scripts/videos';
+    initVideos();
+  </script>
+</BaseLayout>

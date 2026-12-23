@@ -1,0 +1,436 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+import type { Milestone } from '../../lib/history';
+
+/**
+ * Company history that unrolls (Anton 2026-12-23: "a very nicely animated timeline"). Desktop: the section is held; a
+ * roll stands on the right and lays its band out to the left as you scroll, getting thinner as the years go by. Each
+ * milestone hangs from the band as it comes off the roll, and the large year turns like an odometer. One gesture lays
+ * out the next four milestones (data-steps); scrolling up rolls it back. Phones: a vertical band that follows the
+ * scroll down the list. Reduced motion and no JavaScript: all milestones in a grid. Motion: initHistory in editorial.ts.
+ */
+interface Props {
+  id: string;
+  short: string;
+  caption: string;
+  heading: string;
+  milestones: Milestone[];
+}
+const { id, short, caption, heading, milestones } = Astro.props;
+const headingId = `${id}-heading`;
+const PER_STEP = 4;
+const steps = Math.ceil(milestones.length / PER_STEP) + 1;
+// the wound band seen from the side: a spiral from the core out, one turn every 7 units
+const [CORE, OUT, TURN] = [66, 172, 6];
+const pts: string[] = [];
+for (let a = 0; ; a += Math.PI / 18) {
+  const r = CORE + (TURN * a) / (Math.PI * 2);
+  if (r > OUT) break;
+  pts.push(`${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`);
+}
+const spiral = `M${pts.join('L')}`;
+const clip = `${id}-roll`;
+---
+
+<section class="band hist" id={id} aria-labelledby={headingId} data-slide={short} data-history data-steps={steps} data-glide="2" style={`--steps:${steps}`}>
+  <div class="hist__stage">
+    <div class="frame hist__frame">
+      <GridRules tone="light" class="hist__rules" />
+      <p class="hist__caption">{caption}</p>
+      <h2 class="hist__heading" id={headingId}>{heading}</h2>
+      <p class="hist__year" aria-hidden="true" data-history-year>
+        {[0, 1, 2, 3].map(() => (
+          <span class="hist__digit"><span class="hist__reel">{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d) => <span>{d}</span>)}</span></span>
+        ))}
+      </p>
+      <span class="hist__ahead" aria-hidden="true"></span>
+      <span class="hist__band" aria-hidden="true"></span>
+      <svg class="hist__roll" viewBox="-180 -180 360 360" aria-hidden="true">
+        <defs><clipPath id={clip}><circle r="172" data-history-clip /></clipPath></defs>
+        <g clip-path={`url(#${clip})`}>
+          <circle class="hist__face" r="180" />
+          <g data-history-spin>
+            <path class="hist__spiral" d={spiral} />
+            <circle class="hist__tube" r="66" />
+            <circle class="hist__core" r="54" />
+            <g class="hist__g" transform="scale(1.35) translate(-10.5 -18.5)">
+              <path d="M0.06 31.968H21V37H0.06V31.968Z" />
+              <path d="M11.5135 9.24281H20.9997V12.7689H11.7524C7.60654 12.7689 4.89067 14.9667 4.89067 18.5187C4.89067 22.0707 7.60654 24.2685 11.7524 24.2685H16.1652V16.7612H20.9962V27.7946H11.5099C4.68338 27.7983 0 24.139 0 18.5187C0 12.8984 4.68338 9.24281 11.5135 9.24281Z" />
+              <path d="M0.06 0H21V5.032H0.06V0Z" />
+            </g>
+          </g>
+        </g>
+        <circle class="hist__edge" r="172" data-history-edge />
+      </svg>
+      <ol class="hist__list" data-history-list>
+        {milestones.map((m, i) => (
+          <li class="hist__item" style={`--i:${i}`} data-year={m.year}>
+            <span class="hist__stem" aria-hidden="true"></span>
+            <span class="hist__when">{m.year}</span>
+            <h3 class="hist__title">{m.title}</h3>
+            <p class="hist__text">{m.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hist {
+    --h-ink: var(--color-ink);
+    --h-soft: rgba(32, 32, 32, 0.62);
+    --h-line: rgba(32, 32, 32, 0.28);
+    --h-on: var(--color-indigo);
+    --h-lines: rgba(210, 195, 228, 0.42);
+    --h-core: #e8e8e8;
+    --h-tube: var(--color-lilac);
+    background:
+      radial-gradient(45% 55% at 82% 45%, rgba(210, 195, 228, 0.6), rgba(210, 195, 228, 0) 70%),
+      #e8e8e8;
+    color: var(--h-ink);
+  }
+  :global(:root[data-sections='dark']) .hist {
+    --h-ink: #fafafa;
+    --h-soft: rgba(210, 195, 228, 0.78);
+    --h-line: rgba(210, 195, 228, 0.35);
+    --h-on: var(--color-lilac);
+    --h-lines: rgba(57, 37, 100, 0.4);
+    --h-core: #202020;
+    --h-tube: #8f77b0;
+    background:
+      radial-gradient(45% 55% at 82% 45%, rgba(161, 134, 194, 0.28), rgba(161, 134, 194, 0) 70%),
+      #202020;
+  }
+  :global(:root[data-sections='dark']) .hist :global(.rules) {
+    --rule: var(--rule-on-dark);
+    --rule-m: var(--rule-on-dark-mobile);
+  }
+  .hist__caption,
+  .hist__heading,
+  .hist__year,
+  .hist__title,
+  .hist__text {
+    margin: 0;
+  }
+  .hist__caption {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    color: var(--h-soft);
+  }
+  .hist__heading {
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .hist__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hist__when {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--h-on);
+  }
+  .hist__title {
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .hist__text {
+    font-weight: var(--weight-light);
+    line-height: 1.4;
+  }
+  .hist__face,
+  .hist__g {
+    fill: var(--h-on);
+  }
+  .hist__spiral {
+    fill: none;
+    stroke: var(--h-lines);
+    stroke-width: 1.4;
+  }
+  .hist__tube {
+    fill: var(--h-tube);
+  }
+  .hist__core {
+    fill: var(--h-core);
+  }
+  .hist__edge {
+    fill: none;
+    stroke: var(--h-on);
+    stroke-width: 3;
+  }
+  /* the moving parts show only while the timeline is live (below) */
+  .hist__year,
+  .hist__band,
+  .hist__ahead,
+  .hist__roll {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .hist__frame {
+      min-height: calc(900 * var(--u));
+    }
+    .hist__caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(92 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    .hist__heading {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(128 * var(--u));
+      width: calc(760 * var(--u));
+      font-size: calc(39 * var(--u));
+    }
+    .hist__when {
+      display: block;
+      font-size: calc(16 * var(--u));
+    }
+    .hist__title {
+      margin-top: calc(6 * var(--u));
+      font-size: calc(22 * var(--u));
+    }
+    .hist__text {
+      margin-top: calc(8 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .hist__list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: calc(36 * var(--u)) calc(30 * var(--u));
+      padding: calc(270 * var(--u)) calc(120 * var(--u)) calc(80 * var(--u));
+    }
+    .hist__item {
+      border-top: 2px solid var(--h-on);
+      padding-top: calc(14 * var(--u));
+    }
+  }
+
+  /* ---- desktop, live: held; x and y in frame units (the band lies on y 590, the roll touches it at x 1170) ---- */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .hist {
+      height: calc(100svh * var(--steps));
+      overflow: visible;
+    }
+    :global(.js) .hist__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    :global(.js) .hist__frame {
+      height: calc(900 * var(--u));
+      flex: none;
+    }
+    :global(.js) .hist__frame :global(.rules__v) {
+      top: min(0px, (900 * var(--u) - 100svh) / 2);
+      bottom: min(0px, (900 * var(--u) - 100svh) / 2);
+    }
+    :global(.js) .hist__year {
+      position: absolute;
+      left: calc(106 * var(--u));
+      top: calc(292 * var(--u));
+      display: flex;
+      font-size: calc(280 * var(--u));
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0;
+      color: var(--h-on);
+    }
+    .hist__digit {
+      display: block;
+      width: 0.66em;
+      height: 0.92em;
+      overflow: hidden;
+      text-align: center;
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+      mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+    }
+    .hist__reel {
+      display: block;
+      translate: 0 calc(var(--d, 0) * -0.92em);
+      will-change: translate;
+    }
+    .hist__reel > span {
+      display: grid;
+      place-items: center;
+      height: 0.92em;
+    }
+    :global(.js) .hist__band,
+    :global(.js) .hist__ahead {
+      display: block;
+      position: absolute;
+      top: calc(584 * var(--u));
+      height: calc(12 * var(--u));
+    }
+    .hist__band {
+      left: calc(720 * var(--u) - 50vw);
+      right: calc(270 * var(--u));
+      background-color: var(--h-on);
+      /* marks printed on the band, so its travel shows */
+      background-image: repeating-linear-gradient(to right, var(--h-lines) 0 calc(2 * var(--u)), transparent calc(2 * var(--u)) calc(60 * var(--u)));
+      background-position-x: calc(50vw - (600 + var(--pan, 0)) * var(--u));
+      background-size: calc(60 * var(--u)) 100%;
+    }
+    :global(.js) .hist__ahead {
+      top: calc(595 * var(--u));
+      left: calc(1170 * var(--u));
+      right: calc(720 * var(--u) - 50vw);
+      height: 1px;
+      background: var(--h-line);
+    }
+    :global(.js) .hist__roll {
+      display: block;
+      position: absolute;
+      left: calc(990 * var(--u));
+      top: calc((596 - 180 - var(--r, 172)) * var(--u));
+      width: calc(360 * var(--u));
+      height: calc(360 * var(--u));
+      overflow: visible;
+    }
+    :global(.js) .hist__list {
+      display: block;
+      padding: 0;
+      position: absolute;
+      left: 0;
+      top: calc(596 * var(--u));
+      transform: translateX(calc(var(--pan, 0) * -1 * var(--u)));
+      will-change: transform;
+    }
+    :global(.js) .hist__item {
+      position: absolute;
+      left: calc((120 + 300 * var(--i)) * var(--u));
+      width: calc(262 * var(--u));
+      padding: calc(58 * var(--u)) 0 0;
+      border: 0;
+      transition: opacity 0.45s ease;
+    }
+    .hist__stem {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1.5px;
+      height: calc(46 * var(--u));
+      background: var(--h-on);
+      transform-origin: top;
+      transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    :global(.js) .hist__item > :not(.hist__stem) {
+      transition: opacity 0.5s ease, translate 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .hist__item > .hist__title {
+      transition-delay: 0.06s;
+    }
+    .hist__item > .hist__text {
+      transition-delay: 0.12s;
+    }
+    .hist__item[data-state='next'] .hist__stem {
+      scale: 1 0;
+    }
+    .hist__item[data-state='next'] > :not(.hist__stem) {
+      opacity: 0;
+      translate: 0 calc(-14 * var(--u));
+    }
+    .hist__item[data-state='past'] {
+      opacity: 0;
+    }
+  }
+
+  /* ---- phones and tablets: a vertical band on the left that follows the scroll, with the roll at its end ---- */
+  @media (max-width: 1023.98px) {
+    .hist__frame {
+      padding: 64px 24px 72px;
+    }
+    .hist__caption {
+      font-size: 13px;
+    }
+    .hist__heading {
+      margin-top: 12px;
+      font-size: 28px;
+    }
+    .hist__list {
+      position: relative;
+      margin-top: 36px;
+      padding-left: 44px;
+      display: grid;
+      gap: 34px;
+    }
+    .hist__list::before,
+    .hist__list::after {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 0;
+      width: 8px;
+    }
+    .hist__list::before {
+      bottom: 0;
+      background: var(--h-line);
+      opacity: 0.5;
+    }
+    .hist__list::after {
+      height: calc(var(--fill, 100%));
+      background: var(--h-on);
+    }
+    .hist__item {
+      position: relative;
+    }
+    .hist__stem {
+      position: absolute;
+      left: -24px;
+      top: 0.62em;
+      width: 16px;
+      height: 1.5px;
+      background: var(--h-on);
+      transform-origin: left;
+      transition: scale 0.4s ease;
+    }
+    .hist__when {
+      font-size: 14px;
+    }
+    .hist__title {
+      margin-top: 2px;
+      font-size: 20px;
+    }
+    .hist__text {
+      margin-top: 4px;
+      font-size: 16px;
+    }
+    .hist[data-live] .hist__item > :not(.hist__stem) {
+      transition: opacity 0.5s ease, translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .hist[data-live] .hist__item[data-state='next'] > :not(.hist__stem) {
+      opacity: 0.18;
+      translate: 10px 0;
+    }
+    .hist[data-live] .hist__item[data-state='next'] .hist__stem {
+      scale: 0 1;
+    }
+    /* the roll rides on the end of the band */
+    .hist[data-live] .hist__roll {
+      display: block;
+      position: absolute;
+      z-index: 1;
+      left: 20px;
+      top: var(--roll-top, 0);
+      width: 40px;
+      height: 40px;
+      margin-top: -20px;
+    }
+    .hist__frame {
+      position: relative;
+    }
+    .hist__spiral {
+      stroke-width: 5;
+      stroke-dasharray: 60 14;
+    }
+  }
+</style>
