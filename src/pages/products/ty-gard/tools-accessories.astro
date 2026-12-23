@@ -26,7 +26,7 @@ const items = TY_GARD.tools.map((tool) => ({
   },
 }));
 const specs = {
-  heading: T('specs.heading', 'Ty-Gard® Tools & Accessories', { label: 'Table heading' }),
+  heading: T('specs.heading', 'Ty-Gard® tools & accessories', { label: 'Table heading' }),
   columns: T.list('specs.columns', 'Product · Size · Use', { label: 'Columns' }),
   rows: TY_GARD.tools.map((tool) => tool.spec),
 };
@@ -39,10 +39,10 @@ const specs = {
   noindex
 >
   <BrandPage tab="tools-accessories" specs={specs} content={content} ui={ui}>
-    <h1 class="visually-hidden">{T('section.h1', 'Ty-Gard® Tools & Accessories', { hidden: true, label: 'Page heading (screen readers)' })}</h1>
+    <h1 class="visually-hidden">{T('section.h1', 'Ty-Gard® tools & accessories', { hidden: true, label: 'Page heading (screen readers)' })}</h1>
     <ProductsPanel
       variant="c"
-      heading={T('section.heading', 'Tools & Accessories', { label: 'Section heading' })}
+      heading={T('section.heading', 'Tools & accessories', { label: 'Section heading' })}
       items={items}
       model={content.products.model}
       link={content.products.link}

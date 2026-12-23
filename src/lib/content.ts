@@ -85,9 +85,9 @@ function applyLists(h: H) {
   setLabels(h.nav, SH.list('nav.items', 'Gardian Products · Securement Solutions · Resources · About · Contact', { label: 'Items' }));
   const cols: Record<string, [string, string, string]> = {
     products: ['Products', 'Ty-Gard® · Shock-Gard® · Ty-Gard® Tools & Accessories · Custom Manufacturing', 'Products'],
-    securement: ['Securement', 'Applications · Industries · Modes of Transportation · Gardian Assistant', 'Securement'],
+    securement: ['Securement', 'Applications · Industries · Modes of Transportation · Gardian AI Assistant', 'Securement'],
     resources: ['Resources', 'Tech Hub · Load Planner · Compliance · Case Studies · Downloads', 'Resources'],
-    about: ['About', 'Our Story · News · Team · Careers · Sustainability', 'About'],
+    about: ['About', 'Our Story · News · Leadership · Careers · Sustainability', 'About'],
   };
   const colTitle: Record<string, string> = {
     products: SH('footer.products-title', 'Products', { label: 'Products column: title' }),
@@ -97,9 +97,9 @@ function applyLists(h: H) {
   };
   const colLinks: Record<string, string[]> = {
     products: SH.list('footer.products', 'Ty-Gard® · Shock-Gard® · Ty-Gard® Tools & Accessories · Custom Manufacturing', { label: 'Products column' }),
-    securement: SH.list('footer.securement', 'Applications · Industries · Modes of Transportation · Gardian Assistant', { label: 'Securement column' }),
+    securement: SH.list('footer.securement', 'Applications · Industries · Modes of Transportation · Gardian AI Assistant', { label: 'Securement column' }),
     resources: SH.list('footer.resources', 'Tech Hub · Load Planner · Compliance · Case Studies · Downloads', { label: 'Resources column' }),
-    about: SH.list('footer.about', 'Our Story · News · Team · Careers · Sustainability', { label: 'About column' }),
+    about: SH.list('footer.about', 'Our Story · News · Leadership · Careers · Sustainability', { label: 'About column' }),
   };
   void cols;
   for (const c of h.footer.columns) {

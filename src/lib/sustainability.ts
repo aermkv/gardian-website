@@ -60,7 +60,7 @@ export const LINEAR_ECONOMY = {
 export const CIRCULAR_ECONOMY = {
         caption: T('circular.caption', 'Shock-Gard® circular economy', { label: 'Caption' }),
         heading: T('circular.heading', 'Shock-Gard® keeps securement in the loop', { label: 'Heading' }),
-        text: T('circular.text', 'Shock-Gard® is a safe, re-usable shock-absorbent damage prevention system. Instead of ending as waste after one trip, it goes back into service.', { label: 'Text' }),
+        text: T('circular.text', 'Shock-Gard® is a safe, reusable shock-absorbent damage prevention system. Instead of ending as waste after one trip, it goes back into service.', { label: 'Text' }),
         note: T('circular.note', 'Draft: confirm the stages of the loop.', { label: 'Note' }),
         steps: T.list('circular.steps', 'Make · Use · Return · Reuse', { label: 'Loop stages' }),
       };

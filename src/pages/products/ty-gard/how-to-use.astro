@@ -10,7 +10,7 @@ import { copy } from '../../../lib/cms';
 const T = copy('ty-gard-how-to-use');
 
 // How to Use Ty-Gard (/products/ty-gard/how-to-use/, Figma 1526:1487): the IBC scene with the four
-// installation steps (Prepare, Load, Tension, Seal).
+// installation steps (Bond, Load, Tension, Secure).
 const locale = 'en';
 const content = await getHomepage(locale);
 const ui = await getTexts(locale, homepageUiKeys);
@@ -19,12 +19,12 @@ const scene = content.products.items.find((item) => item.id === 'ty-gard')!.scen
 
 <BaseLayout
   title={T('meta.title', 'How to Use Ty-Gard® | Gardian', { hidden: true, label: 'Page title' })}
-  description={T('meta.description', 'Install a band of Ty-Gard DS™ in about 3 minutes: prepare, load, tension and seal.', { hidden: true, label: 'Meta description' })}
+  description={T('meta.description', 'Install a band of Ty-Gard DS™ in about 3 minutes: bond, load, tension and secure.', { hidden: true, label: 'Meta description' })}
   locale={locale}
   noindex
 >
   <BrandPage tab="how-to-use" content={content} ui={ui}>
-    <BrandSection heading={T('section.heading', 'How to Use', { label: 'Section heading' })} hiddenSuffix=" Ty-Gard®">
+    <BrandSection heading={T('section.heading', 'How to use', { label: 'Section heading' })} hiddenSuffix=" Ty-Gard®">
       <HowToViewer scene={scene} model={content.products.model} steps={TY_GARD.steps} link={content.products.link} />
     </BrandSection>
   </BrandPage>

@@ -238,7 +238,7 @@ const fibcAlt = HPC('products.ty-gard-alt-d', 'Container truck with the side wal
                       title={layer.label}
                       data-ty-gard-layer={layer.id}
                     >
-                      {isC ? layer.label : <ViewerGlyph name={layer.id} class="products__control-icon" />}
+                      {isC ? layer.label : <ViewerGlyph name={layer.id as Exclude<LayerId, 'details'>} class="products__control-icon" />}
                     </button>
                   ))}
                 </div>

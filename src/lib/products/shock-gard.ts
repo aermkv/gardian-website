@@ -21,8 +21,8 @@ export const SHOCK_GARD = {
    * Tech Hub models. */
   heroImage: { src: '/images/products/shock-gard-hero.jpg', alt: T('hero.alt', 'Rendering: racks of transmissions held in place by Shock-Gard® panels in a boxcar', { hidden: true }) } as { src: string; alt: string } | undefined,
   intro: {
-    heading: T('intro.heading', 'Reusable Shock-Absorbent Damage Prevention'),
-    text: T('intro.text', 'Shock-Gard® is a safe, re-usable shock-absorbent damage prevention system: impact-tested panels that protect cargo by rail, then go back into service.'),
+    heading: T('intro.heading', 'Reusable shock-absorbent damage prevention'),
+    text: T('intro.text', 'Shock-Gard® is a safe, reusable shock-absorbent damage prevention system: impact-tested panels that protect cargo by rail, then go back into service.'),
     link: { id: 'inquiry', label: 'Inquire about your securement →' }, // not shown: the 900px header has no intro link
   },
   portfolio: [
@@ -34,17 +34,17 @@ export const SHOCK_GARD = {
     // PLACEHOLDER: no description on shock-gard.com yet.
     { id: 'shock-gard-air', title: T('portfolio.air-title', 'Shock-Gard® Air', { label: 'Shock-Gard Air: name' }), description: T('portfolio.air', '', { label: 'Shock-Gard Air (placeholder)' }) || undefined },
     // PLACEHOLDER: no description yet. Name as in the sitemap ("Void-Gard"; spelling still to confirm).
-    { id: 'void-gard', title: T('portfolio.void-gard-title', 'Void-Gard®', { label: 'Void-Gard: name' }), description: T('portfolio.void-gard', '', { label: 'Void-Gard (placeholder)' }) || undefined },
+    { id: 'void-gard', title: T('portfolio.void-gard-title', 'Void Gard®', { label: 'Void-Gard: name' }), description: T('portfolio.void-gard', '', { label: 'Void-Gard (placeholder)' }) || undefined },
   ],
   specs: {
-    heading: T('specs.heading', 'Shock-Gard® Technical Specifications'),
+    heading: T('specs.heading', 'Shock-Gard® technical specifications'),
     columns: T.list('specs.columns', 'Product · Dimensions · Features'),
     rows: [
       T.list('specs.row-1', 'Shock-Gard® Panel · 3 in × 36 in × 108 in · Fiber-reinforced facing, EPS foam core, RFID ready', { label: 'Row: Panel 36×108' }),
       T.list('specs.row-2', 'Shock-Gard® Panel · 3 in × 48 in × 96 in · Fiber-reinforced facing, EPS foam core, RFID ready', { label: 'Row: Panel 48×96' }),
       // PLACEHOLDER rows until the Air and Void-Gard specs are supplied.
       T.list('specs.row-3', 'Shock-Gard® Air · To be confirmed · To be confirmed', { label: 'Row: Air (placeholder)' }),
-      T.list('specs.row-4', 'Void-Gard® · To be confirmed · To be confirmed', { label: 'Row: Void-Gard (placeholder)' }),
+      T.list('specs.row-4', 'Void Gard® · To be confirmed · To be confirmed', { label: 'Row: Void-Gard (placeholder)' }),
     ],
   },
   // PLACEHOLDER headline until the Shock-Gard case study (automotive parts by rail) is written.

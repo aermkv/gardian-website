@@ -48,7 +48,7 @@
         {
           "id": "shock-gard",
           "title": "Shock-Gard®",
-          "description": "A safe, re-usable shock absorbent damage prevention system.",
+          "description": "A safe, reusable shock absorbent damage prevention system.",
           "scene": {
             "image": {
               "src": "/images/homepage/shock-gard-auto-parts-poster.webp",
@@ -198,7 +198,7 @@
             { "id": "applications", "label": "Applications" },
             { "id": "industries", "label": "Industries" },
             { "id": "modes-of-transportation", "label": "Modes of Transportation" },
-            { "id": "gardian-assistant", "label": "Gardian Assistant" }
+            { "id": "gardian-assistant", "label": "Gardian AI Assistant" }
           ]
         },
         {
@@ -219,7 +219,7 @@
           "links": [
             { "id": "our-story", "label": "Our Story" },
             { "id": "news", "label": "News" },
-            { "id": "team", "label": "Team" },
+            { "id": "team", "label": "Leadership" },
             { "id": "careers", "label": "Careers" },
             { "id": "sustainability", "label": "Sustainability" }
           ]

@@ -3,7 +3,7 @@
  "tokens": {
   "ai-disclosure": "AI can make mistakes — a specialist can confirm.",
   "all-case-studies": "All case studies",
-  "assistant": "Gardian Assistant",
+  "assistant": "Gardian AI Assistant",
   "auto-gard": "Auto-Gard",
   "bulk-packaging-kits": "Bulk Packaging Kits",
   "category-heading": "Cargo Protection by Category",
@@ -47,7 +47,7 @@
   "ty-tool-ds-kit": "Ty-Tool DS™ Kit 2.0",
   "ty-tool-kit": "Ty-Tool™ Kit",
   "ty-tool-lp-kit": "Ty-Tool LP™ Kit",
-  "void-gard": "Void-Gard®",
+  "void-gard": "Void Gard®",
   "z-gard": "Z-Gard"
  },
  "items": [
@@ -135,7 +135,7 @@
    "doc": "homepage",
    "section": "products",
    "item": "shock-gard-desc",
-   "text": "A safe, re-usable shock absorbent damage prevention system.",
+   "text": "A safe, reusable shock absorbent damage prevention system.",
    "href": null,
    "hidden": false
   },
@@ -383,7 +383,7 @@
    "doc": "shared",
    "section": "footer",
    "item": "about",
-   "text": "Our Story · News · Team · Careers · Sustainability",
+   "text": "Our Story · News · Leadership · Careers · Sustainability",
    "href": null,
    "hidden": false
   },
@@ -551,7 +551,7 @@
    "doc": "ty-gard",
    "section": "intro",
    "item": "heading",
-   "text": "Flexible Cargo Restraint Systems",
+   "text": "Flexible cargo restraint systems",
    "href": null,
    "hidden": false
   },
@@ -607,7 +607,7 @@
    "doc": "ty-gard",
    "section": "specs",
    "item": "heading",
-   "text": "{{ty-gard}} Technical Specifications",
+   "text": "{{ty-gard}} technical specifications",
    "href": null,
    "hidden": false
   },
@@ -671,7 +671,7 @@
    "doc": "ty-gard",
    "section": "more",
    "item": "how-to-use",
-   "text": "Each band of {{ty-gard-ds}} installs in about 3 minutes in four steps: prepare, load, tension and seal.",
+   "text": "Each band of {{ty-gard-ds}} installs in about 3 minutes in four steps: bond, load, tension and secure.",
    "href": null,
    "hidden": false
   },
@@ -783,7 +783,7 @@
    "doc": "shock-gard",
    "section": "intro",
    "item": "heading",
-   "text": "Reusable Shock-Absorbent Damage Prevention",
+   "text": "Reusable shock-absorbent damage prevention",
    "href": null,
    "hidden": false
   },
@@ -791,7 +791,7 @@
    "doc": "shock-gard",
    "section": "intro",
    "item": "text",
-   "text": "{{shock-gard}} is a safe, re-usable shock-absorbent damage prevention system: impact-tested panels that protect cargo by rail, then go back into service.",
+   "text": "{{shock-gard}} is a safe, reusable shock-absorbent damage prevention system: impact-tested panels that protect cargo by rail, then go back into service.",
    "href": null,
    "hidden": false
   },
@@ -831,7 +831,7 @@
    "doc": "shock-gard",
    "section": "specs",
    "item": "heading",
-   "text": "{{shock-gard}} Technical Specifications",
+   "text": "{{shock-gard}} technical specifications",
    "href": null,
    "hidden": false
   },
@@ -1151,7 +1151,7 @@
    "doc": "sustainability",
    "section": "circular",
    "item": "text",
-   "text": "{{shock-gard}} is a safe, re-usable shock-absorbent damage prevention system. Instead of ending as waste after one trip, it goes back into service.",
+   "text": "{{shock-gard}} is a safe, reusable shock-absorbent damage prevention system. Instead of ending as waste after one trip, it goes back into service.",
    "href": null,
    "hidden": false
   },
@@ -1351,7 +1351,7 @@
    "doc": "homepage",
    "section": "assembly",
    "item": "s1-title",
-   "text": "Prepare",
+   "text": "Bond",
    "href": null,
    "hidden": false
   },
@@ -1359,7 +1359,7 @@
    "doc": "homepage",
    "section": "assembly",
    "item": "s1",
-   "text": "Start with the empty container. No anchor points, nails or wood bracing.",
+   "text": "Bond {{ty-gard}} to the container sidewalls with our pressure-sensitive adhesive.",
    "href": null,
    "hidden": false
   },
@@ -1375,7 +1375,7 @@
    "doc": "homepage",
    "section": "assembly",
    "item": "s2",
-   "text": "Load the cargo as usual, here IBC totes, two high.",
+   "text": "Load your cargo.",
    "href": null,
    "hidden": false
   },
@@ -1391,7 +1391,7 @@
    "doc": "homepage",
    "section": "assembly",
    "item": "s3",
-   "text": "{{ty-gard}} bands are pulled across the face of the load and tensioned.",
+   "text": "Tension the {{ty-gard}} bands with our lightweight alloy tensioning tool.",
    "href": null,
    "hidden": false
   },
@@ -1399,7 +1399,7 @@
    "doc": "homepage",
    "section": "assembly",
    "item": "s4-title",
-   "text": "Seal",
+   "text": "Secure",
    "href": null,
    "hidden": false
   },
@@ -1407,7 +1407,7 @@
    "doc": "homepage",
    "section": "assembly",
    "item": "s4",
-   "text": "{{ty-patch}} seals each band to the container wall. The load is secured for the journey.",
+   "text": "Apply {{ty-patch}} to secure your load.",
    "href": null,
    "hidden": false
   },
@@ -1423,7 +1423,7 @@
    "doc": "homepage",
    "section": "contact",
    "item": "gci",
-   "text": "General Contact Information",
+   "text": "General contact information",
    "href": null,
    "hidden": false
   },
@@ -1943,7 +1943,7 @@
    "doc": "shared",
    "section": "chat",
    "item": "typing",
-   "text": "{{gardian}} AI Assistant is typing…",
+   "text": "{{assistant}} is typing…",
    "href": null,
    "hidden": true
   },
@@ -2271,7 +2271,7 @@
    "doc": "ty-gard-how-to-use",
    "section": "steps",
    "item": "s1-title",
-   "text": "Prepare",
+   "text": "Bond",
    "href": null,
    "hidden": false
   },
@@ -2295,7 +2295,7 @@
    "doc": "ty-gard-how-to-use",
    "section": "steps",
    "item": "s4-title",
-   "text": "Seal",
+   "text": "Secure",
    "href": null,
    "hidden": false
   },
@@ -2471,7 +2471,7 @@
    "doc": "shock-gard-circular",
    "section": "meta",
    "item": "h1",
-   "text": "{{shock-gard}} Circular Economy",
+   "text": "{{shock-gard}} circular economy",
    "href": null,
    "hidden": true
   },
@@ -2607,7 +2607,7 @@
    "doc": "shock-gard-how-its-made",
    "section": "made",
    "item": "heading",
-   "text": "How {{shock-gard}} Is Made",
+   "text": "How {{shock-gard}} is made",
    "href": null,
    "hidden": false
   },
@@ -2639,7 +2639,7 @@
    "doc": "shock-gard-how-to-use",
    "section": "installation",
    "item": "heading",
-   "text": "How to Use {{shock-gard}}",
+   "text": "How to use {{shock-gard}}",
    "href": null,
    "hidden": false
   },
@@ -2743,7 +2743,7 @@
    "doc": "shock-gard",
    "section": "meta",
    "item": "description",
-   "text": "{{shock-gard}} is a safe, re-usable shock-absorbent damage prevention system: impact-tested panels that protect cargo by rail, then go back into service.",
+   "text": "{{shock-gard}} is a safe, reusable shock-absorbent damage prevention system: impact-tested panels that protect cargo by rail, then go back into service.",
    "href": null,
    "hidden": true
   },
@@ -2839,7 +2839,7 @@
    "doc": "ty-gard-how-to-use",
    "section": "meta",
    "item": "description",
-   "text": "Install a band of {{ty-gard-ds}} in about 3 minutes: prepare, load, tension and seal.",
+   "text": "Install a band of {{ty-gard-ds}} in about 3 minutes: bond, load, tension and secure.",
    "href": null,
    "hidden": true
   },
@@ -2847,7 +2847,7 @@
    "doc": "ty-gard-how-to-use",
    "section": "section",
    "item": "heading",
-   "text": "How to Use",
+   "text": "How to use",
    "href": null,
    "hidden": false
   },
@@ -2903,7 +2903,7 @@
    "doc": "ty-gard-tools",
    "section": "specs",
    "item": "heading",
-   "text": "{{ty-gard}} Tools & Accessories",
+   "text": "{{ty-gard}} tools & accessories",
    "href": null,
    "hidden": false
   },
@@ -2935,7 +2935,7 @@
    "doc": "ty-gard-tools",
    "section": "section",
    "item": "h1",
-   "text": "{{ty-gard}} Tools & Accessories",
+   "text": "{{ty-gard}} tools & accessories",
    "href": null,
    "hidden": true
   },
@@ -2943,7 +2943,7 @@
    "doc": "ty-gard-tools",
    "section": "section",
    "item": "heading",
-   "text": "Tools & Accessories",
+   "text": "Tools & accessories",
    "href": null,
    "hidden": false
   },
@@ -3111,7 +3111,7 @@
    "doc": "load-planner",
    "section": "next",
    "item": "contact",
-   "text": "General Contact Information",
+   "text": "General contact information",
    "href": "/homepage-d/#contact",
    "hidden": false
   },
@@ -3167,7 +3167,7 @@
    "doc": "load-planner",
    "section": "meta",
    "item": "title",
-   "text": "{{load-planner}} | {{gardian}}",
+   "text": "Load Planner | {{gardian}}",
    "href": null,
    "hidden": true
   },
@@ -3367,7 +3367,7 @@
    "doc": "ty-gard",
    "section": "products",
    "item": "h1",
-   "text": "{{ty-gard}} Products",
+   "text": "{{ty-gard}} products",
    "href": null,
    "hidden": true
   },
@@ -3599,7 +3599,7 @@
    "doc": "shock-gard-how-it-works",
    "section": "film",
    "item": "h1",
-   "text": "How {{shock-gard}} Works",
+   "text": "How {{shock-gard}} works",
    "href": null,
    "hidden": true
   },
@@ -3671,7 +3671,7 @@
    "doc": "shock-gard",
    "section": "products",
    "item": "h1",
-   "text": "{{shock-gard}} Products",
+   "text": "{{shock-gard}} products",
    "href": null,
    "hidden": true
   },

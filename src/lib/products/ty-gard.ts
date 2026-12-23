@@ -15,7 +15,7 @@ export const TY_GARD = {
   /** 900 header photo (Figma 1717:1936, Anton 2026-12-11). */
   heroImage: { src: '/images/products/ty-gard-hero.jpg', alt: T('hero.alt', 'IBC totes in a container, held by a Ty-Gard® band sealed with Ty-Patch®', { hidden: true }) },
   intro: {
-    heading: T('intro.heading', 'Flexible Cargo Restraint Systems'),
+    heading: T('intro.heading', 'Flexible cargo restraint systems'),
     text: T('intro.text', 'Ty-Gard® is a flexible restraint system that prevents cargo damage across rail, ocean and trucking, without anchor points or nails.'),
     link: { id: 'inquiry', label: 'Inquire about your securement →' }, // not shown: the 900px header has no intro link
   },
@@ -48,7 +48,7 @@ export const TY_GARD = {
     },
   ],
   specs: {
-    heading: T('specs.heading', 'Ty-Gard® Technical Specifications'),
+    heading: T('specs.heading', 'Ty-Gard® technical specifications'),
     columns: T.list('specs.columns', 'Product · Dimensions · Applications'),
     rows: [
       T.list('specs.row-1', 'Ty-Gard® · 16 in (40 cm) wide band · The original all-purpose securement band', { label: 'Row: Ty-Gard' }),
@@ -68,14 +68,14 @@ export const TY_GARD = {
   },
   more: [
     { id: 'technology', title: T('more.technology-title', 'Technology', { label: 'Technology: title' }), text: T('more.technology', 'One band of Ty-Gard DS™ replaces two bands of the original, halving installation time.', { label: 'Technology' }) },
-    { id: 'how-to-use', title: T('more.how-to-use-title', 'How to Use', { label: 'How to Use: title' }), text: T('more.how-to-use', 'Each band of Ty-Gard DS™ installs in about 3 minutes in four steps: prepare, load, tension and seal.', { label: 'How to Use' }) },
+    { id: 'how-to-use', title: T('more.how-to-use-title', 'How to Use', { label: 'How to Use: title' }), text: T('more.how-to-use', 'Each band of Ty-Gard DS™ installs in about 3 minutes in four steps: bond, load, tension and secure.', { label: 'How to Use' }) },
     { id: 'tools-accessories', title: T('more.tools-title', 'Tools & Accessories', { label: 'Tools & Accessories: title' }), text: T('more.tools', 'The Ty-Tool™, Mobile Dispenser III™ and Installation Cart make every install quick and consistent.', { label: 'Tools & Accessories' }) },
   ],
   steps: [
     {
       n: 1,
-      title: HOW('steps.s1-title', 'Prepare', { label: '1 Prepare: title' }),
-      text: HOW('steps.s1', 'Cut two sections of Ty-Gard DS™ and one section of Ty-Patch DS™ for each band. Peel away the release liner, apply the adhesive side to the sidewall in the planned position and press it down with a bonding roller or squeegee.', { label: '1 Prepare' }),
+      title: HOW('steps.s1-title', 'Bond', { label: '1 Bond: title' }),
+      text: HOW('steps.s1', 'Cut two sections of Ty-Gard DS™ and one section of Ty-Patch DS™ for each band. Peel away the release liner, apply the adhesive side to the sidewall in the planned position and press it down with a bonding roller or squeegee.', { label: '1 Bond' }),
       layers: { container: true, 'ty-gard': true, cargo: false, 'ty-patch': false },
     },
     {
@@ -92,8 +92,8 @@ export const TY_GARD = {
     },
     {
       n: 4,
-      title: HOW('steps.s4-title', 'Seal', { label: '4 Seal: title' }),
-      text: HOW('steps.s4', 'Remove the release liner from the 5 ft length of Ty-Patch® and place it across the tensioned Ty-Gard DS™ barrier. Press it down with a bonding roller or squeegee.', { label: '4 Seal' }),
+      title: HOW('steps.s4-title', 'Secure', { label: '4 Secure: title' }),
+      text: HOW('steps.s4', 'Remove the release liner from the 5 ft length of Ty-Patch® and place it across the tensioned Ty-Gard DS™ barrier. Press it down with a bonding roller or squeegee.', { label: '4 Secure' }),
       layers: { container: true, 'ty-gard': true, cargo: true, 'ty-patch': true },
     },
   ],

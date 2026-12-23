@@ -23,7 +23,7 @@ const ui = await getTexts(locale, homepageUiKeys);
       id="stages"
       level={1}
       caption={T('made.caption', 'Manufacturing line', { label: 'Caption' })}
-      heading={T('made.heading', 'How Shock-Gard® Is Made', { label: 'Heading' })}
+      heading={T('made.heading', 'How Shock-Gard® is made', { label: 'Heading' })}
       lead={SHOCK_GARD.made.lead}
       columns={3}
       cards={SHOCK_GARD.made.stages.map((stage, i) => ({ title: stage, text: stageText[i] ?? stageText[0] }))}

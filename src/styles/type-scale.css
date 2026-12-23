@@ -217,6 +217,12 @@
       radial-gradient(62% 46% at 50% 0%, rgba(136, 211, 255, 0.75), rgba(136, 211, 255, 0) 62%),
       #e8e8e8;
   }
+  /* dark version: the product-page viewer band goes dark like the other light bands (review 2026-12-23) */
+  :root[data-sections='dark'] [data-version-d][data-screens][data-brand-page] .products {
+    background:
+      radial-gradient(60% 45% at 82% 60%, rgba(161, 134, 194, 0.22), rgba(161, 134, 194, 0) 70%),
+      #202020;
+  }
   /* The dark panel runs up to the 3D stage (x 433); its last pixel is the separator: the lilac of the section's grid
      rules (--rule-light over the #e8e8e8 ground), thin, instead of the white card showing through (Anton 2026-12-17). */
   :root [data-version-d][data-screens] .products .products__card::before {

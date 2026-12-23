@@ -396,6 +396,10 @@ a {
   --rule: var(--rule-on-dark);
   --rule-m: var(--rule-on-dark-mobile);
 }
+/* section headings follow the band's light text (the specs caption went missing, review 2026-12-23) */
+:root:root[data-sections='dark'] :is(.btabs, .specs, .topics--light, .products, .bsec, .lin, .calc, .lp-main, .lp-after) .section-heading {
+  color: inherit;
+}
 /* tab bar */
 :root:root[data-sections='dark'] .btabs {
   background: #202020;

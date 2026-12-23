@@ -11,6 +11,7 @@ export const HOME_HREF = '/homepage-d/';
 export const ROUTES: Record<string, string> = {
   'products/ty-gard': '/products/ty-gard/',
   'products/shock-gard': '/products/shock-gard/',
+  'products/ty-gard-tools': '/products/ty-gard/tools-accessories/',
   'resources/load-planner': '/resources/load-planner/',
   'resources/compliance': '/resources/compliance/',
 };

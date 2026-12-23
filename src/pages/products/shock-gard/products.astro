@@ -21,12 +21,12 @@ const items = SHOCK_GARD.portfolio.map((item) => (item.id === 'shock-gard' ? { .
 
 <BaseLayout
   title={T('products.title', 'Shock-Gard® Products | Gardian', { hidden: true, label: 'Products tab: page title' })}
-  description={T('meta.description', 'Shock-Gard® is a safe, re-usable shock-absorbent damage prevention system: impact-tested panels that protect cargo by rail, then go back into service.', { hidden: true, label: 'Meta description' })}
+  description={T('meta.description', 'Shock-Gard® is a safe, reusable shock-absorbent damage prevention system: impact-tested panels that protect cargo by rail, then go back into service.', { hidden: true, label: 'Meta description' })}
   locale={locale}
   noindex
 >
   <BrandPage brand="shock-gard" tab="products" content={content} ui={ui}>
-    <h1 class="visually-hidden">{T('products.h1', 'Shock-Gard® Products', { hidden: true, label: 'Products tab: heading (screen readers)' })}</h1>
+    <h1 class="visually-hidden">{T('products.h1', 'Shock-Gard® products', { hidden: true, label: 'Products tab: heading (screen readers)' })}</h1>
     <ProductsPanel
       variant="c"
       heading={T('portfolio.heading', 'Products', { label: 'Section heading' })}
