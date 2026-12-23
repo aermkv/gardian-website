@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 /**
@@ -16,6 +17,8 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
  *   camera travels to the callout view and the callouts and the step copy follow the scroll.
  *
  * Settings from the Tech Hub config (scale 5, cameras, tone mapping 0.6 linear, sun 1.2 at 50°/50°, shadow 0.2).
+ * The roll is the web version made by scripts/optimize-band-model.mjs (18 MB → 2.4 MB, Anton 2026-12-23), and it loads
+ * as soon as the page is idle, so it's ready before the section comes up.
  * The studio HDRI is replaced by three's RoomEnvironment so no extra file is needed.
  */
 
@@ -236,12 +239,23 @@ function loadModels() {
     draco.setDecoderPath('/vendor/draco/');
     const loader = new GLTFLoader();
     loader.setDRACOLoader(draco);
-    models = Promise.all([loader.loadAsync(`${BASE}ty-gard_17-5.gltf`), loader.loadAsync(`${BASE}ty-gard_17-5_info.gltf`)]).then(
+    loader.setMeshoptDecoder(MeshoptDecoder);
+    models = Promise.all([loader.loadAsync(`${BASE}ty-gard_17-5.web.glb`), loader.loadAsync(`${BASE}ty-gard_17-5_info.gltf`)]).then(
       ([band, info]) => ({ band, info }),
     );
   }
   return models;
 }
+
+/** Runs `fn` once the page has loaded and the browser has a free moment. */
+function whenIdle(fn: () => void) {
+  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 300));
+  if (document.readyState === 'complete') idle();
+  else addEventListener('load', idle, { once: true });
+}
+
+/** Visitors who asked their browser to save data get the model only when they come near it. */
+const savesData = () => (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 
 class Stage {
   readonly renderer: THREE.WebGLRenderer;
@@ -260,6 +274,8 @@ class Stage {
   private labelsK = 0;
   ready: Promise<void>;
   private dirty = true;
+  /** Nothing is drawn until the model is in and its shaders are built. */
+  private drawable = false;
   /** Callout text from the page (CMS copy, BandUnroll data-band-callouts): the seven layers, then EZ Peel. */
   labelText?: string[];
 
@@ -311,7 +327,7 @@ class Stage {
     new ResizeObserver(() => this.resize()).observe(canvas.parentElement!);
     this.resize();
 
-    this.ready = loadModels().then(({ band, info }) => {
+    this.ready = loadModels().then(async ({ band, info }) => {
       const root = band.scene.clone(true);
       root.scale.setScalar(SCALE);
       root.traverse((o) => {
@@ -389,13 +405,16 @@ class Stage {
       floor.position.y = box.min.y;
       floor.receiveShadow = true;
       this.scene.add(floor);
+      // shaders are built in the background, so the first picture doesn't hold up the scroll
+      await this.renderer.compileAsync(this.scene, this.camera).catch(() => undefined);
+      this.drawable = true;
       this.dirty = true;
       this.canvas.closest('[data-band-card]')?.setAttribute('data-loaded', '');
     });
 
     const loop = () => {
       if (this.controls?.update()) this.dirty = true;
-      if (this.dirty) {
+      if (this.dirty && this.drawable) {
         this.dirty = false;
         this.renderer.render(this.scene, this.camera);
         this.overlay?.draw(this.camera, this.labelsK);
@@ -516,6 +535,7 @@ function initViewer(card: HTMLElement) {
     { threshold: 0.5 },
   );
   io.observe(card);
+  if (!savesData()) whenIdle(() => void loadModels());
   replay?.addEventListener('click', () => play());
 }
 
@@ -550,12 +570,16 @@ function initScroll(section: HTMLElement) {
     if (!frame) frame = requestAnimationFrame(update);
   };
 
+  const prepare = () => {
+    if (stage) return;
+    stage = new Stage(canvas, false, section.dataset.bandLabels || undefined);
+    stage.ready.then(update);
+  };
+  // ahead of time: the files as soon as the page is idle, then the scene itself in the next free moment
+  if (!savesData()) whenIdle(() => loadModels().then(() => whenIdle(prepare)));
   new IntersectionObserver(
     ([entry]) => {
-      if (entry!.isIntersecting && !stage) {
-        stage = new Stage(canvas, false, section.dataset.bandLabels || undefined);
-        stage.ready.then(update);
-      }
+      if (entry!.isIntersecting) prepare();
     },
     { rootMargin: '100% 0px' },
   ).observe(section);

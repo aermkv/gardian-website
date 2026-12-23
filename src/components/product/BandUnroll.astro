@@ -48,6 +48,8 @@ const callouts = [
 ---
 
 <section class="band bscroll" id="unroll" aria-labelledby="unroll-heading" data-band-scroll data-band-labels="#f3f1ed" data-band-callouts={JSON.stringify(callouts)} data-scroll-stops="0.5,1" data-nav-theme="dark">
+  {/* the roll starts downloading with the page, behind the hero's own files (Anton 2026-12-23) */}
+  <link rel="preload" as="fetch" href="/models/ty-gard-band/ty-gard_17-5.web.glb" crossorigin="anonymous" fetchpriority="low" />
   <div class="bscroll__stage" data-scroll-stage>
     <div class="frame bscroll__frame">
       <GridRules tone="dark" hlines={[106]} />

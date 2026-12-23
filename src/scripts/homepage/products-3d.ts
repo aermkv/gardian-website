@@ -367,7 +367,8 @@ function initFigure(figure: HTMLElement): void {
         void start();
       }
     },
-    { rootMargin: '600px 0px' },
+    // two screens ahead: one scroll gesture covers a whole screen in under a second (Anton 2026-12-23)
+    { rootMargin: '200% 0px' },
   );
   observer.observe(figure);
 }
