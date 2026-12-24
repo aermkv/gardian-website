@@ -173,6 +173,9 @@ try {
 } catch {
   // Storage blocked: stay on the default.
 }
+// Version E: the viewers open in the page's own theme; the button still switches them, for this page only.
+const pageTheme = document.documentElement.dataset.version === 'e' ? document.documentElement.dataset.sections : undefined;
+if (pageTheme === 'light' || pageTheme === 'dark') viewerTheme = pageTheme;
 function applyViewerTheme(root: ParentNode): void {
   root.querySelectorAll<HTMLElement>('[data-ty-gard-3d]').forEach((figure) => (figure.dataset.viewerTheme = viewerTheme));
   root.querySelectorAll<HTMLButtonElement>('[data-ty-gard-theme]').forEach((button) => {
@@ -190,7 +193,7 @@ function setupThemeButtons(root: ParentNode): void {
     button.addEventListener('click', () => {
       viewerTheme = viewerTheme === 'dark' ? 'light' : 'dark';
       try {
-        window.localStorage.setItem(THEME_KEY, viewerTheme);
+        if (!pageTheme) window.localStorage.setItem(THEME_KEY, viewerTheme);
       } catch {
         // Not kept between visits.
       }

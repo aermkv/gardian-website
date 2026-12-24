@@ -89,7 +89,7 @@ const quarters = years.slice(0, -1).flatMap((_, k) => [0.25, 0.5, 0.75].map((q) 
     --p: 1;
     background:
       radial-gradient(50% 45% at 72% 50%, rgba(210, 195, 228, 0.5), rgba(210, 195, 228, 0) 70%),
-      #e8e8e8;
+      var(--color-surface);
     color: var(--t-ink);
   }
   :global(:root[data-sections='dark']) .tl {

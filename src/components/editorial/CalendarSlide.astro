@@ -82,7 +82,7 @@ const years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
     --c-on-ink: #fafafa;
     background:
       radial-gradient(50% 45% at 72% 50%, rgba(210, 195, 228, 0.5), rgba(210, 195, 228, 0) 70%),
-      #e8e8e8;
+      var(--color-surface);
     color: var(--c-ink);
   }
   :global(:root[data-sections='dark']) .cal {
@@ -246,7 +246,7 @@ const years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
   .cal__tick {
     border: 1.5px solid var(--c-line);
     border-radius: 50%;
-    background: var(--cal-bg, #e8e8e8);
+    background: var(--cal-bg, var(--color-surface));
     transition: background-color 0.2s ease, border-color 0.2s ease;
   }
   :global(:root[data-sections='dark']) .cal__tick {

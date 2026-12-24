@@ -146,7 +146,7 @@ const VB = `${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0
 
 <style>
   .trip {
-    --t-bg: #e8e8e8;
+    --t-bg: var(--color-surface);
     --t-ink: var(--color-ink);
     --t-soft: rgba(32, 32, 32, 0.62);
     --t-line: rgba(32, 32, 32, 0.28);
@@ -168,8 +168,8 @@ const VB = `${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0
     --t-map: rgba(210, 195, 228, 0.35);
     --t-map-fill: rgba(210, 195, 228, 0.04);
     --t-route: rgba(136, 211, 255, 0.3);
-    --t-route-now: #88d3ff;
-    --t-dot: #88d3ff;
+    --t-route-now: var(--color-light-blue);
+    --t-dot: var(--color-light-blue);
     background:
       radial-gradient(50% 45% at 75% 55%, rgba(161, 134, 194, 0.22), rgba(161, 134, 194, 0) 70%),
       var(--t-bg);

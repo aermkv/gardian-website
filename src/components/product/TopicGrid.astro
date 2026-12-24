@@ -46,7 +46,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
               <span class="topics__n">{card.meta ?? (numbered ? n(i) : '')}</span>
               <span class="topics__title">{card.title}</span>
               {card.text && <span class="topics__text">{card.text}</span>}
-              {card.cta && <span class="topics__cta">{card.cta}</span>}
+              {card.cta && <span class="topics__cta" data-arrow={/[→↗]\s*$/.test(card.cta) ? undefined : ''}>{card.cta}</span>}
             </Tag>
           </li>
         );
@@ -60,7 +60,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
     background:
       radial-gradient(70% 55% at 85% 100%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
       radial-gradient(60% 50% at 10% 0%, rgba(32, 32, 32, 0.08), rgba(32, 32, 32, 0) 70%),
-      #e8e8e8;
+      var(--color-surface);
     color: var(--color-ink);
   }
   .topics--dark {

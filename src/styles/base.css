@@ -368,7 +368,7 @@ a {
 :root:not([data-sections='dark']) :is(.pvideo + [data-dark-alt], .pvideo + script + [data-dark-alt]) {
   background:
     radial-gradient(60% 45% at 82% 60%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
-    #e8e8e8;
+    var(--color-surface);
 }
 /* dark version: the film band is the dark band with the glow low on its right (carried into the band below) */
 :root[data-sections='dark'] .pvideo {
@@ -460,7 +460,7 @@ a {
 :root:root[data-sections='light'] :is(.topics--dark, .loop, .cmp-approvals) {
   background:
     radial-gradient(60% 45% at 82% 60%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
-    #e8e8e8;
+    var(--color-surface);
   color: var(--color-ink);
 }
 :root:root[data-sections='light'] :is(.topics--dark, .loop, .cmp-approvals) .rules {
@@ -484,7 +484,7 @@ a {
   stroke: var(--color-indigo);
 }
 :root:root[data-sections='light'] .loop__card {
-  background: #e8e8e8;
+  background: var(--color-surface);
   color: var(--color-indigo);
 }
 :root:root[data-sections='light'] .loop__card[data-active='true'] {

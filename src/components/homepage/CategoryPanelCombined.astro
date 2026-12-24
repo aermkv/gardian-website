@@ -90,7 +90,7 @@ const { heading, categories, selectLabel, assistant, messages } = Astro.props;
      its top (Products) and bottom (Contact), not here. Unconditional + data-variant so it overrides both
      the desktop glow image and the mobile base. */
   :global([data-variant="c"]) .combined {
-    background: #e8e8e8;
+    background: var(--color-surface);
   }
   .combined__panel {
     position: relative;

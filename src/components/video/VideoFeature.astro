@@ -36,7 +36,7 @@ const { video, caption, play } = Astro.props;
   .vfeat {
     background:
       radial-gradient(60% 45% at 82% 60%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
-      #e8e8e8;
+      var(--color-surface);
     color: var(--color-ink);
   }
   :global(:root[data-sections='dark']) .vfeat {

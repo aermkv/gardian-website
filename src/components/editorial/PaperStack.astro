@@ -92,7 +92,7 @@ const maxY = iso(W + 12, D + 12, 0)[1] + 20;
     --iso-on-side-2: #4a3478;
     background:
       radial-gradient(50% 45% at 28% 55%, rgba(210, 195, 228, 0.5), rgba(210, 195, 228, 0) 70%),
-      #e8e8e8;
+      var(--color-surface);
     color: var(--p-ink);
   }
   :global(:root[data-sections='dark']) .pstack {

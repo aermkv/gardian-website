@@ -48,7 +48,7 @@ const rows = Math.ceil(items.length / 2);
       /* the lilac glow sits inside the section, fading out before its bottom edge: no cut against the next band (Anton 2026-12-15) */
       radial-gradient(60% 45% at 82% 60%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
       radial-gradient(60% 50% at 10% 0%, rgba(32, 32, 32, 0.08), rgba(32, 32, 32, 0) 70%),
-      #e8e8e8;
+      var(--color-surface);
     color: var(--color-ink);
   }
   .reg__caption,

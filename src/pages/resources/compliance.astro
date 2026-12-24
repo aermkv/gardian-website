@@ -295,12 +295,12 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
       /* the lilac glow sits inside the section, fading out before its bottom edge: no cut against the next band (Anton 2026-12-15) */
       radial-gradient(60% 45% at 82% 60%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
       radial-gradient(60% 50% at 10% 0%, rgba(32, 32, 32, 0.08), rgba(32, 32, 32, 0) 70%),
-      #e8e8e8;
+      var(--color-surface);
     color: var(--color-ink);
   }
   .cmp-modes {
     background: var(--color-indigo);
-    color: #88d3ff;
+    color: var(--color-light-blue);
   }
   .cmp-approvals :global(.rules),
   .cmp-modes :global(.rules) {
@@ -460,7 +460,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
   /* hover / focus: the filled light-blue card */
   .cmp-card:is(:hover, :focus-within) {
     border-color: transparent;
-    background: #88d3ff;
+    background: var(--color-light-blue);
     color: var(--color-indigo);
   }
   .cmp-card .cmp-card__text {

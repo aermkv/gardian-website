@@ -208,14 +208,14 @@
  */
 @media (min-width: 1024px) {
   :root [data-version-d][data-screens] .products {
-    background: #e8e8e8;
+    background: var(--color-surface);
   }
   /* Product pages (Ty-Gard, Shock-Gard tabs) keep the variant C light-blue glow behind the panel: that is how they
      have looked on the dev server. Written out so the production build can't drop it (CSS order, 2026-12-11). */
   :root [data-version-d][data-screens][data-brand-page] .products {
     background:
       radial-gradient(62% 46% at 50% 0%, rgba(136, 211, 255, 0.75), rgba(136, 211, 255, 0) 62%),
-      #e8e8e8;
+      var(--color-surface);
   }
   /* dark version: the product-page viewer band goes dark like the other light bands (review 2026-12-23) */
   :root[data-sections='dark'] [data-version-d][data-screens][data-brand-page] .products {
@@ -284,7 +284,7 @@
          1613x712 / 1455x510, blur 150 / 125): solid out to r - 2 blur, gone by r + 2 blur */
       radial-gradient(150.6% 84% at 50% 138.4%, rgba(32, 32, 32, 0.3) 34%, rgba(32, 32, 32, 0) 100%),
       radial-gradient(159% 112.4% at 50% 114.7%, rgba(210, 195, 228, 0.45) 41%, rgba(210, 195, 228, 0) 100%),
-      #e8e8e8;
+      var(--color-surface);
   }
   :root [data-version-d][data-screens] .combined .cell,
   :root [data-version-d][data-screens] .combined .combined__panel,

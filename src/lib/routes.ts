@@ -24,6 +24,8 @@ export const COMPLIANCE_HREF = '/resources/compliance/';
  * versions keep it as a preview link. Pages pass these as `routes` to the footer and mega menu.
  */
 export const VERSION_D_HOME = '/homepage-d/';
+/** Version E (2026-12-24): D's pages under html[data-version='e']. While it is on, BaseLayout points the home links here. */
+export const VERSION_E_HOME = '/homepage-e/';
 export const VERSION_D_ROUTES: Record<string, string> = {
   // the general page sits at the sitemap URL (Anton 2026-12-10); /sustainability/ forwards there
   'about/sustainability': '/about/sustainability/',

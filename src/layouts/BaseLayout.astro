@@ -9,9 +9,13 @@ interface Props {
   bodyClass?: string;
   /** false: the page looks the same in the light and dark versions (the homepages, Anton 2026-12-16) */
   sectionsSwitch?: boolean;
+  /** The homepages of versions D and E set the version themselves; every other page follows the last one picked. */
+  version?: 'd' | 'e';
 }
 
-const { title, locale, description, noindex = false, bodyClass, sectionsSwitch = true } = Astro.props;
+const { title, locale, description, noindex = false, bodyClass, sectionsSwitch = true, version } = Astro.props;
+import '../styles/version-e.css';
+import { VERSION_D_HOME, VERSION_E_HOME } from '../lib/routes';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 ---
@@ -26,8 +30,19 @@ import '@fontsource/ibm-plex-mono/500.css';
     <title>{title}</title>
     {/* Mark JS as available before first paint so scroll-reveal elements can start hidden without a
         flash of visible-then-hidden. Without JS the .js gate is absent and [data-reveal] stays visible. */}
-    <script is:inline define:vars={{ sectionsSwitch }}>
+    <script is:inline define:vars={{ sectionsSwitch, version }}>
       document.documentElement.classList.add('js');
+      // Version D / E (2026-12-24): ?version=e turns version E on and ?version=d turns it off; it sticks while browsing
+      // (localStorage). Opening /homepage-e/ or /homepage-d/ does the same. All of E hangs on html[data-version='e'].
+      // The older homepages (no light / dark switch, no version of their own) never pick it up.
+      try {
+        var ver = version || new URLSearchParams(location.search).get('version');
+        if (ver === 'd' || ver === 'e') localStorage.setItem('gardian-version', ver);
+        else ver = localStorage.getItem('gardian-version');
+        if (ver === 'e' && (version || sectionsSwitch)) document.documentElement.dataset.version = 'e';
+      } catch (e) {
+        if (version === 'e') document.documentElement.dataset.version = 'e';
+      }
       // Light / dark sections (Anton 2026-12-15): ?sections=dark or ?sections=light picks the version and it sticks
       // while browsing (localStorage). Dark turns the light content bands marked [data-dark-alt] dark (base.css).
       if (!sectionsSwitch) document.documentElement.dataset.sectionsFixed = '';
@@ -50,6 +65,27 @@ import '@fontsource/ibm-plex-mono/500.css';
         var v = document.documentElement.dataset.sections;
         if (v === 'dark') document.querySelectorAll('.btabs, .specs, .topics--light, .products, .bsec, .lin, .calc, .lp-main, .lp-after, .slide--neutral, .sacc, .trip, .cal, .pstack, .tl, .hist, .loc, .vfeat, .vlib, [data-dark-alt]').forEach(function (el) { el.setAttribute('data-nav-theme', 'dark'); });
         if (v === 'light') document.querySelectorAll('.topics--dark, .loop, .cmp-approvals').forEach(function (el) { el.removeAttribute('data-nav-theme'); });
+      })();
+    </script>
+    <script is:inline define:vars={{ dHome: VERSION_D_HOME, eHome: VERSION_E_HOME }}>
+      // Version E: home links lead to its own homepage; the bands that follow the theme tell the menu bar their tone, and
+      // the 3D viewers start in it (products-3d.ts). Runs before the page's module scripts read any of this.
+      (function () {
+        var root = document.documentElement;
+        if (root.dataset.version !== 'e') return;
+        document.querySelectorAll('[data-homepage] a[href^="' + dHome + '"]').forEach(function (a) {
+          a.setAttribute('href', eHome + a.getAttribute('href').slice(dHome.length));
+        });
+        var theme = root.dataset.sections;
+        if (!theme) return; // the homepages look the same in both themes
+        document.querySelectorAll('main > section').forEach(function (el) {
+          if (el.matches('.case, .info')) return; // dark in both
+          if (theme === 'dark') el.setAttribute('data-nav-theme', 'dark');
+          else el.removeAttribute('data-nav-theme');
+          el.removeAttribute('data-nav-theme-wide');
+          if (el.dataset.bandLabels) el.dataset.bandLabels = theme === 'dark' ? '#fafafa' : '#202020';
+        });
+        document.querySelectorAll('[data-ty-gard-3d]').forEach(function (el) { el.dataset.viewerTheme = theme; });
       })();
     </script>
   </body>

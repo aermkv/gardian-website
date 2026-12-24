@@ -133,7 +133,7 @@ const last = (s: { base: string; count: number }) => `${s.base}f${String(s.count
     display: block;
     height: 100%;
     width: calc(var(--bp, 0) * 100%);
-    background: #88d3ff;
+    background: var(--color-light-blue);
   }
   .bcar__steps {
     display: grid;
@@ -154,7 +154,7 @@ const last = (s: { base: string; count: number }) => `${s.base}f${String(s.count
   }
   .bcar__n {
     font-weight: 600;
-    color: #88d3ff;
+    color: var(--color-light-blue);
     font-variant-numeric: tabular-nums;
   }
   .bcar__title {

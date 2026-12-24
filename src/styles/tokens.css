@@ -27,6 +27,9 @@
   --color-silver: #c0c0c0;
   --color-stone: #9a958c;
   --color-white: #ffffff;
+  /* section ground of the light version, and the light blue used on purple and dark (too pale for text on white) */
+  --color-surface: #e8e8e8;
+  --color-light-blue: #88d3ff;
   /* Gardian Assistant chat (Figma component 1088:1062) */
   --color-assistant: #402f75;
   --color-ink-muted: #6b6b6b;
@@ -60,6 +63,35 @@
 
   /* no focus ring anywhere (Anton 2026-12-17): keyboard focus shows as the heavier hover weight instead */
   --focus-ring: 0 0 0 0 transparent;
+}
+
+/*
+ * Version E roles, one set per theme (the same values as the Figma variables, 2026-12-23). Only version E reads them
+ * (styles/version-e.css); html[data-version='e'] is set by BaseLayout.
+ */
+:root[data-version='e'] {
+  --e-ground: var(--color-surface);
+  --e-card: #ffffff;
+  --e-text: #202020;
+  --e-text-2: #6b6b70;
+  --e-button: #202020;
+  --e-button-label: #fafafa;
+  --e-rule: #d2c3e4;
+  --e-accent: var(--color-indigo);
+  --e-fill: rgba(57, 37, 100, 0.06);
+  --e-glow: rgba(210, 195, 228, 0.45);
+}
+:root[data-version='e'][data-sections='dark'] {
+  --e-ground: #202020;
+  --e-card: #2b2b30;
+  --e-text: #fafafa;
+  --e-text-2: #b8b4bf;
+  --e-button: #fafafa;
+  --e-button-label: #202020;
+  --e-rule: #5a5464;
+  --e-accent: var(--color-light-blue);
+  --e-fill: rgba(210, 195, 228, 0.08);
+  --e-glow: rgba(161, 134, 194, 0.22);
 }
 
 @supports (width: 1cqw) {
