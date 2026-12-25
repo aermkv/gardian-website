@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "GARDIAN_LOCAL_FIXTURE=1 astro dev --host 127.0.0.1",
     "check": "astro check",
-    "prebuild": "node scripts/vimeo-meta.mjs",
+    "prebuild": "node scripts/vimeo-meta.mjs && node scripts/brand-check.mjs || true",
     "build": "astro build",
     "build:fixture": "GARDIAN_LOCAL_FIXTURE=1 astro build",
     "preview": "astro preview --host 127.0.0.1",

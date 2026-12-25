@@ -1,0 +1,429 @@
+{
+ "note": "The one list of brand tokens. Source: Figma, Gardian Style Guide, variable collections Primitives, Color and Layout, and the Web/ text styles. The website is checked against it on every build (scripts/brand-check.mjs) and the CMS Styles tab shows it. Change it in Figma and here together.",
+ "source": "https://www.figma.com/design/3AHt3DuNkTSbNOH0fTXJ20",
+ "updated": "2026-12-25",
+ "colors": [
+  {
+   "name": "bg/page",
+   "light": "#fafafa",
+   "dark": "#202020",
+   "lightRef": "off-white",
+   "darkRef": "ink/900",
+   "use": "Page background"
+  },
+  {
+   "name": "bg/band",
+   "light": "#e8e8e8",
+   "dark": "#202020",
+   "lightRef": "gray/200",
+   "darkRef": "ink/900",
+   "use": "Section background",
+   "css": "--e-ground"
+  },
+  {
+   "name": "bg/surface",
+   "light": "#ffffff",
+   "dark": "#2b2b30",
+   "lightRef": "white",
+   "darkRef": "ink/800",
+   "use": "Cards and panels",
+   "css": "--e-card"
+  },
+  {
+   "name": "bg/tint",
+   "light": "#ece8f6",
+   "dark": "#2b2b30",
+   "lightRef": "lavender/100",
+   "darkRef": "ink/800",
+   "use": "Tinted panels"
+  },
+  {
+   "name": "bg/inverse",
+   "light": "#39333c",
+   "dark": "#39333c",
+   "lightRef": "charcoal/800",
+   "darkRef": "charcoal/800",
+   "use": "Dark band in both themes"
+  },
+  {
+   "name": "bg/brand",
+   "light": "#392564",
+   "dark": "#392564",
+   "lightRef": "purple/700",
+   "darkRef": "purple/700",
+   "use": "Page headers and brand bands",
+   "css": "--color-indigo"
+  },
+  {
+   "name": "bg/ink",
+   "light": "#202020",
+   "dark": "#202020",
+   "lightRef": "ink/900",
+   "darkRef": "ink/900",
+   "use": "Near-black in both themes",
+   "css": "--color-ink"
+  },
+  {
+   "name": "bg/canvas",
+   "light": "#d9d9d9",
+   "dark": "#202020",
+   "lightRef": "gray/300",
+   "darkRef": "ink/900",
+   "use": "Artboard behind examples"
+  },
+  {
+   "name": "bg/action",
+   "light": "#202020",
+   "dark": "#fafafa",
+   "lightRef": "ink/900",
+   "darkRef": "off-white",
+   "use": "Main button",
+   "css": "--e-button"
+  },
+  {
+   "name": "bg/danger",
+   "light": "#fbe9e7",
+   "dark": "#fbe9e7",
+   "lightRef": "red/100",
+   "darkRef": "red/100",
+   "use": "Error message"
+  },
+  {
+   "name": "bg/warning",
+   "light": "#fff2d4",
+   "dark": "#fff2d4",
+   "lightRef": "amber/100",
+   "darkRef": "amber/100",
+   "use": "Warning message"
+  },
+  {
+   "name": "text/primary",
+   "light": "#202020",
+   "dark": "#fafafa",
+   "lightRef": "ink/900",
+   "darkRef": "off-white",
+   "use": "Headings and body",
+   "css": "--e-text"
+  },
+  {
+   "name": "text/secondary",
+   "light": "#6b6b70",
+   "dark": "#b8b4bf",
+   "lightRef": "gray/600",
+   "darkRef": "gray/400",
+   "use": "Supporting text",
+   "css": "--e-text-2"
+  },
+  {
+   "name": "text/brand",
+   "light": "#392564",
+   "dark": "#d2c3e4",
+   "lightRef": "purple/700",
+   "darkRef": "lavender/300",
+   "use": "Brand-colored text"
+  },
+  {
+   "name": "text/on-action",
+   "light": "#fafafa",
+   "dark": "#202020",
+   "lightRef": "off-white",
+   "darkRef": "ink/900",
+   "use": "Main button label",
+   "css": "--e-button-label"
+  },
+  {
+   "name": "text/on-brand-accent",
+   "light": "#88d3ff",
+   "dark": "#88d3ff",
+   "lightRef": "sky/300",
+   "darkRef": "sky/300",
+   "use": "Light blue text, on purple and dark only",
+   "css": "--color-light-blue"
+  },
+  {
+   "name": "text/on-inverse",
+   "light": "#ffffff",
+   "dark": "#ffffff",
+   "lightRef": "white",
+   "darkRef": "white",
+   "use": "Text on dark bands"
+  },
+  {
+   "name": "text/on-inverse-accent",
+   "light": "#d2c3e4",
+   "dark": "#d2c3e4",
+   "lightRef": "lavender/300",
+   "darkRef": "lavender/300",
+   "use": "Accent text on dark bands"
+  },
+  {
+   "name": "text/danger",
+   "light": "#c0392b",
+   "dark": "#c0392b",
+   "lightRef": "red/600",
+   "darkRef": "red/600",
+   "use": "Error text"
+  },
+  {
+   "name": "border/rule",
+   "light": "#d2c3e4",
+   "dark": "#5a5464",
+   "lightRef": "lavender/300",
+   "darkRef": "ink/600",
+   "use": "Grid rules and card edges",
+   "css": "--e-rule"
+  },
+  {
+   "name": "border/subtle",
+   "light": "#dbd6eb",
+   "dark": "#6b6b70",
+   "lightRef": "lavender/200",
+   "darkRef": "gray/600",
+   "use": "Quiet dividers"
+  },
+  {
+   "name": "border/strong",
+   "light": "#202020",
+   "dark": "#fafafa",
+   "lightRef": "ink/900",
+   "darkRef": "off-white",
+   "use": "Strong dividers"
+  },
+  {
+   "name": "border/on-inverse",
+   "light": "#d2c3e4",
+   "dark": "#d2c3e4",
+   "lightRef": "lavender/300",
+   "darkRef": "lavender/300",
+   "use": "Dividers on dark bands"
+  },
+  {
+   "name": "border/focus",
+   "light": "#392564",
+   "dark": "#88d3ff",
+   "lightRef": "purple/700",
+   "darkRef": "sky/300",
+   "use": "Selected and focused fields"
+  },
+  {
+   "name": "border/danger",
+   "light": "#c0392b",
+   "dark": "#c0392b",
+   "lightRef": "red/600",
+   "darkRef": "red/600",
+   "use": "Field with an error"
+  }
+ ],
+ "primitives": [
+  {
+   "name": "purple/700",
+   "hex": "#392564"
+  },
+  {
+   "name": "lavender/300",
+   "hex": "#d2c3e4"
+  },
+  {
+   "name": "lavender/200",
+   "hex": "#dbd6eb"
+  },
+  {
+   "name": "lavender/100",
+   "hex": "#ece8f6"
+  },
+  {
+   "name": "charcoal/800",
+   "hex": "#39333c"
+  },
+  {
+   "name": "ink/900",
+   "hex": "#202020"
+  },
+  {
+   "name": "ink/800",
+   "hex": "#2b2b30"
+  },
+  {
+   "name": "ink/600",
+   "hex": "#5a5464"
+  },
+  {
+   "name": "gray/600",
+   "hex": "#6b6b70"
+  },
+  {
+   "name": "gray/400",
+   "hex": "#b8b4bf"
+  },
+  {
+   "name": "gray/300",
+   "hex": "#d9d9d9"
+  },
+  {
+   "name": "gray/200",
+   "hex": "#e8e8e8"
+  },
+  {
+   "name": "white",
+   "hex": "#ffffff"
+  },
+  {
+   "name": "off-white",
+   "hex": "#fafafa"
+  },
+  {
+   "name": "warm/100",
+   "hex": "#f4f2ee"
+  },
+  {
+   "name": "blue/500",
+   "hex": "#2c95d2"
+  },
+  {
+   "name": "sky/300",
+   "hex": "#88d3ff"
+  },
+  {
+   "name": "red/600",
+   "hex": "#c0392b"
+  },
+  {
+   "name": "red/100",
+   "hex": "#fbe9e7"
+  },
+  {
+   "name": "amber/400",
+   "hex": "#ffc43d"
+  },
+  {
+   "name": "amber/100",
+   "hex": "#fff2d4"
+  }
+ ],
+ "type": [
+  {
+   "name": "Web/Hero",
+   "size": 61,
+   "style": "Regular",
+   "weight": 400,
+   "lineHeight": 110,
+   "tracking": -3,
+   "use": "Homepage hero",
+   "font": "Adelle Sans"
+  },
+  {
+   "name": "Web/Display",
+   "size": 49,
+   "style": "Bold",
+   "weight": 700,
+   "lineHeight": 115,
+   "tracking": -3,
+   "use": "Page titles, case study quotes",
+   "font": "Adelle Sans"
+  },
+  {
+   "name": "Web/Section heading",
+   "size": 39,
+   "style": "Semibold",
+   "weight": 600,
+   "lineHeight": 120,
+   "tracking": -1,
+   "use": "Section headings",
+   "font": "Adelle Sans"
+  },
+  {
+   "name": "Web/Subheading",
+   "size": 25,
+   "style": "Semibold",
+   "weight": 600,
+   "lineHeight": 125,
+   "tracking": 0,
+   "use": "Card and panel headings",
+   "font": "Adelle Sans"
+  },
+  {
+   "name": "Web/Lead",
+   "size": 20,
+   "style": "Regular",
+   "weight": 400,
+   "lineHeight": 125,
+   "tracking": 0,
+   "use": "Lead copy",
+   "font": "Adelle Sans"
+  },
+  {
+   "name": "Web/Body",
+   "size": 16,
+   "style": "Regular",
+   "weight": 400,
+   "lineHeight": 150,
+   "tracking": 0,
+   "use": "Body copy",
+   "font": "Adelle Sans"
+  },
+  {
+   "name": "Web/Link",
+   "size": 16,
+   "style": "Semibold",
+   "weight": 600,
+   "lineHeight": 150,
+   "tracking": 0,
+   "use": "Links, sentence case, with an arrow every time",
+   "font": "Adelle Sans"
+  },
+  {
+   "name": "Web/Caption",
+   "size": 13,
+   "style": "Semibold",
+   "weight": 600,
+   "lineHeight": 150,
+   "tracking": 0,
+   "use": "Captions, sentence case",
+   "font": "Adelle Sans"
+  },
+  {
+   "name": "Web/Data label",
+   "size": 13,
+   "style": "Regular",
+   "weight": 400,
+   "lineHeight": 150,
+   "tracking": 6,
+   "use": "Counters, years and measured data only (IBM Plex Mono)",
+   "font": "IBM Plex Mono"
+  }
+ ],
+ "layout": [
+  {
+   "name": "web/margin",
+   "value": 120,
+   "use": "Leftmost and rightmost grid rule, on a 1440 frame"
+  },
+  {
+   "name": "web/column",
+   "value": 200,
+   "use": "Distance between grid rules"
+  },
+  {
+   "name": "web/card-outset",
+   "value": 20,
+   "use": "Cards start 20 outside the rule, at x 100"
+  },
+  {
+   "name": "web/panel-inset",
+   "value": 20,
+   "use": "Card padding, so text lands on the rule"
+  },
+  {
+   "name": "radius/web-card",
+   "value": 8,
+   "use": "Cards, panels, photos",
+   "css": "--radius"
+  },
+  {
+   "name": "radius/web-control",
+   "value": 6,
+   "use": "Buttons, chips, fields",
+   "css": "--radius-sm"
+  }
+ ]
+}
