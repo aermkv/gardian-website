@@ -16,3 +16,9 @@
   `src/styles/tokens.css` together.
 - `node scripts/brand-check.mjs` compares tokens.css with it and lists off-brand colors, ®/™ and capitals to look at. It
   runs before every build, never changes copy and never stops a build (`--strict` exits with 1).
+
+## Product names
+
+- Ty-Gard, Shock-Gard, Ty-Patch and Ty-Tool never split over two lines at the hyphen. `src/middleware.ts` marks up every
+  name at build time (`src/lib/product-names.ts`), so copy stays plain text. Scripts that set text which can hold a
+  product name use `setText(element, text)` from that file, not `textContent`.

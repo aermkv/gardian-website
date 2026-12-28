@@ -1,4 +1,5 @@
 import { CATEGORY_EVENT, type CategorySelection } from './categories';
+import { setText } from '../../lib/product-names';
 import { showToast } from './toast';
 
 /**
@@ -84,7 +85,7 @@ export function initChat(): void {
   const bubble = (author: 'user' | 'assistant', text: string) => {
     const element = document.createElement('p');
     element.className = `chat__bubble chat__bubble--${author}`;
-    element.textContent = text;
+    setText(element, text);
     return element;
   };
 
@@ -99,7 +100,7 @@ export function initChat(): void {
       chip.className = 'chat__chip hover-weight';
       chip.dataset.text = text;
       chip.dataset.chatSuggestion = text;
-      chip.textContent = text;
+      setText(chip, text);
       list.append(chip);
     });
     return list;

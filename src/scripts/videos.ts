@@ -2,6 +2,8 @@
  * Videos page (Anton 2026-12-23): the product filter, the muted preview while the pointer rests on a film, and the
  * theater. Without JavaScript every film is a link to Vimeo.
  */
+import { setText } from '../lib/product-names';
+
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function player(id: string, params: string, title: string): HTMLIFrameElement {
@@ -62,9 +64,9 @@ export function initVideos(): void {
     const film = films[id];
     if (!film) return;
     current = id;
-    q('product').textContent = film.product;
-    q('title').textContent = film.title;
-    q('text').textContent = film.text;
+    setText(q('product'), film.product);
+    setText(q('title'), film.title);
+    setText(q('text'), film.text);
     q<HTMLAnchorElement>('link').href = `https://vimeo.com/${id}`;
     q('screen').replaceChildren(player(id, 'autoplay=1&title=0&byline=0&portrait=0', film.title));
     if (!theater.open) {

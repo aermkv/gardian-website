@@ -527,3 +527,8 @@ html.snap {
 html.snap :is(.solid, .hero, .phero, main > section, footer.footer) {
   scroll-snap-align: start;
 }
+
+/* Product names stay on one line (src/lib/product-names.ts) */
+g-name {
+  white-space: nowrap;
+}

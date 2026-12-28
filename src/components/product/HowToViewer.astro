@@ -410,6 +410,8 @@ const first = steps[0];
 </style>
 
 <script>
+  import { setText } from '../../lib/product-names';
+
   // Step buttons: select a step, show its instructions in the caption and set the scene's layers. The
   // preset goes to products-3d.ts as an event (scene ready) and in data-layers (applied once it is ready).
   document.querySelectorAll<HTMLElement>('[data-howto]').forEach((root) => {
@@ -422,8 +424,8 @@ const first = steps[0];
       button.addEventListener('click', () => {
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
         if (count) count.textContent = `Step ${index + 1} of ${buttons.length}`;
-        if (title) title.textContent = button.dataset.title ?? '';
-        if (text) text.textContent = button.dataset.text ?? '';
+        if (title) setText(title, button.dataset.title ?? '');
+        if (text) setText(text, button.dataset.text ?? '');
         const layers = button.dataset.layers ?? '{}';
         if (figure) {
           figure.dataset.layers = layers;

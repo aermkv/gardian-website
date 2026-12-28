@@ -1,3 +1,4 @@
+import { setText } from '../lib/product-names';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
@@ -132,7 +133,7 @@ class CalloutOverlay {
     this.root.append(this.svg);
     this.items = callouts.map((c) => {
       const el = document.createElement('span');
-      el.textContent = c.text;
+      setText(el, c.text);
       el.style.cssText =
         'position:absolute;left:0;top:0;white-space:nowrap;font-weight:400;line-height:1;letter-spacing:0.01em;will-change:transform;';
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');

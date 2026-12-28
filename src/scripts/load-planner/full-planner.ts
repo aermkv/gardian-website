@@ -8,6 +8,8 @@
 // sends nothing. A ?package=Drums query string preselects the package type (for links from the homepage
 // block).
 
+import { setText } from '../../lib/product-names';
+
 const NO_PALLETIZATION = new Set(['IBCs', 'Bins']);
 const PHRASE: Record<string, string> = {
   Drums: 'drums',
@@ -193,7 +195,7 @@ function setup(root: HTMLElement): void {
     const row = root.querySelector<HTMLElement>(`[data-sum="${key}"]`);
     if (!row) return;
     const dd = row.querySelector<HTMLElement>('[data-sum-value]');
-    if (dd) dd.textContent = value;
+    if (dd) setText(dd, value);
     row.hidden = value === '';
   }
   function updateSummary(): void {
