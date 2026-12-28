@@ -68,8 +68,8 @@ import '@fontsource/ibm-plex-mono/500.css';
       })();
     </script>
     <script is:inline define:vars={{ dHome: VERSION_D_HOME, eHome: VERSION_E_HOME }}>
-      // Version E: home links lead to its own homepage; the bands that follow the theme tell the menu bar their tone, and
-      // the 3D viewers start in it (products-3d.ts). Runs before the page's module scripts read any of this.
+      // Version E: home links lead to its own homepage; the bands whose tone differs from version D tell the menu bar.
+      // Runs before the page's module scripts read any of this.
       (function () {
         var root = document.documentElement;
         if (root.dataset.version !== 'e') return;
@@ -78,14 +78,15 @@ import '@fontsource/ibm-plex-mono/500.css';
         });
         var theme = root.dataset.sections;
         if (!theme) return; // the homepages look the same in both themes
-        document.querySelectorAll('main > section').forEach(function (el) {
-          if (el.matches('.case, .info')) return; // dark in both
-          if (theme === 'dark') el.setAttribute('data-nav-theme', 'dark');
-          else el.removeAttribute('data-nav-theme');
-          el.removeAttribute('data-nav-theme-wide');
-          if (el.dataset.bandLabels) el.dataset.bandLabels = theme === 'dark' ? '#fafafa' : '#202020';
+        document.querySelectorAll('.contact').forEach(function (el) {
+          el.setAttribute('data-nav-theme', 'dark');
+          el.removeAttribute('data-nav-theme-wide'); // dark on phones too
         });
-        document.querySelectorAll('[data-ty-gard-3d]').forEach(function (el) { el.dataset.viewerTheme = theme; });
+        if (theme === 'light') {
+          document.querySelectorAll('.modes-pair').forEach(function (el) { el.removeAttribute('data-nav-theme'); });
+        } else {
+          document.querySelectorAll('main > section').forEach(function (el) { el.setAttribute('data-nav-theme', 'dark'); });
+        }
       })();
     </script>
   </body>

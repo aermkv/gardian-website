@@ -8,8 +8,8 @@
  *   1. grid      desktop 1440: rules at x 120 + 200k, cards at x 100, 1240 wide, gap 20, padding 20, text at 120
  *   2. type      captions, section headings, links
  *   3. controls  buttons 44 high, chips 32 high, 6 corners
- *   4. themes    [data-sections]: only page headers, case studies, the "Learn more" band and the footer are dark in
- *                both. The homepages have no [data-sections], so they keep their own mix.
+ *   4. themes    [data-sections]: D's light and dark versions, with Anton's choices of 2026-12-28. The homepages have no
+ *                [data-sections], so they keep their own mix.
  */
 
 /* ==================================================== 1. grid ==================================================== */
@@ -22,8 +22,7 @@
       gap: calc(20 * var(--u));
     }
     .topics__card {
-      padding: calc(20 * var(--u));
-      border: 0;
+      padding: calc(20 * var(--u) - var(--card-line));
     }
 
     /* ---- product panel ---- */
@@ -119,10 +118,7 @@
     }
     .cmp-card,
     .cmp-card__link {
-      padding: calc(20 * var(--u));
-    }
-    .cmp-card {
-      border: 0;
+      padding: calc(20 * var(--u) - 1px);
     }
     .cmp-card--cta {
       padding: 0;
@@ -130,20 +126,8 @@
     .cmp-tests__grid {
       gap: calc(20 * var(--u));
     }
-    .cmp-test {
-      border: 0;
-    }
     .cmp-test__body {
-      padding: calc(20 * var(--u));
-    }
-
-    /* ---- registers (dangerous goods, anatomy of a panel): columns on the rules at 120 and 720 ---- */
-    .cmp-regs,
-    .reg__list {
-      left: calc(120 * var(--u));
-      width: calc(1200 * var(--u));
-      grid-template-columns: calc(560 * var(--u)) calc(600 * var(--u));
-      column-gap: calc(40 * var(--u));
+      padding: calc(20 * var(--u) - var(--card-line));
     }
 
     /* ---- "In the field" ---- */
@@ -154,31 +138,6 @@
     }
     .modes-pair__item figcaption {
       padding-inline: calc(20 * var(--u));
-    }
-
-    /* ---- Why rail: the grid's own rules mark the columns, so the text can sit on them ---- */
-    .why__figure {
-      left: calc((120 + 200 * var(--active, 0)) * var(--u));
-    }
-    .why__col {
-      border-left: 0;
-    }
-    .why__label,
-    .why__stat,
-    .why__text {
-      padding-left: 0;
-    }
-
-    /* ---- spec table: no frame, so no inset ---- */
-    .specs__row {
-      width: calc(1200 * var(--u));
-      padding-inline: 0;
-    }
-    /* the columns start on the rules at 120, 520 and 920 */
-    .specs__row :is(th, td) {
-      flex: 1 1 0;
-      box-sizing: border-box;
-      padding-right: calc(180 * var(--u));
     }
 
     /* ---- carbon calculator: its border sits on the rule ---- */
@@ -294,9 +253,9 @@
     text-transform: none;
   }
 
-  /* ---- section headings: Semibold, 120%, -1% ---- */
+  /* ---- section headings: 39 Medium, 120%, -1%, the look of "What happens next" in D (Anton 2026-12-28). The Why rail
+     heading stays larger, as in D ---- */
   :is(
-      .why__heading,
       :is(.apps, .modes) .products__heading,
       .topics__heading,
       .reg__heading,
@@ -321,27 +280,18 @@
       .lp-next__heading
     ),
   .contact--headline .section-heading {
-    font-weight: 600;
+    font-weight: var(--weight-medium);
     line-height: 1.2;
     letter-spacing: -0.01em;
   }
   /* on phones the homepage's section titles are headings, not captions */
   @media (max-width: 1023.98px) {
     .section-heading {
-      font-weight: 600;
+      font-weight: var(--weight-medium);
       line-height: 1.2;
       letter-spacing: -0.01em;
     }
   }
-  .why__heading {
-    font-size: 28px;
-  }
-  @media (min-width: 1024px) {
-    .why__heading {
-      font-size: calc(39 * var(--u));
-    }
-  }
-
   /* ---- links: 16 Semibold with an arrow ---- */
   :is(
       .topics__cta,
@@ -479,86 +429,75 @@
   }
 }
 
-/* =================================================== 4. themes =================================================== */
-:root[data-version='e'][data-sections]:not(#e) {
-  /* ---- grounds and rules ---- */
-  :is(.specs, .topics, .bsec, .products, .lin, .loop, .calc, .lp-main, .lp-after, .pvideo, .reg, .agal, .contact, .why, .bcar, .modes-pair, .cmp-approvals, .cmp-dg, .cmp-modes, .cmp-tests) {
-    --dark-ground: var(--e-ground);
+/* =================================================== 4. themes ===================================================
+ * Anton went through version D and E rule by rule on 2026-12-28. The themes are D's (base.css, "Light / dark versions"),
+ * with the differences below. Purple sections and the Load Planner look the same in both themes.
+ */
+:root[data-version='e']:not(#e) {
+  --card-line: 0px;
+}
+
+/* the Load Planner band is dark in both themes, on phones too (in D it is light there; the homepage keeps that) */
+@media (min-width: 1024px) {
+  :root[data-version='e']:not(#e) .contact .section-heading {
+    color: var(--color-lilac);
+  }
+}
+@media (max-width: 1023.98px) {
+  :root[data-version='e'][data-sections]:not(#e) .contact {
     background:
-      radial-gradient(60% 45% at 82% 60%, var(--e-glow), transparent 70%),
-      var(--e-ground);
-    color: var(--e-text);
-  }
-  main > section:not(.case, .info) .rules {
-    --rule: var(--e-rule);
-    --rule-m: color-mix(in srgb, var(--e-rule) 55%, transparent);
-  }
-
-  /* ---- topic cards ---- */
-  .topics__heading,
-  .topics__lead {
-    color: var(--e-text);
-  }
-  .topics__card,
-  .topics__card--link:not(:hover) {
-    background: var(--e-card);
-    border: 0;
-    color: var(--e-text-2);
-  }
-  .topics__card :is(.topics__title, .topics__cta) {
-    color: var(--e-text);
-  }
-  .topics__card--link:hover {
-    border: 0;
-    background: var(--color-indigo);
-    color: #fafafa;
-  }
-  .topics__card--link:hover :is(.topics__title, .topics__cta) {
-    color: #fafafa;
-  }
-
-  /* ---- product panel ---- */
-  .products .products__heading {
-    color: var(--e-text);
-  }
-  .products .products__card {
-    background: var(--e-card);
-    box-shadow: inset 0 0 0 1px var(--e-rule);
-  }
-  .products .products__card::after {
-    box-shadow: inset 0 0 0 1px var(--e-rule);
-  }
-  .products .products__divider {
-    background: var(--e-rule);
-  }
-  .products :is(.products__toggle, .products__more) {
-    color: var(--e-text);
-  }
-  .products .products__text {
-    color: var(--e-text-2);
-  }
-  .products .products__app {
-    background: var(--e-button);
-    border-color: var(--e-button);
-    color: var(--e-button-label);
-  }
-  .products .products__app[aria-pressed='false'],
-  .products .products__app--link {
-    background: transparent;
-    border-color: var(--e-rule);
-    color: var(--e-text);
-  }
-  @media (hover: hover) {
-    .products .products__app:hover {
-      background: var(--color-indigo);
-      border-color: var(--color-indigo);
+      radial-gradient(90% 40% at 50% 100%, var(--color-indigo), transparent 100%),
+      #202020;
+    .section-heading {
+      color: var(--color-lilac);
+    }
+    .contact__gci {
       color: #fafafa;
     }
-  }
-  @media (min-width: 1024px) {
-    .products .products__card::before {
-      background: linear-gradient(to left, var(--e-rule) 1px, var(--e-card) 1px);
+    .rules {
+      --rule: var(--rule-on-dark);
+      --rule-m: var(--rule-on-dark-mobile);
     }
+  }
+  /* the list under the 3D panel turns dark with the page */
+  :root[data-version='e'][data-sections='dark']:not(#e) .products {
+    .products__card {
+      background: #2b2b30;
+    }
+    :is(.products__toggle, .products__more, .products__text) {
+      color: #fafafa;
+    }
+    .products__divider {
+      background: var(--e-rule);
+    }
+    .products__app {
+      background: transparent;
+      border-color: #fafafa;
+      color: #fafafa;
+    }
+    :is(.products__app[aria-pressed='false'], .products__app--link) {
+      border-color: var(--e-rule);
+      color: var(--e-text-2);
+    }
+  }
+}
+
+:root[data-version='e'][data-sections='dark']:not(#e) {
+  --card-line: 1px; /* the outline of the see-through cards counts towards their 20 padding */
+}
+
+:root[data-version='e'][data-sections]:not(#e) {
+  /* ---- always dark: the 3D steps and the calculator, whatever the page's theme ---- */
+  .howto,
+  .calc__card {
+    --e-card: #2b2b30;
+    --e-text: #fafafa;
+    --e-text-2: #b8b4bf;
+    --e-button: #fafafa;
+    --e-button-label: #202020;
+    --e-rule: #5a5464;
+    --e-accent: var(--color-light-blue);
+    --e-fill: rgba(210, 195, 228, 0.08);
   }
 
   /* ---- 3D steps (How to Use) ---- */
@@ -583,6 +522,9 @@
   .howto__step-count {
     color: var(--e-accent);
   }
+  .howto__step-title {
+    color: var(--color-lilac);
+  }
   .howto__step-text {
     color: var(--e-text-2);
   }
@@ -604,74 +546,6 @@
       border-color: var(--color-indigo);
       color: #fafafa;
     }
-  }
-
-  /* ---- Load Planner card and its section ---- */
-  .contact .section-heading,
-  .contact .contact__gci {
-    color: var(--e-text);
-  }
-  .lp {
-    --lp-ink: var(--e-text);
-    --lp-ink-faint: color-mix(in srgb, var(--e-text) 40%, transparent);
-    --lp-ink-dim: var(--e-text-2);
-    --lp-bg: var(--e-card);
-    --lp-on-ink: var(--e-button-label);
-    --lp-chip-bg: transparent;
-    border-color: var(--e-rule);
-    box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  .lp::before {
-    display: none;
-  }
-  .lp :is(.lp__option:not([aria-pressed='true'], :hover), .lp__qty, .lp__back) {
-    border-color: var(--e-rule);
-  }
-  .lp .lp__next:not(:disabled) {
-    background: var(--e-button);
-    color: var(--e-button-label);
-  }
-  @media (hover: hover) {
-    .lp .lp__next:not(:disabled):hover {
-      background: var(--color-indigo);
-      border-color: var(--color-indigo);
-      color: #fafafa;
-    }
-  }
-
-  /* ---- Load Planner Pro: the component draws everything from these (indigo is its ground) ---- */
-  .lpf {
-    --lb: var(--e-text);
-    --lb-60: color-mix(in srgb, var(--e-text) 60%, transparent);
-    --lb-45: color-mix(in srgb, var(--e-text) 45%, transparent);
-    --lb-30: var(--e-rule);
-    --fill: var(--e-fill);
-    --color-indigo: var(--e-card);
-    border-color: var(--e-rule);
-  }
-  .lpf__chip input:not(:checked) + span {
-    background: transparent;
-    border-color: var(--e-rule);
-  }
-  @media (hover: hover) {
-    .lpf__chip:hover input:not(:checked) + span {
-      background: var(--e-fill);
-      color: var(--e-text);
-    }
-  }
-  .lpf__nav::before {
-    background: linear-gradient(to bottom, transparent, var(--e-card));
-  }
-  .lpf__summary {
-    background: var(--e-fill);
-  }
-  .lpf__eyebrow {
-    color: var(--e-text-2);
-  }
-  .lpf__sentence {
-    color: var(--e-text);
   }
 
   /* ---- carbon calculator ---- */
@@ -703,135 +577,88 @@
     color: var(--e-accent);
   }
 
-  /* ---- Compliance ---- */
-  :is(.cmp-approvals, .cmp-modes, .cmp-dg, .cmp-tests) .cmp-lead {
-    color: var(--e-text);
-  }
-  .cmp-logo {
-    border-color: var(--e-rule);
-  }
-  .cmp-card {
-    background: var(--e-card);
-    color: var(--e-text);
-  }
-  .cmp-card:not(:hover, :focus-within) .cmp-card__text {
-    color: var(--e-text-2);
-  }
-  .cmp-card:is(:hover, :focus-within),
-  .cmp-card:is(:hover, :focus-within) .cmp-card__text {
-    background: var(--color-indigo);
-    color: #fafafa;
-  }
-  .cmp-test {
-    background: var(--e-card);
-  }
-  .cmp-test__meta {
-    color: var(--e-text-2);
+  /* the case study's headline: lilac like the other headings on dark */
+  .case__main {
+    color: var(--color-lilac);
   }
 
-  /* ---- "In the field" ---- */
+  /* ---- Compliance: one near-black ground, and the outlines of D ---- */
+  .cmp-approvals,
+  .cmp-dg,
+  .cmp-tests {
+    --dark-ground: #202020;
+  }
+}
+
+:root[data-version='e'][data-sections='light']:not(#e) {
+  /* ---- the test cards match the topic cards ---- */
+  .cmp-test {
+    background: var(--color-ink);
+    color: var(--color-lilac);
+  }
+  .cmp-test__meta {
+    color: var(--color-lilac);
+  }
+
+  /* ---- "In the field" follows the theme ---- */
+  .modes-pair {
+    background:
+      radial-gradient(60% 45% at 82% 60%, var(--e-glow), transparent 70%),
+      var(--e-ground);
+    color: var(--e-text);
+  }
+  .modes-pair .rules {
+    --rule: var(--rule-light);
+    --rule-m: var(--rule-light-mobile);
+  }
   .modes-pair__item figcaption {
     color: var(--e-text);
   }
 }
 
-/* The bands below are dark by design (indigo ground, light blue type), so the dark version keeps them as they are. */
 :root[data-version='e'][data-sections='dark']:not(#e) {
-  :is(.why, .cmp-modes) {
-    background: var(--color-indigo);
-  }
-  .why {
-    color: var(--color-light-blue);
-  }
-  .cmp-modes .cmp-card:not(:hover, :focus-within) {
-    background: rgba(250, 250, 250, 0.08);
-  }
-  .cmp-modes .cmp-card:not(:hover, :focus-within) .cmp-card__text {
-    color: #d2c3e4;
-  }
-  .cmp-modes .cmp-card:is(:hover, :focus-within),
-  .cmp-modes .cmp-card:is(:hover, :focus-within) .cmp-card__text {
-    background: var(--color-light-blue);
-    color: var(--color-indigo);
-  }
-  .bcar {
+  /* ---- the ground of the product section (in D it stays light on Applications and Modes) ---- */
+  .products {
     background:
-      radial-gradient(60% 55% at 52% 46%, rgba(75, 49, 134, 0.85), rgba(75, 49, 134, 0) 70%),
-      linear-gradient(180deg, var(--color-indigo) 0%, #1c1236 35%, #0e081c 100%);
-  }
-  main > :is(.why, .cmp-modes, .people--accent, .bscroll) .rules {
-    --rule: rgba(161, 134, 194, 0.35);
-    --rule-m: rgba(161, 134, 194, 0.25);
-  }
-}
-
-:root[data-version='e'][data-sections='light']:not(#e) {
-  /* ---- Why rail ---- */
-  .why__num,
-  .why__text {
-    color: var(--e-text);
-  }
-  .why__arrow,
-  .why__unit {
-    color: var(--e-accent);
-  }
-  .why__col {
-    color: var(--e-text-2);
-  }
-  .why__col[data-active='true'] {
-    color: var(--e-accent);
-  }
-  .why__bar,
-  .why__col:last-child .why__bar {
-    background: var(--e-fill);
-    border-color: rgba(57, 37, 100, 0.25);
-  }
-  .why__fill {
-    background: rgba(57, 37, 100, 0.28);
-  }
-  .why__col[data-active='true'] .why__fill {
-    background: var(--e-accent);
-  }
-
-  /* ---- board of directors: as the leadership list above it ---- */
-  .people--accent {
-    --p-bg: var(--e-ground);
-    --p-ink: var(--e-text);
-    --p-soft: rgba(32, 32, 32, 0.6);
-    --p-line: rgba(32, 32, 32, 0.3);
-    background:
-      radial-gradient(50% 40% at 85% 30%, var(--e-glow), transparent 70%),
+      radial-gradient(60% 45% at 82% 60%, var(--e-glow), transparent 70%),
       var(--e-ground);
   }
-
-  /* ---- Ty-Gard unroll ---- */
-  .bscroll,
-  .bscroll__stage {
-    background: var(--e-ground);
-    color: var(--e-text);
-  }
-  .bscroll__stage {
-    background:
-      radial-gradient(60% 55% at 62% 46%, var(--e-glow), transparent 70%),
-      var(--e-ground);
-  }
-  .bscroll__step {
-    border-top-color: rgba(32, 32, 32, 0.3);
-  }
-  .bscroll__n,
-  .bcar__n {
-    color: var(--e-accent);
-  }
-  .bscroll__text,
-  .bcar__text {
-    color: var(--e-text);
+  .products .products__card,
+  .products .products__card::after {
+    box-shadow: inset 0 0 0 1px var(--e-rule);
   }
 
-  /* ---- build carousel ---- */
-  .bcar__progress {
-    background: rgba(57, 37, 100, 0.2);
-  }
-  .bcar__progress span {
-    background: var(--e-accent);
+  /* ---- headings on dark are lilac (Anton 2026-12-28); on purple they stay light blue ---- */
+  :is(
+      .section-heading,
+      .products__heading,
+      .bsec__heading,
+      .topics__heading,
+      .topics__title,
+      .reg__heading,
+      .agal__heading,
+      .cmp-heading,
+      .cmp-test__title,
+      .calc__heading,
+      .slide__heading,
+      .hist__heading,
+      .hist__title,
+      .loc__heading,
+      .loc__city,
+      .sacc__heading,
+      .trip__heading,
+      .cal__heading,
+      .tl__heading,
+      .pstack__heading,
+      .people__heading,
+      .vlib__heading,
+      .vlib__title,
+      .modes-pair__heading,
+      .lin__heading,
+      .loop__heading,
+      .lp-next__heading,
+      .lp-next__title
+    ):not(.why *, .cmp-modes *, .slide--accent *, .people--accent *, .case *, .info *) {
+    color: var(--color-lilac);
   }
 }
