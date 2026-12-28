@@ -1,7 +1,7 @@
 {
  "note": "The one list of brand tokens. Source: Figma, Gardian Style Guide, variable collections Primitives, Color and Layout, and the Web/ text styles. The website is checked against it on every build (scripts/brand-check.mjs) and the CMS Styles tab shows it. Change it in Figma and here together.",
  "source": "https://www.figma.com/design/3AHt3DuNkTSbNOH0fTXJ20",
- "updated": "2026-12-25",
+ "updated": "2026-12-28",
  "colors": [
   {
    "name": "bg/page",
@@ -26,8 +26,32 @@
    "dark": "#2b2b30",
    "lightRef": "white",
    "darkRef": "ink/800",
-   "use": "Cards and panels",
+   "use": "White cards and panels in documents and tools",
    "css": "--e-card"
+  },
+  {
+   "name": "bg/card",
+   "light": "#202020",
+   "dark": "#d2c3e414",
+   "lightRef": "ink/900",
+   "darkRef": "lavender/300-8",
+   "use": "Website cards: near-black on light, see-through on dark"
+  },
+  {
+   "name": "bg/card-on-brand",
+   "light": "#88d3ff0d",
+   "dark": "#88d3ff0d",
+   "lightRef": "sky/300-5",
+   "darkRef": "sky/300-5",
+   "use": "Cards on purple sections"
+  },
+  {
+   "name": "bg/panel",
+   "light": "#2b2b30",
+   "dark": "#2b2b30",
+   "lightRef": "ink/800",
+   "darkRef": "ink/800",
+   "use": "3D panels, step boxes and the carbon calculator, dark in both themes"
   },
   {
    "name": "bg/tint",
@@ -106,6 +130,14 @@
    "css": "--e-text"
   },
   {
+   "name": "text/heading",
+   "light": "#202020",
+   "dark": "#d2c3e4",
+   "lightRef": "ink/900",
+   "darkRef": "lavender/300",
+   "use": "Website headings, lilac on dark"
+  },
+  {
    "name": "text/secondary",
    "light": "#6b6b70",
    "dark": "#b8b4bf",
@@ -172,6 +204,30 @@
    "darkRef": "ink/600",
    "use": "Grid rules and card edges",
    "css": "--e-rule"
+  },
+  {
+   "name": "border/card",
+   "light": "#202020",
+   "dark": "#d2c3e459",
+   "lightRef": "ink/900",
+   "darkRef": "lavender/300-35",
+   "use": "Card outline, shows on dark only"
+  },
+  {
+   "name": "border/card-on-brand",
+   "light": "#88d3ff59",
+   "dark": "#88d3ff59",
+   "lightRef": "sky/300-35",
+   "darkRef": "sky/300-35",
+   "use": "Card outline on purple sections"
+  },
+  {
+   "name": "border/logo",
+   "light": "#2020204d",
+   "dark": "#dbd6ebb3",
+   "lightRef": "ink/900-30",
+   "darkRef": "lavender/200-70",
+   "use": "Outline of the approval logos"
   },
   {
    "name": "border/subtle",
@@ -298,6 +354,30 @@
   {
    "name": "amber/100",
    "hex": "#fff2d4"
+  },
+  {
+   "name": "lavender/300-8",
+   "hex": "#d2c3e414"
+  },
+  {
+   "name": "lavender/300-35",
+   "hex": "#d2c3e459"
+  },
+  {
+   "name": "lavender/200-70",
+   "hex": "#dbd6ebb3"
+  },
+  {
+   "name": "sky/300-5",
+   "hex": "#88d3ff0d"
+  },
+  {
+   "name": "sky/300-35",
+   "hex": "#88d3ff59"
+  },
+  {
+   "name": "ink/900-30",
+   "hex": "#2020204d"
   }
  ],
  "type": [
@@ -324,11 +404,11 @@
   {
    "name": "Web/Section heading",
    "size": 39,
-   "style": "Semibold",
-   "weight": 600,
+   "style": "Regular",
+   "weight": 500,
    "lineHeight": 120,
    "tracking": -1,
-   "use": "Section headings",
+   "use": "Section headings, 28 on phones. Medium (500) in code; Adelle Sans has no Medium and draws it as Regular",
    "font": "Adelle Sans"
   },
   {
@@ -412,6 +492,21 @@
    "name": "web/panel-inset",
    "value": 20,
    "use": "Card padding, so text lands on the rule"
+  },
+  {
+   "name": "web/card-gap",
+   "value": 20,
+   "use": "Space between cards"
+  },
+  {
+   "name": "web/list-inset",
+   "value": 40,
+   "use": "Lists with lines start 40 inside the outer rule, at x 160"
+  },
+  {
+   "name": "web/table-inset",
+   "value": 20,
+   "use": "Table text starts 20 inside the rule"
   },
   {
    "name": "radius/web-card",
