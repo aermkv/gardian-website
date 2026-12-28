@@ -1,0 +1,128 @@
+---
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import '../../styles/version-f.css';
+import AssistantChat from '../homepage/AssistantChat.astro';
+import Icon from '../homepage/Icon.astro';
+import MegaMenu from '../homepage/MegaMenu.astro';
+import { assetVersions } from '../../lib/asset-versions';
+import { copy } from '../../lib/cms';
+import type { HomepageContent } from '../../lib/content';
+import type { HomepageUiKey } from '../../lib/homepage-ui';
+import { ROUTES, VERSION_D_ROUTES, VERSION_F_HOME, VERSION_F_TY_GARD, routeFor } from '../../lib/routes';
+
+/**
+ * Shell of version F, "alt-minimal" (trial, Anton 2026-12-28): plain header and footer around the page's sections, with
+ * the same mega menu, assistant and scripts as the other versions. The look is in styles/version-f.css. Pages scroll
+ * natively here: no Glide & Hold, no held sections.
+ */
+interface Props {
+  content: HomepageContent;
+  ui: Record<HomepageUiKey, string>;
+  /** false: the header scrolls away, for a page with its own sticky row of tabs. */
+  stickyHeader?: boolean;
+}
+const { content, ui, stickyHeader = true } = Astro.props;
+const SH = copy('shared');
+const routes = { ...VERSION_D_ROUTES, 'products/ty-gard': VERSION_F_TY_GARD };
+const contact = content.nav.find((item) => !item.opensMenu);
+const planner = content.footer.columns.find((c) => c.id === 'resources')?.links.find((l) => l.id === 'load-planner');
+---
+
+<div class="f" data-homepage data-version-d data-preview-notice={ui['preview-link-notice']}>
+  <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
+  <header class:list={['f-header', { 'f-header--sticky': stickyHeader }]}>
+    <div class="f-wrap f-header__row">
+      <a class="f-header__logo" href={VERSION_F_HOME} aria-label={ui['home-link']}><Icon name="logo-wordmark" class="f-header__wordmark" /></a>
+      <nav class="f-header__nav" aria-label={ui['main-navigation']}>
+        {content.nav.filter((item) => item.opensMenu).map((item) => (
+          <button class="f-header__link" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-trigger>{item.label}</button>
+        ))}
+      </nav>
+      <div class="f-header__end">
+        {contact && <a class="f-header__link f-header__contact" href={`#${contact.id}`} data-preview-link>{contact.label}</a>}
+        {planner && <a class:list={['f-btn', 'f-btn--small', { 'f-btn--accent': stickyHeader }]} href={ROUTES['resources/load-planner']}>{planner.label}</a>}
+        <button class="f-header__burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label={ui['menu-open']} data-menu-trigger data-label-open={ui['menu-open']} data-label-close={ui['menu-close']}><Icon name="menu" /></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="f-footer">
+    <div class="f-wrap">
+      <div class="f-footer__top">
+        <div>
+          <a class="f-footer__logo" href={VERSION_F_HOME} aria-label={ui['home-link']}><Icon name="logo-wordmark" /></a>
+          <p class="f-footer__tagline">{content.footer.tagline}</p>
+        </div>
+        <nav class="f-footer__nav" aria-label={ui['footer-navigation']}>
+          {[...content.footer.columns, { id: 'contact', ...content.footer.contact }].map((column) => (
+            <div>
+              <h2 class="f-label">{column.title}</h2>
+              <ul>
+                {column.links.map((link) => {
+                  const href = routeFor(column.id, link.id, routes);
+                  return (
+                    <li>
+                      {href ? <a href={href}>{link.label}</a> : <a href={`#${column.id}-${link.id}`} data-preview-link>{link.label}</a>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
+      <div class="f-footer__legal">
+        <p>{content.footer.copyright}</p>
+        <div class="f-footer__theme" role="group" aria-label={SH('footer.sections-label', 'Page colors', { hidden: true, label: 'Light / dark switch (screen readers)' })}>
+          <button type="button" data-sections-set="light">{SH('footer.sections-light', 'Light', { label: 'Light / dark switch: light' })}</button>
+          <button type="button" data-sections-set="dark">{SH('footer.sections-dark', 'Dark', { label: 'Light / dark switch: dark' })}</button>
+        </div>
+        <ul aria-label={ui['legal-navigation']}>
+          {content.footer.legal.map((link) => <li><a href={`#legal-${link.id}`} data-preview-link>{link.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <MegaMenu
+    tagline={content.footer.tagline}
+    columns={content.footer.columns}
+    assistant={content.assistant}
+    homeHref={VERSION_F_HOME}
+    routes={routes}
+    labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
+  />
+</div>
+<AssistantChat
+  content={content.chat}
+  messages={{
+    demoNotice: ui['assistant-demo-notice'],
+    selectedLabel: ui['assistant-selected-label'],
+    previewNotice: ui['preview-link-notice'],
+  }}
+/>
+
+<script type="application/json" id="asset-versions" set:html={JSON.stringify(assetVersions())} />
+<script is:inline>
+  // light / dark, as in SiteFooter: the choice is kept while browsing and the page reloads in place
+  (function () {
+    var current = document.documentElement.dataset.sections || 'light';
+    document.querySelectorAll('[data-viewer-theme-fixed]').forEach(function (f) { f.dataset.viewerTheme = current; });
+    document.querySelectorAll('[data-sections-set]').forEach(function (b) {
+      var v = b.getAttribute('data-sections-set');
+      b.setAttribute('aria-pressed', String(v === current));
+      b.addEventListener('click', function () {
+        if (v === current) return;
+        try { localStorage.setItem('gardian-sections', v); } catch (e) {}
+        var url = new URL(location.href);
+        url.searchParams.delete('sections');
+        history.replaceState(null, '', url);
+        location.reload();
+      });
+    });
+  })();
+</script>
+<script src="../../scripts/homepage/index.ts"></script>

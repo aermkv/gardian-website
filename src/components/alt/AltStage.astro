@@ -1,0 +1,77 @@
+---
+import ViewerGlyph from '../homepage/ViewerGlyph.astro';
+import { versioned } from '../../lib/asset-versions';
+import { copy } from '../../lib/cms';
+import type { HomepageContent } from '../../lib/content';
+import { ROUTES, VERSION_F_TY_GARD } from '../../lib/routes';
+import { PRODUCT_APPLICATIONS } from '../../scripts/homepage/ty-gard-3d.config';
+
+/** Version F: the two products in one wide 3D stage (the Tech Hub scenes of ProductsPanel, driven by products-3d.ts). */
+interface Props {
+  products: HomepageContent['products'];
+}
+const { products } = Astro.props;
+const HPC = copy('homepage');
+const fibcAlt = HPC('products.ty-gard-alt-d', 'Container truck with the side wall cut away, showing FIBC bags secured by Ty-Gard® and Ty-Patch®', { hidden: true, label: 'Ty-Gard scene alt (live homepage)' });
+const explore: Record<string, { label: string; href: string }> = {
+  'ty-gard': { label: HPC('products.explore', 'Explore Ty-Gard®', { label: 'Ty-Gard link' }), href: VERSION_F_TY_GARD },
+  'shock-gard': { label: HPC('products.explore-shock-gard', 'Explore Shock-Gard®', { label: 'Shock-Gard link' }), href: ROUTES['products/shock-gard'] },
+};
+const items = products.items.filter((item) => item.scene).map((item) => ({
+  ...item,
+  apps: PRODUCT_APPLICATIONS[item.id],
+  opening: PRODUCT_APPLICATIONS[item.id].studioDefault ?? PRODUCT_APPLICATIONS[item.id].default,
+  poster: item.id === 'ty-gard' ? '/images/homepage/ty-gard-fibc-poster.webp' : item.scene!.image.src,
+  alt: item.id === 'ty-gard' ? fibcAlt : item.scene!.image.alt,
+}));
+---
+
+<div class="f-stage" data-f-stage>
+  <div class="f-stage__view">
+    <div class="f-tabs" role="group" aria-label={products.heading}>
+      {items.map((item, i) => <button class="f-tabs__tab" type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-f-tab={item.id}>{item.title}</button>)}
+    </div>
+    {items.map((item, i) => (
+      <figure class="f-stage__figure" data-ty-gard-3d data-viewer-theme="light" data-viewer-theme-fixed data-product-scene={item.id} data-application={item.opening} data-active={String(i === 0)} data-state="idle">
+        <img class="f-stage__poster" src={versioned(item.poster)} alt={item.alt} width="1247" height="1074" loading="lazy" decoding="async" />
+        <div class="f-stage__canvas" role="img" aria-label={item.scene!.label} data-ty-gard-stage></div>
+        <div class="f-stage__layers" role="group" aria-label={products.model.layersLabel}>
+          {item.scene!.layers.map((layer) => <button type="button" aria-pressed="true" data-ty-gard-layer={layer.id}>{layer.label}</button>)}
+        </div>
+        <div class="f-stage__zoom">
+          <button type="button" aria-label={products.model.reset} title={products.model.reset} data-ty-gard-reset><ViewerGlyph name="recenter" /></button>
+          <button type="button" aria-label={products.model.zoomIn} title={products.model.zoomIn} data-ty-gard-zoom="in"><ViewerGlyph name="zoom-in" /></button>
+          <button type="button" aria-label={products.model.zoomOut} title={products.model.zoomOut} data-ty-gard-zoom="out"><ViewerGlyph name="zoom-out" /></button>
+        </div>
+      </figure>
+    ))}
+  </div>
+  {items.map((item, i) => (
+    <div class="f-stage__info" data-f-info={item.id} hidden={i !== 0}>
+      <div>
+        <h3 class="f-title">{item.title}</h3>
+        <p class="f-text">{item.description}</p>
+        <a class="f-link" href={explore[item.id].href}>{explore[item.id].label}</a>
+      </div>
+      <div class="f-chips" role="group" aria-label={`${item.title} applications`}>
+        {item.apps.scenes.map((app) => (
+          <button class="f-chip" type="button" aria-pressed={app.id === item.opening ? 'true' : 'false'} data-ty-gard-app={app.id} data-app-product={item.id}>{app.label}</button>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-f-stage]').forEach((stage) => {
+    const tabs = Array.from(stage.querySelectorAll<HTMLButtonElement>('[data-f-tab]'));
+    tabs.forEach((tab) =>
+      tab.addEventListener('click', () => {
+        const id = tab.dataset.fTab;
+        tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+        stage.querySelectorAll<HTMLElement>('[data-product-scene]').forEach((s) => (s.dataset.active = String(s.dataset.productScene === id)));
+        stage.querySelectorAll<HTMLElement>('[data-f-info]').forEach((s) => (s.hidden = s.dataset.fInfo !== id));
+      }),
+    );
+  });
+</script>
