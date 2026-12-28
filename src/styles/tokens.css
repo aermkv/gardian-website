@@ -42,9 +42,9 @@
   --rule-on-dark-mobile: rgba(255, 255, 255, 0.2);
   --rule-footer: rgba(210, 195, 228, 0.45);
 
-  /* Typography. Adelle Sans is the designed typeface (commercial, not licensed for this prototype);
-     Figtree (OFL) is the self-hosted fallback with the closest measured metrics. */
-  --font-sans: "Adelle Sans", "Figtree", "Helvetica Neue", Arial, sans-serif;
+  /* Typography. "adelle-sans" is Adelle Sans from Adobe Fonts (linked in BaseLayout.astro). If it can't load, the
+     copy installed on the viewer's machine is used, then Figtree (OFL, self-hosted), the closest in measured metrics. */
+  --font-sans: "adelle-sans", "Adelle Sans", "Figtree", "Helvetica Neue", Arial, sans-serif;
   /* Technical labels (counters, data, status tags): IBM Plex Mono, self-hosted (@fontsource), Anton 2026-12-16 */
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --weight-light: 350;

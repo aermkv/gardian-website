@@ -2,7 +2,7 @@
  * Adelle Sans from the viewer's own machine (Anton 2026-12-11). The installed Adelle Sans family registers its faces
  * at weights that don't match CSS (on Anton's Mac Semibold sits at 500, so font-weight 600 drew Bold, and 300 / 350
  * drew a hairline cut and Regular). Naming each face here pins it to its real weight, so Light, Semibold and Bold
- * render as in Figma. local() only: Adelle Sans isn't licensed for the web, so everyone else still gets Figtree.
+ * render as in Figma. This is the fallback: the site loads Adelle Sans from Adobe Fonts (BaseLayout.astro, 2026-12-28).
  */
 @font-face {
   font-family: "Adelle Sans";
