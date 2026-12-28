@@ -1,0 +1,121 @@
+---
+import AltPage from '../components/alt/AltPage.astro';
+import AltStage from '../components/alt/AltStage.astro';
+import AltSteps from '../components/alt/AltSteps.astro';
+import Icon from '../components/homepage/Icon.astro';
+import LoadPlanner from '../components/homepage/LoadPlanner.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { copy } from '../lib/cms';
+import { APPROVALS } from '../lib/compliance';
+import { getHomepage, getTexts } from '../lib/content';
+import { homepageUiKeys } from '../lib/homepage-ui';
+import { COMPLIANCE_HREF, ROUTES, SUSTAINABILITY_HREF, VERSION_D_ROUTES } from '../lib/routes';
+
+// Homepage version F, "alt-minimal" (trial, Anton 2026-12-28): version D's copy in a plainer layout after the Volvo EX60
+// page. Standalone: it neither reads nor changes the D / E switch. Styles: styles/version-f.css.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+const HP = copy('homepage');
+const LP = copy('load-planner');
+const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+const bare = (text: string) => text.replace(/\s*→\s*$/, '');
+
+const categoryLooks: Record<string, { src: string; render?: boolean; href?: string }> = {
+  application: { src: '/images/homepage/category-application@2x.jpg', href: VERSION_D_ROUTES['securement/applications'] },
+  industry: { src: '/images/homepage/category-industry@2x.jpg' },
+  // the truck photo is already the opening image, so this one is a render
+  'mode-of-transportation': { src: '/sequences/build-railcar/f060.webp', render: true, href: VERSION_D_ROUTES['securement/modes-of-transportation'] },
+};
+const infoLinks: Record<string, string> = { sustainability: SUSTAINABILITY_HREF, compliance: COMPLIANCE_HREF };
+---
+
+<BaseLayout title={content.title} description={content.description} locale={locale} noindex>
+  <AltPage content={content} ui={ui}>
+    <section class="f-hero">
+      <div class="f-wrap">
+        <div class="f-hero__top">
+          <h1 class="f-display">{HP('hero.heading', 'Cargo protected by technology', { label: 'Heading' })}</h1>
+          <p class="f-heading">{HP('intro.heading', 'Unmatched results in cargo securement', { label: 'Heading' })}</p>
+        </div>
+        <div class="f-hero__meta">
+          <p class="f-text">{content.intro.text}</p>
+          <a class="f-link" href="#explore-products">{sentence(bare(content.intro.link.label))}</a>
+        </div>
+      </div>
+      <img class="f-hero__image" src={content.hero.image.src} srcset={`${content.hero.image.src.replace('.jpg', '-1264.jpg')} 1264w, ${content.hero.image.src} 1920w`} sizes="100vw" width="1920" height="1080" alt={content.hero.image.alt} fetchpriority="high" />
+    </section>
+
+    <section class="f-section f-wrap" id="explore-products" aria-labelledby="f-products">
+      <h2 class="f-heading" id="f-products">{sentence(content.products.heading)}</h2>
+      <AltStage products={content.products} />
+    </section>
+
+    <AltSteps />
+
+    <section class="f-section f-wrap" aria-labelledby="f-categories">
+      <h2 class="f-heading" id="f-categories">{sentence(content.categoriesHeading)}</h2>
+      <ul class="f-cards">
+        {content.categories.map((category) => {
+          const look = categoryLooks[category.id];
+          return (
+            <li class="f-card">
+              <div class="f-card__image">
+                <img class:list={[{ 'is-render': look?.render }]} src={look?.src ?? category.image.src} alt={look?.render ? '' : category.image.alt} loading="lazy" decoding="async" />
+              </div>
+              <h3 class="f-title">{look?.href ? <a href={look.href}>{category.title}</a> : category.title}</h3>
+              <p class="f-text f-text--2">{category.items.join(', ')}</p>
+            </li>
+          );
+        })}
+      </ul>
+      <form class="f-ask" data-assistant data-demo-notice={ui['assistant-demo-notice']} data-empty-notice={ui['assistant-empty-notice']} data-selected-label={ui['assistant-selected-label']} data-none-selected={ui['assistant-none-selected']} action="#" method="get" novalidate>
+        <div>
+          <label class="f-title" for="f-ask-input">{content.assistant.title}</label>
+          <p class="f-text">{content.assistant.text}</p>
+        </div>
+        <div>
+          <div class="f-ask__field">
+            <input id="f-ask-input" name="shipment" type="text" autocomplete="off" placeholder={content.assistant.placeholder} data-assistant-input />
+            <button type="submit" aria-label={content.assistant.submitLabel}><Icon name="arrow" /></button>
+          </div>
+          <p class="f-ask__status" role="status" data-assistant-status></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="f-section f-wrap f-split" aria-labelledby="f-contact">
+      <div>
+        <h2 class="f-heading" id="f-contact">{content.contact.heading}</h2>
+        <a class="f-btn" href={ROUTES['resources/load-planner']}>{LP('switch.try', 'Try the', { label: 'Load Planner: link to Pro, light part' })} {LP('switch.pro', 'Load Planner Pro', { label: 'Pro version name' })}</a>
+      </div>
+      <LoadPlanner />
+    </section>
+
+    <section class="f-section f-wrap f-case" aria-labelledby="f-case">
+      <p class="f-label" id="f-case">{content.caseStudy.label}</p>
+      <p class="f-quote">{content.caseStudy.quoteMain} <span>{content.caseStudy.quoteAccent}</span></p>
+      <div class="f-case__links">
+        {content.caseStudy.links.map((link) => <a class="f-link" href={`#${link.id}`} data-preview-link>{link.label}</a>)}
+      </div>
+    </section>
+
+    <section class="f-section f-wrap f-split">
+      <img class="f-split__image" src={content.info.image.src.replace('.jpg', '@2x.jpg')} width="808" height="1056" alt={content.info.image.alt} loading="lazy" decoding="async" />
+      <ul class="f-rows">
+        {content.info.items.map((item) => (
+          <li>
+            <h2 class="f-heading">{item.title}</h2>
+            {item.text && <p class="f-text">{item.text}</p>}
+            {item.id === 'compliance' && (
+              <div class="f-logos">{APPROVALS.map((a) => <img src={a.logo} alt={a.name} loading="lazy" />)}</div>
+            )}
+            {infoLinks[item.id]
+              ? <a class="f-link" href={infoLinks[item.id]} aria-label={`${content.info.link.label}: ${item.title}`}>{content.info.link.label}</a>
+              : <a class="f-link" href={`#${item.id}`} data-preview-link aria-label={`${content.info.link.label}: ${item.title}`}>{content.info.link.label}</a>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </AltPage>
+</BaseLayout>

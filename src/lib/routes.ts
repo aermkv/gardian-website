@@ -26,6 +26,9 @@ export const COMPLIANCE_HREF = '/resources/compliance/';
 export const VERSION_D_HOME = '/homepage-d/';
 /** Version E (2026-12-24): D's pages under html[data-version='e']. While it is on, BaseLayout points the home links here. */
 export const VERSION_E_HOME = '/homepage-e/';
+/** Version F, "alt-minimal" (trial, 2026-12-28): two standalone pages so far; everything else leads to the shared pages. */
+export const VERSION_F_HOME = '/homepage-f/';
+export const VERSION_F_TY_GARD = '/ty-gard-f/';
 export const VERSION_D_ROUTES: Record<string, string> = {
   // the general page sits at the sitemap URL (Anton 2026-12-10); /sustainability/ forwards there
   'about/sustainability': '/about/sustainability/',

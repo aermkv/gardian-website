@@ -1,0 +1,143 @@
+---
+import AltPage from '../components/alt/AltPage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { copy } from '../lib/cms';
+import { APPROVALS } from '../lib/compliance';
+import { getHomepage, getTexts } from '../lib/content';
+import { homepageUiKeys } from '../lib/homepage-ui';
+import { TY_GARD } from '../lib/products/ty-gard';
+import { ROUTES, TY_GARD_TABS, VERSION_F_TY_GARD } from '../lib/routes';
+
+// Ty-Gard in version F, "alt-minimal" (trial, Anton 2026-12-28): the Overview, Products and How to Use copy on one page,
+// laid out like the Volvo EX60 page. The tabs lead to the shared pages. Styles: styles/version-f.css.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+const T = copy('ty-gard');
+const [, dimensionLabel, applicationLabel] = TY_GARD.specs.columns;
+const [, dimension, application] = TY_GARD.specs.rows[0];
+
+const facts = [
+  { title: T('unroll.s1-title', 'A 7-layer composite', { label: 'Step 1: title' }), text: T('unroll.s1', 'Engineered textile coated with UV-cured, high-strength pressure-sensitive acrylic adhesive (PSA).', { label: 'Step 1' }) },
+  { title: T('unroll.s2-title', 'Approved for road, rail and sea', { label: 'Step 2: title' }), text: T('unroll.s2', 'Secures general and dangerous cargo packaged in drums, FIBCs, IBCs, pallets and loose cargo.', { label: 'Step 2' }), logos: true },
+  { title: T('unroll.s3-title', 'Easy Peel (EZP™) technology', { label: 'Step 3: title' }), text: T('unroll.s3', 'Gardian’s Easy Peel technology allows for ergonomic removal once the load arrives.', { label: 'Step 3' }) },
+];
+// The three bands, drawn at their true relative widths: the inches come from the spec rows.
+const bands = ['ty-gard-lp', 'ty-gard', 'ty-gard-ds'].flatMap((id) => {
+  const product = TY_GARD.portfolio.find((p) => p.id === id);
+  const row = TY_GARD.specs.rows.find((r) => r[0] === product?.title);
+  return product && row ? [{ ...product, size: row[1], inches: parseFloat(row[1]) }] : [];
+});
+const kits = TY_GARD.portfolio.find((p) => p.id === 'bulk-packaging-kits');
+const stepFrames = ['022', '058', '075', '090'];
+const more = TY_GARD.more.map((item) => ({ ...item, href: TY_GARD_TABS.find((tab) => tab.id === item.id)?.href }));
+const howTo = more.find((item) => item.id === 'how-to-use')!;
+---
+
+<BaseLayout
+  title={T('meta.title', 'Ty-Gard® | Gardian', { hidden: true, label: 'Page title' })}
+  description={T('meta.description', 'Ty-Gard® flexible cargo restraint systems prevent cargo damage across rail, ocean and trucking, without anchor points or nails.', { hidden: true, label: 'Meta description' })}
+  locale={locale}
+  noindex
+>
+  <AltPage content={content} ui={ui} stickyHeader={false}>
+    <div class="f-sub">
+      <div class="f-wrap f-sub__row">
+        <p class="f-sub__name">{TY_GARD.title}</p>
+        <nav class="f-sub__tabs" aria-label={TY_GARD.title}>
+          {TY_GARD_TABS.map((tab) =>
+            tab.id === 'overview' ? <a href={VERSION_F_TY_GARD} aria-current="page">{tab.label}</a>
+            : tab.href ? <a href={tab.href}>{tab.label}</a>
+            : <a href={`#${tab.id}`} data-preview-link>{tab.label}</a>)}
+        </nav>
+        <a class="f-btn f-btn--small f-btn--accent f-sub__cta" href="#contact" data-preview-link>{TY_GARD.intro.link.label.replace(/\s*→\s*$/, '')}</a>
+      </div>
+    </div>
+
+    <section class="f-hero">
+      <div class="f-wrap">
+        <div class="f-hero__top">
+          <h1 class="f-display">{TY_GARD.title}</h1>
+          <p class="f-heading">{TY_GARD.intro.heading}</p>
+        </div>
+        <div class="f-hero__meta">
+          <dl class="f-pairs">
+            <div><dt>{dimensionLabel}</dt><dd>{dimension}</dd></div>
+            <div><dt>{applicationLabel}</dt><dd>{application}</dd></div>
+          </dl>
+        </div>
+      </div>
+      <img class="f-hero__image" src={TY_GARD.heroImage.src} srcset={`${TY_GARD.heroImage.src.replace('.jpg', '-1264.jpg')} 1264w, ${TY_GARD.heroImage.src} 1920w`} sizes="100vw" width="1920" height="1440" alt={TY_GARD.heroImage.alt} fetchpriority="high" />
+    </section>
+
+    <section class="f-section f-wrap f-split">
+      <p class="f-heading">{TY_GARD.intro.text}</p>
+      <ul class="f-facts">
+        {facts.map((fact) => (
+          <li>
+            <h2 class="f-big">{fact.title}</h2>
+            <p class="f-text">{fact.text}</p>
+            {fact.logos && <div class="f-logos">{APPROVALS.map((a) => <img src={a.logo} alt={a.name} loading="lazy" />)}</div>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="f-section f-wrap" aria-labelledby="f-range">
+      <h2 class="f-heading" id="f-range">{T('portfolio.heading', 'Products', { label: 'Heading' })}</h2>
+      <ul class="f-cards">
+        {bands.map((band) => (
+          <li class="f-card">
+            <div class="f-card__image f-band" style={`--in:${band.inches}`} aria-hidden="true">
+              <span class="f-band__strip"></span>
+              <span class="f-band__size">{band.size}</span>
+            </div>
+            <h3 class="f-title">{band.title}</h3>
+            <p class="f-text f-text--2">{band.description}</p>
+          </li>
+        ))}
+      </ul>
+      {kits?.description && <p class="f-text">{kits.title}: {kits.description}</p>}
+    </section>
+
+    <section class="f-section f-wrap" aria-labelledby="f-how">
+      <div class="f-split f-split--head">
+        <h2 class="f-heading" id="f-how">{howTo.title}</h2>
+        <p class="f-text">{howTo.text}</p>
+      </div>
+      <ol class="f-tiles">
+        {TY_GARD.steps.map((step, i) => (
+          <li>
+            <div class="f-tiles__image"><img src={`/sequences/iso-ibc-load/f${stepFrames[i]}.webp`} alt="" loading="lazy" decoding="async" /><span>{step.n}</span></div>
+            <h3 class="f-title">{step.title}</h3>
+            <p class="f-text f-text--2">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="f-section f-wrap f-split" aria-labelledby="f-specs">
+      <h2 class="f-heading" id="f-specs">{TY_GARD.specs.heading}</h2>
+      <table class="f-table">
+        <thead><tr>{TY_GARD.specs.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+        <tbody>
+          {TY_GARD.specs.rows.map((row) => <tr>{row.map((cell, i) => (i ? <td data-label={TY_GARD.specs.columns[i]}>{cell}</td> : <th scope="row">{cell}</th>))}</tr>)}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="f-section f-wrap f-split">
+      <a class="f-btn" href={ROUTES['resources/load-planner']}>{TY_GARD_TABS.find((tab) => tab.id === 'load-planner')!.label}</a>
+      <ul class="f-links">
+        {more.map((item) => (
+          <li>
+            <a href={item.href ?? `#${item.id}`} data-preview-link={item.href ? undefined : ''}>
+              <span class="f-title">{item.title}</span>
+              <span class="f-text f-text--2">{item.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </AltPage>
+</BaseLayout>

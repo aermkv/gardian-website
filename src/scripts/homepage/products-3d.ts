@@ -174,7 +174,8 @@ try {
   // Storage blocked: stay on the default.
 }
 function applyViewerTheme(root: ParentNode): void {
-  root.querySelectorAll<HTMLElement>('[data-ty-gard-3d]').forEach((figure) => (figure.dataset.viewerTheme = viewerTheme));
+  // a figure with data-viewer-theme-fixed (version F) follows the page's light / dark choice instead of the button
+  root.querySelectorAll<HTMLElement>('[data-ty-gard-3d]:not([data-viewer-theme-fixed])').forEach((figure) => (figure.dataset.viewerTheme = viewerTheme));
   root.querySelectorAll<HTMLButtonElement>('[data-ty-gard-theme]').forEach((button) => {
     // Tech Hub shows the current theme's icon and names it (Light theme / Dark theme).
     const label = (viewerTheme === 'dark' ? button.dataset.labelDark : button.dataset.labelLight) ?? '';
