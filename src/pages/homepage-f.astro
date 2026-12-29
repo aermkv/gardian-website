@@ -59,12 +59,19 @@ const infoLinks: Record<string, string> = { sustainability: SUSTAINABILITY_HREF,
         {content.categories.map((category) => {
           const look = categoryLooks[category.id];
           return (
-            <li class="f-card">
+            <li class="f-card" data-f-card>
               <div class="f-card__image">
                 <img class:list={[{ 'is-render': look?.render }]} src={look?.src ?? category.image.src} alt={look?.render ? '' : category.image.alt} loading="lazy" decoding="async" />
+                {/* Hover (a tap on touch screens): versions D and E's purple card with the list set large. Until an item has
+                    its own page, it leads to its hub page, or shows the preview note. */}
+                <ul class="f-card__list" style={`--n:${category.items.length}`} aria-label={category.title}>
+                  {category.items.map((item) => (
+                    <li>{look?.href ? <a href={look.href}>{item}</a> : <a href={`#${category.id}`} data-preview-link>{item}</a>}</li>
+                  ))}
+                </ul>
               </div>
               <h3 class="f-title">{look?.href ? <a href={look.href}>{category.title}</a> : category.title}</h3>
-              <p class="f-text f-text--2">{category.items.join(', ')}</p>
+              <p class="f-text f-text--2" aria-hidden="true">{category.items.join(', ')}</p>
             </li>
           );
         })}
@@ -123,4 +130,14 @@ const infoLinks: Record<string, string> = { sustainability: SUSTAINABILITY_HREF,
 <script>
   import { playFilms } from '../scripts/play-films';
   playFilms();
+
+  // Touch screens: a tap on the picture opens its list, a tap beside the links closes it; one open at a time.
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-f-card]'));
+  document.addEventListener('click', (e) => {
+    if (matchMedia('(hover: hover)').matches) return;
+    const target = e.target as Element;
+    if (target.closest('.f-card__list a')) return;
+    const card = target.closest('.f-card__image')?.closest<HTMLElement>('[data-f-card]');
+    cards.forEach((c) => c.toggleAttribute('data-open', c === card && !c.hasAttribute('data-open')));
+  });
 </script>
