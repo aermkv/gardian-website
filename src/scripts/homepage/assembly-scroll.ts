@@ -227,8 +227,11 @@ function settleOnAnchors(root: HTMLElement, fractions: number[], onHold: () => v
   const wait = () => { clearTimeout(timer); timer = window.setTimeout(settle, IDLE); };
   const stop = () => { cancelAnimationFrame(anim); gliding = false; };
 
+  // where one gesture moves one section (scroll-steps.ts), that rests on the same anchors and does the moving
+  const stepped = () => !!root.closest('[data-scroll-steps]') && matchMedia('(pointer: fine) and (min-width: 1024px)').matches;
+
   function settle(): void {
-    if (gliding) return;
+    if (gliding || stepped()) return;
     const span = root.offsetHeight - window.innerHeight;
     const top = root.getBoundingClientRect().top + window.scrollY;
     const y = window.scrollY;
