@@ -615,8 +615,60 @@
 .f-card__image {
   aspect-ratio: 1;
   margin-bottom: 16px;
+  position: relative;
+  container-type: size;
   overflow: hidden;
   background: var(--f-soft);
+}
+/* hover: the purple card of versions D and E (CategoryPanelCombined) over the picture, its list set as large as fits */
+.f-card__list {
+  --row: min(44px, (100cqh - 48px) / max(var(--n), 5));
+  position: absolute;
+  inset: 0;
+  padding: 24px;
+  background:
+    radial-gradient(75% 60% at 78% 0%, rgba(74, 42, 138, 0.85), rgba(74, 42, 138, 0) 100%),
+    radial-gradient(85% 70% at 78% 100%, rgba(74, 42, 138, 0.95), rgba(74, 42, 138, 0) 100%),
+    linear-gradient(90deg, #231d2e 0%, var(--color-indigo) 100%);
+  color: #fafafa;
+  font-size: min(25px, var(--row) * 0.64);
+  line-height: var(--row);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.f-card__list a {
+  display: inline-block;
+  white-space: nowrap;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.f .f-card__list a:is(:hover, :focus-visible) {
+  color: var(--color-lilac);
+  transform: translateX(4px);
+}
+.f-card > .f-text {
+  transition: opacity 0.3s ease;
+}
+@media (hover: hover) {
+  .f-card__image:hover .f-card__list {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .f-card:has(.f-card__image:hover) > .f-text {
+    opacity: 0;
+  }
+}
+.f-card[data-open] .f-card__list {
+  opacity: 1;
+  pointer-events: auto;
+}
+.f-card__list:has(:focus-visible) {
+  opacity: 1;
+  pointer-events: auto;
+}
+.f-card[data-open] > .f-text,
+.f-card:has(.f-card__list :focus-visible) > .f-text {
+  opacity: 0;
 }
 .f-card__image img {
   width: 100%;
