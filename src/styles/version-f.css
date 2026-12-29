@@ -322,6 +322,16 @@
   margin-top: -4px;
 }
 
+/* the assembly scroll keeps its ground still while the steps play, as in the Figma edit: purple to the last step */
+.f .asm[data-assembly] {
+  background: none;
+}
+.f .asm[data-assembly] .asm__sticky {
+  background:
+    radial-gradient(60% 55% at 52% 46%, rgba(75, 49, 134, 0.85), rgba(75, 49, 134, 0) 70%),
+    linear-gradient(180deg, var(--color-indigo) 0%, #1c1236 35%, #0e081c 100%);
+}
+
 /* ---- one screen each ---- */
 @media (min-width: 1024px) {
   .f-full {
