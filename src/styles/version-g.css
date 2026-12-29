@@ -1,0 +1,100 @@
+/*
+ * Versions G and G-full (trial, Anton 2026-12-29): version E with a film in the hero (Hero.astro, `film` and `full`).
+ */
+/* the film moves from sky to cargo behind the menu, so the card gets a light shade along its top as well */
+.hero.hero--film .hero__shade {
+  background:
+    linear-gradient(180deg, rgba(23, 19, 29, 0.6) 0, rgba(23, 19, 29, 0) 200px),
+    linear-gradient(90deg, rgba(57, 35, 100, 0.41) 0%, rgba(57, 35, 100, 0) 30%);
+}
+@media (max-width: 1023.98px) {
+  .hero.hero--film .hero__shade {
+    background: linear-gradient(180deg, rgba(23, 19, 29, 0.45) 0%, rgba(57, 35, 100, 0) 45%, rgba(23, 19, 29, 0.79) 100%);
+  }
+  .hero.hero--film .hero__image {
+    object-position: 38% 50%; /* the cab and the name on the trailer */
+  }
+}
+
+/* ---- G-full: the film, its shade and the rules span the section; the menu and heading keep version E's places ---- */
+:root [data-screens] .hero.hero--full .hero__frame {
+  position: static;
+  isolation: auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  height: auto;
+}
+:root [data-screens] .hero.hero--full .hero__card {
+  --hero-x: max(0px, (100cqw - var(--frame)) / 2);
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
+}
+@media (min-width: 1024px) {
+  :root [data-screens] .hero.hero--full .hero__card {
+    height: max(100svh, 560px);
+  }
+  :root .hero.hero--full .header {
+    inset: calc(62 * var(--u)) auto auto calc(var(--hero-x) + 88 * var(--u));
+    width: calc(1264 * var(--u));
+  }
+  :root [data-screens] .hero.hero--full .hero__heading {
+    left: calc(var(--hero-x) + 120 * var(--u));
+    top: auto;
+    bottom: calc(135 * var(--u));
+  }
+  /* the rules keep clear of the logo, as in the card (a gap 89-151 on the menu's rule, 66-127 on the first vertical) */
+  :root .hero--full .hero__rules {
+    --rules-x: var(--hero-x);
+    -webkit-mask: linear-gradient(#000 0 0) calc(var(--hero-x) + 89 * var(--u)) calc(66 * var(--u)) / calc(62 * var(--u)) calc(61 * var(--u)) no-repeat, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) calc(var(--hero-x) + 89 * var(--u)) calc(66 * var(--u)) / calc(62 * var(--u)) calc(61 * var(--u)) no-repeat exclude, linear-gradient(#000 0 0);
+  }
+  :root .hero--full .hero__rules .rules__v:first-child {
+    top: 0;
+  }
+  :root .hero--full .hero__rules .rules__h:nth-last-child(2) {
+    left: 0;
+  }
+  /* the heading's rule is set from the bottom, so both stay put on taller and shorter screens */
+  :root [data-screens] .hero--full .hero__rules > .rules__h:nth-child(13) {
+    top: auto;
+    bottom: calc(143 * var(--u));
+  }
+}
+@media (max-width: 1023.98px) {
+  :root [data-screens] .hero.hero--full .hero__card {
+    height: max(100svh, 480px);
+  }
+  .hero.hero--full .hero__image {
+    object-position: 51% 50%; /* the taller crop: the whole name */
+  }
+  :root .hero.hero--full .header {
+    inset: 16px 8px auto;
+  }
+  .hero.hero--full .hero__heading {
+    left: 24px;
+    right: 24px;
+    bottom: 102px; /* above the assistant button in the corner */
+  }
+  .hero.hero--full .hero__rules .rules__m {
+    left: calc(24px + (100% - 48px - 1px) / 3 * var(--k));
+  }
+  .hero.hero--full .hero__rules .rules__m:nth-child(8),
+  .hero.hero--full .hero__rules .rules__m:nth-child(11) {
+    top: 68px;
+  }
+  .hero.hero--full .hero__rules .rules__h:nth-last-child(2) {
+    top: 38px;
+    left: 42px;
+    right: 46px;
+  }
+  .hero.hero--full .hero__rules .rules__h:last-child {
+    bottom: 108px;
+  }
+}

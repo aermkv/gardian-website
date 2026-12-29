@@ -35,7 +35,7 @@ const infoLinks: Record<string, string> = { sustainability: SUSTAINABILITY_HREF,
   <AltPage content={content} ui={ui} overlayHeader>
     <section class="f-open">
       {/* Anton's Firefly clip (2026-12-29), as is: 8 seconds on a plain loop, with a cut back to the start */}
-      <video class="f-open__image" data-f-over data-f-film src="/videos/hero-truck-road.mp4" poster="/images/homepage/hero-truck-road-poster.jpg" width="1280" height="720" muted loop playsinline preload="metadata" role="img" aria-label={content.hero.image.alt}></video>
+      <video class="f-open__image" data-f-over data-film src="/videos/hero-truck-road.mp4" poster="/images/homepage/hero-truck-road-poster.jpg" width="1280" height="720" muted loop playsinline preload="metadata" role="img" aria-label={content.hero.image.alt}></video>
       <div class="f-open__band">
         <div class="f-wrap f-open__text">
           <h1 class="f-big">{HP('hero.heading', 'Cargo protected by technology', { label: 'Heading' })}</h1>
@@ -121,10 +121,6 @@ const infoLinks: Record<string, string> = { sustainability: SUSTAINABILITY_HREF,
 </BaseLayout>
 
 <script>
-  // Plays while it is on screen; with reduced motion it stays on its first frame.
-  const film = document.querySelector<HTMLVideoElement>('[data-f-film]');
-  if (film && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    film.muted = true;
-    new IntersectionObserver(([entry]) => (entry!.isIntersecting ? film.play().catch(() => {}) : film.pause())).observe(film);
-  }
+  import { playFilms } from '../scripts/play-films';
+  playFilms();
 </script>

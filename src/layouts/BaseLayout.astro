@@ -40,6 +40,7 @@ import '@fontsource/ibm-plex-mono/500.css';
       // The older homepages (no light / dark switch, no version of their own) never pick it up.
       try {
         var ver = version || new URLSearchParams(location.search).get('version');
+        if (version === 'e') localStorage.setItem('gardian-home', location.pathname); // E, G or G-full: home links return here
         if (ver === 'd' || ver === 'e') localStorage.setItem('gardian-version', ver);
         else ver = localStorage.getItem('gardian-version');
         if (ver === 'e' && (version || sectionsSwitch)) document.documentElement.dataset.version = 'e';
@@ -76,8 +77,10 @@ import '@fontsource/ibm-plex-mono/500.css';
       (function () {
         var root = document.documentElement;
         if (root.dataset.version !== 'e') return;
+        var home = eHome;
+        try { home = localStorage.getItem('gardian-home') || eHome; } catch (e) {}
         document.querySelectorAll('[data-homepage] a[href^="' + dHome + '"]').forEach(function (a) {
-          a.setAttribute('href', eHome + a.getAttribute('href').slice(dHome.length));
+          a.setAttribute('href', home + a.getAttribute('href').slice(dHome.length));
         });
         var theme = root.dataset.sections;
         if (!theme) return; // the homepages look the same in both themes

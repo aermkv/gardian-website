@@ -48,6 +48,8 @@ interface Props {
    * heading and its menu (Figma 1604:1690).
    */
   introFirst?: boolean;
+  /** Versions G and G-full (Anton 2026-12-29): a film in place of the hero photo, in its card or filling the hero. */
+  heroFilm?: 'card' | 'full';
   /** The intro band becomes the opening screen of the assembly block (needs `assembly`). */
   assemblyIntro?: boolean;
   /** Softer sun shadows + ambient occlusion in the 3D scenes (/homepage-b-shadows/ only). */
@@ -56,7 +58,7 @@ interface Props {
   ui: Record<HomepageUiKey, string>;
 }
 
-const { variant, content, ui, softShadows = false, assembly = false, steps = false, screens = false, assemblyIntro = false, typeScale = false, captions = false, introFirst = false, versionD = false } = Astro.props;
+const { variant, content, ui, softShadows = false, assembly = false, steps = false, screens = false, assemblyIntro = false, typeScale = false, captions = false, introFirst = false, versionD = false, heroFilm } = Astro.props;
 // Version D: the captions in sentence case (the CSS caption no longer forces capitals).
 const sentence = (text: string) => (versionD ? text.charAt(0) + text.slice(1).toLowerCase() : text);
 
@@ -69,6 +71,7 @@ const headerLabels = {
   menuClose: ui['menu-close'],
   mainNavigation: ui['main-navigation'],
 };
+const HERO_FILM = { src: '/videos/hero-truck-road.mp4', poster: '/images/homepage/hero-truck-road-poster.jpg' };
 const assistantMessages = {
   demoNotice: ui['assistant-demo-notice'],
   emptyNotice: ui['assistant-empty-notice'],
@@ -96,7 +99,7 @@ import '../../styles/type-scale.css';
   <div class="page">
     <div class="site">
       <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
-      {!introFirst && <Hero heading={heroHeading} image={content.hero.image} nav={content.nav} labels={headerLabels} />}
+      {!introFirst && <Hero heading={heroHeading} image={content.hero.image} nav={content.nav} labels={headerLabels} film={heroFilm && HERO_FILM} full={heroFilm === 'full'} />}
     <main id="main">
       {!(assembly && assemblyIntro) && (
         <IntroBand variant={variant} heading={introHeading} text={content.intro.text} link={content.intro.link} />

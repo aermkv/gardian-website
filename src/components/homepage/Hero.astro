@@ -9,17 +9,24 @@ interface Props {
   labels: { homeLink: string; menuOpen: string; menuClose: string; mainNavigation: string };
   /** Where the logo goes (default: the top of this page). */
   homeHref?: string;
+  /** A muted, looping film in place of the photo (versions G and G-full). */
+  film?: { src: string; poster: string };
+  /** With film: it fills the whole section, with the grid rules over it (version G-full; styles/version-g.css). */
+  full?: boolean;
 }
 
-const { heading, image, nav, labels, homeHref } = Astro.props;
+const { heading, image, nav, labels, homeHref, film, full = false } = Astro.props;
 const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
 ---
 
-<section class="band hero" id="top" data-nav-theme="dark">
+<section class:list={['band hero', { 'hero--film': film, 'hero--full': full }]} id="top" data-nav-theme="dark">
   <div class="frame hero__frame">
-    <GridRules tone="light" hlines={[96, 696]} />
+    {!full && <GridRules tone="light" hlines={[96, 696]} />}
     <div class="hero__card">
-      <img
+      {film && (
+        <video class="hero__image" data-parallax data-film src={film.src} poster={film.poster} muted loop playsinline preload="metadata" role="img" aria-label={image.alt}></video>
+      )}
+      {!film && <img
         class="hero__image"
         data-parallax
         src={image.src}
@@ -30,14 +37,19 @@ const image1264 = image.src.replace(/\.jpg$/, '-1264.jpg');
         alt={image.alt}
         fetchpriority="high"
         decoding="async"
-      />
+      />}
       <div class="hero__shade" aria-hidden="true"></div>
-      <GridRules tone="dark" offset={88} hlines={[34, 634]} class="hero__rules" />
+      {full ? <GridRules tone="dark" hlines={[96, 756]} class="hero__rules" /> : <GridRules tone="dark" offset={88} hlines={[34, 634]} class="hero__rules" />}
       <SiteHeader nav={nav} labels={labels} homeHref={homeHref} />
-      <h1 class="hero__heading" data-reveal>{heading}</h1>
+      <h1 class="hero__heading" data-reveal={full ? undefined : ''}>{heading}</h1>
     </div>
   </div>
 </section>
+
+<script>
+  import { playFilms } from '../../scripts/play-films';
+  playFilms();
+</script>
 
 <style>
   .hero {
