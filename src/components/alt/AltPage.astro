@@ -13,8 +13,8 @@ import { ROUTES, VERSION_D_ROUTES, VERSION_F_HOME, VERSION_F_TY_GARD, routeFor }
 
 /**
  * Shell of version F, "alt-minimal" (trial, Anton 2026-12-28): plain header and footer around the page's sections, with
- * the same mega menu, assistant and scripts as the other versions. The look is in styles/version-f.css. Pages scroll
- * natively here: no Glide & Hold, no held sections.
+ * the same mega menu, assistant and scripts as the other versions. The look is in styles/version-f.css. The homepage moves
+ * one section per gesture on desktop (`steps`, Anton 2026-12-29); otherwise pages scroll natively.
  */
 interface Props {
   content: HomepageContent;
@@ -23,15 +23,17 @@ interface Props {
   stickyHeader?: boolean;
   /** The header lies on the opening photo: G mark, outlined button; it stays put and turns to glass once the page scrolls. */
   overlayHeader?: boolean;
+  /** One wheel or trackpad gesture moves one section, as on the homepages of versions D and E (scroll-steps.ts). */
+  steps?: boolean;
 }
-const { content, ui, stickyHeader = true, overlayHeader = false } = Astro.props;
+const { content, ui, stickyHeader = true, overlayHeader = false, steps = false } = Astro.props;
 const SH = copy('shared');
 const routes = { ...VERSION_D_ROUTES, 'products/ty-gard': VERSION_F_TY_GARD };
 const contact = content.nav.find((item) => !item.opensMenu);
 const planner = content.footer.columns.find((c) => c.id === 'resources')?.links.find((l) => l.id === 'load-planner');
 ---
 
-<div class="f" data-homepage data-version-d data-preview-notice={ui['preview-link-notice']}>
+<div class="f" data-homepage data-version-d data-scroll-steps={steps ? '' : undefined} data-preview-notice={ui['preview-link-notice']}>
   <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
   <header class:list={['f-header', { 'f-header--sticky': stickyHeader && !overlayHeader, 'f-header--over': overlayHeader }]} data-f-header={overlayHeader ? '' : undefined}>
     <div class="f-wrap f-header__row">

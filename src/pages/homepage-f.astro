@@ -32,7 +32,7 @@ const infoLinks: Record<string, string> = { sustainability: SUSTAINABILITY_HREF,
 ---
 
 <BaseLayout title={content.title} description={content.description} locale={locale} noindex>
-  <AltPage content={content} ui={ui} overlayHeader>
+  <AltPage content={content} ui={ui} overlayHeader steps>
     <section class="f-open">
       {/* Anton's Firefly clip (2026-12-29), as is: 8 seconds on a plain loop, with a cut back to the start */}
       <video class="f-open__image" data-f-over data-film src="/videos/hero-truck-road.mp4" poster="/images/homepage/hero-truck-road-poster.jpg" width="1280" height="720" muted loop playsinline preload="metadata" role="img" aria-label={content.hero.image.alt}></video>
