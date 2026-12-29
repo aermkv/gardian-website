@@ -332,19 +332,20 @@ const cases = [
   }
 
   @media (min-width: 1024px) {
-    /* six rows of 67.67, so that every third line lands on the hero's rules at y 553 and 756 */
+    /* lists with lines are set in 40 (rules document, rule 3): from the sentence at 808 and from the rule at 1320, which
+       puts the names on the rule at 920. Six rows of 67.67, so that every third line lands on the hero's rules at y 553 and 756 */
     .case-index {
       position: absolute;
-      left: 0;
+      left: calc(40 * var(--u));
       top: calc(417.67 * var(--u) - 296 * var(--u) + 1cap);
-      width: calc(512 * var(--u));
+      width: calc(432 * var(--u));
     }
     .case-index li {
       box-sizing: border-box;
       height: calc(67.667 * var(--u));
     }
     .case-index__row {
-      grid-template-columns: calc(112 * var(--u)) 1fr auto;
+      grid-template-columns: calc(72 * var(--u)) 1fr auto;
     }
     .case-index__name {
       font-size: calc(20 * var(--u));
@@ -355,6 +356,21 @@ const cases = [
     }
     .story {
       gap: calc(28 * var(--u));
+    }
+    /* the rows are set in 40 on both sides too: text half on the left 160 to 680, between the rule at 120 and the photo;
+       on the right 800 to 1280, with the headline 40 clear of the photo */
+    .story__rows {
+      margin-inline: calc(40 * var(--u));
+    }
+    .cases :global(.slide--image .slide__text) {
+      width: calc(600 * var(--u));
+    }
+    .cases :global(.slide--image .slide__heading) {
+      max-width: calc(520 * var(--u));
+    }
+    .cases :global(.slide--image.slide--text-right .slide__text) {
+      left: calc(760 * var(--u));
+      width: calc(560 * var(--u));
     }
     .story__figure strong {
       font-size: calc(61 * var(--u));
