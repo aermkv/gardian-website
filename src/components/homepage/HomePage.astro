@@ -86,7 +86,7 @@ const heroHeading = variant === 'c' ? HP('hero.heading', 'Cargo protected by tec
 const introHeading = variant === 'c' ? HP('intro.heading', 'Unmatched results in cargo securement', { label: 'Heading' }) : content.intro.heading;
 import { assetVersions } from '../../lib/asset-versions';
 import { copy } from '../../lib/cms';
-import { VERSION_D_ROUTES, SUSTAINABILITY_HREF, COMPLIANCE_HREF } from '../../lib/routes';
+import { VERSION_D_ROUTES, SUSTAINABILITY_HREF, COMPLIANCE_HREF, CASE_STUDIES_HREF } from '../../lib/routes';
 import '../../styles/screens.css';
 import '../../styles/type-scale.css';
 ---
@@ -142,7 +142,7 @@ import '../../styles/type-scale.css';
         label={content.caseStudy.label}
         quoteMain={content.caseStudy.quoteMain}
         quoteAccent={content.caseStudy.quoteAccent}
-        links={content.caseStudy.links}
+        links={content.caseStudy.links.map((l) => (l.id === 'read-case-study' ? { ...l, href: `${CASE_STUDIES_HREF}#general-dynamics` } : l))}
       />
       <InfoAccordion
         items={content.info.items}

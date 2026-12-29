@@ -311,6 +311,24 @@
     "case": "Related reading (case study)"
    }
   },
+  "case-studies": {
+   "page": "case-studies",
+   "sort": 27,
+   "title": "Case Studies",
+   "note": "/resources/case-studies/: the list, then one section per story. First-draft copy (2026-12-29) from the sales decks; General Dynamics is named, the other customers stay anonymous.",
+   "sections": {
+    "meta": "Meta",
+    "hero": "Hero (solid) with the list",
+    "labels": "Shared labels and links",
+    "floor-loads": "1 · Loose floor loads (Ty-Gard)",
+    "coffee": "2 · Coffee to retail (Ty-Gard)",
+    "intermodal": "3 · Back to intermodal (Ty-Gard)",
+    "damage-rate": "4 · High-volume shipping (Shock-Gard)",
+    "general-dynamics": "5 · General Dynamics (Shock-Gard)",
+    "brewery": "6 · Beer by rail (Shock-Gard)",
+    "planner": "Load Planner"
+   }
+  },
   "modes-of-transportation": {
    "page": "modes",
    "sort": 26,

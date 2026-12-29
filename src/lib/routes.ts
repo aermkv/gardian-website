@@ -14,7 +14,11 @@ export const ROUTES: Record<string, string> = {
   'products/ty-gard-tools': '/products/ty-gard/tools-accessories/',
   'resources/load-planner': '/resources/load-planner/',
   'resources/compliance': '/resources/compliance/',
+  'resources/case-studies': '/resources/case-studies/',
 };
+
+/** Case Studies page (sitemap URL): the list and one section per story, each with its own #id. */
+export const CASE_STUDIES_HREF = '/resources/case-studies/';
 
 /** Compliance page (sitemap URL); also the homepage accordion's Compliance "Learn more". */
 export const COMPLIANCE_HREF = '/resources/compliance/';
