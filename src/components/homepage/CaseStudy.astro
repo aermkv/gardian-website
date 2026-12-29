@@ -1,15 +1,18 @@
 ---
 import GridRules from './GridRules.astro';
 import Icon from './Icon.astro';
+import { CASE_STUDIES_HREF } from '../../lib/routes';
 
 interface Props {
   label: string;
   quoteMain: string;
   quoteAccent: string;
-  links: { id: string; label: string }[];
+  links: { id: string; label: string; href?: string }[];
 }
 
-const { label, quoteMain, quoteAccent, links } = Astro.props;
+const { label, quoteMain, quoteAccent } = Astro.props;
+// "All case studies" always leads to the page; "Read the case study" only where the story exists (its link has an href)
+const links = Astro.props.links.map((l) => ({ ...l, href: l.href ?? (l.id === 'all-case-studies' ? CASE_STUDIES_HREF : undefined) }));
 ---
 
 <section class="band case" aria-labelledby="case-label" data-nav-theme="dark">
@@ -25,7 +28,7 @@ const { label, quoteMain, quoteAccent, links } = Astro.props;
     <ul class="case__links" data-reveal style="--reveal-order: 2">
       {links.map((link) => (
         <li>
-          <a class="case__link" href={`#${link.id}`} data-preview-link>
+          <a class="case__link" href={link.href ?? `#${link.id}`} data-preview-link={link.href ? undefined : ''}>
             <span class="hover-weight" data-text={link.label}>{link.label}</span>
             <Icon name="arrow" class="case__arrow" />
           </a>

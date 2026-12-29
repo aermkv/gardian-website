@@ -38,6 +38,8 @@ const trail = [{ label: 'Home', href: homeHref }, ...crumbs];
           <svg viewBox="0 0 25 21" aria-hidden="true"><path d="M1 10.5H23M14 1.5L23 10.5L14 19.5" /></svg>
         </a>
       )}
+      {/* a page's index in place of the call to action, e.g. the list of case studies */}
+      <slot name="index" />
     </div>
     <h1 class="solid__heading" id="solid-heading">{heading}</h1>
     <BreadcrumbJsonLd crumbs={crumbs} homeHref={homeHref} />

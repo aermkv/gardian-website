@@ -1,0 +1,410 @@
+---
+import '../../../styles/tokens.css';
+import '../../../styles/base.css';
+import '../../../styles/screens.css';
+import '../../../styles/type-scale.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AssistantChat from '../../../components/homepage/AssistantChat.astro';
+import MegaMenu from '../../../components/homepage/MegaMenu.astro';
+import PinnedMenu from '../../../components/homepage/PinnedMenu.astro';
+import SiteFooter from '../../../components/homepage/SiteFooter.astro';
+import ContactBlock from '../../../components/homepage/ContactBlock.astro';
+import SolidHero from '../../../components/SolidHero.astro';
+import Slide from '../../../components/editorial/Slide.astro';
+import SlideCounter from '../../../components/editorial/SlideCounter.astro';
+import { getHomepage, getTexts } from '../../../lib/content';
+import { homepageUiKeys } from '../../../lib/homepage-ui';
+import { assetVersions } from '../../../lib/asset-versions';
+import { VERSION_D_HOME, VERSION_D_ROUTES } from '../../../lib/routes';
+import { copy } from '../../../lib/cms';
+const T = copy('case-studies');
+
+// Case Studies, /resources/case-studies/ (sitemap URL). Anton 2026-12-29: an intro with the list of case studies, then a
+// section for each one. The list sits in the solid hero, its lines on the hero's own grid rules; every story is one
+// editorial slide: photo, headline, the result as a figure, then challenge / solution / result.
+// General Dynamics is named (Anton 2026-12-29), the other customers stay anonymous; order values and savings are left out. The pictures show Gardian products on comparable
+// loads, not the customers' own.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+const headerLabels = {
+  homeLink: ui['home-link'],
+  menuOpen: ui['menu-open'],
+  menuClose: ui['menu-close'],
+  mainNavigation: ui['main-navigation'],
+};
+const rowLabels = [
+  T('labels.challenge', 'Challenge', { label: 'Row: challenge' }),
+  T('labels.solution', 'Solution', { label: 'Row: solution' }),
+  T('labels.result', 'Result', { label: 'Row: result' }),
+];
+const tyGard = { label: T('labels.ty-gard-link', 'Explore Ty-Gard®', { label: 'Link: Ty-Gard' }), href: '/products/ty-gard/' };
+const shockGard = { label: T('labels.shock-gard-link', 'Explore Shock-Gard®', { label: 'Link: Shock-Gard' }), href: '/products/shock-gard/' };
+
+// Ty-Gard® leads, Shock-Gard® follows.
+const cases = [
+  {
+    id: 'floor-loads',
+    short: T('floor-loads.short', 'Loose floor loads', { label: 'Name in the list' }),
+    product: T('floor-loads.product', 'Ty-Gard®', { label: 'Product in the list' }),
+    caption: T('floor-loads.caption', 'Ty-Gard® · Floor loads', { label: 'Caption' }),
+    heading: T('floor-loads.heading', 'Load failures, down to zero', { label: 'Heading' }),
+    figure: T('floor-loads.figure', '80+ → 0', { label: 'Figure' }),
+    unit: T('floor-loads.unit', 'load failures a week', { label: 'Figure: unit' }),
+    rows: [
+      T('floor-loads.challenge', 'A shipper sending out an estimated 12,000 loads a week saw more than 80 of its floor loads fail in the worst weeks.', { label: 'Challenge' }),
+      T('floor-loads.solution', 'Ty-Gard® was rolled out across the whole network over eight weeks.', { label: 'Solution' }),
+      T('floor-loads.result', 'After the rollout, weekly failures dropped to zero.', { label: 'Result' }),
+    ],
+    image: { src: '/images/case-studies/floor-loads.jpg', alt: T('floor-loads.alt', 'Trailer cut open to show floor-loaded boxes held in place by Ty-Gard® bands', { hidden: true, label: 'Image description' }) },
+    link: tyGard,
+  },
+  {
+    id: 'coffee',
+    short: T('coffee.short', 'Coffee to retail', { label: 'Name in the list' }),
+    product: T('coffee.product', 'Ty-Gard®', { label: 'Product in the list' }),
+    caption: T('coffee.caption', 'Ty-Gard® · Food & Beverage', { label: 'Caption' }),
+    heading: T('coffee.heading', 'No more rejected loads', { label: 'Heading' }),
+    figure: T('coffee.figure', '30%+ → 0', { label: 'Figure' }),
+    unit: T('coffee.unit', 'of loads rejected on delivery', { label: 'Figure: unit' }),
+    rows: [
+      T('coffee.challenge', 'A major retailer was turning away more than 30% of a coffee shipper’s loads because of load shift and damage.', { label: 'Challenge' }),
+      T('coffee.solution', 'The shipper began securing its loads to that retailer with Ty-Gard®.', { label: 'Solution' }),
+      T('coffee.result', 'Rejections went to zero, and the shipper went on to use Ty-Gard® for all its shipments.', { label: 'Result' }),
+    ],
+    image: { src: '/images/case-studies/pallets.jpg', alt: T('coffee.alt', 'Palletized boxes in a trailer, held by Ty-Gard® bands and sealed with Ty-Patch®', { hidden: true, label: 'Image description' }) },
+    link: tyGard,
+  },
+  {
+    id: 'intermodal',
+    short: T('intermodal.short', 'Back to intermodal', { label: 'Name in the list' }),
+    product: T('intermodal.product', 'Ty-Gard®', { label: 'Product in the list' }),
+    caption: T('intermodal.caption', 'Ty-Gard® · Intermodal', { label: 'Caption' }),
+    heading: T('intermodal.heading', 'Back on the rails, at lower cost', { label: 'Heading' }),
+    figure: T('intermodal.figure', '20%+', { label: 'Figure' }),
+    unit: T('intermodal.unit', 'lower transportation cost', { label: 'Figure: unit' }),
+    rows: [
+      T('intermodal.challenge', 'Damage rates above 10% had made a shipper give up on intermodal rail.', { label: 'Challenge' }),
+      T('intermodal.solution', 'With its loads secured by Ty-Gard®, the shipper could go back to intermodal.', { label: 'Solution' }),
+      T('intermodal.result', 'The switch cut its transportation cost by more than 20%.', { label: 'Result' }),
+    ],
+    image: { src: '/images/case-studies/intermodal.jpg', alt: T('intermodal.alt', 'Inside a container: a load held at the far end by a Ty-Gard® band sealed with Ty-Patch®', { hidden: true, label: 'Image description' }) },
+    link: tyGard,
+  },
+  {
+    id: 'damage-rate',
+    short: T('damage-rate.short', 'High-volume shipping', { label: 'Name in the list' }),
+    product: T('damage-rate.product', 'Shock-Gard®', { label: 'Product in the list' }),
+    caption: T('damage-rate.caption', 'Shock-Gard® · High-volume shipping', { label: 'Caption' }),
+    heading: T('damage-rate.heading', 'Damage cut across 150,000 shipments a year', { label: 'Heading' }),
+    figure: T('damage-rate.figure', '8% → 0.2%', { label: 'Figure' }),
+    unit: T('damage-rate.unit', 'damage rate, as reported by the customer', { label: 'Figure: unit' }),
+    rows: [
+      T('damage-rate.challenge', 'One of the largest shippers in the US was seeing damage on 8% of its shipments.', { label: 'Challenge' }),
+      T('damage-rate.solution', 'It put Shock-Gard® to work across 150,000 shipments a year.', { label: 'Solution' }),
+      T('damage-rate.result', 'The damage rate fell to 0.2%.', { label: 'Result' }),
+    ],
+    image: { src: '/images/case-studies/railcar.jpg', alt: T('damage-rate.alt', 'Two people fitting Shock-Gard® panels between pallets in a railcar', { hidden: true, label: 'Image description' }) },
+    link: shockGard,
+  },
+  {
+    id: 'general-dynamics',
+    short: T('general-dynamics.short', 'General Dynamics', { label: 'Name in the list' }),
+    product: T('general-dynamics.product', 'Shock-Gard®', { label: 'Product in the list' }),
+    caption: T('general-dynamics.caption', 'Shock-Gard® · Defense', { label: 'Caption' }),
+    heading: T('general-dynamics.heading', 'From the road back to the railroad', { label: 'Heading' }),
+    figure: T('general-dynamics.figure', '1 = 4', { label: 'Figure' }),
+    unit: T('general-dynamics.unit', 'one railcar carries as much as four road trailers', { label: 'Figure: unit' }),
+    rows: [
+      T('general-dynamics.challenge', 'Damage by rail was pushing artillery projectiles onto the road, at a higher cost and with less throughput.', { label: 'Challenge' }),
+      T('general-dynamics.solution', 'General Dynamics put Shock-Gard® on trial to secure 155mm howitzer projectiles in railcars.', { label: 'Solution' }),
+      T('general-dynamics.result', 'Shock-Gard® completed the trials with perfect results. General Dynamics has called the project a win-win.', { label: 'Result' }),
+    ],
+    image: { src: '/images/case-studies/defense.jpg', alt: T('general-dynamics.alt', 'Rows of palletized artillery projectiles outside a warehouse', { hidden: true, label: 'Image description' }) },
+    link: shockGard,
+  },
+  {
+    id: 'brewery',
+    short: T('brewery.short', 'Beer by rail', { label: 'Name in the list' }),
+    product: T('brewery.product', 'Shock-Gard®', { label: 'Product in the list' }),
+    caption: T('brewery.caption', 'Shock-Gard® · Reusable panel pool', { label: 'Caption' }),
+    heading: T('brewery.heading', 'Five years in a closed loop', { label: 'Heading' }),
+    figure: T('brewery.figure', '200,000', { label: 'Figure' }),
+    unit: T('brewery.unit', 'reusable panels in the pool, approximately', { label: 'Figure: unit' }),
+    rows: [
+      T('brewery.challenge', 'A brewer ships from two breweries to 40 receivers, and every panel that protects a load has to find its way back.', { label: 'Challenge' }),
+      T('brewery.solution', 'Shock-Gard® panels return through four consolidation centers, with maintenance when they need it.', { label: 'Solution' }),
+      T('brewery.result', 'Five years of successful operation, with significantly less damage.', { label: 'Result' }),
+    ],
+    image: { src: '/images/case-studies/kegs.jpg', alt: T('brewery.alt', 'Rendering: kegs in a railcar, braced by Shock-Gard® panels', { hidden: true, label: 'Image description' }) },
+    link: shockGard,
+  },
+];
+---
+
+<BaseLayout
+  title={T('meta.title', 'Case Studies | Gardian', { hidden: true, label: 'Page title' })}
+  description={T('meta.description', 'How shippers cut damage, rejected loads and cost with Ty-Gard® and Shock-Gard®: six case studies by road, rail and intermodal.', { hidden: true, label: 'Meta description' })}
+  locale={locale}
+  noindex
+>
+  <div class="site-root cases" data-homepage data-variant="c" data-screens data-type-scale data-captions data-version-d data-smooth data-preview-notice={ui['preview-link-notice']}>
+    <div class="page">
+      <div class="site">
+        <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
+        <SolidHero
+          heading={T('hero.heading', 'Case studies', { label: 'Heading' })}
+          text={T('hero.text', 'Fewer failed loads, fewer rejections, less damage. See what changed for shippers who secured their cargo with Ty-Gard® and Shock-Gard®.', { label: 'Text' })}
+          crumbs={[{ label: T('hero.crumb', 'Case Studies', { label: 'Breadcrumb' }) }]}
+          nav={content.nav}
+          labels={headerLabels}
+          homeHref={VERSION_D_HOME}
+        >
+          <ol class="case-index" slot="index">
+            {cases.map((c, i) => (
+              <li>
+                <a class="case-index__row" href={`#${c.id}`}>
+                  <span class="case-index__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="case-index__name hover-weight" data-text={c.short}>{c.short}</span>
+                  <span class="case-index__product">{c.product}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </SolidHero>
+        <main id="main">
+          {cases.map((c, i) => (
+            <Slide
+              id={c.id}
+              short={c.short}
+              n={i + 1}
+              total={cases.length}
+              side={i % 2 ? 'right' : 'left'}
+              media="image"
+              image={c.image}
+              caption={c.caption}
+              heading={c.heading}
+              link={c.link}
+            >
+              <div class="story" slot="after">
+                <p class="story__figure"><strong>{c.figure}</strong> <span>{c.unit}</span></p>
+                <dl class="story__rows">
+                  {c.rows.map((text, r) => (
+                    <div>
+                      <dt>{rowLabels[r]}</dt>
+                      <dd>{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </Slide>
+          ))}
+          <ContactBlock
+            heading={T('planner.heading', 'Ready for your own success story? Start with your load.', { label: 'Heading' })}
+            links={content.contact.links}
+            border={1}
+            bottom={127}
+            variant="c"
+            headline
+          />
+        </main>
+        <SiteFooter
+          footer={content.footer}
+          homeHref={VERSION_D_HOME}
+          routes={VERSION_D_ROUTES}
+          labels={{ homeLink: ui['home-link'], footerNavigation: ui['footer-navigation'], legalNavigation: ui['legal-navigation'] }}
+        />
+      </div>
+    </div>
+    <SlideCounter
+      items={cases}
+      label={T('labels.counter', 'Case studies', { hidden: true, label: 'Slide counter (screen readers)' })}
+      topLabel={T('labels.top', 'All case studies', { label: 'Slide counter: top' })}
+    />
+    <MegaMenu
+      tagline={content.footer.tagline}
+      columns={content.footer.columns}
+      assistant={content.assistant}
+      homeHref={VERSION_D_HOME}
+      routes={VERSION_D_ROUTES}
+      labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
+    />
+    <PinnedMenu nav={content.nav} labels={headerLabels} homeHref={VERSION_D_HOME} />
+  </div>
+  <AssistantChat
+    content={content.chat}
+    messages={{
+      demoNotice: ui['assistant-demo-notice'],
+      selectedLabel: ui['assistant-selected-label'],
+      previewNotice: ui['preview-link-notice'],
+    }}
+  />
+  <script type="application/json" id="asset-versions" set:html={JSON.stringify(assetVersions())} />
+  <script src="../../../scripts/homepage/index.ts"></script>
+  <script>
+    import { initEditorial } from '../../../scripts/editorial';
+    initEditorial();
+  </script>
+</BaseLayout>
+
+<style>
+  /* ---- the list, in the hero ---- */
+  .case-index {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: 100%;
+  }
+  .case-index li {
+    border-top: 1px solid rgba(161, 134, 194, 0.35);
+  }
+  .case-index li:last-child {
+    border-bottom: 1px solid rgba(161, 134, 194, 0.35);
+  }
+  .case-index__row {
+    --hover-weight: 600;
+    display: grid;
+    align-items: center;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+    line-height: 1.25;
+  }
+  .case-index__n {
+    font-family: var(--font-mono);
+    color: var(--color-lilac);
+  }
+  .case-index__name {
+    font-weight: var(--weight-light);
+  }
+  .case-index__product {
+    justify-self: end;
+    font-weight: 600;
+    color: var(--color-lilac);
+  }
+
+  /* the slide counter crosses the photos here: its marks get a ground of their own once the hero is behind */
+  .cases :global(.scount:not(:has(.scount__mark--top[aria-current])) .scount__mark:not([aria-current])) {
+    background: rgba(250, 250, 250, 0.85);
+  }
+  .cases :global(.scount[data-theme='dark']:not(:has(.scount__mark--top[aria-current])) .scount__mark:not([aria-current])) {
+    background: rgba(32, 32, 32, 0.7);
+  }
+
+  /* ---- a story: the figure, then three ruled rows ---- */
+  .story {
+    display: flex;
+    flex-direction: column;
+  }
+  .story__figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .story__figure strong {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+  .story__figure span {
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--slide-soft);
+  }
+  .story__rows {
+    margin: 0;
+  }
+  .story__rows div {
+    display: grid;
+    border-top: 1px solid var(--slide-line);
+  }
+  .story__rows dt {
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--slide-soft);
+  }
+  .story__rows dd {
+    margin: 0;
+    font-weight: var(--weight-light);
+    line-height: 1.4;
+  }
+
+  @media (min-width: 1024px) {
+    /* six rows of 67.67, so that every third line lands on the hero's rules at y 553 and 756 */
+    .case-index {
+      position: absolute;
+      left: 0;
+      top: calc(417.67 * var(--u) - 296 * var(--u) + 1cap);
+      width: calc(512 * var(--u));
+    }
+    .case-index li {
+      box-sizing: border-box;
+      height: calc(67.667 * var(--u));
+    }
+    .case-index__row {
+      grid-template-columns: calc(112 * var(--u)) 1fr auto;
+    }
+    .case-index__name {
+      font-size: calc(20 * var(--u));
+    }
+    .case-index__n,
+    .case-index__product {
+      font-size: calc(13 * var(--u));
+    }
+    .story {
+      gap: calc(28 * var(--u));
+    }
+    .story__figure strong {
+      font-size: calc(61 * var(--u));
+    }
+    .story__figure span,
+    .story__rows dt {
+      font-size: calc(13 * var(--u));
+    }
+    .story__rows div {
+      grid-template-columns: calc(100 * var(--u)) 1fr;
+      padding-block: calc(14 * var(--u));
+    }
+    .story__rows dt {
+      padding-top: calc(1.5 * var(--u));
+    }
+    .story__rows dd {
+      font-size: calc(16 * var(--u));
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .case-index {
+      margin-top: 10px;
+    }
+    .case-index__row {
+      grid-template-columns: 44px 1fr auto;
+      min-height: 52px;
+    }
+    .case-index__name {
+      font-size: 17px;
+    }
+    .case-index__n,
+    .case-index__product {
+      font-size: 13px;
+    }
+    .story {
+      gap: 20px;
+    }
+    .story__figure strong {
+      font-size: 48px;
+    }
+    .story__figure span,
+    .story__rows dt {
+      font-size: 13px;
+    }
+    .story__rows div {
+      gap: 4px;
+      padding-block: 14px;
+    }
+    .story__rows dd {
+      font-size: 16px;
+    }
+  }
+</style>
