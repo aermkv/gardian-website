@@ -31,6 +31,12 @@ interface Props {
    */
   intro?: { heading: string; text: string; link?: string };
   /**
+   * Anchor frames (version F, Anton 2026-12-29): the frame number that shows each step finished, one per step. Where
+   * the page scrolls freely, the section then glides on to the nearest of these whenever scrolling stops, so it never
+   * rests between two steps. Pages with section stepping (D, E) have their own rests in scroll-steps.ts; leave it out.
+   */
+  anchors?: number[];
+  /**
    * The page opens here (no hero, Figma 1604:1690): the intro screen carries the site menu, in the hero card's
    * place, and the heading is the page's h1. The menu leaves with the copy; the pinned bar then takes over.
    */
@@ -40,7 +46,7 @@ interface Props {
   };
 }
 
-const { base, intro, header } = Astro.props;
+const { base, intro, header, anchors } = Astro.props;
 const first = !!(intro && header);
 // The intro's horizontal rules: under the copy and the heading; opening the page, also under the menu and lower down.
 const introRules = first ? [96, 296, 553, 756] : [256, 512];
@@ -67,10 +73,15 @@ const STEPS = [
   { n: '03', title: T('assembly.s3-title', 'Tension', { label: 'Step 3: title' }), text: T('assembly.s3', 'Tension the Ty-Gard® bands with our lightweight alloy tensioning tool.', { label: 'Step 3' }), from: 0.55, to: 0.71 },
   { n: '04', title: T('assembly.s4-title', 'Secure', { label: 'Step 4: title' }), text: T('assembly.s4', 'Apply Ty-Patch® to secure your load.', { label: 'Step 4' }), from: 0.71, to: 1.01 },
 ];
+// With anchor frames, each step runs up to its own frame, so its caption is lit at rest.
+if (anchors) {
+  const end = (i: number) => (i < 0 ? 0 : i === STEPS.length - 1 ? 1.01 : (anchors[i]! - 0.5) / (count - 1));
+  STEPS.forEach((s, i) => { s.from = end(i - 1); s.to = end(i); });
+}
 ---
 
 {count > 0 && (
-<section class:list={['asm', { 'asm--intro': intro, 'asm--first': first }]} id={first ? 'top' : undefined} data-nav-theme="dark" data-assembly data-frames-base={base} data-frames-count={count} data-intro-portion={INTRO_PORTION} aria-labelledby="asm-heading">
+<section class:list={['asm', { 'asm--intro': intro, 'asm--first': first }]} id={first ? 'top' : undefined} data-nav-theme="dark" data-assembly data-frames-base={base} data-frames-count={count} data-intro-portion={INTRO_PORTION} data-asm-anchors={anchors?.join(',')} aria-labelledby="asm-heading">
   <div class="asm__sticky">
     {intro && <div class="asm__flat" aria-hidden="true"></div>}
     {intro && (

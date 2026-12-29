@@ -13,6 +13,7 @@
  * - The intro's "explore products" link ([data-asm-explore]) jumps to where the first step's animation completes.
  *   It asks scroll-steps.ts to make the move (event 'scrollsteps:goto', so it eases like any other step) and
  *   falls back to a smooth scroll where section stepping is off.
+ * - With anchor frames (data-asm-anchors), the page never rests between two steps: see settleOnAnchors below.
  */
 export function initAssemblyScroll(): void {
   document.querySelectorAll<HTMLElement>('[data-assembly]').forEach(setup);
@@ -203,4 +204,88 @@ function setup(root: HTMLElement): void {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   update();
+
+  const anchors = (root.dataset.asmAnchors ?? '').split(',').filter(Boolean).map((n) => (Number(n) - 1) / (count - 1));
+  if (anchors.length) {
+    settleOnAnchors(root, anchors.map((q) => intro + (1 - intro) * q), () => {
+      // Held between two steps (a finger on the screen, the scrollbar): one whole frame, never two blended ones.
+      wanted = Math.round(wanted);
+      draw(wanted);
+    });
+  }
+}
+
+/**
+ * Where the page scrolls freely: once scrolling has stopped inside the pinned section, glide on to an anchor (a point
+ * where a step is finished; the section's top, before the first step, is one too). It carries on in the direction of
+ * the scroll, so a small gesture plays the rest of the step; a slip of a few percent past an anchor goes back to it.
+ * Any new input takes over at once.
+ */
+function settleOnAnchors(root: HTMLElement, fractions: number[], onHold: () => void): void {
+  const IDLE = 160, SLIP = 0.06;
+  let timer = 0, anim = 0, dir = 0, last = window.scrollY, gliding = false, target = 0, touching = false, dragging = false;
+  const wait = () => { clearTimeout(timer); timer = window.setTimeout(settle, IDLE); };
+  const stop = () => { cancelAnimationFrame(anim); gliding = false; };
+
+  function settle(): void {
+    if (gliding) return;
+    const span = root.offsetHeight - window.innerHeight;
+    const top = root.getBoundingClientRect().top + window.scrollY;
+    const y = window.scrollY;
+    if (span <= 0 || y <= top || y >= top + span) return;
+    if (touching || dragging) { onHold(); return; }
+    const stops = [0, ...fractions].map((f) => Math.round(top + span * f));
+    let i = 0;
+    while (i < stops.length - 2 && stops[i + 1]! <= y) i++;
+    const a = stops[i]!, b = stops[i + 1]!, t = (y - a) / (b - a);
+    const to = dir > 0 ? (t < SLIP ? a : b) : dir < 0 ? (t > 1 - SLIP ? b : a) : t < 0.5 ? a : b;
+    dir = 0;
+    if (Math.abs(to - y) < 1.5) { onHold(); return; }
+    glide(y, to);
+  }
+
+  function glide(from: number, to: number): void {
+    gliding = true;
+    target = to;
+    const dur = Math.min(1200, 450 + (Math.abs(to - from) / window.innerHeight) * 550);
+    const t0 = performance.now();
+    const run = (now: number) => {
+      const f = Math.min(1, Math.max(0, (now - t0) / dur));
+      const e = f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
+      window.scrollTo({ top: from + (to - from) * e, behavior: 'instant' });
+      if (f < 1) anim = requestAnimationFrame(run);
+      else gliding = false;
+    };
+    anim = requestAnimationFrame(run);
+  }
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (!gliding && y !== last) dir = Math.sign(y - last);
+    last = y;
+    if (!gliding) wait();
+  }, { passive: true });
+  window.addEventListener('resize', wait);
+  window.addEventListener('wheel', (e) => {
+    // the tail of a trackpad swipe is small and runs the same way; anything else is a new gesture
+    const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+    if (gliding && dy) {
+      const way = Math.sign(target - window.scrollY);
+      if (Math.sign(dy) !== way || Math.abs(dy) > 30) { stop(); wait(); }
+    }
+  }, { passive: true });
+  window.addEventListener('touchstart', () => { touching = true; stop(); wait(); }, { passive: true });
+  const release = (e: TouchEvent) => { touching = e.touches.length > 0; wait(); };
+  window.addEventListener('touchend', release, { passive: true });
+  window.addEventListener('touchcancel', release, { passive: true });
+  window.addEventListener('keydown', () => { if (gliding) { stop(); wait(); } });
+  window.addEventListener('mousedown', (e) => {
+    stop();
+    dragging = e.clientX >= document.documentElement.clientWidth;
+    wait();
+  });
+  // a scrollbar drag sends no mouseup of its own everywhere; the next move without a button ends it
+  const dropped = (e: MouseEvent) => { if (dragging && !(e.buttons & 1)) { dragging = false; wait(); } };
+  window.addEventListener('mouseup', dropped);
+  window.addEventListener('mousemove', dropped);
 }
