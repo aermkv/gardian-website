@@ -21,7 +21,7 @@ interface Props {
   ui: Record<HomepageUiKey, string>;
   /** false: the header scrolls away, for a page with its own sticky row of tabs. */
   stickyHeader?: boolean;
-  /** The header lies on the opening photo: G mark, outlined button; it leaves on the way down and is back on the way up. */
+  /** The header lies on the opening photo: G mark, outlined button; it stays put and turns to glass once the page scrolls. */
   overlayHeader?: boolean;
 }
 const { content, ui, stickyHeader = true, overlayHeader = false } = Astro.props;
@@ -129,21 +129,18 @@ const planner = content.footer.columns.find((c) => c.id === 'resources')?.links.
 </script>
 <script src="../../scripts/homepage/index.ts"></script>
 <script>
-  // The header on the photo: gone while scrolling down, back on the way up; without a ground over [data-f-over] sections.
+  // The header stays in place (Anton 2026-12-29), clear at the top of the page, then the glass of the pinned bar in
+  // versions D and E: dark glass over the film and the assembly scroll, the page's own tone elsewhere.
   const header = document.querySelector<HTMLElement>('[data-f-header]');
   if (header) {
-    const over = Array.from(document.querySelectorAll<HTMLElement>('[data-f-over], [data-assembly]'));
-    let last = scrollY;
+    const dark = Array.from(document.querySelectorAll<HTMLElement>('[data-f-over], [data-assembly]'));
     const update = () => {
-      const y = Math.max(0, scrollY);
       const line = header.offsetHeight / 2;
-      header.toggleAttribute('data-solid', !over.some((el) => {
+      const over = dark.some((el) => {
         const r = el.getBoundingClientRect();
         return r.top <= line && r.bottom > line;
-      }));
-      if (y < header.offsetHeight) header.removeAttribute('data-gone');
-      else if (Math.abs(y - last) > 4) header.toggleAttribute('data-gone', y > last);
-      last = y;
+      });
+      header.dataset.glass = scrollY < 8 ? 'off' : over ? 'dark' : 'page';
     };
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
