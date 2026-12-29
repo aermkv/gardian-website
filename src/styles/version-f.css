@@ -879,6 +879,9 @@
 
 /* ---- phones and tablets ---- */
 @media (max-width: 1023.98px) {
+  .f-open__image {
+    object-position: 38% 50%; /* the cab and the name on the trailer */
+  }
   .f-open__text {
     grid-template-columns: 1fr;
     gap: 16px;
