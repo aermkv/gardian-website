@@ -13,6 +13,7 @@
   --f-ink: var(--color-ink);
   --f-ink-2: var(--color-ink-muted);
   --f-line: rgba(32, 32, 32, 0.16);
+  --f-band: #fafafa;
   --f-pill: #e8e8e8;
   --f-accent: var(--color-indigo);
   --f-on-accent: #fff;
@@ -29,6 +30,7 @@
   --f-ink: #fafafa;
   --f-ink-2: #b8b4bf;
   --f-line: rgba(250, 250, 250, 0.2);
+  --f-band: #2b2b30;
   --f-pill: #3a3a40;
   --f-accent: var(--color-lilac);
   --f-on-accent: #202020;
@@ -160,6 +162,37 @@
   height: 24px;
 }
 
+/* on the opening photo: clear, in white; elsewhere it takes the page's ground */
+.f-header--over {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  background: none;
+  color: #fafafa;
+  transition: transform 0.35s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.f-header--over[data-solid] {
+  background: var(--f-bg);
+  color: var(--f-ink);
+}
+.f-header--over[data-gone]:not(:focus-within) {
+  transform: translateY(-100%);
+}
+.f .f-header--over .f-header__mark {
+  width: 21px;
+  height: 37px;
+}
+.f .f-header--over:not([data-solid]) :is(a, button):is(:hover, :focus-visible) {
+  color: var(--color-lilac);
+}
+.f-btn--line {
+  border: 1px solid currentColor;
+  background: none;
+}
+.f a.f-btn--line:is(:hover, :focus-visible) {
+  background: none;
+}
+
 /* ---- sticky product row ---- */
 .f-sub {
   background: var(--f-bg);
@@ -240,13 +273,82 @@
   margin: 0;
 }
 
+/* ---- opening: the photo, then the headline on its own band, together one screen ---- */
+.f-open {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.f-open__image {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 360px;
+  object-fit: cover;
+}
+/* a light shade under the menu: its right end can lie on the boxes */
+.f-open::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 140px;
+  background: linear-gradient(rgba(20, 18, 32, 0.45), rgba(20, 18, 32, 0));
+  pointer-events: none;
+}
+.f-open__band {
+  background: var(--f-band);
+}
+.f-open__text {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px 32px;
+  align-content: center;
+  min-height: 300px;
+  padding-block: 23px 40px;
+}
+.f-open__text .f-big {
+  max-width: 8.2em;
+}
+.f-open__text .f-heading {
+  align-self: end;
+  max-width: 10em;
+  padding-bottom: 0.5em;
+  text-align: right;
+}
+/* the link stays level with the first line, clear of the assistant's bar in the corner */
+.f-open__text .f-link {
+  align-self: start;
+  justify-self: end;
+  margin-top: -4px;
+}
+
+/* ---- one screen each ---- */
+@media (min-width: 1024px) {
+  .f-full {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding-block: 24px;
+  }
+  .f-full.f-split {
+    display: grid;
+    align-items: center;
+    align-content: center;
+  }
+  .f-full.f-case {
+    justify-content: flex-start;
+    padding-top: 90px;
+  }
+}
+
 /* ---- 3D stage ---- */
 .f-stage {
   margin-top: 40px;
 }
 .f-stage__view {
   position: relative;
-  height: clamp(460px, 54vw, 800px);
+  height: clamp(440px, 66.7svh, 800px);
   overflow: hidden;
   background: var(--f-soft);
 }
@@ -258,7 +360,7 @@
   display: flex;
   padding: 3px;
   border-radius: 999px;
-  background: var(--f-bg);
+  border: 1px solid var(--f-ink);
   transform: translateX(-50%);
 }
 .f-tabs__tab {
@@ -268,8 +370,8 @@
   white-space: nowrap;
 }
 .f-tabs__tab[aria-pressed='true'] {
-  background: var(--f-accent);
-  color: var(--f-on-accent);
+  background: var(--f-ink);
+  color: var(--f-bg);
 }
 .f-stage__figure {
   position: absolute;
@@ -384,8 +486,7 @@
 }
 
 /* ---- halves: a heading and its list ---- */
-.f-split,
-.f-steps {
+.f-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 48px clamp(24px, 4vw, 72px);
@@ -406,7 +507,7 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
 }
-:is(.f-facts, .f-steps__list, .f-rows, .f-links) > li {
+:is(.f-facts, .f-rows, .f-links) > li {
   border-bottom: 1px solid var(--f-line);
 }
 .f-facts > li {
@@ -415,7 +516,7 @@
 .f-facts > li:first-child {
   padding-top: 0;
 }
-:is(.f-facts, .f-steps__list) .f-text {
+.f-facts .f-text {
   margin-top: 12px;
 }
 .f-rows {
@@ -467,45 +568,6 @@
   border: solid currentColor;
   border-width: 1px 1px 0 0;
   transform: translateY(-50%) rotate(45deg);
-}
-
-/* ---- the four steps ---- */
-.f-steps__side {
-  position: sticky;
-  top: 72px;
-  display: flex;
-  flex-direction: column;
-  height: calc(100vh - 72px);
-  padding-top: 24px;
-}
-.f-steps__canvas {
-  flex: 1;
-  width: 100%;
-  min-height: 0;
-  object-fit: contain;
-}
-.f-steps__list {
-  margin: 0;
-  padding: 24px 0 0;
-  list-style: none;
-}
-.f-steps__list > li {
-  min-height: 62vh;
-  padding-block: 40px;
-}
-.f-steps__list > li:first-child {
-  padding-top: 0;
-}
-.f-steps__list > li:last-child {
-  border-bottom: 0;
-}
-.js .f-steps__list > li > * {
-  transition: opacity 0.4s ease;
-}
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .js .f-steps__list > li:not([data-on]) > * {
-    opacity: 0.3;
-  }
 }
 
 /* ---- picture cards ---- */
@@ -807,6 +869,18 @@
 
 /* ---- phones and tablets ---- */
 @media (max-width: 1023.98px) {
+  .f-open__text {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-block: 32px 40px;
+  }
+  .f-open__text .f-heading {
+    padding: 0;
+    text-align: left;
+  }
+  .f-open__text .f-link {
+    justify-self: start;
+  }
   .f-header__row {
     grid-template-columns: 1fr auto;
     height: 60px;
@@ -850,7 +924,6 @@
   }
   .f-stage__info,
   .f-split,
-  .f-steps,
   .f-ask,
   .f-footer__top {
     grid-template-columns: 1fr;
@@ -866,21 +939,6 @@
     flex-wrap: wrap;
     gap: 0 14px;
     font-size: 13px;
-  }
-  .f-steps {
-    gap: 0;
-  }
-  .f-steps__side {
-    position: static;
-    height: auto;
-    padding: 0;
-  }
-  .f-steps__canvas {
-    height: auto;
-    margin-block: 24px 0;
-  }
-  .f-steps__list > li {
-    min-height: 0;
   }
   .f-footer__nav {
     grid-template-columns: 1fr 1fr;

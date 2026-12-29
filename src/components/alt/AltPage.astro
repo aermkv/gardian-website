@@ -21,8 +21,10 @@ interface Props {
   ui: Record<HomepageUiKey, string>;
   /** false: the header scrolls away, for a page with its own sticky row of tabs. */
   stickyHeader?: boolean;
+  /** The header lies on the opening photo: G mark, outlined button; it leaves on the way down and is back on the way up. */
+  overlayHeader?: boolean;
 }
-const { content, ui, stickyHeader = true } = Astro.props;
+const { content, ui, stickyHeader = true, overlayHeader = false } = Astro.props;
 const SH = copy('shared');
 const routes = { ...VERSION_D_ROUTES, 'products/ty-gard': VERSION_F_TY_GARD };
 const contact = content.nav.find((item) => !item.opensMenu);
@@ -31,9 +33,9 @@ const planner = content.footer.columns.find((c) => c.id === 'resources')?.links.
 
 <div class="f" data-homepage data-version-d data-preview-notice={ui['preview-link-notice']}>
   <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
-  <header class:list={['f-header', { 'f-header--sticky': stickyHeader }]}>
+  <header class:list={['f-header', { 'f-header--sticky': stickyHeader && !overlayHeader, 'f-header--over': overlayHeader }]} data-f-header={overlayHeader ? '' : undefined}>
     <div class="f-wrap f-header__row">
-      <a class="f-header__logo" href={VERSION_F_HOME} aria-label={ui['home-link']}><Icon name="logo-wordmark" class="f-header__wordmark" /></a>
+      <a class="f-header__logo" href={VERSION_F_HOME} aria-label={ui['home-link']}>{overlayHeader ? <Icon name="logo-mark" class="f-header__mark" /> : <Icon name="logo-wordmark" class="f-header__wordmark" />}</a>
       <nav class="f-header__nav" aria-label={ui['main-navigation']}>
         {content.nav.filter((item) => item.opensMenu).map((item) => (
           <button class="f-header__link" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-trigger>{item.label}</button>
@@ -41,7 +43,7 @@ const planner = content.footer.columns.find((c) => c.id === 'resources')?.links.
       </nav>
       <div class="f-header__end">
         {contact && <a class="f-header__link f-header__contact" href={`#${contact.id}`} data-preview-link>{contact.label}</a>}
-        {planner && <a class:list={['f-btn', 'f-btn--small', { 'f-btn--accent': stickyHeader }]} href={ROUTES['resources/load-planner']}>{planner.label}</a>}
+        {planner && <a class:list={['f-btn', 'f-btn--small', { 'f-btn--accent': stickyHeader && !overlayHeader, 'f-btn--line': overlayHeader }]} href={ROUTES['resources/load-planner']}>{planner.label}</a>}
         <button class="f-header__burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label={ui['menu-open']} data-menu-trigger data-label-open={ui['menu-open']} data-label-close={ui['menu-close']}><Icon name="menu" /></button>
       </div>
     </div>
@@ -126,3 +128,25 @@ const planner = content.footer.columns.find((c) => c.id === 'resources')?.links.
   })();
 </script>
 <script src="../../scripts/homepage/index.ts"></script>
+<script>
+  // The header on the photo: gone while scrolling down, back on the way up; without a ground over [data-f-over] sections.
+  const header = document.querySelector<HTMLElement>('[data-f-header]');
+  if (header) {
+    const over = Array.from(document.querySelectorAll<HTMLElement>('[data-f-over], [data-assembly]'));
+    let last = scrollY;
+    const update = () => {
+      const y = Math.max(0, scrollY);
+      const line = header.offsetHeight / 2;
+      header.toggleAttribute('data-solid', !over.some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= line && r.bottom > line;
+      }));
+      if (y < header.offsetHeight) header.removeAttribute('data-gone');
+      else if (Math.abs(y - last) > 4) header.toggleAttribute('data-gone', y > last);
+      last = y;
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>
