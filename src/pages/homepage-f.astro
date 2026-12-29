@@ -1,7 +1,7 @@
 ---
 import AltPage from '../components/alt/AltPage.astro';
 import AltStage from '../components/alt/AltStage.astro';
-import AltSteps from '../components/alt/AltSteps.astro';
+import AssemblyScroll from '../components/homepage/AssemblyScroll.astro';
 import Icon from '../components/homepage/Icon.astro';
 import LoadPlanner from '../components/homepage/LoadPlanner.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -12,7 +12,8 @@ import { homepageUiKeys } from '../lib/homepage-ui';
 import { COMPLIANCE_HREF, ROUTES, SUSTAINABILITY_HREF, VERSION_D_ROUTES } from '../lib/routes';
 
 // Homepage version F, "alt-minimal" (trial, Anton 2026-12-28): version D's copy in a plainer layout after the Volvo EX60
-// page. Standalone: it neither reads nor changes the D / E switch. Styles: styles/version-f.css.
+// page, then his Figma edit of 2026-12-29 (file KVVVx65NU6o0NjI28zxGJS, node 1762:974): the photo opens the page under a
+// clear header, the assembly scroll follows, and every section fills one screen. Standalone: it neither reads nor changes the D / E switch. Styles: styles/version-f.css.
 const locale = 'en';
 const content = await getHomepage(locale);
 const ui = await getTexts(locale, homepageUiKeys);
@@ -31,29 +32,27 @@ const infoLinks: Record<string, string> = { sustainability: SUSTAINABILITY_HREF,
 ---
 
 <BaseLayout title={content.title} description={content.description} locale={locale} noindex>
-  <AltPage content={content} ui={ui}>
-    <section class="f-hero">
-      <div class="f-wrap">
-        <div class="f-hero__top">
-          <h1 class="f-display">{HP('hero.heading', 'Cargo protected by technology', { label: 'Heading' })}</h1>
+  <AltPage content={content} ui={ui} overlayHeader>
+    <section class="f-open">
+      <img class="f-open__image" data-f-over src={content.hero.image.src} srcset={`${content.hero.image.src.replace('.jpg', '-1264.jpg')} 1264w, ${content.hero.image.src} 1920w`} sizes="100vw" width="1920" height="1080" alt={content.hero.image.alt} fetchpriority="high" />
+      <div class="f-open__band">
+        <div class="f-wrap f-open__text">
+          <h1 class="f-big">{HP('hero.heading', 'Cargo protected by technology', { label: 'Heading' })}</h1>
           <p class="f-heading">{HP('intro.heading', 'Unmatched results in cargo securement', { label: 'Heading' })}</p>
-        </div>
-        <div class="f-hero__meta">
           <p class="f-text">{content.intro.text}</p>
           <a class="f-link" href="#explore-products">{sentence(bare(content.intro.link.label))}</a>
         </div>
       </div>
-      <img class="f-hero__image" src={content.hero.image.src} srcset={`${content.hero.image.src.replace('.jpg', '-1264.jpg')} 1264w, ${content.hero.image.src} 1920w`} sizes="100vw" width="1920" height="1080" alt={content.hero.image.alt} fetchpriority="high" />
     </section>
 
-    <section class="f-section f-wrap" id="explore-products" aria-labelledby="f-products">
+    <AssemblyScroll base="/sequences/ty-gard-ibc/" />
+
+    <section class="f-section f-full f-wrap" id="explore-products" aria-labelledby="f-products">
       <h2 class="f-heading" id="f-products">{sentence(content.products.heading)}</h2>
       <AltStage products={content.products} />
     </section>
 
-    <AltSteps />
-
-    <section class="f-section f-wrap" aria-labelledby="f-categories">
+    <section class="f-section f-full f-wrap" aria-labelledby="f-categories">
       <h2 class="f-heading" id="f-categories">{sentence(content.categoriesHeading)}</h2>
       <ul class="f-cards">
         {content.categories.map((category) => {
@@ -84,7 +83,7 @@ const infoLinks: Record<string, string> = { sustainability: SUSTAINABILITY_HREF,
       </form>
     </section>
 
-    <section class="f-section f-wrap f-split" aria-labelledby="f-contact">
+    <section class="f-section f-full f-wrap f-split" aria-labelledby="f-contact">
       <div>
         <h2 class="f-heading" id="f-contact">{content.contact.heading}</h2>
         <a class="f-btn" href={ROUTES['resources/load-planner']}>{LP('switch.try', 'Try the', { label: 'Load Planner: link to Pro, light part' })} {LP('switch.pro', 'Load Planner Pro', { label: 'Pro version name' })}</a>
@@ -92,7 +91,7 @@ const infoLinks: Record<string, string> = { sustainability: SUSTAINABILITY_HREF,
       <LoadPlanner />
     </section>
 
-    <section class="f-section f-wrap f-case" aria-labelledby="f-case">
+    <section class="f-section f-full f-wrap f-case" aria-labelledby="f-case">
       <p class="f-label" id="f-case">{content.caseStudy.label}</p>
       <p class="f-quote">{content.caseStudy.quoteMain} <span>{content.caseStudy.quoteAccent}</span></p>
       <div class="f-case__links">
@@ -100,7 +99,7 @@ const infoLinks: Record<string, string> = { sustainability: SUSTAINABILITY_HREF,
       </div>
     </section>
 
-    <section class="f-section f-wrap f-split">
+    <section class="f-section f-full f-wrap f-split">
       <img class="f-split__image" src={content.info.image.src.replace('.jpg', '@2x.jpg')} width="808" height="1056" alt={content.info.image.alt} loading="lazy" decoding="async" />
       <ul class="f-rows">
         {content.info.items.map((item) => (
