@@ -329,3 +329,62 @@
     text-box: trim-start cap alphabetic;
   }
 }
+
+/*
+ * Every headline, caption, breadcrumb and link drawn on a horizontal rule stands on it with its baseline (Anton
+ * 2026-12-29). As above: the first line is trimmed to its cap height and lifted by one cap, so the rule's own y is all
+ * that is needed, whatever the font or the size of the page. New elements on a rule belong here.
+ */
+@supports (text-box: trim-start cap alphabetic) {
+  @media (min-width: 1024px) {
+    :root [data-type-scale] .solid .solid__heading,
+    :root [data-type-scale][data-screens] .hero:not(.hero--full) .hero__heading,
+    :root [data-type-scale] .asm .asm__intro-heading,
+    :root [data-type-scale] :is(.topics__caption, .reg__caption, .agal__caption, .cmp-caption, .vfeat__caption),
+    :root [data-type-scale] .solid .solid__crumbs li,
+    :root [data-type-scale] .case .case__links li {
+      text-box: trim-start cap alphabetic;
+    }
+    /* solid hero: headline on 553, breadcrumb on 756 */
+    :root [data-type-scale] .solid .solid__heading {
+      top: calc(553 * var(--u) - 1cap);
+    }
+    :root [data-type-scale] .solid .solid__crumbs {
+      top: calc(756 * var(--u) - 1cap);
+    }
+    /* case study band: its links on 590 */
+    :root [data-type-scale][data-screens] .case .case__links {
+      top: calc(590 * var(--u) - 1cap);
+    }
+    /* homepage hero: the card's rule at 694 */
+    :root [data-type-scale][data-screens] .hero:not(.hero--full) .hero__heading {
+      top: calc(694 * var(--u) - 1cap);
+    }
+    /* assembly intro: 512, or 553 when the page opens on it */
+    :root [data-type-scale] .asm .asm__intro-heading {
+      top: calc(512 * var(--u) - 1cap);
+    }
+    :root [data-type-scale][data-intro-first] .asm .asm__intro-heading {
+      top: calc(553 * var(--u) - 1cap);
+    }
+    /* section captions on 106 */
+    :root [data-type-scale] :is(.topics__caption, .reg__caption, .agal__caption, .cmp-caption, .vfeat__caption) {
+      top: calc(106 * var(--u) - 1cap);
+    }
+    /* version G-full: its rule hangs from the bottom of the screen, so the last line is trimmed to its baseline */
+    :root [data-type-scale][data-screens] .hero.hero--full .hero__heading {
+      bottom: calc(143 * var(--u) + 1px);
+      text-box: trim-end cap alphabetic;
+    }
+  }
+}
+
+/* "Learn more" (rule at 724) carries its hover weight in a grid of its own, which can't be trimmed, so it is set by measure */
+@media (min-width: 1024px) {
+  :root [data-type-scale][data-screens] .info .info__link {
+    margin-top: calc(1.5 * var(--u));
+  }
+  :root[data-version='e'] [data-type-scale][data-screens] .info .info__link {
+    margin-top: calc(7.5 * var(--u));
+  }
+}
