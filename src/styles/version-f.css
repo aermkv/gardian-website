@@ -162,27 +162,37 @@
   height: 24px;
 }
 
-/* on the opening photo: clear, in white; elsewhere it takes the page's ground */
+/* stays in place: clear and white at the top of the page, then the glass of versions D and E (PinnedMenu.astro) */
 .f-header--over {
+  --f-glass: rgba(250, 250, 250, 0.65);
   position: fixed;
   inset: 0 0 auto;
   z-index: 10;
   background: none;
   color: #fafafa;
-  transition: transform 0.35s ease, background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
-.f-header--over[data-solid] {
-  background: var(--f-bg);
+:root[data-sections='dark'] .f-header--over,
+.f-header--over[data-glass='dark'] {
+  --f-glass: rgba(32, 32, 32, 0.55);
+}
+.f-header--over:is([data-glass='dark'], [data-glass='page']) {
+  background: var(--f-glass);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  backdrop-filter: blur(12px) saturate(1.1);
+  box-shadow: inset 0 -1px 0 var(--f-line);
+}
+.f-header--over[data-glass='dark'] {
+  box-shadow: inset 0 -1px 0 rgba(250, 250, 250, 0.2);
+}
+.f-header--over[data-glass='page'] {
   color: var(--f-ink);
-}
-.f-header--over[data-gone]:not(:focus-within) {
-  transform: translateY(-100%);
 }
 .f .f-header--over .f-header__mark {
   width: 21px;
   height: 37px;
 }
-.f .f-header--over:not([data-solid]) :is(a, button):is(:hover, :focus-visible) {
+.f .f-header--over:not([data-glass='page']) :is(a, button):is(:hover, :focus-visible) {
   color: var(--color-lilac);
 }
 .f-btn--line {
@@ -339,7 +349,22 @@
     flex-direction: column;
     justify-content: center;
     min-height: 100svh;
-    padding-block: 24px;
+    padding-block: 88px 24px; /* the menu bar (64) stays on top */
+  }
+  .f-header--over .f-header__row {
+    height: 64px;
+  }
+  .f-full .f-stage__view {
+    height: clamp(420px, 100svh - 326px, 800px);
+  }
+  .f-full .f-card__image {
+    width: 100%;
+    height: clamp(280px, 100svh - 526px, 30.55vw);
+    aspect-ratio: auto;
+  }
+  .f-full .f-split__image {
+    max-height: calc(100svh - 112px);
+    object-fit: cover;
   }
   .f-full.f-split {
     display: grid;
