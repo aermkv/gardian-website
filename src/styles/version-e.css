@@ -30,6 +30,17 @@
       left: calc(100 * var(--u));
       width: calc(1240 * var(--u));
     }
+    /* The separator stands on the grid line at 520 (Anton 2026-12-29); the rows keep 20 to it on both sides. */
+    .products .products__card::before {
+      width: calc(420 * var(--u) + 1px);
+    }
+    .products__figure {
+      left: calc(420 * var(--u) + 1px);
+    }
+    .products .products__item,
+    .products .products__divider {
+      width: calc(380 * var(--u));
+    }
     .products__controls,
     .products__layers {
       right: calc(20 * var(--u));
@@ -66,6 +77,10 @@
     }
 
     /* the full Load Planner: its step names on the rule, the marker line between the card's edge and the text */
+    /* separators on the grid lines at 320 and 920, inside the card's 1px outline (Anton 2026-12-29) */
+    .lpf {
+      grid-template-columns: calc(220 * var(--u)) minmax(0, 1fr) calc(420 * var(--u) - 1px);
+    }
     .lpf__rail {
       padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)) calc(19 * var(--u));
     }
