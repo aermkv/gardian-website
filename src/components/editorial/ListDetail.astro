@@ -8,6 +8,8 @@ import GridRules from '../homepage/GridRules.astro';
  * /page/#item-id opens that item.
  */
 interface Props {
+  /** Trial layouts for Anton (2026-12-30), styles/list-options.css; without it, the first layout. */
+  layout?: 'a' | 'b' | 'c' | 'd';
   id: string;
   caption: string;
   heading: string;
@@ -24,11 +26,11 @@ interface Props {
   }[];
 }
 
-const { id, caption, heading, items } = Astro.props;
+const { id, caption, heading, items, layout } = Astro.props;
 const headingId = `${id}-heading`;
 ---
 
-<section class="band ldet" id={id} aria-labelledby={headingId} data-list-detail>
+<section class:list={['band', 'ldet', layout && `ldet--${layout}`]} id={id} aria-labelledby={headingId} data-list-detail>
   <div class="frame ldet__frame">
     <GridRules tone="light" hlines={[106]} />
     <p class="ldet__caption">{caption}</p>

@@ -2882,6 +2882,981 @@
   ]
  },
  {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "food-title",
+  "label": "Food & Beverage: title",
+  "text": "Food & Beverage",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 391,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "food",
+  "label": "Food & Beverage",
+  "text": "Cans, cases, kegs and fresh produce, dry or refrigerated, on road and rail.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 392,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "chemicals-title",
+  "label": "Chemicals / Haz Mat: title",
+  "text": "Chemicals / Haz Mat",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 393,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "chemicals",
+  "label": "Chemicals / Haz Mat",
+  "text": "Drums and IBCs held to the container walls, so rows can’t shift or tip.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 394,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "automotive-title",
+  "label": "Automotive: title",
+  "text": "Automotive",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 395,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "automotive",
+  "label": "Automotive",
+  "text": "Racks of components and reusable containers, with the gaps under control.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 396,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "defense-title",
+  "label": "Defense: title",
+  "text": "Defense",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 397,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "defense",
+  "label": "Defense",
+  "text": "Dense, high-value loads that have to stay exactly where they were placed.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 398,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "pharma-title",
+  "label": "Pharmaceuticals: title",
+  "text": "Pharmaceuticals",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 399,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "pharma",
+  "label": "Pharmaceuticals",
+  "text": "Cartons and totes, held in place from dock to door.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 300,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "consumer-title",
+  "label": "Consumer Goods: title",
+  "text": "Consumer Goods",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 301,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "consumer",
+  "label": "Consumer Goods",
+  "text": "Floor-loaded cases, stacked pallets and bags, headed for retail.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 302,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "construction-title",
+  "label": "Construction Materials: title",
+  "text": "Construction Materials",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 303,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "construction",
+  "label": "Construction Materials",
+  "text": "Heavy bags and bulk bags, kept from leaning into the empty space.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 304,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "agriculture-title",
+  "label": "Agriculture: title",
+  "text": "Agriculture",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 305,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "agriculture",
+  "label": "Agriculture",
+  "text": "Produce bins, bulk bags and sacks, from the field to the port.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 306,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "paper-title",
+  "label": "Pulp & Paper: title",
+  "text": "Pulp & Paper",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 307,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "paper",
+  "label": "Pulp & Paper",
+  "text": "Rolls and bales cushioned by reusable panels that protect their edges.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 308,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "learn-more",
+  "label": "Link",
+  "text": "Learn more",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 409,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "food-product",
+  "label": "Food & Beverage: product in the list",
+  "text": "{{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 410,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "food-caption",
+  "label": "Food & Beverage: caption",
+  "text": "Case study · {{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 411,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "food-title",
+  "label": "Food & Beverage: title",
+  "text": "No more rejected loads",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 412,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "food",
+  "label": "Food & Beverage: abstract",
+  "text": "A major retailer was turning away more than 30% of a coffee shipper’s loads because of shift and damage. Once the loads were secured with {{ty-gard}}, rejections went to zero.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 413,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "food-alt",
+  "label": "Food & Beverage: image description",
+  "text": "Palletized boxes in a trailer, held by {{ty-gard}} bands and sealed with {{ty-patch}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 414,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "food-more",
+  "label": "Food & Beverage: second link",
+  "text": "See also: Beer by rail",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 415,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "chemicals-product",
+  "label": "Chemicals / Haz Mat: product in the list",
+  "text": "{{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 416,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "chemicals-caption",
+  "label": "Chemicals / Haz Mat: caption",
+  "text": "Solution · {{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 417,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "chemicals-title",
+  "label": "Chemicals / Haz Mat: title",
+  "text": "Approved for dangerous goods",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 418,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "chemicals",
+  "label": "Chemicals / Haz Mat: abstract",
+  "text": "{{ty-gard}} bands hold drums and IBCs to the walls of the container. {{gardian}} securement is tested and approved for general cargo and dangerous goods on road, rail and ocean.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 419,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "chemicals-alt",
+  "label": "Chemicals / Haz Mat: image description",
+  "text": "Rendering: drums in a container, held to its walls by {{ty-gard}} bands",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 420,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "automotive-product",
+  "label": "Automotive: product in the list",
+  "text": "{{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 421,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "automotive-caption",
+  "label": "Automotive: caption",
+  "text": "Solution · {{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 422,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "automotive-title",
+  "label": "Automotive: title",
+  "text": "Racks that stay put by rail",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 423,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "automotive",
+  "label": "Automotive: abstract",
+  "text": "Reusable {{shock-gard}} panels fill the gaps between racks of components in a boxcar and absorb the impacts along the way.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 424,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "automotive-alt",
+  "label": "Automotive: image description",
+  "text": "Racks of transmissions in a railcar, separated by {{shock-gard}} panels",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 425,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "defense-product",
+  "label": "Defense: product in the list",
+  "text": "{{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 426,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "defense-caption",
+  "label": "Defense: caption",
+  "text": "Case study · {{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 427,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "defense-title",
+  "label": "Defense: title",
+  "text": "From the road back to the railroad",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 428,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "defense",
+  "label": "Defense: abstract",
+  "text": "Damage by rail was pushing artillery projectiles onto the road. General Dynamics put {{shock-gard}} on trial in railcars, and it completed the trials with perfect results.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 429,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "defense-alt",
+  "label": "Defense: image description",
+  "text": "Rows of palletized artillery projectiles outside a warehouse",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 430,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "pharma-product",
+  "label": "Pharmaceuticals: product in the list",
+  "text": "{{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 431,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "pharma-caption",
+  "label": "Pharmaceuticals: caption",
+  "text": "Solution · {{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 432,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "pharma-title",
+  "label": "Pharmaceuticals: title",
+  "text": "Every carton in its place",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 433,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "pharma",
+  "label": "Pharmaceuticals: abstract",
+  "text": "Adhesive-backed {{ty-gard}} bands hold palletized cartons and totes to the walls of the trailer or container, so the load can’t move into the space around it.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 434,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "pharma-alt",
+  "label": "Pharmaceuticals: image description",
+  "text": "Rendering: palletized cartons in a container, secured by {{ty-gard}} and {{ty-patch}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 435,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "consumer-product",
+  "label": "Consumer Goods: product in the list",
+  "text": "{{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 436,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "consumer-caption",
+  "label": "Consumer Goods: caption",
+  "text": "Case study · {{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 437,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "consumer-title",
+  "label": "Consumer Goods: title",
+  "text": "Load failures, down to zero",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 438,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "consumer",
+  "label": "Consumer Goods: abstract",
+  "text": "Cases loaded straight onto the trailer floor are hard to keep in place. One shipper saw more than 80 of its floor loads fail in the worst weeks. With {{ty-gard}} across its network, failures dropped to zero.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 439,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "consumer-alt",
+  "label": "Consumer Goods: image description",
+  "text": "Trailer cut open to show floor-loaded boxes held in place by {{ty-gard}} bands",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 440,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "construction-product",
+  "label": "Construction Materials: product in the list",
+  "text": "{{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 441,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "construction-caption",
+  "label": "Construction Materials: caption",
+  "text": "Solution · {{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 442,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "construction-title",
+  "label": "Construction Materials: title",
+  "text": "No room to lean",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 443,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "construction",
+  "label": "Construction Materials: abstract",
+  "text": "Bagged materials are heavy, and they settle into every gap. {{shock-gard}} panels fill the voids between pallets and keep the stacks upright.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 444,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "construction-alt",
+  "label": "Construction Materials: image description",
+  "text": "Rendering: pallets of 50-lb bags in a railcar, braced by {{shock-gard}} panels",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 445,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "agriculture-product",
+  "label": "Agriculture: product in the list",
+  "text": "{{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 446,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "agriculture-caption",
+  "label": "Agriculture: caption",
+  "text": "Solution · {{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 447,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "agriculture-title",
+  "label": "Agriculture: title",
+  "text": "Fresh produce, held in place",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 448,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "agriculture",
+  "label": "Agriculture: abstract",
+  "text": "Bulk bins of produce travel in a refrigerated unit, held to its walls by {{ty-gard}} bands. The same system secures bulk bags in an ocean container.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 449,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "agriculture-alt",
+  "label": "Agriculture: image description",
+  "text": "Rendering: bulk bins of produce in a refrigerated trailer, secured by {{ty-gard}} and {{ty-patch}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 450,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "paper-product",
+  "label": "Pulp & Paper: product in the list",
+  "text": "{{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 451,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "paper-caption",
+  "label": "Pulp & Paper: caption",
+  "text": "Solution · {{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 452,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "paper-title",
+  "label": "Pulp & Paper: title",
+  "text": "Protection down to the edge",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 453,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "paper",
+  "label": "Pulp & Paper: abstract",
+  "text": "Paper rolls and pulp bales are easily damaged at the edges. {{shock-gard}} panels cushion them in the railcar, and come back to be used again.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 454,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "paper-alt",
+  "label": "Pulp & Paper: image description",
+  "text": "Rendering: stacked paper rolls in a railcar, protected by {{shock-gard}} panels",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 455,
+  "files": [
+   "src/lib/industries.ts"
+  ]
+ },
+ {
   "doc": "story",
   "section": "locations",
   "section_label": "Locations",
@@ -2891,7 +3866,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 691,
+  "sort": 656,
   "files": [
    "src/lib/locations.ts"
   ]
@@ -2906,7 +3881,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 692,
+  "sort": 657,
   "files": [
    "src/lib/locations.ts"
   ]
@@ -2921,7 +3896,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 693,
+  "sort": 658,
   "files": [
    "src/lib/locations.ts"
   ]
@@ -2936,7 +3911,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 694,
+  "sort": 659,
   "files": [
    "src/lib/locations.ts"
   ]
@@ -2951,7 +3926,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 695,
+  "sort": 660,
   "files": [
    "src/lib/locations.ts"
   ]
@@ -2966,7 +3941,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 696,
+  "sort": 661,
   "files": [
    "src/lib/locations.ts"
   ]
@@ -2981,7 +3956,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 697,
+  "sort": 662,
   "files": [
    "src/lib/locations.ts"
   ]
@@ -2996,7 +3971,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 698,
+  "sort": 663,
   "files": [
    "src/lib/locations.ts"
   ]
@@ -3011,7 +3986,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 699,
+  "sort": 664,
   "files": [
    "src/lib/locations.ts"
   ]
@@ -3026,7 +4001,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 200,
+  "sort": 265,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3041,7 +4016,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 201,
+  "sort": 266,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3056,7 +4031,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 302,
+  "sort": 367,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3071,7 +4046,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 303,
+  "sort": 368,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3086,7 +4061,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 804,
+  "sort": 869,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3101,7 +4076,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 805,
+  "sort": 870,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3116,7 +4091,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 806,
+  "sort": 871,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3131,7 +4106,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 807,
+  "sort": 872,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3146,7 +4121,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 808,
+  "sort": 873,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3161,7 +4136,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 809,
+  "sort": 874,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3176,7 +4151,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1110,
+  "sort": 1175,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3191,7 +4166,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1111,
+  "sort": 1176,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3206,7 +4181,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1112,
+  "sort": 1177,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3221,7 +4196,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1113,
+  "sort": 1178,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3236,7 +4211,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1114,
+  "sort": 1179,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3251,7 +4226,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1115,
+  "sort": 1180,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3266,7 +4241,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1216,
+  "sort": 1281,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3281,7 +4256,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1217,
+  "sort": 1282,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3296,7 +4271,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1218,
+  "sort": 1283,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3311,7 +4286,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1219,
+  "sort": 1284,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3326,7 +4301,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1220,
+  "sort": 1285,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3341,7 +4316,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1321,
+  "sort": 1386,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3356,7 +4331,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1322,
+  "sort": 1387,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3371,7 +4346,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1323,
+  "sort": 1388,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3386,7 +4361,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1324,
+  "sort": 1389,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3401,7 +4376,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1325,
+  "sort": 1390,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3416,7 +4391,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1326,
+  "sort": 1391,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3431,7 +4406,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1027,
+  "sort": 1092,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3446,7 +4421,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1028,
+  "sort": 1093,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3461,7 +4436,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1029,
+  "sort": 1094,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3476,7 +4451,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1030,
+  "sort": 1095,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3491,7 +4466,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 331,
+  "sort": 396,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3506,7 +4481,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 332,
+  "sort": 397,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3521,7 +4496,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 333,
+  "sort": 398,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3536,7 +4511,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 334,
+  "sort": 399,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3551,7 +4526,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 335,
+  "sort": 300,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3566,7 +4541,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 336,
+  "sort": 301,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3581,7 +4556,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 337,
+  "sort": 302,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3596,7 +4571,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 338,
+  "sort": 303,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3611,7 +4586,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 639,
+  "sort": 604,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3626,7 +4601,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 640,
+  "sort": 605,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3641,7 +4616,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 641,
+  "sort": 606,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3656,7 +4631,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 642,
+  "sort": 607,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3671,7 +4646,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 643,
+  "sort": 608,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3686,7 +4661,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 644,
+  "sort": 609,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3701,7 +4676,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 645,
+  "sort": 610,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3716,7 +4691,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 646,
+  "sort": 611,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3731,7 +4706,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 647,
+  "sort": 612,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3746,7 +4721,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 648,
+  "sort": 613,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3761,7 +4736,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 649,
+  "sort": 614,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3776,7 +4751,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 650,
+  "sort": 615,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3791,7 +4766,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 651,
+  "sort": 616,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3806,7 +4781,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 652,
+  "sort": 617,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3821,7 +4796,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 653,
+  "sort": 618,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3836,7 +4811,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 654,
+  "sort": 619,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3851,7 +4826,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 655,
+  "sort": 620,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3866,7 +4841,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 656,
+  "sort": 621,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3881,7 +4856,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 657,
+  "sort": 622,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3896,7 +4871,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 658,
+  "sort": 623,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3911,7 +4886,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 659,
+  "sort": 624,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3926,7 +4901,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 660,
+  "sort": 625,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3941,7 +4916,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 261,
+  "sort": 226,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3956,7 +4931,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 262,
+  "sort": 227,
   "files": [
    "src/lib/products/shock-gard.ts"
   ]
@@ -3971,7 +4946,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 263,
+  "sort": 228,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -3986,7 +4961,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 264,
+  "sort": 229,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4001,7 +4976,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 365,
+  "sort": 330,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4016,7 +4991,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 366,
+  "sort": 331,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4031,7 +5006,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 467,
+  "sort": 432,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4046,7 +5021,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 468,
+  "sort": 433,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4061,7 +5036,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 469,
+  "sort": 434,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4076,7 +5051,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 470,
+  "sort": 435,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4091,7 +5066,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 471,
+  "sort": 436,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4106,7 +5081,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 472,
+  "sort": 437,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4121,7 +5096,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 473,
+  "sort": 438,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4136,7 +5111,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 474,
+  "sort": 439,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4151,7 +5126,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 575,
+  "sort": 540,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4166,7 +5141,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 576,
+  "sort": 541,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4181,7 +5156,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 577,
+  "sort": 542,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4196,7 +5171,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 578,
+  "sort": 543,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4211,7 +5186,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 579,
+  "sort": 544,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4226,7 +5201,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 680,
+  "sort": 645,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4241,7 +5216,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 681,
+  "sort": 646,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4256,7 +5231,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 682,
+  "sort": 647,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4271,7 +5246,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 683,
+  "sort": 648,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4286,7 +5261,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 684,
+  "sort": 649,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4301,7 +5276,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 785,
+  "sort": 750,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4316,7 +5291,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 786,
+  "sort": 751,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4331,7 +5306,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 787,
+  "sort": 752,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4346,7 +5321,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 788,
+  "sort": 753,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4361,7 +5336,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 789,
+  "sort": 754,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4376,7 +5351,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 790,
+  "sort": 755,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4391,7 +5366,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 391,
+  "sort": 356,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4406,7 +5381,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 392,
+  "sort": 357,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4421,7 +5396,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 393,
+  "sort": 358,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4436,7 +5411,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 394,
+  "sort": 359,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4451,7 +5426,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 395,
+  "sort": 360,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4466,7 +5441,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 396,
+  "sort": 361,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4481,7 +5456,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 397,
+  "sort": 362,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4496,7 +5471,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 398,
+  "sort": 363,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4511,7 +5486,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 399,
+  "sort": 364,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4526,7 +5501,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 300,
+  "sort": 365,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4541,7 +5516,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 301,
+  "sort": 366,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4556,7 +5531,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 302,
+  "sort": 367,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4571,7 +5546,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 303,
+  "sort": 368,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4586,7 +5561,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 304,
+  "sort": 369,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4601,7 +5576,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 305,
+  "sort": 370,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4616,7 +5591,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 306,
+  "sort": 371,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4631,7 +5606,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 307,
+  "sort": 372,
   "files": [
    "src/lib/products/ty-gard.ts"
   ]
@@ -4646,7 +5621,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1508,
+  "sort": 1573,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4661,7 +5636,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1509,
+  "sort": 1574,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4676,7 +5651,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1510,
+  "sort": 1575,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4691,7 +5666,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1511,
+  "sort": 1576,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4706,7 +5681,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1512,
+  "sort": 1577,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4721,7 +5696,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1513,
+  "sort": 1578,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4736,7 +5711,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1514,
+  "sort": 1579,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4751,7 +5726,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1515,
+  "sort": 1580,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4766,7 +5741,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1516,
+  "sort": 1581,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4781,7 +5756,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1517,
+  "sort": 1582,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4796,7 +5771,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1518,
+  "sort": 1583,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4811,7 +5786,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1519,
+  "sort": 1584,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4826,7 +5801,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1520,
+  "sort": 1585,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4841,7 +5816,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1521,
+  "sort": 1586,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4856,7 +5831,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1522,
+  "sort": 1587,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4871,7 +5846,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1523,
+  "sort": 1588,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4886,7 +5861,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1524,
+  "sort": 1589,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4901,7 +5876,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1325,
+  "sort": 1390,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4916,7 +5891,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1326,
+  "sort": 1391,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4931,7 +5906,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1327,
+  "sort": 1392,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4946,7 +5921,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1328,
+  "sort": 1393,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4961,7 +5936,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 1329,
+  "sort": 1394,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4976,7 +5951,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 1330,
+  "sort": 1395,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -4991,7 +5966,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 1331,
+  "sort": 1396,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -5006,7 +5981,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 1332,
+  "sort": 1397,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -5021,7 +5996,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 1333,
+  "sort": 1398,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -5036,7 +6011,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1434,
+  "sort": 1499,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -5051,7 +6026,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1435,
+  "sort": 1400,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -5066,7 +6041,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1436,
+  "sort": 1401,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -5081,7 +6056,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1437,
+  "sort": 1402,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -5096,7 +6071,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1438,
+  "sort": 1403,
   "files": [
    "src/lib/sustainability.ts"
   ]
@@ -5111,7 +6086,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 439,
+  "sort": 404,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5126,7 +6101,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 440,
+  "sort": 405,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5141,7 +6116,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 441,
+  "sort": 406,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5156,7 +6131,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 442,
+  "sort": 407,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5171,7 +6146,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 443,
+  "sort": 408,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5186,7 +6161,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 444,
+  "sort": 409,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5201,7 +6176,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 445,
+  "sort": 410,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5216,7 +6191,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 446,
+  "sort": 411,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5231,7 +6206,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 447,
+  "sort": 412,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5246,7 +6221,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 448,
+  "sort": 413,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5261,7 +6236,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 449,
+  "sort": 414,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5276,7 +6251,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 450,
+  "sort": 415,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5291,7 +6266,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 451,
+  "sort": 416,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5306,7 +6281,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 452,
+  "sort": 417,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5321,7 +6296,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 453,
+  "sort": 418,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5336,7 +6311,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 454,
+  "sort": 419,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5351,7 +6326,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 455,
+  "sort": 420,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5366,7 +6341,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 556,
+  "sort": 521,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5381,7 +6356,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 557,
+  "sort": 522,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5396,7 +6371,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 558,
+  "sort": 523,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5411,7 +6386,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 559,
+  "sort": 524,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5426,7 +6401,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 560,
+  "sort": 525,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5441,7 +6416,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 561,
+  "sort": 526,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5456,7 +6431,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 562,
+  "sort": 527,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5471,7 +6446,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 563,
+  "sort": 528,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5486,7 +6461,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 564,
+  "sort": 529,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5501,7 +6476,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 565,
+  "sort": 530,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5516,7 +6491,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 566,
+  "sort": 531,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5531,7 +6506,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 567,
+  "sort": 532,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5546,7 +6521,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 568,
+  "sort": 533,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5561,7 +6536,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 569,
+  "sort": 534,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5576,7 +6551,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 570,
+  "sort": 535,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5591,7 +6566,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 571,
+  "sort": 536,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5606,7 +6581,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 572,
+  "sort": 537,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5621,7 +6596,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 573,
+  "sort": 538,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5636,7 +6611,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 574,
+  "sort": 539,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5651,7 +6626,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 575,
+  "sort": 540,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5666,7 +6641,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 576,
+  "sort": 541,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5681,7 +6656,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 577,
+  "sort": 542,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5696,7 +6671,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 578,
+  "sort": 543,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5711,7 +6686,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 579,
+  "sort": 544,
   "files": [
    "src/lib/team.ts"
   ]
@@ -5726,7 +6701,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 580,
+  "sort": 545,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5741,7 +6716,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 581,
+  "sort": 546,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5756,7 +6731,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 582,
+  "sort": 547,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5771,7 +6746,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 583,
+  "sort": 548,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5786,7 +6761,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 584,
+  "sort": 549,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5801,7 +6776,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 585,
+  "sort": 550,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5816,7 +6791,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 586,
+  "sort": 551,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5831,7 +6806,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 587,
+  "sort": 552,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5846,7 +6821,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 588,
+  "sort": 553,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5861,7 +6836,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 589,
+  "sort": 554,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5876,7 +6851,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 590,
+  "sort": 555,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5891,7 +6866,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 591,
+  "sort": 556,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5906,7 +6881,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 592,
+  "sort": 557,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5921,7 +6896,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 593,
+  "sort": 558,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5936,7 +6911,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 594,
+  "sort": 559,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5951,7 +6926,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 595,
+  "sort": 560,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5966,7 +6941,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 596,
+  "sort": 561,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5981,7 +6956,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 597,
+  "sort": 562,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -5996,7 +6971,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 598,
+  "sort": 563,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -6011,7 +6986,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 599,
+  "sort": 564,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -6026,7 +7001,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 500,
+  "sort": 565,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -6041,7 +7016,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 501,
+  "sort": 566,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -6056,7 +7031,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 502,
+  "sort": 567,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -6071,7 +7046,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 503,
+  "sort": 568,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -6086,7 +7061,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 504,
+  "sort": 569,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -6101,7 +7076,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 505,
+  "sort": 570,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -6116,7 +7091,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 506,
+  "sort": 571,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -6131,7 +7106,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 507,
+  "sort": 572,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -6146,7 +7121,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 508,
+  "sort": 573,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -6161,7 +7136,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 509,
+  "sort": 574,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -6176,7 +7151,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 510,
+  "sort": 575,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -6191,7 +7166,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 511,
+  "sort": 576,
   "files": [
    "src/lib/videos.ts"
   ]
@@ -6206,7 +7181,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 312,
+  "sort": 377,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6221,7 +7196,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 313,
+  "sort": 378,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6236,7 +7211,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 314,
+  "sort": 379,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6251,7 +7226,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 315,
+  "sort": 380,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6266,7 +7241,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 116,
+  "sort": 181,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6281,7 +7256,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 117,
+  "sort": 182,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6296,7 +7271,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 218,
+  "sort": 283,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6311,7 +7286,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 219,
+  "sort": 284,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6326,7 +7301,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#history",
-  "sort": 220,
+  "sort": 285,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6341,7 +7316,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 221,
+  "sort": 286,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6356,7 +7331,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 422,
+  "sort": 487,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6371,7 +7346,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 423,
+  "sort": 488,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6386,7 +7361,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 424,
+  "sort": 489,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6401,7 +7376,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 425,
+  "sort": 490,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6416,7 +7391,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 426,
+  "sort": 491,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6431,7 +7406,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 527,
+  "sort": 592,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6446,7 +7421,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 528,
+  "sort": 593,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6461,7 +7436,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 629,
+  "sort": 694,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6476,7 +7451,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 630,
+  "sort": 695,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6491,7 +7466,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 631,
+  "sort": 696,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6506,7 +7481,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 732,
+  "sort": 797,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6521,7 +7496,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 733,
+  "sort": 798,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6536,7 +7511,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 734,
+  "sort": 799,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6551,7 +7526,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 735,
+  "sort": 700,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6566,7 +7541,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/about/team/",
-  "sort": 736,
+  "sort": 701,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6581,7 +7556,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 737,
+  "sort": 702,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6596,7 +7571,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 738,
+  "sort": 703,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6611,7 +7586,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/about/sustainability/",
-  "sort": 739,
+  "sort": 704,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6626,7 +7601,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 740,
+  "sort": 705,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6641,7 +7616,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 741,
+  "sort": 706,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6656,7 +7631,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/resources/videos/",
-  "sort": 742,
+  "sort": 707,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6671,7 +7646,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 343,
+  "sort": 308,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6686,7 +7661,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 344,
+  "sort": 309,
   "files": [
    "src/pages/about/story/index.astro"
   ]
@@ -6701,7 +7676,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 345,
+  "sort": 310,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6716,7 +7691,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 346,
+  "sort": 311,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6731,7 +7706,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 347,
+  "sort": 312,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6746,7 +7721,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 348,
+  "sort": 313,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6761,7 +7736,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 349,
+  "sort": 314,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6776,7 +7751,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 350,
+  "sort": 315,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6791,7 +7766,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 351,
+  "sort": 316,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6806,7 +7781,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 352,
+  "sort": 317,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6821,7 +7796,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 353,
+  "sort": 318,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6836,7 +7811,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 154,
+  "sort": 119,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6851,7 +7826,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 155,
+  "sort": 120,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6866,7 +7841,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 256,
+  "sort": 221,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6881,7 +7856,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 257,
+  "sort": 222,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6896,7 +7871,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#roadmap",
-  "sort": 258,
+  "sort": 223,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6911,7 +7886,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 459,
+  "sort": 424,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6926,7 +7901,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 460,
+  "sort": 425,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6941,7 +7916,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 461,
+  "sort": 426,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6956,7 +7931,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 462,
+  "sort": 427,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6971,7 +7946,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 463,
+  "sort": 428,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -6986,7 +7961,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 464,
+  "sort": 429,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7001,7 +7976,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 465,
+  "sort": 430,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7016,7 +7991,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 466,
+  "sort": 431,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7031,7 +8006,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 467,
+  "sort": 432,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7046,7 +8021,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 468,
+  "sort": 433,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7061,7 +8036,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 469,
+  "sort": 434,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7076,7 +8051,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 470,
+  "sort": 435,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7091,7 +8066,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 471,
+  "sort": 436,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7106,7 +8081,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 472,
+  "sort": 437,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7121,7 +8096,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 473,
+  "sort": 438,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7136,7 +8111,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 474,
+  "sort": 439,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7151,7 +8126,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 575,
+  "sort": 540,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7166,7 +8141,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 576,
+  "sort": 541,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7181,7 +8156,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 577,
+  "sort": 542,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7196,7 +8171,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 578,
+  "sort": 543,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7211,7 +8186,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/products/ty-gard/",
-  "sort": 579,
+  "sort": 544,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7226,7 +8201,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 580,
+  "sort": 545,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7241,7 +8216,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 681,
+  "sort": 646,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7256,7 +8231,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 682,
+  "sort": 647,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7271,7 +8246,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 683,
+  "sort": 648,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7286,7 +8261,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 684,
+  "sort": 649,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7301,7 +8276,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 685,
+  "sort": 650,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7316,7 +8291,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 686,
+  "sort": 651,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7331,7 +8306,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 687,
+  "sort": 652,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7346,7 +8321,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 688,
+  "sort": 653,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7361,7 +8336,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 689,
+  "sort": 654,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7376,7 +8351,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 690,
+  "sort": 655,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7391,7 +8366,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 791,
+  "sort": 756,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7406,7 +8381,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 792,
+  "sort": 757,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7421,7 +8396,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 793,
+  "sort": 758,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7436,7 +8411,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 794,
+  "sort": 759,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7451,7 +8426,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 795,
+  "sort": 760,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7466,7 +8441,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 796,
+  "sort": 761,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7481,7 +8456,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 797,
+  "sort": 762,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7496,7 +8471,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 798,
+  "sort": 763,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7511,7 +8486,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 799,
+  "sort": 764,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7526,7 +8501,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 700,
+  "sort": 765,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7541,7 +8516,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 701,
+  "sort": 766,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7556,7 +8531,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 702,
+  "sort": 767,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7571,7 +8546,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 703,
+  "sort": 768,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7586,7 +8561,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 704,
+  "sort": 769,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7601,7 +8576,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 705,
+  "sort": 770,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7616,7 +8591,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 706,
+  "sort": 771,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7631,7 +8606,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 707,
+  "sort": 772,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7646,7 +8621,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 708,
+  "sort": 773,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7661,7 +8636,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 709,
+  "sort": 774,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7676,7 +8651,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 710,
+  "sort": 775,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7691,7 +8666,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 711,
+  "sort": 776,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7706,7 +8681,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 712,
+  "sort": 777,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7721,7 +8696,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 713,
+  "sort": 778,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7736,7 +8711,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 714,
+  "sort": 779,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7751,7 +8726,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 715,
+  "sort": 780,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7766,7 +8741,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 816,
+  "sort": 881,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7781,7 +8756,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 817,
+  "sort": 882,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7796,7 +8771,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 818,
+  "sort": 883,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7811,7 +8786,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 819,
+  "sort": 884,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7826,7 +8801,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 820,
+  "sort": 885,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7841,7 +8816,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 821,
+  "sort": 886,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7856,7 +8831,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 822,
+  "sort": 887,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7871,7 +8846,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 823,
+  "sort": 888,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7886,7 +8861,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 824,
+  "sort": 889,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7901,7 +8876,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 825,
+  "sort": 890,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7916,7 +8891,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 826,
+  "sort": 891,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7931,7 +8906,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/products/shock-gard/circular-economy/",
-  "sort": 827,
+  "sort": 892,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7946,7 +8921,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 928,
+  "sort": 993,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7961,7 +8936,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 929,
+  "sort": 994,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7976,7 +8951,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 930,
+  "sort": 995,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -7991,7 +8966,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 931,
+  "sort": 996,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8006,7 +8981,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 932,
+  "sort": 997,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8021,7 +8996,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 933,
+  "sort": 998,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8036,7 +9011,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 934,
+  "sort": 999,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8051,7 +9026,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 935,
+  "sort": 900,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8066,7 +9041,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 936,
+  "sort": 901,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8081,7 +9056,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 937,
+  "sort": 902,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8096,7 +9071,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 938,
+  "sort": 903,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8111,7 +9086,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 939,
+  "sort": 904,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8126,7 +9101,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 940,
+  "sort": 905,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8141,7 +9116,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 941,
+  "sort": 906,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8156,7 +9131,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1042,
+  "sort": 1007,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8171,7 +9146,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1043,
+  "sort": 1008,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8186,7 +9161,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1044,
+  "sort": 1009,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8201,7 +9176,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/resources/compliance/",
-  "sort": 1045,
+  "sort": 1010,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8216,7 +9191,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 1046,
+  "sort": 1011,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8231,7 +9206,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1047,
+  "sort": 1012,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8246,7 +9221,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1048,
+  "sort": 1013,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8261,7 +9236,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 349,
+  "sort": 314,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8276,7 +9251,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 350,
+  "sort": 315,
   "files": [
    "src/pages/about/sustainability.astro"
   ]
@@ -8291,7 +9266,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 351,
+  "sort": 316,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -8306,7 +9281,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 352,
+  "sort": 317,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -8321,7 +9296,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 153,
+  "sort": 118,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -8336,7 +9311,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 154,
+  "sort": 119,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -8351,7 +9326,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 255,
+  "sort": 220,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -8366,7 +9341,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 256,
+  "sort": 221,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -8381,7 +9356,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#board",
-  "sort": 257,
+  "sort": 222,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -8396,7 +9371,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 258,
+  "sort": 223,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -8411,7 +9386,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 459,
+  "sort": 424,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -8426,7 +9401,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 460,
+  "sort": 425,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -8441,7 +9416,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 561,
+  "sort": 526,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -8456,7 +9431,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 562,
+  "sort": 527,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -8471,7 +9446,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 363,
+  "sort": 328,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -8486,7 +9461,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 364,
+  "sort": 329,
   "files": [
    "src/pages/about/team.astro"
   ]
@@ -8501,7 +9476,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 365,
+  "sort": 330,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8516,7 +9491,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 366,
+  "sort": 331,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8531,7 +9506,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 367,
+  "sort": 332,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8546,7 +9521,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 368,
+  "sort": 333,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8561,7 +9536,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 369,
+  "sort": 334,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8576,7 +9551,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 370,
+  "sort": 335,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8591,7 +9566,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 371,
+  "sort": 336,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8606,7 +9581,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 372,
+  "sort": 337,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8621,7 +9596,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 373,
+  "sort": 338,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8636,7 +9611,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 374,
+  "sort": 339,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8651,7 +9626,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 175,
+  "sort": 140,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8666,7 +9641,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 176,
+  "sort": 141,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8681,7 +9656,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 277,
+  "sort": 242,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8696,7 +9671,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 278,
+  "sort": 243,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8711,7 +9686,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#explore-products",
-  "sort": 279,
+  "sort": 244,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8726,7 +9701,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 280,
+  "sort": 245,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8741,7 +9716,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 381,
+  "sort": 346,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8756,7 +9731,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 482,
+  "sort": 447,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8771,7 +9746,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 483,
+  "sort": 448,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8786,7 +9761,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 484,
+  "sort": 449,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8801,7 +9776,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 485,
+  "sort": 450,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8816,7 +9791,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 486,
+  "sort": 451,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8831,7 +9806,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 487,
+  "sort": 452,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8846,7 +9821,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 488,
+  "sort": 453,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8861,7 +9836,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 489,
+  "sort": 454,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8876,7 +9851,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 490,
+  "sort": 455,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8891,7 +9866,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 491,
+  "sort": 456,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8906,7 +9881,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 492,
+  "sort": 457,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8921,7 +9896,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 493,
+  "sort": 458,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8936,7 +9911,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 594,
+  "sort": 559,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8951,7 +9926,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 695,
+  "sort": 660,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8966,7 +9941,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 696,
+  "sort": 661,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8981,7 +9956,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 697,
+  "sort": 662,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -8996,7 +9971,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 698,
+  "sort": 663,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -9011,7 +9986,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 699,
+  "sort": 664,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -9026,7 +10001,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 600,
+  "sort": 665,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -9041,7 +10016,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 601,
+  "sort": 666,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -9056,7 +10031,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 602,
+  "sort": 667,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -9071,7 +10046,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 603,
+  "sort": 668,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -9086,7 +10061,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 604,
+  "sort": 669,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -9101,7 +10076,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 605,
+  "sort": 670,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -9116,7 +10091,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 606,
+  "sort": 671,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -9131,7 +10106,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 607,
+  "sort": 672,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -9146,7 +10121,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 608,
+  "sort": 673,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -9161,7 +10136,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 709,
+  "sort": 774,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -9176,7 +10151,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 710,
+  "sort": 775,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -9191,7 +10166,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 711,
+  "sort": 776,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -9206,7 +10181,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 712,
+  "sort": 777,
   "files": [
    "src/pages/applications/index.astro"
   ]
@@ -9221,7 +10196,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 613,
+  "sort": 678,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9236,7 +10211,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 614,
+  "sort": 679,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9251,7 +10226,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 215,
+  "sort": 280,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9266,7 +10241,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 216,
+  "sort": 281,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9281,7 +10256,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 217,
+  "sort": 282,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9296,7 +10271,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 218,
+  "sort": 283,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9311,7 +10286,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 619,
+  "sort": 684,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9326,7 +10301,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 120,
+  "sort": 185,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9341,7 +10316,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 121,
+  "sort": 186,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9356,7 +10331,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 222,
+  "sort": 287,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9371,7 +10346,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 223,
+  "sort": 288,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9386,7 +10361,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 224,
+  "sort": 289,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9401,7 +10376,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 625,
+  "sort": 690,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9416,7 +10391,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 626,
+  "sort": 691,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9431,7 +10406,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 627,
+  "sort": 692,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9446,7 +10421,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 628,
+  "sort": 693,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9461,7 +10436,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 629,
+  "sort": 694,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9476,7 +10451,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 630,
+  "sort": 695,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9491,7 +10466,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 631,
+  "sort": 696,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9506,7 +10481,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 732,
+  "sort": 797,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9521,7 +10496,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 733,
+  "sort": 798,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9536,7 +10511,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 734,
+  "sort": 799,
   "files": [
    "src/pages/contact/index.astro"
   ]
@@ -9551,984 +10526,9 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 735,
+  "sort": 700,
   "files": [
    "src/pages/contact/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "food-title",
-  "label": "Food & Beverage: title",
-  "text": "Food & Beverage",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 336,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "food",
-  "label": "Food & Beverage",
-  "text": "Cans, cases, kegs and fresh produce, dry or refrigerated, on road and rail.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 337,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "chemicals-title",
-  "label": "Chemicals / Haz Mat: title",
-  "text": "Chemicals / Haz Mat",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 338,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "chemicals",
-  "label": "Chemicals / Haz Mat",
-  "text": "Drums and IBCs held to the container walls, so rows can’t shift or tip.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 339,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "automotive-title",
-  "label": "Automotive: title",
-  "text": "Automotive",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 340,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "automotive",
-  "label": "Automotive",
-  "text": "Racks of components and reusable containers, with the gaps under control.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 341,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "defense-title",
-  "label": "Defense: title",
-  "text": "Defense",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 342,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "defense",
-  "label": "Defense",
-  "text": "Dense, high-value loads that have to stay exactly where they were placed.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 343,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "pharma-title",
-  "label": "Pharmaceuticals: title",
-  "text": "Pharmaceuticals",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 344,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "pharma",
-  "label": "Pharmaceuticals",
-  "text": "Cartons and totes, held in place from dock to door.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 345,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "consumer-title",
-  "label": "Consumer Goods: title",
-  "text": "Consumer Goods",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 346,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "consumer",
-  "label": "Consumer Goods",
-  "text": "Floor-loaded cases, stacked pallets and bags, headed for retail.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 347,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "construction-title",
-  "label": "Construction Materials: title",
-  "text": "Construction Materials",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 348,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "construction",
-  "label": "Construction Materials",
-  "text": "Heavy bags and bulk bags, kept from leaning into the empty space.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 349,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "agriculture-title",
-  "label": "Agriculture: title",
-  "text": "Agriculture",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 350,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "agriculture",
-  "label": "Agriculture",
-  "text": "Produce bins, bulk bags and sacks, from the field to the port.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 351,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "paper-title",
-  "label": "Pulp & Paper: title",
-  "text": "Pulp & Paper",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 352,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "loads",
-  "section_label": "3D panel: loads by industry",
-  "item": "paper",
-  "label": "Pulp & Paper",
-  "text": "Rolls and bales cushioned by reusable panels that protect their edges.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 353,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "learn-more",
-  "label": "Link",
-  "text": "Learn more",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 454,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "food-product",
-  "label": "Food & Beverage: product in the list",
-  "text": "{{ty-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 455,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "food-caption",
-  "label": "Food & Beverage: caption",
-  "text": "Case study · {{ty-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 456,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "food-title",
-  "label": "Food & Beverage: title",
-  "text": "No more rejected loads",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 457,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "food",
-  "label": "Food & Beverage: abstract",
-  "text": "A major retailer was turning away more than 30% of a coffee shipper’s loads because of shift and damage. Once the loads were secured with {{ty-gard}}, rejections went to zero.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 458,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "food-alt",
-  "label": "Food & Beverage: image description",
-  "text": "Palletized boxes in a trailer, held by {{ty-gard}} bands and sealed with {{ty-patch}}",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 459,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "food-more",
-  "label": "Food & Beverage: second link",
-  "text": "See also: Beer by rail",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 460,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "chemicals-product",
-  "label": "Chemicals / Haz Mat: product in the list",
-  "text": "{{ty-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 461,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "chemicals-caption",
-  "label": "Chemicals / Haz Mat: caption",
-  "text": "Solution · {{ty-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 462,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "chemicals-title",
-  "label": "Chemicals / Haz Mat: title",
-  "text": "Approved for dangerous goods",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 463,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "chemicals",
-  "label": "Chemicals / Haz Mat: abstract",
-  "text": "{{ty-gard}} bands hold drums and IBCs to the walls of the container. {{gardian}} securement is tested and approved for general cargo and dangerous goods on road, rail and ocean.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 464,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "chemicals-alt",
-  "label": "Chemicals / Haz Mat: image description",
-  "text": "Rendering: drums in a container, held to its walls by {{ty-gard}} bands",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 465,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "automotive-product",
-  "label": "Automotive: product in the list",
-  "text": "{{shock-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 466,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "automotive-caption",
-  "label": "Automotive: caption",
-  "text": "Solution · {{shock-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 467,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "automotive-title",
-  "label": "Automotive: title",
-  "text": "Racks that stay put by rail",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 468,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "automotive",
-  "label": "Automotive: abstract",
-  "text": "Reusable {{shock-gard}} panels fill the gaps between racks of components in a boxcar and absorb the impacts along the way.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 469,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "automotive-alt",
-  "label": "Automotive: image description",
-  "text": "Racks of transmissions in a railcar, separated by {{shock-gard}} panels",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 470,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "defense-product",
-  "label": "Defense: product in the list",
-  "text": "{{shock-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 471,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "defense-caption",
-  "label": "Defense: caption",
-  "text": "Case study · {{shock-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 472,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "defense-title",
-  "label": "Defense: title",
-  "text": "From the road back to the railroad",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 473,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "defense",
-  "label": "Defense: abstract",
-  "text": "Damage by rail was pushing artillery projectiles onto the road. General Dynamics put {{shock-gard}} on trial in railcars, and it completed the trials with perfect results.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 474,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "defense-alt",
-  "label": "Defense: image description",
-  "text": "Rows of palletized artillery projectiles outside a warehouse",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 475,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "pharma-product",
-  "label": "Pharmaceuticals: product in the list",
-  "text": "{{ty-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 476,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "pharma-caption",
-  "label": "Pharmaceuticals: caption",
-  "text": "Solution · {{ty-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 477,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "pharma-title",
-  "label": "Pharmaceuticals: title",
-  "text": "Every carton in its place",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 478,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "pharma",
-  "label": "Pharmaceuticals: abstract",
-  "text": "Adhesive-backed {{ty-gard}} bands hold palletized cartons and totes to the walls of the trailer or container, so the load can’t move into the space around it.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 479,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "pharma-alt",
-  "label": "Pharmaceuticals: image description",
-  "text": "Rendering: palletized cartons in a container, secured by {{ty-gard}} and {{ty-patch}}",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 480,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "consumer-product",
-  "label": "Consumer Goods: product in the list",
-  "text": "{{ty-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 481,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "consumer-caption",
-  "label": "Consumer Goods: caption",
-  "text": "Case study · {{ty-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 482,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "consumer-title",
-  "label": "Consumer Goods: title",
-  "text": "Load failures, down to zero",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 483,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "consumer",
-  "label": "Consumer Goods: abstract",
-  "text": "Cases loaded straight onto the trailer floor are hard to keep in place. One shipper saw more than 80 of its floor loads fail in the worst weeks. With {{ty-gard}} across its network, failures dropped to zero.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 484,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "consumer-alt",
-  "label": "Consumer Goods: image description",
-  "text": "Trailer cut open to show floor-loaded boxes held in place by {{ty-gard}} bands",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 485,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "construction-product",
-  "label": "Construction Materials: product in the list",
-  "text": "{{shock-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 486,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "construction-caption",
-  "label": "Construction Materials: caption",
-  "text": "Solution · {{shock-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 487,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "construction-title",
-  "label": "Construction Materials: title",
-  "text": "No room to lean",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 488,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "construction",
-  "label": "Construction Materials: abstract",
-  "text": "Bagged materials are heavy, and they settle into every gap. {{shock-gard}} panels fill the voids between pallets and keep the stacks upright.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 489,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "construction-alt",
-  "label": "Construction Materials: image description",
-  "text": "Rendering: pallets of 50-lb bags in a railcar, braced by {{shock-gard}} panels",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 490,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "agriculture-product",
-  "label": "Agriculture: product in the list",
-  "text": "{{ty-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 491,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "agriculture-caption",
-  "label": "Agriculture: caption",
-  "text": "Solution · {{ty-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 492,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "agriculture-title",
-  "label": "Agriculture: title",
-  "text": "Fresh produce, held in place",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 493,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "agriculture",
-  "label": "Agriculture: abstract",
-  "text": "Bulk bins of produce travel in a refrigerated unit, held to its walls by {{ty-gard}} bands. The same system secures bulk bags in an ocean container.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 494,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "agriculture-alt",
-  "label": "Agriculture: image description",
-  "text": "Rendering: bulk bins of produce in a refrigerated trailer, secured by {{ty-gard}} and {{ty-patch}}",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 495,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "paper-product",
-  "label": "Pulp & Paper: product in the list",
-  "text": "{{shock-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 496,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "paper-caption",
-  "label": "Pulp & Paper: caption",
-  "text": "Solution · {{shock-gard}}",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 497,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "paper-title",
-  "label": "Pulp & Paper: title",
-  "text": "Protection down to the edge",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 498,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "paper",
-  "label": "Pulp & Paper: abstract",
-  "text": "Paper rolls and pulp bales are easily damaged at the edges. {{shock-gard}} panels cushion them in the railcar, and come back to be used again.",
-  "hidden": false,
-  "is_link": false,
-  "href": null,
-  "sort": 499,
-  "files": [
-   "src/pages/industries/index.astro"
-  ]
- },
- {
-  "doc": "industries",
-  "section": "solutions",
-  "section_label": "List: a solution or case study per industry",
-  "item": "paper-alt",
-  "label": "Pulp & Paper: image description",
-  "text": "Rendering: stacked paper rolls in a railcar, protected by {{shock-gard}} panels",
-  "hidden": true,
-  "is_link": false,
-  "href": null,
-  "sort": 400,
-  "files": [
-   "src/pages/industries/index.astro"
   ]
  },
  {
