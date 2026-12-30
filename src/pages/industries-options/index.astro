@@ -1,0 +1,91 @@
+---
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import '../../styles/screens.css';
+import '../../styles/type-scale.css';
+import '../../styles/list-options.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AssistantChat from '../../components/homepage/AssistantChat.astro';
+import MegaMenu from '../../components/homepage/MegaMenu.astro';
+import PinnedMenu from '../../components/homepage/PinnedMenu.astro';
+import SiteFooter from '../../components/homepage/SiteFooter.astro';
+import ListDetail from '../../components/editorial/ListDetail.astro';
+import { getHomepage, getTexts } from '../../lib/content';
+import { homepageUiKeys } from '../../lib/homepage-ui';
+import { assetVersions } from '../../lib/asset-versions';
+import { VERSION_D_HOME, VERSION_D_ROUTES } from '../../lib/routes';
+import { INDUSTRY_SOLUTIONS as solutions } from '../../lib/industries';
+
+// Trial page for Anton (2026-12-30): four layouts of the industries list, one per screen, with the page's own copy.
+// Not linked from the site; delete it with styles/list-options.css once he has chosen.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+const headerLabels = {
+  homeLink: ui['home-link'],
+  menuOpen: ui['menu-open'],
+  menuClose: ui['menu-close'],
+  mainNavigation: ui['main-navigation'],
+};
+const options = [
+  { layout: 'a', name: 'Option A: split screen' },
+  { layout: 'b', name: 'Option B: three columns' },
+  { layout: 'c', name: 'Option C: one card, like the 3D panel' },
+  { layout: 'd', name: 'Option D: full-width rows' },
+] as const;
+---
+
+<BaseLayout
+  title="Industries list: layout options | Gardian"
+  description="Internal trial page: four layouts for the industries list."
+  locale={locale}
+  noindex
+>
+  <div class="site-root inds" data-homepage data-variant="c" data-screens data-type-scale data-captions data-version-d data-smooth data-preview-notice={ui['preview-link-notice']}>
+    <div class="page">
+      <div class="site">
+        <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
+        <main id="main">
+          {options.map((o) => (
+            <ListDetail
+              layout={o.layout}
+              id={`option-${o.layout}`}
+              caption={o.name}
+              heading="What works in your industry"
+              items={solutions.map((item) => ({ ...item, id: `${o.layout}-${item.id}` }))}
+            />
+          ))}
+        </main>
+        <SiteFooter
+          footer={content.footer}
+          homeHref={VERSION_D_HOME}
+          routes={VERSION_D_ROUTES}
+          labels={{ homeLink: ui['home-link'], footerNavigation: ui['footer-navigation'], legalNavigation: ui['legal-navigation'] }}
+        />
+      </div>
+    </div>
+    <MegaMenu
+      tagline={content.footer.tagline}
+      columns={content.footer.columns}
+      assistant={content.assistant}
+      homeHref={VERSION_D_HOME}
+      routes={VERSION_D_ROUTES}
+      labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
+    />
+    <PinnedMenu nav={content.nav} labels={headerLabels} homeHref={VERSION_D_HOME} />
+  </div>
+  <AssistantChat
+    content={content.chat}
+    messages={{
+      demoNotice: ui['assistant-demo-notice'],
+      selectedLabel: ui['assistant-selected-label'],
+      previewNotice: ui['preview-link-notice'],
+    }}
+  />
+  <script type="application/json" id="asset-versions" set:html={JSON.stringify(assetVersions())} />
+  <script src="../../scripts/homepage/index.ts"></script>
+  <script>
+    import { initEditorial } from '../../scripts/editorial';
+    initEditorial();
+  </script>
+</BaseLayout>

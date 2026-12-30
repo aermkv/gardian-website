@@ -1,0 +1,264 @@
+/*
+ * Four trial layouts of ListDetail (Anton 2026-12-30, /industries-options/). Desktop only; phones keep the rows that open.
+ * Shared: everything starts and ends on a grid column, 40 between columns, no text on a vertical rule except the left edge,
+ * and the open row is the only bold one: the others step back.
+ */
+@media (min-width: 1024px) {
+  :root .ldet[class*='ldet--'] {
+    & .ldet__n {
+      display: none;
+    }
+    & .ldet__name {
+      transition: opacity 0.3s ease;
+      opacity: 0.72;
+      --hover-weight: 300;
+    }
+    & .ldet__toggle:hover .ldet__name,
+    & .ldet__item[data-open='true'] .ldet__name {
+      opacity: 1;
+    }
+    & .ldet__toggle {
+      grid-template-columns: 1fr auto;
+    }
+    & .ldet__item {
+      scroll-margin-top: 0;
+    }
+  }
+
+  /* ---- A · split screen: list on the left, abstract inside the open row, picture fills the right half ---- */
+  :root .ldet.ldet--a {
+    & .ldet__list {
+      left: calc(120 * var(--u));
+      top: calc(224 * var(--u));
+      width: calc(520 * var(--u));
+      position: absolute;
+    }
+    & .ldet__item {
+      height: auto;
+    }
+    & .ldet__row {
+      height: calc(50 * var(--u));
+    }
+    & .ldet__detail {
+      position: static;
+      width: auto;
+      height: auto;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 1;
+      visibility: hidden;
+      transition: grid-template-rows 0.5s cubic-bezier(0.45, 0, 0.15, 1), visibility 0s 0.5s;
+    }
+    & .ldet__item[data-open='true'] .ldet__detail {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition: grid-template-rows 0.5s cubic-bezier(0.45, 0, 0.15, 1), visibility 0s;
+    }
+    & .ldet__inner {
+      display: block;
+      height: auto;
+      min-height: 0;
+    }
+    & .ldet__text {
+      overflow: hidden;
+      min-height: 0;
+      width: auto;
+      display: block;
+      padding: 0;
+    }
+    & .ldet__inner {
+      overflow: hidden;
+    }
+    & .ldet__kind {
+      display: none;
+    }
+    & .ldet__title {
+      margin-top: 0;
+      font-size: calc(24 * var(--u));
+    }
+    & .ldet__p {
+      margin-top: calc(8 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    & .ldet__links {
+      margin: calc(16 * var(--u)) 0 calc(24 * var(--u));
+    }
+    & .ldet__media {
+      position: absolute;
+      left: calc(600 * var(--u));
+      top: calc(-224 * var(--u));
+      width: calc(720 * var(--u));
+      height: calc(900 * var(--u));
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    & .ldet__item[data-open='true'] .ldet__media {
+      opacity: 1;
+    }
+  }
+
+  /* ---- B · three columns of two grid columns each: list, picture, text; one top line, one bottom line ---- */
+  :root .ldet.ldet--b {
+    & .ldet__list {
+      left: calc(120 * var(--u));
+      top: calc(264 * var(--u));
+      width: calc(360 * var(--u));
+    }
+    & .ldet__product {
+      display: none;
+    }
+    & .ldet__detail {
+      left: calc(400 * var(--u));
+      top: 0;
+      width: calc(800 * var(--u));
+      height: calc(540 * var(--u));
+    }
+    & .ldet__inner {
+      flex-direction: row;
+      gap: calc(40 * var(--u));
+    }
+    & .ldet__media {
+      width: calc(400 * var(--u));
+      height: 100%;
+    }
+    & .ldet__text {
+      width: calc(360 * var(--u));
+      padding: 0;
+      border-top: 1px solid var(--l-line);
+      border-bottom: 1px solid var(--l-line);
+      box-sizing: border-box;
+    }
+    & .ldet__kind {
+      margin-top: calc(20 * var(--u));
+    }
+    & .ldet__title {
+      margin-top: calc(12 * var(--u));
+    }
+    & .ldet__links {
+      flex-direction: column;
+      gap: calc(16 * var(--u));
+      padding-bottom: calc(20 * var(--u));
+    }
+  }
+
+  /* ---- C · one card with the 3D panel's proportions: list to the separator at 520, picture and text on the right ---- */
+  :root .ldet.ldet--c {
+    & .ldet__list {
+      left: calc(100 * var(--u));
+      top: calc(224 * var(--u));
+      width: calc(1240 * var(--u));
+      height: calc(608 * var(--u));
+      box-sizing: border-box;
+      padding: calc(4 * var(--u)) 0;
+      border-radius: var(--radius-sm);
+      background: var(--e-card, #fff);
+      box-shadow: inset 0 0 0 1px var(--l-line);
+      overflow: hidden;
+    }
+    & .ldet__list::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      left: calc(420 * var(--u));
+      width: 1px;
+      background: var(--l-line);
+    }
+    & .ldet__item {
+      height: calc(100% / 9);
+      width: calc(380 * var(--u));
+      margin-left: calc(20 * var(--u));
+    }
+    & .ldet__item:first-child {
+      border-top: 0;
+    }
+    & .ldet__item:last-child {
+      border-bottom: 0;
+    }
+    & .ldet__detail {
+      left: calc(420 * var(--u) + 1px);
+      right: 0;
+      top: 0;
+      width: auto;
+      height: 100%;
+    }
+    & .ldet__media {
+      height: calc(392 * var(--u));
+    }
+    & .ldet__text {
+      display: grid;
+      grid-template-columns: calc(360 * var(--u)) calc(380 * var(--u));
+      column-gap: calc(40 * var(--u));
+      grid-template-rows: auto auto 1fr;
+      width: auto;
+      padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u) - 1px);
+    }
+    & .ldet__title {
+      grid-area: 2 / 1;
+    }
+    & .ldet__p {
+      grid-area: 1 / 2 / 4 / 3;
+      margin-top: 0;
+    }
+    & .ldet__links {
+      grid-area: 3 / 1;
+      align-self: end;
+      margin: 0;
+    }
+  }
+
+  /* ---- D · full-width rows: the open row grows and holds name, text and picture on one line ---- */
+  :root .ldet.ldet--d {
+    & .ldet__list {
+      left: calc(120 * var(--u));
+      top: calc(216 * var(--u));
+      width: calc(1200 * var(--u));
+    }
+    & .ldet__item {
+      position: relative;
+      height: calc(44 * var(--u));
+      overflow: hidden;
+      transition: height 0.5s cubic-bezier(0.45, 0, 0.15, 1);
+    }
+    & .ldet__item[data-open='true'] {
+      height: calc(280 * var(--u));
+    }
+    & .ldet__row {
+      height: calc(44 * var(--u));
+    }
+    & .ldet__item[data-open='true'] .ldet__product {
+      opacity: 0;
+    }
+    & .ldet__detail {
+      left: calc(400 * var(--u));
+      top: 0;
+      width: calc(800 * var(--u));
+      height: calc(279 * var(--u));
+      pointer-events: none;
+    }
+    & .ldet__item[data-open='true'] .ldet__detail {
+      pointer-events: auto;
+    }
+    & .ldet__inner {
+      flex-direction: row-reverse;
+      gap: calc(40 * var(--u));
+      padding-block: calc(12 * var(--u));
+      box-sizing: border-box;
+    }
+    & .ldet__media {
+      width: calc(400 * var(--u));
+      height: 100%;
+    }
+    & .ldet__text {
+      padding: 0;
+      width: auto;
+    }
+    & .ldet__title {
+      margin-top: calc(6 * var(--u));
+      font-size: calc(24 * var(--u));
+    }
+    & .ldet__p {
+      margin-top: calc(10 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+  }
+}
