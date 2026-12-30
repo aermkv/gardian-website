@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { CONTACT_HREF } from '../../lib/routes';
 
 interface Props {
   nav: { id: string; label: string; opensMenu?: boolean }[];
@@ -37,7 +38,7 @@ const { nav, labels, homeHref = '#top' } = Astro.props;
               {item.label}
             </button>
           ) : (
-            <a class="header__link hover-weight preview-link" href={`#${item.id}`} data-preview-link data-text={item.label}>
+            <a class="header__link hover-weight preview-link" href={item.id === 'contact' ? CONTACT_HREF : `#${item.id}`} data-preview-link={item.id === 'contact' ? undefined : ''} data-text={item.label}>
               {item.label}
             </a>
           )}

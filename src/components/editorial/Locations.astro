@@ -10,8 +10,8 @@ import GridRules from '../homepage/GridRules.astro';
  * location arrives in turn: its address rises in the list as its pin drops onto the map with a single ping. The map is drawn at build time (as TripMap).
  */
 interface Place { id: string; lat: number; lon: number; side: 'up' | 'down' | 'left'; city: string; role: string; address: string }
-interface Props { id: string; short: string; caption: string; heading: string; mapLabel: string; places: Place[] }
-const { id, short, caption, heading, mapLabel, places } = Astro.props;
+interface Props { id: string; short: string; caption: string; heading: string; mapLabel: string; places: Place[]; /** Contact page: a link to each address on a map. */ directions?: string }
+const { id, short, caption, heading, mapLabel, places, directions } = Astro.props;
 const headingId = `${id}-heading`;
 const projection = geoAlbers().scale(1300).translate([487.5, 305]);
 const path = geoPath();
@@ -37,6 +37,9 @@ const label = { up: { x: 0, y: -20, anchor: 'middle' }, down: { x: 0, y: 34, anc
             <span class="loc__role">{p.role}</span>
             <h3 class="loc__city">{p.city}</h3>
             <p class="loc__address">{p.address}</p>
+            {directions && (
+              <a class="loc__directions hover-weight" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.address)}`} target="_blank" rel="noopener" data-text={`${directions}\u00a0↗`} aria-label={`${directions}: ${p.city}`}>{`${directions}\u00a0↗`}</a>
+            )}
           </li>
         ))}
       </ul>
@@ -127,6 +130,13 @@ const label = { up: { x: 0, y: -20, anchor: 'middle' }, down: { x: 0, y: 34, anc
   .loc__address {
     font-weight: var(--weight-light);
     line-height: 1.4;
+  }
+  .loc__directions {
+    --hover-weight: 700;
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
   }
   .loc__map {
     display: block;
@@ -264,6 +274,10 @@ const label = { up: { x: 0, y: -20, anchor: 'middle' }, down: { x: 0, y: 34, anc
       margin-top: calc(4 * var(--u));
       font-size: calc(16 * var(--u));
     }
+    .loc__directions {
+      margin-top: calc(6 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
     .loc__map {
       position: absolute;
       left: calc(600 * var(--u));
@@ -301,6 +315,10 @@ const label = { up: { x: 0, y: -20, anchor: 'middle' }, down: { x: 0, y: 34, anc
     }
     .loc__address {
       margin-top: 2px;
+      font-size: 15px;
+    }
+    .loc__directions {
+      margin-top: 6px;
       font-size: 15px;
     }
     .loc__pin text {

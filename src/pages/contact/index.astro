@@ -1,0 +1,315 @@
+---
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import '../../styles/screens.css';
+import '../../styles/type-scale.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AssistantChat from '../../components/homepage/AssistantChat.astro';
+import MegaMenu from '../../components/homepage/MegaMenu.astro';
+import PinnedMenu from '../../components/homepage/PinnedMenu.astro';
+import SiteFooter from '../../components/homepage/SiteFooter.astro';
+import SolidHero from '../../components/SolidHero.astro';
+import Locations from '../../components/editorial/Locations.astro';
+import InquiryForm from '../../components/contact/InquiryForm.astro';
+import GridRules from '../../components/homepage/GridRules.astro';
+import { LOCATIONS } from '../../lib/locations';
+import { getHomepage, getTexts } from '../../lib/content';
+import { homepageUiKeys } from '../../lib/homepage-ui';
+import { assetVersions } from '../../lib/asset-versions';
+import { VERSION_D_HOME, VERSION_D_ROUTES } from '../../lib/routes';
+import { copy } from '../../lib/cms';
+const T = copy('contact');
+
+// Contact, /contact/ (sitemap URL), first draft 2026-12-30 for Anton's edit. The sitemap's four cards are the list in the
+// hero; the inquiry form is a section here (Anton agreed to one page), and /contact/inquiry/ forwards to it. Plain
+// scrolling: people type here, so nothing glides or holds. Phone, email and addresses are the ones on gardian.com.
+const locale = 'en';
+const content = await getHomepage(locale);
+const ui = await getTexts(locale, homepageUiKeys);
+const headerLabels = {
+  homeLink: ui['home-link'],
+  menuOpen: ui['menu-open'],
+  menuClose: ui['menu-close'],
+  mainNavigation: ui['main-navigation'],
+};
+const phone = T('direct.phone', '1-800-523-6536', { label: 'Phone number' });
+const email = T('direct.email', 'sales@gardian.com', { label: 'Email address' });
+const ways = [
+  { href: '#inquiry', topic: 'load', name: T('hero.inquiry', 'Submit an inquiry', { label: 'List 1' }) },
+  { href: '#inquiry', topic: 'meeting', name: T('hero.meeting', 'Request a meeting', { label: 'List 2' }) },
+  { href: '#direct', name: T('hero.info', 'General contact information', { label: 'List 3' }) },
+  { href: '#careers', name: T('hero.careers', 'Join our team', { label: 'List 4' }) },
+];
+const careers = T('direct.careers-link', 'See open positions', { label: 'Careers: link (page not built yet)' });
+---
+
+<BaseLayout
+  title={T('meta.title', 'Contact Us | Gardian', { hidden: true, label: 'Page title' })}
+  description={T('meta.description', 'Talk to a Gardian cargo securement specialist: send an inquiry, request a meeting, or call 1-800-523-6536. Offices in Texas and Pennsylvania.', { hidden: true, label: 'Meta description' })}
+  locale={locale}
+  noindex
+>
+  <div class="site-root ctc" data-homepage data-variant="c" data-screens data-type-scale data-captions data-version-d data-preview-notice={ui['preview-link-notice']}>
+    <div class="page">
+      <div class="site">
+        <a class="skip-link" href="#main">{ui['skip-to-content']}</a>
+        <SolidHero
+          heading={T('hero.heading', 'Contact us', { label: 'Heading' })}
+          text={T('hero.text', 'Tell us what you ship and where it’s going. We’ll help you get it there intact.', { label: 'Text' })}
+          crumbs={[{ label: T('hero.crumb', 'Contact Us', { label: 'Breadcrumb' }) }]}
+          nav={content.nav}
+          labels={headerLabels}
+          homeHref={VERSION_D_HOME}
+        >
+          <ol class="ways" slot="index">
+            {ways.map((way, i) => (
+              <li>
+                <a class="ways__row" href={way.href} data-inquiry-topic={way.topic}>
+                  <span class="ways__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="ways__name hover-weight" data-text={way.name}>{way.name}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </SolidHero>
+        <main id="main">
+          <InquiryForm />
+
+          <section class="band direct" id="direct" aria-labelledby="direct-heading" data-nav-theme="dark">
+            <div class="frame direct__frame">
+              <GridRules tone="dark" hlines={[106, 286]} />
+              <h2 class="direct__caption" id="direct-heading">{T('direct.caption', 'General contact information', { label: 'Caption' })}</h2>
+              <div class="direct__item">
+                <h3 class="direct__label">{T('direct.call', 'Call', { label: 'Phone: label' })}</h3>
+                <a class="direct__value" href={`tel:+${phone.replace(/\D/g, '')}`}>{phone}</a>
+                <p class="direct__text">{T('direct.call-text', 'Talk to someone who knows your kind of load.', { label: 'Phone: text' })}</p>
+              </div>
+              <div class="direct__item">
+                <h3 class="direct__label">{T('direct.write', 'Write', { label: 'Email: label' })}</h3>
+                <a class="direct__value" href={`mailto:${email}`}>{email}</a>
+                <p class="direct__text">{T('direct.write-text', 'For quotes, samples and questions about an order.', { label: 'Email: text' })}</p>
+              </div>
+              <div class="direct__item" id="careers">
+                <h3 class="direct__label">{T('direct.careers', 'Careers', { label: 'Careers: label' })}</h3>
+                <p class="direct__value">{T('direct.careers-title', 'Join our team', { label: 'Careers: title' })}</p>
+                <a class="direct__text direct__link hover-weight" href="#careers" data-preview-link data-text={`${careers} →`}>{`${careers} →`}</a>
+              </div>
+            </div>
+          </section>
+
+          <Locations
+            id="locations"
+            short={T('locations.caption', 'Locations', { label: 'Caption' })}
+            caption={T('locations.caption', 'Locations', { label: 'Caption' })}
+            heading={T('locations.heading', 'Where to find us', { label: 'Heading' })}
+            mapLabel={T('locations.map', 'Map of the United States with Plano and Lancaster, Texas, and Bensalem, Pennsylvania', { hidden: true, label: 'Map description' })}
+            directions={T('locations.directions', 'Directions', { label: 'Link to the map' })}
+            places={LOCATIONS}
+          />
+        </main>
+        <SiteFooter
+          footer={content.footer}
+          homeHref={VERSION_D_HOME}
+          routes={VERSION_D_ROUTES}
+          labels={{ homeLink: ui['home-link'], footerNavigation: ui['footer-navigation'], legalNavigation: ui['legal-navigation'] }}
+        />
+      </div>
+    </div>
+    <MegaMenu
+      tagline={content.footer.tagline}
+      columns={content.footer.columns}
+      assistant={content.assistant}
+      homeHref={VERSION_D_HOME}
+      routes={VERSION_D_ROUTES}
+      labels={{ siteMenu: ui['site-menu'], menuClose: ui['menu-close'], homeLink: ui['home-link'] }}
+    />
+    <PinnedMenu nav={content.nav} labels={headerLabels} homeHref={VERSION_D_HOME} />
+  </div>
+  <AssistantChat
+    content={content.chat}
+    messages={{
+      demoNotice: ui['assistant-demo-notice'],
+      selectedLabel: ui['assistant-selected-label'],
+      previewNotice: ui['preview-link-notice'],
+    }}
+  />
+  <script type="application/json" id="asset-versions" set:html={JSON.stringify(assetVersions())} />
+  <script src="../../scripts/homepage/index.ts"></script>
+  <script>
+    import { initEditorial } from '../../scripts/editorial';
+    initEditorial();
+  </script>
+</BaseLayout>
+
+<style>
+  /* ---- the ways to reach us, in the hero: four rows ending on its rules at 553 and 756 ---- */
+  .ways {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: 100%;
+  }
+  .ways li {
+    border-top: 1px solid rgba(161, 134, 194, 0.35);
+  }
+  .ways li:last-child {
+    border-bottom: 1px solid rgba(161, 134, 194, 0.35);
+  }
+  .ways__row {
+    --hover-weight: 600;
+    display: grid;
+    align-items: center;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+    line-height: 1.25;
+  }
+  .ways__n {
+    font-family: var(--font-mono);
+    color: var(--color-lilac);
+  }
+  .ways__name {
+    font-weight: var(--weight-light);
+  }
+
+  /* ---- phone, email, careers ---- */
+  .direct {
+    background: var(--color-indigo);
+    color: var(--color-light-blue);
+  }
+  .direct :global(.rules) {
+    --rule: rgba(161, 134, 194, 0.35);
+    --rule-m: rgba(161, 134, 194, 0.25);
+  }
+  .direct :is(h2, h3, p) {
+    margin: 0;
+  }
+  .direct__caption,
+  .direct__label {
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .direct__label {
+    color: var(--color-lilac);
+  }
+  .direct__value {
+    display: block;
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .direct__text {
+    color: var(--color-bg);
+    font-weight: var(--weight-light);
+    line-height: 1.4;
+  }
+  .direct__link {
+    --hover-weight: 700;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  @media (min-width: 1024px) {
+    .ways {
+      position: absolute;
+      left: calc(40 * var(--u));
+      top: calc(485.33 * var(--u) - 296 * var(--u) + 1cap);
+      width: calc(432 * var(--u));
+    }
+    .ways li {
+      box-sizing: border-box;
+      height: calc(67.667 * var(--u));
+    }
+    .ways__row {
+      grid-template-columns: calc(72 * var(--u)) 1fr;
+    }
+    .ways__name {
+      font-size: calc(20 * var(--u));
+    }
+    .ways__n {
+      font-size: calc(13 * var(--u));
+    }
+
+    .direct__frame {
+      height: calc(440 * var(--u));
+    }
+    .direct__caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(106 * var(--u) - 1cap);
+      font-size: calc(13 * var(--u));
+      text-box: trim-start cap alphabetic;
+    }
+    /* three columns on the grid lines at 120, 520 and 920; the big line stands on the rule at 286 */
+    .direct__item {
+      position: absolute;
+      top: 0;
+      width: calc(380 * var(--u));
+    }
+    .direct__item:nth-of-type(2) {
+      left: calc(120 * var(--u));
+    }
+    .direct__item:nth-of-type(3) {
+      left: calc(520 * var(--u));
+    }
+    .direct__item:nth-of-type(4) {
+      left: calc(920 * var(--u));
+    }
+    .direct__label {
+      position: absolute;
+      left: 0;
+      top: calc(212 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    .direct__value {
+      position: absolute;
+      left: 0;
+      top: calc(286 * var(--u) - 1cap);
+      font-size: calc(39 * var(--u));
+      text-box: trim-start cap alphabetic;
+    }
+    .direct__text {
+      position: absolute;
+      left: 0;
+      top: calc(312 * var(--u));
+      width: calc(340 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .ways {
+      margin-top: 10px;
+    }
+    .ways__row {
+      grid-template-columns: 44px 1fr;
+      min-height: 52px;
+    }
+    .ways__name {
+      font-size: 17px;
+    }
+    .ways__n {
+      font-size: 13px;
+    }
+    .direct__frame {
+      padding: 64px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .direct__caption,
+    .direct__label {
+      font-size: 13px;
+    }
+    .direct__value {
+      margin-top: 2px !important;
+      font-size: 31px;
+    }
+    .direct__text {
+      margin-top: 6px !important;
+      font-size: 16px;
+    }
+  }
+</style>

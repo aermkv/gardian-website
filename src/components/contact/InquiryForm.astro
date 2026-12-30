@@ -1,0 +1,614 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+import Icon from '../homepage/Icon.astro';
+import { copy } from '../../lib/cms';
+const T = copy('contact');
+
+/**
+ * Inquiry form (Contact page, 2026-12-30). Text on the left, the form as a ruled list on the right: labels at x 760,
+ * answers on the grid line at 920, the list set in 40 like every ruled list. Fields from the sitemap (name, company,
+ * email, what are you shipping?) plus phone, a topic and, for a meeting, a time that suits.
+ *
+ * It does not send yet: nobody has been named to receive inquiries. Set `endpoint` once there is one; until then the
+ * form checks the fields and says plainly that nothing was sent.
+ */
+interface Props {
+  endpoint?: string;
+}
+const { endpoint } = Astro.props;
+
+const topics = [
+  { id: 'load', label: T('topics.load', 'Securing a load', { label: 'Topic 1' }) },
+  { id: 'meeting', label: T('topics.meeting', 'A meeting or demo', { label: 'Topic 2 (Request a meeting selects it)' }) },
+  { id: 'samples', label: T('topics.samples', 'Product samples', { label: 'Topic 3' }) },
+  { id: 'other', label: T('topics.other', 'Something else', { label: 'Topic 4' }) },
+];
+const required = T('form.required', 'Required', { label: 'Required mark' });
+const optional = T('form.optional', 'Optional', { label: 'Placeholder: optional field' });
+const rows = [
+  { id: 'name', type: 'text', auto: 'name', need: true, label: T('form.name', 'Name', { label: 'Field: name' }) },
+  { id: 'company', type: 'text', auto: 'organization', need: true, label: T('form.company', 'Company', { label: 'Field: company' }) },
+  { id: 'email', type: 'email', auto: 'email', need: true, label: T('form.email', 'Email', { label: 'Field: email' }) },
+  { id: 'phone', type: 'tel', auto: 'tel', need: false, label: T('form.phone', 'Phone', { label: 'Field: phone' }) },
+] as const;
+const submit = T('form.submit', 'Send inquiry', { label: 'Send button' });
+const planner = T('form.planner-link', 'Open the Load Planner', { label: 'Link to the Load Planner' });
+---
+
+<section class="band inq" id="inquiry" aria-labelledby="inquiry-heading">
+  <div class="frame inq__frame">
+    <GridRules tone="light" hlines={[106]} />
+    <p class="inq__caption">{T('form.caption', 'Submit an inquiry', { label: 'Caption' })}</p>
+    <div class="inq__head">
+      <h2 class="inq__heading" id="inquiry-heading">{T('form.heading', 'Tell us what you’re shipping', { label: 'Heading' })}</h2>
+      <p class="inq__lead">{T('form.lead', 'A few lines are enough. A Gardian specialist will read them and get back to you.', { label: 'Lead' })}</p>
+    </div>
+    <div class="inq__planner">
+      <p>{T('form.planner', 'Have the details of your load at hand? The Load Planner asks the right questions and sends us everything at once.', { label: 'Load Planner note' })}</p>
+      <a class="inq__link" href={T.href('form.planner-link', '/resources/load-planner/')}>
+        <span class="hover-weight" data-text={planner}>{planner}</span>
+        <Icon name="arrow" class="inq__arrow" />
+      </a>
+    </div>
+
+    <form
+      class="inq__form"
+      data-inquiry
+      data-endpoint={endpoint}
+      data-err-required={T('form.error-required', 'Please fill in the marked fields.', { label: 'Error: empty fields' })}
+      data-err-email={T('form.error-email', 'Please check the email address.', { label: 'Error: email' })}
+      data-err-send={T('form.error-send', 'That didn’t go through. Please try again, or call or email us.', { label: 'Error: not sent' })}
+      novalidate
+    >
+      <fieldset class="inq__topics">
+        <legend class="inq__label">{T('form.topic', 'How can we help?', { label: 'Topic question' })}</legend>
+        <div class="inq__chips">
+          {topics.map((topic, i) => (
+            <label class="inq__chip"><input type="radio" name="topic" value={topic.id} checked={i === 0} /><span>{topic.label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="inq__rows">
+        {rows.map((row) => (
+          <label class="inq__row" for={`inq-${row.id}`}>
+            <span class="inq__label">{row.label}</span>
+            <input class="inq__input" id={`inq-${row.id}`} name={row.id} type={row.type} autocomplete={row.auto} placeholder={row.need ? required : optional} required={row.need} />
+          </label>
+        ))}
+        <label class="inq__row" for="inq-when" data-inquiry-when hidden>
+          <span class="inq__label">{T('form.when', 'Best time', { label: 'Field: time for a meeting' })}</span>
+          <input class="inq__input" id="inq-when" name="when" type="text" placeholder={T('form.when-hint', 'Days and times that suit you', { label: 'Placeholder: time for a meeting' })} />
+        </label>
+        <label class="inq__row inq__row--area" for="inq-message">
+          <span class="inq__label" data-inquiry-message data-other={T('form.message-other', 'Your message', { label: 'Field: message, when the topic is Something else' })}>{T('form.message', 'What are you shipping?', { label: 'Field: message' })}</span>
+          <textarea class="inq__input inq__area" id="inq-message" name="message" rows="4" required placeholder={T('form.message-hint', 'The cargo, how it travels, and what goes wrong today', { label: 'Placeholder: message' })} data-other={required}></textarea>
+        </label>
+      </div>
+      <div class="inq__foot">
+        <p class="inq__error" role="alert" data-inquiry-error></p>
+        <button class="inq__send" type="submit">
+          <span>{submit}</span>
+          <Icon name="arrow" class="inq__send-arrow" />
+        </button>
+      </div>
+    </form>
+
+    <div class="inq__sent" data-inquiry-sent tabindex="-1" hidden>
+      <h3 class="inq__sent-title">{T('sent.heading', 'Thank you', { label: 'Heading' })}</h3>
+      <p class="inq__sent-text">{T('sent.text', 'We have your inquiry. A Gardian specialist will get back to you.', { label: 'Text' })}</p>
+      {!endpoint && <p class="inq__sent-note">{T('sent.preview', 'Preview: the form isn’t connected yet, so nothing was sent.', { label: 'Note while the form is not connected' })}</p>}
+      <button class="inq__again hover-weight" type="button" data-inquiry-again data-text={T('sent.again', 'Write another', { label: 'Link: another inquiry' })}>{T('sent.again', 'Write another', { label: 'Link: another inquiry' })}</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-inquiry]');
+  const sent = document.querySelector<HTMLElement>('[data-inquiry-sent]');
+  if (form && sent) {
+    const error = form.querySelector<HTMLElement>('[data-inquiry-error]')!;
+    const when = form.querySelector<HTMLElement>('[data-inquiry-when]')!;
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]'));
+    const topic = () => form.querySelector<HTMLInputElement>('[name="topic"]:checked')?.value;
+    const message = form.querySelector<HTMLElement>('[data-inquiry-message]')!;
+    const area = form.querySelector<HTMLTextAreaElement>('.inq__area')!;
+    const texts = { label: message.textContent ?? '', hint: area.placeholder };
+    const syncTopic = () => {
+      const other = topic() === 'other';
+      when.hidden = topic() !== 'meeting';
+      message.textContent = other ? message.dataset.other! : texts.label;
+      area.placeholder = other ? area.dataset.other! : texts.hint;
+    };
+    const pick = (id?: string | null) => {
+      const radio = Array.from(form.querySelectorAll<HTMLInputElement>('[name="topic"]')).find((r) => r.value === id);
+      if (radio) radio.checked = true;
+      syncTopic();
+    };
+    const mark = (field: HTMLElement, bad: boolean) => {
+      field.closest('.inq__row')?.toggleAttribute('data-invalid', bad);
+      if (bad) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+    };
+    const bad = (f: HTMLInputElement | HTMLTextAreaElement) => !f.value.trim() || !f.validity.valid;
+
+    form.addEventListener('change', syncTopic);
+    // a link elsewhere on the page can choose the topic ("Request a meeting"), and so can ?topic= from another page
+    document.querySelectorAll<HTMLElement>('[data-inquiry-topic]').forEach((link) => link.addEventListener('click', () => pick(link.dataset.inquiryTopic)));
+    pick(new URLSearchParams(location.search).get('topic'));
+
+    fields.forEach((f) => f.addEventListener('input', () => {
+      if (f.hasAttribute('aria-invalid') && !bad(f)) mark(f, false);
+      if (!form.querySelector('[aria-invalid]')) error.textContent = '';
+    }));
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const wrong = fields.filter(bad);
+      fields.forEach((f) => mark(f, wrong.includes(f)));
+      if (wrong.length) {
+        error.textContent = (wrong.every((f) => f.value.trim()) ? form.dataset.errEmail : form.dataset.errRequired) ?? '';
+        wrong[0].focus();
+        return;
+      }
+      error.textContent = '';
+      if (form.dataset.endpoint) {
+        const button = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+        button.disabled = true;
+        try {
+          const res = await fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(String(res.status));
+        } catch {
+          error.textContent = form.dataset.errSend ?? '';
+          return;
+        } finally {
+          button.disabled = false;
+        }
+      }
+      form.hidden = true;
+      sent.hidden = false;
+      sent.focus({ preventScroll: true });
+      // on phones the form is taller than the screen: without this the thanks would be above the fold
+      if (sent.getBoundingClientRect().top < 80) document.querySelector('#inquiry')?.scrollIntoView({ block: 'start' });
+    });
+
+    document.querySelector('[data-inquiry-again]')?.addEventListener('click', () => {
+      form.reset();
+      syncTopic();
+      sent.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLInputElement>('.inq__input')?.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .inq {
+    --i-ink: var(--color-ink);
+    --i-soft: #4a4a4a;
+    --i-line: rgba(32, 32, 32, 0.35);
+    --i-err: #b3261e;
+    --i-chip: rgba(57, 37, 100, 0.06);
+    --i-on: var(--color-ink);
+    --i-on-text: #fafafa;
+    background:
+      radial-gradient(60% 45% at 18% 100%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
+      var(--color-surface);
+    color: var(--i-ink);
+    scroll-margin-top: 0;
+  }
+  :global(:root[data-sections='dark']) .inq {
+    --i-ink: #fafafa;
+    --i-soft: #d2c3e4;
+    --i-line: rgba(210, 195, 228, 0.35);
+    --i-err: #ffb4a6;
+    --i-chip: rgba(161, 134, 194, 0.18);
+    --i-on: #fafafa;
+    --i-on-text: #202020;
+    background:
+      radial-gradient(60% 45% at 18% 100%, rgba(161, 134, 194, 0.22), rgba(161, 134, 194, 0) 70%),
+      #202020;
+  }
+  :global(:root[data-sections='dark']) .inq :global(.rules) {
+    --rule: var(--rule-on-dark);
+    --rule-m: var(--rule-on-dark-mobile);
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .inq p,
+  .inq h2,
+  .inq h3 {
+    margin: 0;
+  }
+  .inq__caption {
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--i-ink);
+  }
+  .inq__heading,
+  .inq__sent-title {
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  :global(:root[data-sections='dark']) :is(.inq__heading, .inq__sent-title, .inq__caption) {
+    color: var(--color-lilac);
+  }
+  .inq__lead,
+  .inq__planner,
+  .inq__sent-text {
+    font-weight: var(--weight-light);
+    line-height: 1.35;
+  }
+  .inq__link {
+    display: inline-flex;
+    align-items: center;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    --hover-weight: 700;
+  }
+  :global(.inq__arrow),
+  :global(.inq__send-arrow) {
+    flex: none;
+  }
+
+  /* ---- the form ---- */
+  .inq__topics {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .inq__topics legend {
+    padding: 0;
+  }
+  .inq__label {
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .inq__chips {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .inq__chip {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+  }
+  .inq__chip input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .inq__chip span {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--i-line);
+    border-radius: var(--radius-sm);
+    background: var(--i-chip);
+    line-height: 1.15;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+  .inq__chip input:checked + span {
+    border-color: var(--i-on);
+    background: var(--i-on);
+    color: var(--i-on-text);
+  }
+  @media (hover: hover) {
+    .inq__chip:hover span {
+      border-color: var(--i-on);
+    }
+  }
+  .inq__chip input:focus-visible + span {
+    border-color: var(--i-on);
+    font-weight: 600;
+  }
+  .inq__rows {
+    border-top: 1px solid var(--i-line);
+  }
+  .inq__row {
+    display: grid;
+    align-items: baseline;
+    border-bottom: 1px solid var(--i-line);
+    cursor: text;
+    transition: border-color 0.2s ease;
+  }
+  .inq__row:focus-within {
+    border-bottom-color: var(--i-ink);
+  }
+  .inq__input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--weight-light);
+    line-height: 1.3;
+  }
+  .inq__input:focus,
+  .inq__input:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .inq__input::placeholder {
+    color: var(--i-soft);
+    opacity: 1;
+  }
+  .inq__area {
+    resize: none;
+    line-height: 1.4;
+  }
+  .inq__row[data-invalid] {
+    border-bottom-color: var(--i-err);
+  }
+  .inq__row[data-invalid] .inq__label,
+  .inq__row[data-invalid] .inq__input::placeholder,
+  .inq__error {
+    color: var(--i-err);
+  }
+  .inq__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .inq__send {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--i-on);
+    border-radius: var(--radius-sm);
+    background: var(--i-on);
+    color: var(--i-on-text);
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .inq__send:is(:hover, :focus-visible) {
+    background: transparent;
+    color: var(--i-ink);
+  }
+  .inq__send:disabled {
+    opacity: 0.5;
+  }
+  .inq__sent:focus {
+    outline: none;
+  }
+  .inq__sent-note {
+    color: var(--i-soft);
+    line-height: 1.4;
+  }
+  .inq__again {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    --hover-weight: 700;
+  }
+
+  @media (min-width: 1024px) {
+    .inq__frame {
+      height: calc(900 * var(--u));
+    }
+    .inq__caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(92 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    @supports (text-box: trim-start cap alphabetic) {
+      .inq__caption {
+        top: calc(106 * var(--u) - 1cap);
+        text-box: trim-start cap alphabetic;
+      }
+    }
+    .inq__head {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(136 * var(--u));
+      width: calc(480 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(18 * var(--u));
+    }
+    .inq__heading,
+    .inq__sent-title {
+      font-size: calc(39 * var(--u));
+    }
+    .inq__lead,
+    .inq__sent-text {
+      font-size: calc(20 * var(--u));
+    }
+    .inq__lead {
+      width: calc(400 * var(--u));
+    }
+    .inq__planner {
+      position: absolute;
+      left: calc(120 * var(--u));
+      bottom: calc(80 * var(--u));
+      width: calc(400 * var(--u));
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: calc(14 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .inq__link {
+      gap: calc(10 * var(--u));
+      font-size: calc(20 * var(--u));
+    }
+    :global(.inq__arrow),
+    :global(.inq__send-arrow) {
+      width: calc(20 * var(--u));
+      height: calc(17 * var(--u));
+    }
+    .inq__form,
+    .inq__sent {
+      position: absolute;
+      left: calc(760 * var(--u));
+      top: calc(142 * var(--u));
+      bottom: calc(80 * var(--u));
+      width: calc(520 * var(--u));
+      display: flex;
+      flex-direction: column;
+    }
+    .inq__label,
+    .inq__input {
+      font-size: calc(16 * var(--u));
+    }
+    .inq__chips {
+      gap: calc(8 * var(--u));
+      margin-top: calc(14 * var(--u));
+    }
+    .inq__chip span {
+      height: calc(32 * var(--u));
+      box-sizing: border-box;
+      padding: 0 calc(12 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    .inq__rows {
+      margin-top: calc(32 * var(--u));
+    }
+    /* answers start on the grid line at 920 */
+    .inq__row {
+      grid-template-columns: calc(160 * var(--u)) 1fr;
+      padding-block: calc(18 * var(--u));
+    }
+    .inq__row--area {
+      grid-template-columns: 1fr;
+      gap: calc(10 * var(--u));
+    }
+    .inq__area {
+      height: calc(92 * var(--u));
+    }
+    .inq__foot {
+      gap: calc(20 * var(--u));
+      margin-top: auto;
+    }
+    .inq__error {
+      font-size: calc(16 * var(--u));
+      line-height: 1.3;
+    }
+    .inq__send {
+      gap: calc(10 * var(--u));
+      height: calc(44 * var(--u));
+      padding: 0 calc(20 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .inq__sent {
+      align-items: flex-start;
+      gap: calc(18 * var(--u));
+    }
+    .inq__sent-note,
+    .inq__again {
+      font-size: calc(16 * var(--u));
+    }
+  }
+
+  @media (max-width: 1023.98px) {
+    .inq__frame {
+      padding: 72px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .inq__caption {
+      font-size: 13px;
+    }
+    .inq__head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .inq__heading,
+    .inq__sent-title {
+      font-size: 28px;
+    }
+    .inq__lead,
+    .inq__sent-text {
+      font-size: 18px;
+    }
+    .inq__planner {
+      order: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 16px;
+      font-size: 16px;
+    }
+    .inq__link {
+      gap: 10px;
+      font-size: 18px;
+    }
+    :global(.inq__arrow),
+    :global(.inq__send-arrow) {
+      width: 20px;
+      height: 17px;
+    }
+    .inq__label,
+    .inq__input {
+      font-size: 16px;
+    }
+    .inq__chips {
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .inq__chip span {
+      min-height: 40px;
+      padding: 0 14px;
+      font-size: 15px;
+    }
+    .inq__rows {
+      margin-top: 24px;
+    }
+    .inq__row {
+      grid-template-columns: 96px 1fr;
+      padding-block: 18px;
+    }
+    .inq__row--area {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .inq__area {
+      height: 112px;
+    }
+    .inq__foot {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .inq__error:empty {
+      display: none;
+    }
+    .inq__error {
+      font-size: 15px;
+    }
+    .inq__send {
+      gap: 10px;
+      height: 48px;
+      font-size: 16px;
+    }
+    .inq__sent {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .inq__sent-note,
+    .inq__again {
+      font-size: 16px;
+    }
+  }
+</style>

@@ -2,6 +2,7 @@
 import GridRules from './GridRules.astro';
 import Icon from './Icon.astro';
 import LoadPlannerSwitch from '../load-planner/LoadPlannerSwitch.astro';
+import { CONTACT_HREF } from '../../lib/routes';
 import { copy } from '../../lib/cms';
 const HPC = copy('homepage');
 const gciLabel = HPC('contact.gci', 'General contact information', { label: 'General contact link (live homepage)' });
@@ -37,10 +38,10 @@ const sectionStart = 1080 - (42 + 180 + bottom);
             <LoadPlannerSwitch mode="lite" />
           </div>
           <div class="contact__gci-row">
-            <button class="contact__gci" type="button">
+            <a class="contact__gci" href={CONTACT_HREF}>
               <span class="hover-weight" data-text={gciLabel}>{gciLabel}</span>
               <Icon name="arrow" class="contact__gci-arrow" />
-            </button>
+            </a>
           </div>
         </>
       ) : (

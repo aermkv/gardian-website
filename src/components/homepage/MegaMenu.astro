@@ -1,7 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import InputGlow from './InputGlow.astro';
-import { routeFor } from '../../lib/routes';
+import { routeFor, CONTACT_HREF } from '../../lib/routes';
+import { copy } from '../../lib/cms';
 
 /**
  * Site mega menu from Figma Desktop - 15 (node 1022:4960): a dark 1440x481 band that opens over the
@@ -22,6 +23,7 @@ interface Props {
 
 const { tagline, columns, assistant, labels, homeHref = '#top', routes } = Astro.props;
 const chatLinkId = 'gardian-assistant';
+const contactLabel = copy('shared')('footer.contact-title', 'Contact', { label: 'Contact column: title' });
 ---
 
 <nav
@@ -68,6 +70,8 @@ const chatLinkId = 'gardian-assistant';
               </li>
             ))}
           </ul>
+          {/* the header's Contact link is hidden on phones, so the menu carries it there */}
+          {column.id === 'about' && <a class="mega__heading mega__contact hover-weight" href={CONTACT_HREF} data-text={contactLabel}>{contactLabel}</a>}
         </div>
       ))}
     </div>
@@ -479,6 +483,17 @@ const chatLinkId = 'gardian-assistant';
   @media (min-width: 720px) and (max-width: 1023.98px) {
     .mega__columns {
       grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .mega__contact {
+    display: none;
+    color: inherit;
+    text-decoration: none;
+  }
+  @media (max-width: 1023.98px) {
+    .mega__contact {
+      display: inline-grid;
+      margin-top: 28px;
     }
   }
 </style>

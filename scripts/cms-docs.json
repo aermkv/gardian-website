@@ -296,6 +296,21 @@
     "board": "Board of directors"
    }
   },
+  "contact": {
+   "page": "contact",
+   "sort": 45,
+   "title": "Contact",
+   "note": "/contact/: ways to reach Gardian, the inquiry form, phone and email, locations. The addresses are edited under Our Story, Locations.",
+   "sections": {
+    "meta": "Meta",
+    "hero": "Hero (solid) with the list",
+    "form": "Inquiry form",
+    "topics": "Inquiry form: topics",
+    "sent": "Inquiry form: after sending",
+    "direct": "Phone, email, careers",
+    "locations": "Locations"
+   }
+  },
   "applications": {
    "page": "applications",
    "sort": 25,
