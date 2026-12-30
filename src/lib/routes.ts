@@ -50,6 +50,8 @@ export const VERSION_D_ROUTES: Record<string, string> = {
   // Anton 2026-12-22: the two hubs, by cargo and by how it travels
   'securement/applications': '/applications/',
   'securement/modes-of-transportation': '/modes-of-transportation/',
+  // Anton 2026-12-30: the third hub, by industry
+  'securement/industries': '/industries/',
 };
 
 /** Sitemap URL of the general sustainability page. */

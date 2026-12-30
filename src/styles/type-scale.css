@@ -340,7 +340,7 @@
     :root [data-type-scale] .solid .solid__heading,
     :root [data-type-scale][data-screens] .hero:not(.hero--full) .hero__heading,
     :root [data-type-scale] .asm .asm__intro-heading,
-    :root [data-type-scale] :is(.topics__caption, .reg__caption, .agal__caption, .cmp-caption, .vfeat__caption),
+    :root [data-type-scale] :is(.topics__caption, .reg__caption, .agal__caption, .cmp-caption, .vfeat__caption, .ldet__caption),
     :root [data-type-scale] .solid .solid__crumbs li,
     :root [data-type-scale] .case .case__links li {
       text-box: trim-start cap alphabetic;
@@ -368,7 +368,7 @@
       top: calc(553 * var(--u) - 1cap);
     }
     /* section captions on 106 */
-    :root [data-type-scale] :is(.topics__caption, .reg__caption, .agal__caption, .cmp-caption, .vfeat__caption) {
+    :root [data-type-scale] :is(.topics__caption, .reg__caption, .agal__caption, .cmp-caption, .vfeat__caption, .ldet__caption) {
       top: calc(106 * var(--u) - 1cap);
     }
     /* version G-full: its rule hangs from the bottom of the screen, so the last line is trimmed to its baseline */

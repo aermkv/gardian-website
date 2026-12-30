@@ -1,0 +1,431 @@
+---
+import GridRules from '../homepage/GridRules.astro';
+
+/**
+ * List with details (Anton 2026-12-30, Industries: "a list where clicking each item brings up an image + abstract + learn
+ * more on the opposite side"). Desktop: the ruled list on the left (inset 40, names on the grid line at 320), the open
+ * item's picture and text on the right half; the first item is open. Phones: the same details open inside their row.
+ * /page/#item-id opens that item.
+ */
+interface Props {
+  id: string;
+  caption: string;
+  heading: string;
+  items: {
+    id: string;
+    name: string;
+    product: string;
+    image: { src: string; alt: string; position?: string };
+    caption: string;
+    title: string;
+    text: string;
+    link: { label: string; href: string };
+    more?: { label: string; href: string };
+  }[];
+}
+
+const { id, caption, heading, items } = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+<section class="band ldet" id={id} aria-labelledby={headingId} data-list-detail>
+  <div class="frame ldet__frame">
+    <GridRules tone="light" hlines={[106]} />
+    <p class="ldet__caption">{caption}</p>
+    <h2 class="ldet__heading" id={headingId}>{heading}</h2>
+    <ol class="ldet__list">
+      {items.map((item, i) => (
+        <li class="ldet__item" id={item.id} data-open={i === 0 ? 'true' : 'false'} style={`--i:${i}`}>
+          <h3 class="ldet__row">
+            <button class="ldet__toggle" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`${item.id}-detail`}>
+              <span class="ldet__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="ldet__name hover-weight" data-text={item.name}>{item.name}</span>
+              <span class="ldet__product">{item.product}</span>
+            </button>
+          </h3>
+          <div class="ldet__detail" id={`${item.id}-detail`} role="group" aria-label={item.name}>
+            <div class="ldet__inner">
+              <div class="ldet__media">
+                <img src={item.image.src} alt={item.image.alt} loading="lazy" decoding="async" style={item.image.position ? `object-position:${item.image.position}` : undefined} />
+              </div>
+              <div class="ldet__text">
+                <p class="ldet__kind">{item.caption}</p>
+                <h4 class="ldet__title">{item.title}</h4>
+                <p class="ldet__p">{item.text}</p>
+                <div class="ldet__links">
+                  {[item.link, item.more].map((link) => link && (
+                    <a class="ldet__link" href={link.href}>
+                      <span class="hover-weight" data-text={link.label}>{link.label}</span>
+                      <svg viewBox="0 0 25 21" aria-hidden="true"><path d="M1 10.5H23M14 1.5L23 10.5L14 19.5" /></svg>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  const wide = matchMedia('(min-width: 1024px)');
+  document.querySelectorAll<HTMLElement>('[data-list-detail]').forEach((section) => {
+    const items = Array.from(section.querySelectorAll<HTMLElement>('.ldet__item'));
+    const open = (item?: HTMLElement) =>
+      items.forEach((other) => {
+        other.dataset.open = String(other === item);
+        other.querySelector('.ldet__toggle')?.setAttribute('aria-expanded', String(other === item));
+      });
+    items.forEach((item) =>
+      item.querySelector('.ldet__toggle')?.addEventListener('click', () => {
+        // on desktop one item always stays open; on phones a second tap closes the row
+        const close = !wide.matches && item.dataset.open === 'true';
+        const before = item.getBoundingClientRect().top;
+        open(close ? undefined : item);
+        if (wide.matches || close) return;
+        // phones: a row closing above would pull the tapped one out of view
+        const settle = () => {
+          const top = item.getBoundingClientRect().top;
+          if (top < 72) scrollBy({ top: top - Math.max(72, Math.min(before, 160)), behavior: 'smooth' });
+        };
+        setTimeout(settle, 520);
+      }),
+    );
+    wide.addEventListener('change', () => {
+      if (wide.matches && !items.some((item) => item.dataset.open === 'true')) open(items[0]);
+    });
+    const fromHash = () => {
+      const item = items.find((entry) => `#${entry.id}` === location.hash);
+      if (!item) return;
+      open(item); // the browser scrolls to it; scroll-margin puts the whole section on screen
+    };
+    addEventListener('hashchange', fromHash);
+    fromHash();
+    // the row opened in the 3D panel above is the one open here on arrival
+    document.querySelectorAll<HTMLElement>('[data-unit-toggle]').forEach((toggle) =>
+      toggle.addEventListener('click', () => {
+        const item = items.find((entry) => `unit-${entry.id}` === toggle.getAttribute('aria-controls'));
+        if (item && wide.matches) open(item);
+      }),
+    );
+  });
+</script>
+
+<style>
+  .ldet {
+    --l-soft: rgba(32, 32, 32, 0.72);
+    --l-line: rgba(32, 32, 32, 0.25);
+    background:
+      radial-gradient(55% 45% at 20% 60%, rgba(210, 195, 228, 0.45), rgba(210, 195, 228, 0) 70%),
+      var(--color-surface);
+    color: var(--color-ink);
+  }
+  :global(:root[data-sections='dark']) .ldet {
+    --l-soft: #d2c3e4;
+    --l-line: rgba(210, 195, 228, 0.35);
+    background:
+      radial-gradient(55% 45% at 20% 60%, rgba(161, 134, 194, 0.22), rgba(161, 134, 194, 0) 70%),
+      #202020;
+    color: #fafafa;
+  }
+  :global(:root[data-sections='dark']) .ldet :global(.rules) {
+    --rule: var(--rule-on-dark);
+    --rule-m: var(--rule-on-dark-mobile);
+  }
+  :where(.ldet) :where(p, h2, h3, h4) {
+    margin: 0;
+  }
+  .ldet__caption,
+  .ldet__kind {
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--l-soft);
+  }
+  .ldet__heading {
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .ldet__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ldet__item {
+    border-top: 1px solid var(--l-line);
+  }
+  .ldet__item:last-child {
+    border-bottom: 1px solid var(--l-line);
+  }
+  .ldet__row {
+    font: inherit;
+  }
+  .ldet__toggle {
+    --hover-weight: 600;
+    display: grid;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+  }
+  .ldet__n {
+    font-family: var(--font-mono);
+    color: var(--l-soft);
+  }
+  .ldet__name {
+    font-weight: var(--weight-light);
+  }
+  .ldet__item[data-open='true'] .ldet__name {
+    font-weight: 600;
+  }
+  .ldet__product {
+    justify-self: end;
+    font-weight: 600;
+    color: var(--l-soft);
+  }
+  .ldet__media {
+    overflow: hidden;
+    background: #202020;
+  }
+  .ldet__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ldet__title {
+    font-weight: var(--weight-medium);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .ldet__p {
+    font-weight: var(--weight-light);
+    line-height: 1.45;
+  }
+  .ldet__links {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .ldet__link {
+    display: inline-flex;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+    font-weight: var(--weight-medium);
+  }
+  .ldet__link svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  /* ---- desktop, 1440 × 900: list 160–680, details 720–1320 from the rule at 106 to the end of the list at 820 ---- */
+  @media (min-width: 1024px) {
+    .ldet__frame {
+      height: calc(900 * var(--u));
+    }
+    .ldet__caption {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(92 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    .ldet__heading {
+      position: absolute;
+      left: calc(120 * var(--u));
+      top: calc(136 * var(--u));
+      width: calc(540 * var(--u));
+      font-size: calc(39 * var(--u));
+    }
+    .ldet__list {
+      position: absolute;
+      left: calc(160 * var(--u));
+      top: calc(280 * var(--u));
+      width: calc(520 * var(--u));
+    }
+    .ldet__item {
+      box-sizing: border-box;
+      height: calc(60 * var(--u));
+      scroll-margin-top: calc((280 + 60 * var(--i)) * var(--u));
+    }
+    .ldet__row,
+    .ldet__toggle {
+      height: 100%;
+    }
+    .ldet__toggle {
+      grid-template-columns: calc(160 * var(--u)) 1fr auto;
+    }
+    .ldet__n,
+    .ldet__product {
+      font-size: calc(13 * var(--u));
+    }
+    .ldet__name {
+      font-size: calc(20 * var(--u));
+    }
+    .ldet__detail {
+      position: absolute;
+      left: calc(560 * var(--u)); /* 720 in the frame */
+      top: calc(-174 * var(--u)); /* 106 in the frame */
+      width: calc(600 * var(--u));
+      height: calc(714 * var(--u));
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0s 0.5s;
+    }
+    .ldet__item[data-open='true'] .ldet__detail {
+      z-index: 1;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.5s ease, visibility 0s;
+    }
+    .ldet__inner {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .ldet__media {
+      flex: none;
+      height: calc(414 * var(--u));
+    }
+    .ldet__media img {
+      scale: 1.05;
+      transition: scale 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .ldet__item[data-open='true'] .ldet__media img {
+      scale: 1;
+    }
+    .ldet__text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding-top: calc(24 * var(--u));
+      width: calc(560 * var(--u));
+    }
+    .ldet__kind {
+      font-size: calc(13 * var(--u));
+    }
+    .ldet__title {
+      margin-top: calc(8 * var(--u));
+      font-size: calc(31 * var(--u));
+    }
+    .ldet__p {
+      margin-top: calc(14 * var(--u));
+      font-size: calc(18 * var(--u));
+    }
+    .ldet__links {
+      margin-top: auto;
+      gap: calc(40 * var(--u));
+    }
+    .ldet__link {
+      gap: calc(12 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .ldet__link svg {
+      width: calc(20 * var(--u));
+      height: calc(17 * var(--u));
+    }
+    /* arrival */
+    :global(.js) .ldet:not(.is-in) .ldet__media {
+      clip-path: inset(0 0 100% 0);
+    }
+    .ldet__media {
+      clip-path: inset(0);
+      transition: clip-path 1.1s cubic-bezier(0.45, 0, 0.15, 1);
+    }
+    :global(.js) .ldet:not(.is-in) .ldet__toggle {
+      opacity: 0;
+      translate: 0 16px;
+    }
+    .ldet__toggle {
+      transition: opacity 0.6s ease, translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: calc(var(--i) * 0.05s);
+    }
+  }
+
+  /* ---- phones and tablets: the details open inside the row ---- */
+  @media (max-width: 1023.98px) {
+    .ldet__frame {
+      padding: 56px 24px 64px;
+    }
+    .ldet__caption {
+      font-size: 13px;
+    }
+    .ldet__heading {
+      margin-top: 10px;
+      font-size: 28px;
+    }
+    .ldet__list {
+      margin-top: 28px;
+    }
+    .ldet__item {
+      scroll-margin-top: 72px;
+    }
+    .ldet__toggle {
+      grid-template-columns: 36px 1fr auto;
+      gap: 0;
+      min-height: 60px;
+    }
+    .ldet__n,
+    .ldet__product,
+    .ldet__kind {
+      font-size: 13px;
+    }
+    .ldet__name {
+      font-size: 18px;
+    }
+    .ldet__detail {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition: grid-template-rows 0.5s cubic-bezier(0.45, 0, 0.15, 1), visibility 0s 0.5s;
+    }
+    .ldet__item[data-open='true'] .ldet__detail {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition: grid-template-rows 0.5s cubic-bezier(0.45, 0, 0.15, 1), visibility 0s;
+    }
+    .ldet__inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+    .ldet__media {
+      aspect-ratio: 3 / 2;
+    }
+    .ldet__text {
+      padding: 18px 0 28px;
+    }
+    .ldet__title {
+      margin-top: 6px;
+      font-size: 22px;
+    }
+    .ldet__p {
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    .ldet__links {
+      margin-top: 18px;
+      gap: 14px 28px;
+    }
+    .ldet__link {
+      gap: 10px;
+      font-size: 16px;
+    }
+    .ldet__link svg {
+      width: 18px;
+      height: 15px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ldet * {
+      transition: none !important;
+    }
+  }
+</style>
