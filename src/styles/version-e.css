@@ -271,7 +271,7 @@
   /* ---- section headings: 39 Medium, 120%, -1%, the look of "What happens next" in D (Anton 2026-12-28). The Why rail
      heading stays larger, as in D ---- */
   :is(
-      :is(.apps, .modes) .products__heading,
+      :is(.apps, .modes, .inds) .products__heading,
       .topics__heading,
       .reg__heading,
       .agal__heading,
@@ -286,6 +286,7 @@
       .tl__heading,
       .pstack__heading,
       .people__heading,
+      .ldet__heading,
       .vlib__heading,
       .vfeat__title,
       .modes-pair__heading,
@@ -312,6 +313,7 @@
       .topics__cta,
       .cmp-card__cta,
       .slide__link,
+      .ldet__link,
       .trip__link,
       .lp-gci__link,
       .products__more,
@@ -383,6 +385,7 @@
         .topics__cta,
         .cmp-card__cta,
         .slide__link,
+        .ldet__link,
         .trip__link,
         .lp-gci__link,
         .products__more,
@@ -399,7 +402,7 @@
     .info__link {
       gap: 0 0.4em;
     }
-    :is(.cmp-card__cta, .slide__link, .trip__link, .solid__cta) svg,
+    :is(.cmp-card__cta, .slide__link, .ldet__link, .trip__link, .solid__cta) svg,
     :is(.lp-gci__arrow, .products__more-arrow, .products__arrow, .howto__arrow),
     [data-screens] .contact .contact__gci .contact__gci-arrow {
       width: calc(18 * var(--u));
@@ -666,6 +669,7 @@
       .tl__heading,
       .pstack__heading,
       .people__heading,
+      .ldet__heading,
       .vlib__heading,
       .vlib__title,
       .modes-pair__heading,

@@ -24,7 +24,7 @@ const bare = (text: string) => text.replace(/\s*→\s*$/, '');
 
 const categoryLooks: Record<string, { src: string; render?: boolean; href?: string }> = {
   application: { src: '/images/homepage/category-application@2x.jpg', href: VERSION_D_ROUTES['securement/applications'] },
-  industry: { src: '/images/homepage/category-industry@2x.jpg' },
+  industry: { src: '/images/homepage/category-industry@2x.jpg', href: VERSION_D_ROUTES['securement/industries'] },
   // the truck photo is already the opening image, so this one is a render
   'mode-of-transportation': { src: '/sequences/build-railcar/f060.webp', render: true, href: VERSION_D_ROUTES['securement/modes-of-transportation'] },
 };

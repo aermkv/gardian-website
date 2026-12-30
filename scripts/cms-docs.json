@@ -344,6 +344,19 @@
     "planner": "Load Planner"
    }
   },
+  "industries": {
+   "page": "industries",
+   "sort": 28,
+   "title": "Industries",
+   "note": "/industries/: the nine industries as 3D loads, then a list with a solution or case study for each. First-draft copy (2026-12-30).",
+   "sections": {
+    "meta": "Meta",
+    "hero": "Hero (solid)",
+    "loads": "3D panel: loads by industry",
+    "solutions": "List: a solution or case study per industry",
+    "planner": "Load Planner"
+   }
+  },
   "modes-of-transportation": {
    "page": "modes",
    "sort": 26,

@@ -68,7 +68,7 @@ const themeLabels = {
 const fibcAlt = HPC('products.ty-gard-alt-d', 'Container truck with the side wall cut away, showing FIBC bags secured by Ty-Gard® and Ty-Patch®', { hidden: true, label: 'Ty-Gard scene alt (live homepage)' });
 ---
 
-<section class:list={['band', 'products', { 'products--c': isC, 'products--units': units }]} id="explore-products" aria-labelledby="products-heading" data-glow-grow>
+<section class:list={['band', 'products', { 'products--c': isC, 'products--units': units, 'products--many': (units?.length ?? 0) > 7 }]} id="explore-products" aria-labelledby="products-heading" data-glow-grow>
   <div class="frame products__frame">
     <GridRules tone="light" hlines={productsHlines} />
     <h2 class="section-heading products__heading" id="products-heading" data-reveal>{heading}</h2>
@@ -101,7 +101,7 @@ const fibcAlt = HPC('products.ty-gard-alt-d', 'Container truck with the side wal
                     <button
                       class="products__app"
                       type="button"
-                      aria-pressed={app.id === openingApp(app.product) ? 'true' : 'false'}
+                      aria-pressed={app.product === firstScene && app.id === openingApp(app.product) ? 'true' : 'false'}
                       data-ty-gard-app={app.id}
                       data-app-product={app.product}
                     >
@@ -1041,8 +1041,17 @@ const fibcAlt = HPC('products.ty-gard-alt-d', 'Container truck with the side wal
       min-height: calc(36 * var(--u));
       font-size: calc(20 * var(--u));
     }
+    /* the nine industries: a pitch of 56, so the list ends inside the card with any row open */
+    :global(:root:not(#e) [data-version-d][data-screens]) .products--units.products--many .products__toggle {
+      min-height: calc(35 * var(--u));
+      font-size: calc(24 * var(--u));
+      line-height: 1.2;
+    }
     .products--units .products__icon {
       height: calc(36 * var(--u));
+    }
+    .products--units.products--many .products__icon {
+      height: calc(35 * var(--u));
     }
     .products--units .products__divider {
       margin-block: calc(10 * var(--u));

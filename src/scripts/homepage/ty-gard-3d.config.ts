@@ -667,6 +667,44 @@ const UNIT_APPLICATIONS: Record<UnitProduct, readonly ApplicationScene[]> = {
       cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
       bakedShadow: BAKED_SHADOW_DRY_VAN,
     },
+    // Industries page, copied unchanged 2026-12-30. The Tech Hub's cereal options carry real brands, so they are not used.
+    {
+      id: 'palletized_double_stacked',
+      label: 'Double-Stacked Pallets',
+      base: '/models/ty-gard-ibc/',
+      models: [
+        { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+        { name: 'Trailer', file: 'MODELS/0002/trailer.gltf' },
+        { name: 'Cargo', file: 'MODELS/0008/cargo_palletized_boxes.gltf', layer: 'cargo' },
+        { name: 'Ty-Gard', file: 'MODELS/0009/ty_gard_palletized_boxes.gltf', layer: 'ty-gard' },
+        { name: 'Ty-Patch', file: 'MODELS/0010/ty_patch_palletized_boxes.gltf', layer: 'ty-patch' },
+        { name: 'Trailer Walls', file: 'MODELS/0003/trailer_top.gltf', layer: 'container', mipmaps: 9729 },
+      ],
+      scale: 1,
+      startCameraPosition: [4.88, 4.33, 11.79],
+      startCameraTarget: [1.68, 2.17, 4.92],
+      cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+      bakedShadow: BAKED_SHADOW_DRY_VAN,
+    },
+    {
+      id: 'loose_cases_intermodal_trailer',
+      label: 'Floor-Loaded Cases',
+      base: '/models/ty-gard-ibc/',
+      models: [
+        { name: 'Truck', file: 'MODELS/0001/truck.gltf' },
+        { name: 'Trailer', file: 'MODELS/0002/trailer.gltf' },
+        { name: 'Cargo', file: 'MODELS/0004/cargo_boxes.gltf', layer: 'cargo' },
+        { name: 'Shock-Gard Air', file: 'MODELS/0006/shock_gard_air.gltf', layer: 'ty-gard', mipmaps: 9729 },
+        { name: 'Ty-Gard', file: 'MODELS/0005/ty-gard.gltf', layer: 'ty-gard' },
+        { name: 'Ty-Patch', file: 'MODELS/0007/ty_patch.gltf', layer: 'ty-patch' },
+        { name: 'Trailer Walls', file: 'MODELS/0003/trailer_top.gltf', layer: 'container', mipmaps: 9729 },
+      ],
+      scale: 1,
+      startCameraPosition: [4.88, 4.33, 11.79],
+      startCameraTarget: [1.68, 2.17, 4.92],
+      cameraDistanceScale: STUDIO_CAMERA_DISTANCE_SCALE,
+      bakedShadow: BAKED_SHADOW_DRY_VAN,
+    },
   ],
   'shock-gard': [
     {
@@ -732,12 +770,27 @@ export const CARGO_UNITS: readonly TransportUnit[] = [
   { id: 'drums', scenes: ['loose_drums', 'palletized_drums'] },
   { id: 'ibc-totes', scenes: ['ibc', 'totes_double_stacked'] },
   { id: 'fibc-bulk-bags', scenes: ['fibc', 'palletized_fibc_centered_load'] },
-  { id: 'pulp-paper', scenes: ['multi_layer_roll_paper', 'pulp'] },
+  { id: 'cargo-pulp-paper', scenes: ['multi_layer_roll_paper', 'pulp'] },
   { id: 'palletized', scenes: ['boxes_with_pallets', 'pet_food', 'palletized_cans_trailer', 'palletized_cases', '50_lbs_bags'] },
+];
+/**
+ * Industries page (Anton 2026-12-30: the same canvas, by industry). The Tech Hub has no load made for defense or
+ * pharmaceuticals, so those show the closest ones. Copy: pages/industries/index.astro.
+ */
+export const INDUSTRY_UNITS: readonly TransportUnit[] = [
+  { id: 'food-beverage', scenes: ['palletized_cans_trailer', 'reefer', 'palletized_cases', 'kegs'] },
+  { id: 'chemicals-haz-mat', scenes: ['loose_drums', 'palletized_drums', 'ibc'] },
+  { id: 'automotive', scenes: ['auto_parts', 'shuttles'] },
+  { id: 'defense', scenes: ['bins', 'boxes_with_pallets_40'] },
+  { id: 'pharmaceuticals', scenes: ['boxes_with_pallets', 'totes_double_stacked'] },
+  { id: 'consumer-goods', scenes: ['loose_cases_intermodal_trailer', 'palletized_double_stacked', 'pet_food'] },
+  { id: 'construction-materials', scenes: ['50_lbs_bags', 'palletized_fibc_centered_load'] },
+  { id: 'agriculture', scenes: ['reefer', 'fibc', '50_lbs_bags'] },
+  { id: 'pulp-paper', scenes: ['multi_layer_roll_paper', 'pulp'] },
 ];
 /** A row's loads, each with the product card (viewer and layer buttons) that shows it. */
 export const unitLoads = (unitId: string): (ApplicationScene & { product: UnitProduct })[] =>
-  [...TRANSPORT_UNITS, ...CARGO_UNITS]
+  [...TRANSPORT_UNITS, ...CARGO_UNITS, ...INDUSTRY_UNITS]
     .find((unit) => unit.id === unitId)!
     .scenes.map((id) => {
       const product = (['ty-gard', 'shock-gard'] as const).find((p) => applicationScenes(p).some((app) => app.id === id))!;

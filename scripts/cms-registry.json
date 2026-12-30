@@ -9557,6 +9557,1131 @@
   ]
  },
  {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "food-title",
+  "label": "Food & Beverage: title",
+  "text": "Food & Beverage",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 336,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "food",
+  "label": "Food & Beverage",
+  "text": "Cans, cases, kegs and fresh produce, dry or refrigerated, on road and rail.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 337,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "chemicals-title",
+  "label": "Chemicals / Haz Mat: title",
+  "text": "Chemicals / Haz Mat",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 338,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "chemicals",
+  "label": "Chemicals / Haz Mat",
+  "text": "Drums and IBCs held to the container walls, so rows can’t shift or tip.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 339,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "automotive-title",
+  "label": "Automotive: title",
+  "text": "Automotive",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 340,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "automotive",
+  "label": "Automotive",
+  "text": "Racks of components and reusable containers, with the gaps under control.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 341,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "defense-title",
+  "label": "Defense: title",
+  "text": "Defense",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 342,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "defense",
+  "label": "Defense",
+  "text": "Dense, high-value loads that have to stay exactly where they were placed.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 343,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "pharma-title",
+  "label": "Pharmaceuticals: title",
+  "text": "Pharmaceuticals",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 344,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "pharma",
+  "label": "Pharmaceuticals",
+  "text": "Cartons and totes, held in place from dock to door.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 345,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "consumer-title",
+  "label": "Consumer Goods: title",
+  "text": "Consumer Goods",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 346,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "consumer",
+  "label": "Consumer Goods",
+  "text": "Floor-loaded cases, stacked pallets and bags, headed for retail.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 347,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "construction-title",
+  "label": "Construction Materials: title",
+  "text": "Construction Materials",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 348,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "construction",
+  "label": "Construction Materials",
+  "text": "Heavy bags and bulk bags, kept from leaning into the empty space.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 349,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "agriculture-title",
+  "label": "Agriculture: title",
+  "text": "Agriculture",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 350,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "agriculture",
+  "label": "Agriculture",
+  "text": "Produce bins, bulk bags and sacks, from the field to the port.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 351,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "paper-title",
+  "label": "Pulp & Paper: title",
+  "text": "Pulp & Paper",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 352,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "paper",
+  "label": "Pulp & Paper",
+  "text": "Rolls and bales cushioned by reusable panels that protect their edges.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 353,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "learn-more",
+  "label": "Link",
+  "text": "Learn more",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 454,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "food-product",
+  "label": "Food & Beverage: product in the list",
+  "text": "{{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 455,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "food-caption",
+  "label": "Food & Beverage: caption",
+  "text": "Case study · {{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 456,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "food-title",
+  "label": "Food & Beverage: title",
+  "text": "No more rejected loads",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 457,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "food",
+  "label": "Food & Beverage: abstract",
+  "text": "A major retailer was turning away more than 30% of a coffee shipper’s loads because of shift and damage. Once the loads were secured with {{ty-gard}}, rejections went to zero.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 458,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "food-alt",
+  "label": "Food & Beverage: image description",
+  "text": "Palletized boxes in a trailer, held by {{ty-gard}} bands and sealed with {{ty-patch}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 459,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "food-more",
+  "label": "Food & Beverage: second link",
+  "text": "See also: Beer by rail",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 460,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "chemicals-product",
+  "label": "Chemicals / Haz Mat: product in the list",
+  "text": "{{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 461,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "chemicals-caption",
+  "label": "Chemicals / Haz Mat: caption",
+  "text": "Solution · {{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 462,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "chemicals-title",
+  "label": "Chemicals / Haz Mat: title",
+  "text": "Approved for dangerous goods",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 463,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "chemicals",
+  "label": "Chemicals / Haz Mat: abstract",
+  "text": "{{ty-gard}} bands hold drums and IBCs to the walls of the container. {{gardian}} securement is tested and approved for general cargo and dangerous goods on road, rail and ocean.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 464,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "chemicals-alt",
+  "label": "Chemicals / Haz Mat: image description",
+  "text": "Rendering: drums in a container, held to its walls by {{ty-gard}} bands",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 465,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "automotive-product",
+  "label": "Automotive: product in the list",
+  "text": "{{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 466,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "automotive-caption",
+  "label": "Automotive: caption",
+  "text": "Solution · {{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 467,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "automotive-title",
+  "label": "Automotive: title",
+  "text": "Racks that stay put by rail",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 468,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "automotive",
+  "label": "Automotive: abstract",
+  "text": "Reusable {{shock-gard}} panels fill the gaps between racks of components in a boxcar and absorb the impacts along the way.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 469,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "automotive-alt",
+  "label": "Automotive: image description",
+  "text": "Racks of transmissions in a railcar, separated by {{shock-gard}} panels",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 470,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "defense-product",
+  "label": "Defense: product in the list",
+  "text": "{{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 471,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "defense-caption",
+  "label": "Defense: caption",
+  "text": "Case study · {{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 472,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "defense-title",
+  "label": "Defense: title",
+  "text": "From the road back to the railroad",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 473,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "defense",
+  "label": "Defense: abstract",
+  "text": "Damage by rail was pushing artillery projectiles onto the road. General Dynamics put {{shock-gard}} on trial in railcars, and it completed the trials with perfect results.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 474,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "defense-alt",
+  "label": "Defense: image description",
+  "text": "Rows of palletized artillery projectiles outside a warehouse",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 475,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "pharma-product",
+  "label": "Pharmaceuticals: product in the list",
+  "text": "{{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 476,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "pharma-caption",
+  "label": "Pharmaceuticals: caption",
+  "text": "Solution · {{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 477,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "pharma-title",
+  "label": "Pharmaceuticals: title",
+  "text": "Every carton in its place",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 478,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "pharma",
+  "label": "Pharmaceuticals: abstract",
+  "text": "Adhesive-backed {{ty-gard}} bands hold palletized cartons and totes to the walls of the trailer or container, so the load can’t move into the space around it.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 479,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "pharma-alt",
+  "label": "Pharmaceuticals: image description",
+  "text": "Rendering: palletized cartons in a container, secured by {{ty-gard}} and {{ty-patch}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 480,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "consumer-product",
+  "label": "Consumer Goods: product in the list",
+  "text": "{{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 481,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "consumer-caption",
+  "label": "Consumer Goods: caption",
+  "text": "Case study · {{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 482,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "consumer-title",
+  "label": "Consumer Goods: title",
+  "text": "Load failures, down to zero",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 483,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "consumer",
+  "label": "Consumer Goods: abstract",
+  "text": "Cases loaded straight onto the trailer floor are hard to keep in place. One shipper saw more than 80 of its floor loads fail in the worst weeks. With {{ty-gard}} across its network, failures dropped to zero.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 484,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "consumer-alt",
+  "label": "Consumer Goods: image description",
+  "text": "Trailer cut open to show floor-loaded boxes held in place by {{ty-gard}} bands",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 485,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "construction-product",
+  "label": "Construction Materials: product in the list",
+  "text": "{{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 486,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "construction-caption",
+  "label": "Construction Materials: caption",
+  "text": "Solution · {{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 487,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "construction-title",
+  "label": "Construction Materials: title",
+  "text": "No room to lean",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 488,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "construction",
+  "label": "Construction Materials: abstract",
+  "text": "Bagged materials are heavy, and they settle into every gap. {{shock-gard}} panels fill the voids between pallets and keep the stacks upright.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 489,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "construction-alt",
+  "label": "Construction Materials: image description",
+  "text": "Rendering: pallets of 50-lb bags in a railcar, braced by {{shock-gard}} panels",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 490,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "agriculture-product",
+  "label": "Agriculture: product in the list",
+  "text": "{{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 491,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "agriculture-caption",
+  "label": "Agriculture: caption",
+  "text": "Solution · {{ty-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 492,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "agriculture-title",
+  "label": "Agriculture: title",
+  "text": "Fresh produce, held in place",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 493,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "agriculture",
+  "label": "Agriculture: abstract",
+  "text": "Bulk bins of produce travel in a refrigerated unit, held to its walls by {{ty-gard}} bands. The same system secures bulk bags in an ocean container.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 494,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "agriculture-alt",
+  "label": "Agriculture: image description",
+  "text": "Rendering: bulk bins of produce in a refrigerated trailer, secured by {{ty-gard}} and {{ty-patch}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 495,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "paper-product",
+  "label": "Pulp & Paper: product in the list",
+  "text": "{{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 496,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "paper-caption",
+  "label": "Pulp & Paper: caption",
+  "text": "Solution · {{shock-gard}}",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 497,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "paper-title",
+  "label": "Pulp & Paper: title",
+  "text": "Protection down to the edge",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 498,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "paper",
+  "label": "Pulp & Paper: abstract",
+  "text": "Paper rolls and pulp bales are easily damaged at the edges. {{shock-gard}} panels cushion them in the railcar, and come back to be used again.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 499,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "paper-alt",
+  "label": "Pulp & Paper: image description",
+  "text": "Rendering: stacked paper rolls in a railcar, protected by {{shock-gard}} panels",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 400,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "meta",
+  "section_label": "Meta",
+  "item": "title",
+  "label": "Page title",
+  "text": "Industries | {{gardian}}",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 101,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "meta",
+  "section_label": "Meta",
+  "item": "description",
+  "label": "Meta description",
+  "text": "Load securement by industry: food and beverage, chemicals, automotive, defense, pharmaceuticals, consumer goods, construction, agriculture, pulp and paper.",
+  "hidden": true,
+  "is_link": false,
+  "href": null,
+  "sort": 102,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "hero",
+  "section_label": "Hero (solid)",
+  "item": "heading",
+  "label": "Heading",
+  "text": "Securement for your industry",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 203,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "hero",
+  "section_label": "Hero (solid)",
+  "item": "intro",
+  "label": "Text",
+  "text": "Every industry ships differently, and every load has its weak spots. See how {{ty-gard}} and {{shock-gard}} protect yours.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 204,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "hero",
+  "section_label": "Hero (solid)",
+  "item": "cta",
+  "label": "CTA",
+  "text": "Find your industry",
+  "hidden": false,
+  "is_link": true,
+  "href": "#explore-products",
+  "sort": 205,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "hero",
+  "section_label": "Hero (solid)",
+  "item": "crumb",
+  "label": "Breadcrumb",
+  "text": "Industries",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 206,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "loads",
+  "section_label": "3D panel: loads by industry",
+  "item": "heading",
+  "label": "Heading",
+  "text": "What does your industry ship?",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 307,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "caption",
+  "label": "Caption",
+  "text": "Solutions and case studies",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 408,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "solutions",
+  "section_label": "List: a solution or case study per industry",
+  "item": "heading",
+  "label": "Heading",
+  "text": "What works in your industry",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 409,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
+  "doc": "industries",
+  "section": "planner",
+  "section_label": "Load Planner",
+  "item": "heading",
+  "label": "Heading",
+  "text": "Don’t see your industry? Tell us what you’re shipping.",
+  "hidden": false,
+  "is_link": false,
+  "href": null,
+  "sort": 510,
+  "files": [
+   "src/pages/industries/index.astro"
+  ]
+ },
+ {
   "doc": "modes-of-transportation",
   "section": "units",
   "section_label": "Transport units (3D viewer)",
@@ -9566,7 +10691,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 436,
+  "sort": 411,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9581,7 +10706,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 437,
+  "sort": 412,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9596,7 +10721,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 438,
+  "sort": 413,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9611,7 +10736,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 439,
+  "sort": 414,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9626,7 +10751,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 440,
+  "sort": 415,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9641,7 +10766,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 441,
+  "sort": 416,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9656,7 +10781,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 442,
+  "sort": 417,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9671,7 +10796,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 443,
+  "sort": 418,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9686,7 +10811,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 444,
+  "sort": 419,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9701,7 +10826,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 445,
+  "sort": 420,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9716,7 +10841,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 446,
+  "sort": 421,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9731,7 +10856,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 447,
+  "sort": 422,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9746,7 +10871,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 148,
+  "sort": 123,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9761,7 +10886,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 149,
+  "sort": 124,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9776,7 +10901,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 250,
+  "sort": 225,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9791,7 +10916,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 251,
+  "sort": 226,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9806,7 +10931,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#modes",
-  "sort": 252,
+  "sort": 227,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9821,7 +10946,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 253,
+  "sort": 228,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9836,7 +10961,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 354,
+  "sort": 329,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9851,7 +10976,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 355,
+  "sort": 330,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9866,7 +10991,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 356,
+  "sort": 331,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9881,7 +11006,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 357,
+  "sort": 332,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9896,7 +11021,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 358,
+  "sort": 333,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9911,7 +11036,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 359,
+  "sort": 334,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9926,7 +11051,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 360,
+  "sort": 335,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9941,7 +11066,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 361,
+  "sort": 336,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9956,7 +11081,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 462,
+  "sort": 437,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9971,7 +11096,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 563,
+  "sort": 538,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -9986,7 +11111,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 564,
+  "sort": 539,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10001,7 +11126,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 565,
+  "sort": 540,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10016,7 +11141,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 566,
+  "sort": 541,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10031,7 +11156,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 567,
+  "sort": 542,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10046,7 +11171,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 568,
+  "sort": 543,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10061,7 +11186,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 569,
+  "sort": 544,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10076,7 +11201,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 570,
+  "sort": 545,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10091,7 +11216,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 571,
+  "sort": 546,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10106,7 +11231,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 572,
+  "sort": 547,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10121,7 +11246,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 573,
+  "sort": 548,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10136,7 +11261,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 574,
+  "sort": 549,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10151,7 +11276,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 575,
+  "sort": 550,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10166,7 +11291,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 676,
+  "sort": 651,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10181,7 +11306,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 677,
+  "sort": 652,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10196,7 +11321,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 678,
+  "sort": 653,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10211,7 +11336,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 679,
+  "sort": 654,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10226,7 +11351,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 680,
+  "sort": 655,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10241,7 +11366,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 781,
+  "sort": 756,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10256,7 +11381,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 882,
+  "sort": 857,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10271,7 +11396,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 883,
+  "sort": 858,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10286,7 +11411,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 884,
+  "sort": 859,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10301,7 +11426,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 885,
+  "sort": 860,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10316,7 +11441,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 886,
+  "sort": 861,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10331,7 +11456,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 887,
+  "sort": 862,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10346,7 +11471,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 888,
+  "sort": 863,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10361,7 +11486,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 889,
+  "sort": 864,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10376,7 +11501,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 890,
+  "sort": 865,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10391,7 +11516,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 891,
+  "sort": 866,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10406,7 +11531,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 992,
+  "sort": 967,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10421,7 +11546,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 993,
+  "sort": 968,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10436,7 +11561,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 994,
+  "sort": 969,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10451,7 +11576,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 995,
+  "sort": 970,
   "files": [
    "src/pages/modes-of-transportation/index.astro"
   ]
@@ -10466,7 +11591,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 196,
+  "sort": 171,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -10481,7 +11606,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 197,
+  "sort": 172,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -10496,7 +11621,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 198,
+  "sort": 173,
   "files": [
    "src/pages/products/shock-gard/circular-economy.astro"
   ]
@@ -10511,7 +11636,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 399,
+  "sort": 374,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10526,7 +11651,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 300,
+  "sort": 375,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10541,7 +11666,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 301,
+  "sort": 376,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10556,7 +11681,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 302,
+  "sort": 377,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10571,7 +11696,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 303,
+  "sort": 378,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10586,7 +11711,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 304,
+  "sort": 379,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10601,7 +11726,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 305,
+  "sort": 380,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10616,7 +11741,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 306,
+  "sort": 381,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10631,7 +11756,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 307,
+  "sort": 382,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10646,7 +11771,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 308,
+  "sort": 383,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10661,7 +11786,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 309,
+  "sort": 384,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10676,7 +11801,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 310,
+  "sort": 385,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10691,7 +11816,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 311,
+  "sort": 386,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10706,7 +11831,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 312,
+  "sort": 387,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10721,7 +11846,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 313,
+  "sort": 388,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10736,7 +11861,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 314,
+  "sort": 389,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10751,7 +11876,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 315,
+  "sort": 390,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10766,7 +11891,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 316,
+  "sort": 391,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10781,7 +11906,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 317,
+  "sort": 392,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10796,7 +11921,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 318,
+  "sort": 393,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10811,7 +11936,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 319,
+  "sort": 394,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10826,7 +11951,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 320,
+  "sort": 395,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10841,7 +11966,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 321,
+  "sort": 396,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10856,7 +11981,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 322,
+  "sort": 397,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10871,7 +11996,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 323,
+  "sort": 398,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10886,7 +12011,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 124,
+  "sort": 199,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10901,7 +12026,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 125,
+  "sort": 100,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10916,7 +12041,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 226,
+  "sort": 201,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10931,7 +12056,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 227,
+  "sort": 202,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10946,7 +12071,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 228,
+  "sort": 203,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10961,7 +12086,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 329,
+  "sort": 304,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10976,7 +12101,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 330,
+  "sort": 305,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -10991,7 +12116,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 331,
+  "sort": 306,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -11006,7 +12131,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 332,
+  "sort": 307,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -11021,7 +12146,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 333,
+  "sort": 308,
   "files": [
    "src/pages/products/shock-gard/how-it-works.astro"
   ]
@@ -11036,7 +12161,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 234,
+  "sort": 209,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -11051,7 +12176,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 235,
+  "sort": 210,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -11066,7 +12191,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 236,
+  "sort": 211,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -11081,7 +12206,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 237,
+  "sort": 212,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -11096,7 +12221,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 238,
+  "sort": 213,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -11111,7 +12236,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 239,
+  "sort": 214,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -11126,7 +12251,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 140,
+  "sort": 115,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -11141,7 +12266,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 241,
+  "sort": 216,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -11156,7 +12281,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 242,
+  "sort": 217,
   "files": [
    "src/pages/products/shock-gard/how-its-made.astro"
   ]
@@ -11171,7 +12296,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 143,
+  "sort": 118,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -11186,7 +12311,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 144,
+  "sort": 119,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -11201,7 +12326,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 245,
+  "sort": 220,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -11216,7 +12341,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 246,
+  "sort": 221,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -11231,7 +12356,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 247,
+  "sort": 222,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -11246,7 +12371,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 448,
+  "sort": 423,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -11261,7 +12386,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 449,
+  "sort": 424,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -11276,7 +12401,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 450,
+  "sort": 425,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -11291,7 +12416,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 451,
+  "sort": 426,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -11306,7 +12431,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 452,
+  "sort": 427,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -11321,7 +12446,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 453,
+  "sort": 428,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -11336,7 +12461,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 454,
+  "sort": 429,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -11351,7 +12476,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 455,
+  "sort": 430,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -11366,7 +12491,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 456,
+  "sort": 431,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -11381,7 +12506,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 457,
+  "sort": 432,
   "files": [
    "src/pages/products/shock-gard/how-to-use.astro"
   ]
@@ -11396,7 +12521,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 158,
+  "sort": 133,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -11411,7 +12536,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 159,
+  "sort": 134,
   "files": [
    "src/pages/products/shock-gard/index.astro",
    "src/pages/products/shock-gard/products.astro"
@@ -11427,7 +12552,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 460,
+  "sort": 435,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -11442,7 +12567,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 461,
+  "sort": 436,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -11457,7 +12582,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 562,
+  "sort": 537,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -11472,7 +12597,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 563,
+  "sort": 538,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -11487,7 +12612,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 564,
+  "sort": 539,
   "files": [
    "src/pages/products/shock-gard/index.astro"
   ]
@@ -11502,7 +12627,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 765,
+  "sort": 740,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -11517,7 +12642,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 766,
+  "sort": 741,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -11532,7 +12657,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 867,
+  "sort": 842,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -11547,7 +12672,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 968,
+  "sort": 943,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -11562,7 +12687,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 969,
+  "sort": 944,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -11577,7 +12702,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 970,
+  "sort": 945,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -11592,7 +12717,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 971,
+  "sort": 946,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -11607,7 +12732,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 972,
+  "sort": 947,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -11622,7 +12747,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 973,
+  "sort": 948,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -11637,7 +12762,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 974,
+  "sort": 949,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -11652,7 +12777,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 975,
+  "sort": 950,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -11667,7 +12792,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 976,
+  "sort": 951,
   "files": [
    "src/pages/products/shock-gard/products.astro"
   ]
@@ -11682,7 +12807,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 177,
+  "sort": 152,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -11697,7 +12822,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 178,
+  "sort": 153,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -11712,7 +12837,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 279,
+  "sort": 254,
   "files": [
    "src/pages/products/ty-gard/how-to-use.astro"
   ]
@@ -11727,7 +12852,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 180,
+  "sort": 155,
   "files": [
    "src/pages/products/ty-gard/index.astro",
    "src/pages/ty-gard-f.astro"
@@ -11743,7 +12868,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 181,
+  "sort": 156,
   "files": [
    "src/pages/products/ty-gard/index.astro",
    "src/pages/products/ty-gard/products.astro",
@@ -11760,7 +12885,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 182,
+  "sort": 157,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -11775,7 +12900,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 183,
+  "sort": 158,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -11790,7 +12915,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 284,
+  "sort": 259,
   "files": [
    "src/pages/products/ty-gard/load-planner.astro"
   ]
@@ -11805,7 +12930,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 985,
+  "sort": 960,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -11820,7 +12945,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 986,
+  "sort": 961,
   "files": [
    "src/pages/products/ty-gard/products.astro"
   ]
@@ -11835,7 +12960,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 487,
+  "sort": 462,
   "files": [
    "src/pages/products/ty-gard/products.astro",
    "src/pages/ty-gard-f.astro"
@@ -11851,7 +12976,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 488,
+  "sort": 463,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -11866,7 +12991,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 489,
+  "sort": 464,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -11881,7 +13006,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 190,
+  "sort": 165,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -11896,7 +13021,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 191,
+  "sort": 166,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -11911,7 +13036,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 292,
+  "sort": 267,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -11926,7 +13051,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 293,
+  "sort": 268,
   "files": [
    "src/pages/products/ty-gard/tools-accessories.astro"
   ]
@@ -11941,7 +13066,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 394,
+  "sort": 369,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -11956,7 +13081,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 395,
+  "sort": 370,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -11971,7 +13096,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 396,
+  "sort": 371,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -11986,7 +13111,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 397,
+  "sort": 372,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12001,7 +13126,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 398,
+  "sort": 373,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12016,7 +13141,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 499,
+  "sort": 474,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12031,7 +13156,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 400,
+  "sort": 475,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12046,7 +13171,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 401,
+  "sort": 476,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12061,7 +13186,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 402,
+  "sort": 477,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12076,7 +13201,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 403,
+  "sort": 478,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12091,7 +13216,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 404,
+  "sort": 479,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12106,7 +13231,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 405,
+  "sort": 480,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12121,7 +13246,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 406,
+  "sort": 481,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12136,7 +13261,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 407,
+  "sort": 482,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12151,7 +13276,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 408,
+  "sort": 483,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12166,7 +13291,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 509,
+  "sort": 584,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12181,7 +13306,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 510,
+  "sort": 585,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12196,7 +13321,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 511,
+  "sort": 586,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12211,7 +13336,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 512,
+  "sort": 587,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12226,7 +13351,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 513,
+  "sort": 588,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12241,7 +13366,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 514,
+  "sort": 589,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12256,7 +13381,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 515,
+  "sort": 590,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12271,7 +13396,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 516,
+  "sort": 591,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12286,7 +13411,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 517,
+  "sort": 592,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12301,7 +13426,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 518,
+  "sort": 593,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12316,7 +13441,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 619,
+  "sort": 694,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12331,7 +13456,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 620,
+  "sort": 695,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12346,7 +13471,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 621,
+  "sort": 696,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12361,7 +13486,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 622,
+  "sort": 697,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12376,7 +13501,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 623,
+  "sort": 698,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12391,7 +13516,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 624,
+  "sort": 699,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12406,7 +13531,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 625,
+  "sort": 600,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12421,7 +13546,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 626,
+  "sort": 601,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12436,7 +13561,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 627,
+  "sort": 602,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12451,7 +13576,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 628,
+  "sort": 603,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12466,7 +13591,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 729,
+  "sort": 704,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12481,7 +13606,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 730,
+  "sort": 705,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12496,7 +13621,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 731,
+  "sort": 706,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12511,7 +13636,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 732,
+  "sort": 707,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12526,7 +13651,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 733,
+  "sort": 708,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12541,7 +13666,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 734,
+  "sort": 709,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12556,7 +13681,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 735,
+  "sort": 710,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12571,7 +13696,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 736,
+  "sort": 711,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12586,7 +13711,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 737,
+  "sort": 712,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12601,7 +13726,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 738,
+  "sort": 713,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12616,7 +13741,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 839,
+  "sort": 814,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12631,7 +13756,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 840,
+  "sort": 815,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12646,7 +13771,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 841,
+  "sort": 816,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12661,7 +13786,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 842,
+  "sort": 817,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12676,7 +13801,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 843,
+  "sort": 818,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12691,7 +13816,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 844,
+  "sort": 819,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12706,7 +13831,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 845,
+  "sort": 820,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12721,7 +13846,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 846,
+  "sort": 821,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12736,7 +13861,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 847,
+  "sort": 822,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12751,7 +13876,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 848,
+  "sort": 823,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12766,7 +13891,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 949,
+  "sort": 924,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12781,7 +13906,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 950,
+  "sort": 925,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12796,7 +13921,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 951,
+  "sort": 926,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12811,7 +13936,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 952,
+  "sort": 927,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12826,7 +13951,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 953,
+  "sort": 928,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12841,7 +13966,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 954,
+  "sort": 929,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12856,7 +13981,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 955,
+  "sort": 930,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12871,7 +13996,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 956,
+  "sort": 931,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12886,7 +14011,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 957,
+  "sort": 932,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12901,7 +14026,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 958,
+  "sort": 933,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12916,7 +14041,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 159,
+  "sort": 134,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12931,7 +14056,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 160,
+  "sort": 135,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12946,7 +14071,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 261,
+  "sort": 236,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12961,7 +14086,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 262,
+  "sort": 237,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12976,7 +14101,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 263,
+  "sort": 238,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -12991,7 +14116,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 1064,
+  "sort": 1039,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -13006,7 +14131,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 365,
+  "sort": 340,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -13021,7 +14146,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 366,
+  "sort": 341,
   "files": [
    "src/pages/resources/case-studies/index.astro"
   ]
@@ -13036,7 +14161,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 167,
+  "sort": 142,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13051,7 +14176,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 168,
+  "sort": 143,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13066,7 +14191,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 269,
+  "sort": 244,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13081,7 +14206,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 270,
+  "sort": 245,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13096,7 +14221,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#approvals",
-  "sort": 271,
+  "sort": 246,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13111,7 +14236,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 372,
+  "sort": 347,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13126,7 +14251,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 373,
+  "sort": 348,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13141,7 +14266,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 374,
+  "sort": 349,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13156,7 +14281,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 475,
+  "sort": 450,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13171,7 +14296,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 476,
+  "sort": 451,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13186,7 +14311,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 477,
+  "sort": 452,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13201,7 +14326,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 578,
+  "sort": 553,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13216,7 +14341,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 579,
+  "sort": 554,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13231,7 +14356,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 580,
+  "sort": 555,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13246,7 +14371,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/resources/load-planner/",
-  "sort": 581,
+  "sort": 556,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13261,7 +14386,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 582,
+  "sort": 557,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13276,7 +14401,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 583,
+  "sort": 558,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13291,7 +14416,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 684,
+  "sort": 659,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13306,7 +14431,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 685,
+  "sort": 660,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13321,7 +14446,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 686,
+  "sort": 661,
   "files": [
    "src/pages/resources/compliance.astro"
   ]
@@ -13336,7 +14461,7 @@
   "hidden": false,
   "is_link": true,
   "href": "/contact/",
-  "sort": 387,
+  "sort": 362,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -13351,7 +14476,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 388,
+  "sort": 363,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -13366,7 +14491,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 389,
+  "sort": 364,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -13381,7 +14506,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 390,
+  "sort": 365,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -13396,7 +14521,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 391,
+  "sort": 366,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -13411,7 +14536,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 392,
+  "sort": 367,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -13426,7 +14551,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 393,
+  "sort": 368,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -13441,7 +14566,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 194,
+  "sort": 169,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -13456,7 +14581,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 195,
+  "sort": 170,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -13471,7 +14596,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 296,
+  "sort": 271,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -13486,7 +14611,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 297,
+  "sort": 272,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -13501,7 +14626,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#planner",
-  "sort": 298,
+  "sort": 273,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -13516,7 +14641,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 399,
+  "sort": 374,
   "files": [
    "src/pages/resources/load-planner.astro"
   ]
@@ -13531,7 +14656,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 300,
+  "sort": 375,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13546,7 +14671,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 301,
+  "sort": 376,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13561,7 +14686,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 302,
+  "sort": 377,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13576,7 +14701,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 103,
+  "sort": 178,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13591,7 +14716,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 104,
+  "sort": 179,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13606,7 +14731,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 205,
+  "sort": 280,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13621,7 +14746,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 206,
+  "sort": 281,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13636,7 +14761,7 @@
   "hidden": false,
   "is_link": true,
   "href": "#library",
-  "sort": 207,
+  "sort": 282,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13651,7 +14776,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 208,
+  "sort": 283,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13666,7 +14791,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 309,
+  "sort": 384,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13681,7 +14806,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 310,
+  "sort": 385,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13696,7 +14821,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 311,
+  "sort": 386,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13711,7 +14836,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 312,
+  "sort": 387,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13726,7 +14851,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 313,
+  "sort": 388,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13741,7 +14866,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 414,
+  "sort": 489,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13756,7 +14881,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 415,
+  "sort": 490,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13771,7 +14896,7 @@
   "hidden": true,
   "is_link": false,
   "href": null,
-  "sort": 416,
+  "sort": 491,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
@@ -13786,7 +14911,7 @@
   "hidden": false,
   "is_link": false,
   "href": null,
-  "sort": 417,
+  "sort": 492,
   "files": [
    "src/pages/resources/videos/index.astro"
   ]
