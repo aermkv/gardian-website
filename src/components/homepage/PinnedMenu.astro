@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { CONTACT_HREF } from '../../lib/routes';
 
 /**
  * Pinned (sticky) navigation from Figma "Desktop - 18", frame "Pinned Menu" (node 1212:2021).
@@ -54,7 +55,7 @@ const ruleColumns = [120, 520, 1320];
                 {item.label}
               </button>
             ) : (
-              <a class="pinned__link hover-weight preview-link" href={`#${item.id}`} data-preview-link data-text={item.label}>
+              <a class="pinned__link hover-weight preview-link" href={item.id === 'contact' ? CONTACT_HREF : `#${item.id}`} data-preview-link={item.id === 'contact' ? undefined : ''} data-text={item.label}>
                 {item.label}
               </a>
             )}

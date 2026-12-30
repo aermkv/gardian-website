@@ -15,7 +15,13 @@ export const ROUTES: Record<string, string> = {
   'resources/load-planner': '/resources/load-planner/',
   'resources/compliance': '/resources/compliance/',
   'resources/case-studies': '/resources/case-studies/',
+  'contact/contact-us': '/contact/',
+  'contact/submit-inquiry': '/contact/#inquiry',
 };
+
+/** Contact page (sitemap URL). The inquiry form is a section on it; /contact/inquiry/ forwards there. */
+export const CONTACT_HREF = '/contact/';
+export const INQUIRY_HREF = '/contact/#inquiry';
 
 /** Case Studies page (sitemap URL): the list and one section per story, each with its own #id. */
 export const CASE_STUDIES_HREF = '/resources/case-studies/';

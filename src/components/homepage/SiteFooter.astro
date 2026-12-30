@@ -69,7 +69,7 @@ const sectionsDark = SH('footer.sections-dark', 'Dark', { label: 'Light / dark s
         {footer.contact.links.map((link, index) => (
           <li>
             {index > 0 && <span class="footer__dot" aria-hidden="true">·</span>}
-            <a class="footer__link hover-weight" href={`#contact-${link.id}`} data-preview-link data-text={link.label}>{link.label}</a>
+            <a class="footer__link hover-weight" href={routeFor('contact', link.id, routes) ?? `#contact-${link.id}`} data-preview-link={routeFor('contact', link.id, routes) ? undefined : ''} data-text={link.label}>{link.label}</a>
           </li>
         ))}
       </ul>

@@ -19,6 +19,7 @@ import { getHomepage, getTexts } from '../../../lib/content';
 import { homepageUiKeys } from '../../../lib/homepage-ui';
 import { assetVersions } from '../../../lib/asset-versions';
 import { VERSION_D_HOME, VERSION_D_ROUTES } from '../../../lib/routes';
+import { LOCATIONS } from '../../../lib/locations';
 import { copy } from '../../../lib/cms';
 const T = copy('story');
 
@@ -88,11 +89,7 @@ const headerLabels = {
             caption={T('locations.caption', 'Locations', { label: 'Caption' })}
             heading={T('locations.heading', 'Where we work', { label: 'Heading' })}
             mapLabel={T('locations.map', 'Map of the United States with Plano and Lancaster, Texas, and Bensalem, Pennsylvania', { hidden: true, label: 'Map description' })}
-            places={[
-              { id: 'plano', lat: 33.08, lon: -96.8, side: 'up', city: T('locations.plano', 'Plano, Texas', { label: 'Plano: name' }), role: T('locations.plano-role', 'Corporate headquarters', { label: 'Plano: role' }), address: T('locations.plano-address', '5700 Tennyson, Suite 275, Plano, TX 75024', { label: 'Plano: address' }) },
-              { id: 'bensalem', lat: 40.1, lon: -74.94, side: 'left', city: T('locations.bensalem', 'Bensalem, Pennsylvania', { label: 'Bensalem: name' }), role: T('locations.bensalem-role', 'Ty-Gard® manufacturing', { label: 'Bensalem: role' }), address: T('locations.bensalem-address', '1356 Adams Rd, Bensalem, PA 19020', { label: 'Bensalem: address' }) },
-              { id: 'lancaster', lat: 32.6, lon: -96.77, side: 'down', city: T('locations.lancaster', 'Lancaster, Texas', { label: 'Lancaster: name' }), role: T('locations.lancaster-role', 'Shock-Gard® manufacturing', { label: 'Lancaster: role' }), address: T('locations.lancaster-address', '3951 Corporate Dr, Suite 200, Lancaster, TX 75134', { label: 'Lancaster: address' }) },
-            ]}
+            places={LOCATIONS}
           />
           <TopicGrid
             id="next"
